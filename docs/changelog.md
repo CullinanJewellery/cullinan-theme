@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-29 — Silver with rhodium: +€2 per gram **(owner)**
+
+- Owner: "for the silver with rhodium i want for every gram to add two euro because the rhodium cost a lot". New row
+  `родий (добавка);0;1000;2` in `tools/prices/rates.csv`; `update-prices.mjs` adds it to silver's euro per gram for a
+  variant whose value names „родий“ (on the gold weight, as all silver), then rounds up as before. Applied: 18
+  variants (e.g. 1,4 g €31 → €34, 5,8 g €70 → €82); a re-run shows 0 changes. Plain silver and patina unchanged.
+- Way back: delete the row and run `node tools/prices/update-prices.mjs --apply`.
+
 ## 2026-11-28 — Header: the CJ alone, bigger, in the centre **(owner)**
 
 - Owner: "remove the text cullinan jewelry in the menu and make the logo bigger and in the center". The shop name in

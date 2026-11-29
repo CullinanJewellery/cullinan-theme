@@ -57,17 +57,21 @@ const num = (v) => {
 
 // ---------- rates ----------
 // rates.csv columns: метал;от (г);до (г);евро на грам   (both limits included; first matching row wins)
+// A row whose metal names „родий“ is the rhodium surcharge: euro per gram added to silver's rate for „925 сребро с
+// родий“ (owner, 2026-11-29: "for the silver with rhodium ... add two euro [per gram] because the rhodium costs a lot").
+const metalKey = (m) => { m = (m || '').toLowerCase(); return m.includes('родий') ? 'rhodium' : m.includes('сребро') ? 'silver' : 'gold'; };
 const rates = readCsv(join(HERE, 'rates.csv')).map((r) => ({
-  metal: (r['метал'] || '').toLowerCase().includes('сребро') ? 'silver' : 'gold',
+  metal: metalKey(r['метал']),
   from: num(r['от (г)']) ?? 0,
   to: num(r['до (г)']) ?? Infinity,
   perGram: num(r['евро на грам']),
 }));
-function priceFor(metal, grams) {
+function priceFor(metal, grams, rhodium = false) {
   const w = Math.round(grams * 100) / 100;
   const rate = rates.find((r) => r.metal === metal && w >= r.from && w <= r.to);
   if (!rate || !rate.perGram) return null;
-  return Math.ceil(Math.round(w * rate.perGram * 100) / 100);
+  const extra = rhodium ? (rates.find((r) => r.metal === 'rhodium' && w >= r.from && w <= r.to)?.perGram ?? 0) : 0;
+  return Math.ceil(Math.round(w * (rate.perGram + extra) * 100) / 100);
 }
 
 // ---------- weights.csv ----------
@@ -142,11 +146,12 @@ for (const p of products) {
       if (metal === 'gold' && kept > 0) goldMin.set(p.id, Math.min(goldMin.get(p.id) ?? Infinity, kept));
       missing.push(`${p.title} — ${label}`); continue;
     }
-    const price = priceFor(metal, grams);
+    const rhodium = metal === 'silver' && v.selectedOptions.some((o) => o.value.toLowerCase().includes('родий'));
+    const price = priceFor(metal, grams, rhodium);
     if (price == null) { missing.push(`${p.title} — ${label} (no rate for ${grams} g)`); continue; }
     const now = Math.round(parseFloat(v.price));
     if (metal === 'gold' && price > 0) goldMin.set(p.id, Math.min(goldMin.get(p.id) ?? Infinity, price));
-    rows.push([p.title, label, metal === 'gold' ? '14K злато' : 'сребро', String(grams).replace('.', ','), source, now, price, now === price ? '' : 'да']);
+    rows.push([p.title, label, metal === 'gold' ? '14K злато' : rhodium ? 'сребро с родий' : 'сребро', String(grams).replace('.', ','), source, now, price, now === price ? '' : 'да']);
     const u = { id: v.id };
     if (now !== price) u.price = String(price);
     if (metal === 'gold' && !v.weight?.value && source === 'weights.csv') {
