@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-29 — Hero words in the Christmas theme's sizes **(owner)**
+
+Owner: "i like in the christmas theme how the size for the text are made". `assets/crown.css` „Hero words“: the
+experiments theme's hero text rules copied to main (heading 36 / 52 / 64px, line under it 16 / 19px, eyebrow
+12.5 / 14px, faint text shadow, wider button tracking). Text only; the button's size is unchanged. Way back: delete
+the block.
+
 ## 2026-11-29 — Комплекти on a phone: one swipe row per set **(owner)**
 
 Owner: the sets on the Комплекти page "look somehow bad" on a phone, "make it how you think is better". Seen at 390px:
