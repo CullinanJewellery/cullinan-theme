@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-29 — Комплекти on a phone: one swipe row per set **(owner)**
+
+Owner: the sets on the Комплекти page "look somehow bad" on a phone, "make it how you think is better". Seen at 390px:
+each set was about two screens tall (one large photo plus two), names wrapped beside the circles, Комплект Жар's six
+circles broke onto two rows, prices fell under names, and the „Купувайте спокойно“ tile took half the row with an empty
+gap. Now, phones only (`assets/section-cj-sets.css`): the set's name on its own line, the metal and the circles under
+it in one row; the pieces in one swipe row (each 78% wide, the next peeking in, square photos), so a set is about one
+screen; the trust tile takes the whole row on this page. `assets/cj-set-card.js`: changing metal keeps the piece in
+view. Computer unchanged. Way back: restore the phone block of `section-cj-sets.css` and `pick()` in
+`cj-set-card.js` from git before this entry.
+
 ## 2026-11-29 — Silver with rhodium: +€2 per gram **(owner)**
 
 - Owner: "for the silver with rhodium i want for every gram to add two euro because the rhodium cost a lot". New row

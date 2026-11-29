@@ -43,9 +43,13 @@ if (!customElements.get('cj-set-card')) {
         this.buttons.forEach((other, otherIndex) => {
           other.setAttribute('aria-pressed', otherIndex === index ? 'true' : 'false');
         });
+        // On a phone the pieces are a swipe row: the new metal opens on the piece that was in view.
+        const shown = this.layers.find((layer) => !layer.hidden);
+        const scrolled = shown ? shown.scrollLeft : 0;
         this.layers.forEach((layer, layerIndex) => {
           layer.hidden = layerIndex !== index;
         });
+        if (this.layers[index]) this.layers[index].scrollLeft = scrolled;
         if (this.current) this.current.textContent = button.dataset.metal;
       }
     }
