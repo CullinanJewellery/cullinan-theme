@@ -34,3 +34,5 @@ Raw photos (owner, 2026-11-27, in each `сурови снимки`): ring 01–1
 - 2026-11-29: owner asked for shinier stones and polished gold. Two Nano Banana retouches (6 credits) rejected (star
   flares, matte claws; then no real gain). 01 polished locally instead (polish-curve 0.4 on the gold, stone-polish on
   the clear stones, coloured stones untouched); the earlier 01 is in `чернови`. Waiting for the OK.
+- 2026-11-29: owner approved A+; white and rose made free from it (gold-standard.cjs --metal, stones put back from the
+  yellow); saved. No silver: this set is gold only.
