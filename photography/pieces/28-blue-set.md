@@ -31,3 +31,6 @@ Raw photos (owner, 2026-11-27, in each `сурови снимки`): ring 01–1
 - 2026-11-27: two ear photos (6 credits, jobs ed2ea977, 7aebbf3b; log `../log/28-29-nov27.jsonl`), each a different
   model, saved in `Обеци/жълто злато` as 03 and 04; originals in `чернови`. Owner: the main photo comes first.
 - 2026-11-27: yellow main 01 (job a5ec2be3, an edit of raw 100 keeping its stone colours, owner's wish; 3 credits, plus 3 for a rejected first try). Waiting for the OK before the metals.
+- 2026-11-29: owner asked for shinier stones and polished gold. Two Nano Banana retouches (6 credits) rejected (star
+  flares, matte claws; then no real gain). 01 polished locally instead (polish-curve 0.4 on the gold, stone-polish on
+  the clear stones, coloured stones untouched); the earlier 01 is in `чернови`. Waiting for the OK.
