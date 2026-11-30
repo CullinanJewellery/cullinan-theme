@@ -29,3 +29,9 @@ owner's hand); earrings 07, 10–15, 93–96, 99. Examined zoomed in on 2026-11-
 - 2026-11-29/30: ring yellow main (job efed7a0e, an edit of raw 85 keeping its stone colours, 3 credits); white and
   rose made locally from it like set 28; checked zoomed in. Saved in `Пръстен/{жълто,бяло,розово} злато`. Waiting for
   the owner's OK.
+- 2026-11-30: earrings main 01 in yellow, white and rose. Same model as set 28 (owner), so made from set 28's approved
+  yellow photo with only the stones changed (job f347de06, 3 credits; a first try from raw 93, 75effb2a, 3 credits,
+  was rejected: one earring turned, a pink drawn clear). The AI put 4 stones per earring in the wrong colour; they
+  were replaced locally with whole stones of the right colour from the same earring. Each earring: pink-red pear,
+  3 light pink, 3 cognac, 2 clear, 2 green. Pear the same hue as the ring's (343). Saved in
+  `Обеци/{жълто,бяло,розово} злато`; AI originals in `Обеци/чернови`. Waiting for the owner's OK.

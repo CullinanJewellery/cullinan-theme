@@ -10,7 +10,7 @@ Raw photos (owner, 2026-11-27): earrings 55, 56, 57, 60; pendant 58, 59 (two dup
 - Texture shared by all three: many narrow, hammered rays fanning out, each ending in a small ball; the rays are
   darkened (patina) in the raw photos, the raised parts bright.
 - Earrings: half-circle fans, a cluster of beads at the top, English-lock clasp (60). Counts to make before a prompt.
-- Pendant: round, open centre ringed by beads (about 10, count before a prompt), large plain bail.
+- Pendant: round, open centre ringed by 11 beads (raw 58), large plain bail.
 - Ring: round flower head on a plain polished band; open centre ringed by beads (about 8, count before a prompt).
   The empty centre is on purpose (owner, 2026-11-27). Made to size.
 - Metals (owner, 2026-11-27): can be made in every metal, and with or without patina.
