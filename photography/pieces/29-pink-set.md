@@ -35,3 +35,6 @@ owner's hand); earrings 07, 10–15, 93–96, 99. Examined zoomed in on 2026-11-
   were replaced locally with whole stones of the right colour from the same earring. Each earring: pink-red pear,
   3 light pink, 3 cognac, 2 clear, 2 green. Pear the same hue as the ring's (343). Saved in
   `Обеци/{жълто,бяло,розово} злато`; AI originals in `Обеци/чернови`. Waiting for the owner's OK.
+- 2026-11-30: ring worn photo 03 (owner: size and place as in his photo, raw 23): ring finger, pear across the finger
+  pointing left, cluster no wider than the finger; job cb69b113, gold made yellow locally; saved in `Пръстен/жълто злато`.
+  12 credits over four rounds (log 28-29-nov27). The photo of both rings stacked (blue above, pink below, raw 22/27) not done yet.

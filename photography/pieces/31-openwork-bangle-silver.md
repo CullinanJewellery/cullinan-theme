@@ -53,3 +53,5 @@ Folder: `pictures for the website/31 Ажурна сребърна гривна 
   (the AI added a slight warm cast), a floating second shadow and background bands removed, bg-soft, frame c;
   check-photo white passes both; pattern checked against the raws zoomed in. Saved in `сребро с патина` and `сребро`;
   AI originals in `чернови`. Still to come from the owner: sizes and band width in mm; number of plain blocks.
+- 2026-11-30: worn photo on the back of the wrist, patina version (job 3c9cf808, 3 credits); size as piece 20's wrist
+  photo (owner: "use the one for the size that on the previous one"). Saved `сребро с патина/03 на китката - сребро с патина.png`.

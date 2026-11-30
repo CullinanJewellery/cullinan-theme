@@ -44,3 +44,6 @@ Raw photos (owner, 2026-11-27, in each `сурови снимки`): ring 01–1
 - 2026-11-30: ring main 01 in yellow, white and rose (AI original e19daf1c from raw 83, 3 credits on 2026-11-29;
   finishing local): same method as the earrings so the set matches; orange stone from the AI original; checked
   twice. Saved in `Пръстен/{жълто,бяло,розово} злато`. Waiting for the owner's OK.
+- 2026-11-30: ring worn photo NOT done: owner wants size and place as in his photo (raw 04/05: ring finger near the
+  base, clear oval on top, blue pear below it, cluster about the finger's width). Four tries (12 credits) put it on the
+  middle finger or doubled the band. 15 of 18 credits used on this ring; next try needs the owner's OK. Stacked photo with ring 29 (raw 22/27) also to do.

@@ -31,3 +31,4 @@ Raw photos (owner, 2026-11-27): earrings 55, 56, 57, 60; pendant 58, 59 (two dup
   earrings (50bd8561, raw 55): 9 credits; finished locally (background, frame c; the earrings' patina lightened toward
   raw 55). Saved in each piece's `сребро с патина`. The pendant has **11** balls round the centre (raw 58). Waiting for
   the owner's OK.
+- 2026-11-30: ring worn photo (job 69a0ea8c, 3 credits): middle finger like raw 67, burgundy nails, oatmeal wool. Saved `Пръстен/сребро с патина/03 на ръка - сребро с патина.png`.
