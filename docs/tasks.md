@@ -18,7 +18,7 @@ Read in the owner's signed-in admin at the owner's request. Order = what blocks 
 | 5 | Policies | All six **published**, texts are our drafts (refund dated 16.11.2026) | Accountant's check still not confirmed |
 | 6 | Taxes | Not collecting (not VAT-registered) | Product page prints „С включени данъци“: ask the accountant or hide the line |
 | 7 | SEO / sharing | Home page title and meta description empty; Google preview shows 2fp38p-az.myshopify.com; no social sharing image | Title, description, 1200×628 image |
-| 8 | Domain / e-mail | Only 2fp38p-az.myshopify.com; customer e-mails come from store+107185537364@shopifyemail.com (Gmail cannot send) | Buy or connect a domain (e.g. cullinan…bg) and a domain e-mail |
+| 8 | Domain / e-mail | Only 2fp38p-az.myshopify.com; customer e-mails come from store+107185537364@shopifyemail.com (Gmail cannot send) | **E-mail (owner, 2026-11-30): cullinanjewellery.bg@gmail.com for everything connected to the website; no domain e-mail.** Domain: owner wants „the Shopify domain“ (bought in Shopify, .com ≈ $16/yr; Shopify does not sell .bg); needed before the certificate QR is printed |
 | 9 | Products | 34 active; **test products active**: dsfsd, sdfsdf, dasd, Пръстен1; vendor mixed „Cullinan Jewelry“/„Jewellery“; odd categories (Водолек-ажур = Body Jewelry, М кръст = Jewelry); inventory mostly not tracked (all show made to order); some €0 | Test products to draft/delete; real prices; categories; stock where pieces are ready |
 | 10 | Custom data | No custom.* product definitions; **no variant metafield definitions** | Create them (see D) before weights/stones can be entered |
 | 11 | Store access | Private mode on (password) | Correct until launch |
