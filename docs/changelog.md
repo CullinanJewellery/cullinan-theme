@@ -8,6 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Checkout in the shop's style **(owner)**
+
+- Owner: "center it better and make it bigger … change … colors background luxury style". Checkout editor → Settings:
+  logo centred, 180 px wide (was left, 130); palette black, white, grey, rose #B76E79, blush #F2E4DE; header
+  background blush (a band like the site's), header accent (cart icon) and Accent (links, selections) rose, buttons
+  black; headings and body Jost. Main background white and the order summary's grey stay Shopify's (this plan has no
+  setting for the summary or for corner radius). PayPal's yellow express button is PayPal's own and cannot be styled.
+  Saved; seen in the editor's preview.
+- Way back: each setting back to „Default“ in the checkout editor (alignment Left, width 130).
+
 ## 2026-12-01 — New CJ logo in Brand settings and on the checkout **(owner)**
 
 - Owner: "yes put the new logo in both". Settings → Brand (was empty): default logo `docs/brand/cullinan-brand-logo.png`
