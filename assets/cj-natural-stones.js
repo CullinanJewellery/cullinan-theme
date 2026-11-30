@@ -78,7 +78,8 @@
       var ownRoot = own.closest('product-info');
       if (ownRoot && ownRoot.dataset.cjNatural) set(ownRoot, '');
     }
-  });
+    // Capture: the stone tiles' own scripts stop the click before it bubbles to the document.
+  }, true);
 
   function start() {
     var observer = new MutationObserver(function () {
