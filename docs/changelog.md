@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Social sharing image with the new CJ logo **(owner)**
+
+- Owner: the sharing picture (Online Store → Preferences → Social sharing image) still showed the old „CULLINAN
+  JEWELRY“ wordmark with a grey fade; "we can change that too if it will make it better". New picture
+  `docs/brand/cullinan-social-share.png` (2400 × 1256, Facebook's 1.91 : 1; source `docs/brand/social.html`): the
+  links page's blush gradient, CJ, CULLINAN in Bodoni Moda, small JEWELRY, a rose hairline and „Бижута от злато и
+  сребро · ръчна изработка“ (the homepage title's own words). Everything sits in the centre, so a square crop
+  (WhatsApp, Viber) keeps the logo.
+- Uploaded to Content → Files. Preferences' "Change image" opens the computer's own file window, which Claude cannot
+  use, so the owner picks the file there. Title and meta description unchanged.
+- Way back: pick the old image again in Preferences (it stays in Files).
+
 ## 2026-12-01 — The new CJ logo everywhere **(owner)**
 
 - Owner: "i like the new logo so do everything with it". Live in Shopify (checked in admin): the e-mail logo is the
