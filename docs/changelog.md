@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — New CJ logo in Brand settings and on the checkout **(owner)**
+
+- Owner: "yes put the new logo in both". Settings → Brand (was empty): default logo `docs/brand/cullinan-brand-logo.png`
+  (722 × 532, transparent, CJ over CULLINAN / JEWELRY, source `brand-set.html`) and square logo
+  `cullinan-brand-square.png` (1000 × 1000, transparent, CJ only at 78 % so a circle crop keeps it, source
+  `brand-square.html`). Checkout (Settings → Checkout → Customize → Logo): the same default logo, width 130 px
+  (Shopify's 100 px made „JEWELRY“ too small), aligned left; it replaces the plain text „Cullinan Jewelry“. Saved and
+  seen in the checkout editor's preview. Nothing else on the checkout changed: its blue buttons and links are
+  Shopify's defaults, left for the owner to decide.
+- Way back: Brand → Remove on each logo; checkout editor → Logo → remove the image.
+
 ## 2026-12-01 — Social sharing image with the new CJ logo **(owner)**
 
 - Owner: the sharing picture (Online Store → Preferences → Social sharing image) still showed the old „CULLINAN
