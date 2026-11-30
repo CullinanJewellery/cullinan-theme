@@ -1,16 +1,4 @@
-# Ch## 2026-12-01 — E-mails in the new CJ logo's colours **(owner)**
-
-- Owner: "we should change the design for the emails and the things we did because we have a logo … i am not sure
-  if the logo will be okay but lets do it". The 14 notification templates (`tools/email-templates.mjs`) and the 4
-  newsletters (`tools/newsletter-emails.mjs`) take the logo's rose #B76E79 in place of the old gold #9A7A45 (links,
-  small labels) and the line under the logo #D6C3A1; nothing else in the templates changed (28 + 8 lines).
-- New e-mail logo `docs/email/cullinan-email-logo-cj.png` (564 × 404, white): the CJ monogram over „CULLINAN“ (Bodoni
-  Moda) and „JEWELRY“ (Jost), the same set as the links page. It is uploaded in admin (Settings → Notifications →
-  Customize email templates → Logo, width 180) and the templates re-pasted from `docs/email/`.
-- Way back: `GOLD = '#9A7A45'` and line `#D6C3A1` in both generators, run them, re-paste; upload
-  `docs/email/cullinan-email-logo.png` again.
-
-angelog
+# Changelog
 
 Dated record of decisions, newest first. Each line says what changed and why in one or two sentences; the full
 reasoning, measurements and verification notes of everything up to 2026-10-04 are in
@@ -32,6 +20,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   lines. The old small certificates stay on the canvas as the "before" row.
 - Way back: e-mail logo `docs/email/cullinan-email-logo.png` in admin; `git revert` for the mockup; the canvas's
   version history for Main and Back.
+
+## 2026-12-01 — E-mails in the new CJ logo's colours **(owner)**
+
+- Owner: "we should change the design for the emails and the things we did because we have a logo … i am not sure
+  if the logo will be okay but lets do it". The 14 notification templates (`tools/email-templates.mjs`) and the 4
+  newsletters (`tools/newsletter-emails.mjs`) take the logo's rose #B76E79 in place of the old gold #9A7A45 (links,
+  small labels) and the line under the logo #D6C3A1; nothing else in the templates changed (28 + 8 lines).
+- New e-mail logo `docs/email/cullinan-email-logo-cj.png` (564 × 404, white): the CJ monogram over „CULLINAN“ (Bodoni
+  Moda) and „JEWELRY“ (Jost), the same set as the links page. It is uploaded in admin (Settings → Notifications →
+  Customize email templates → Logo, width 180) and the templates re-pasted from `docs/email/`.
+- Way back: `GOLD = '#9A7A45'` and line `#D6C3A1` in both generators, run them, re-paste; upload
+  `docs/email/cullinan-email-logo.png` again.
 
 ## 2026-12-01 — Weights of the new pieces 28–33 from the old site **(owner)**
 
