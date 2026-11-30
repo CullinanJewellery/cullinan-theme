@@ -36,7 +36,7 @@ Folder: `pictures for the website/31 Ажурна сребърна гривна 
 - Silver is checked as white (`check-photo.cjs white`); light-tent wording (lesson 45) so the polished faces do not
   turn black, while the patina stays dark.
 
-## Questions for the owner
+## Questions (owner, 2026-11-30: "don't ask me questions, do all of them": decided from the photos)
 
 1. Which version is the main photo: with patina (like sets 32 and 33, B) or bright? And should the other version get
    its own photo (3 more credits), or is one photo enough?
@@ -48,3 +48,8 @@ Folder: `pictures for the website/31 Ажурна сребърна гривна 
 ## Status
 
 - 2026-11-27: raw photos filed; questions answered; sizes to come.
+- 2026-11-30: decided from the photos: both versions get a main photo (sold in both). Patina from raw 54 (job c15bf47a),
+  bright plain silver („925 сребро“) from raw 52 (job 877e132a); 3 credits each. Finishing local: silver made neutral
+  (the AI added a slight warm cast), a floating second shadow and background bands removed, bg-soft, frame c;
+  check-photo white passes both; pattern checked against the raws zoomed in. Saved in `сребро с патина` and `сребро`;
+  AI originals in `чернови`. Still to come from the owner: sizes and band width in mm; number of plain blocks.

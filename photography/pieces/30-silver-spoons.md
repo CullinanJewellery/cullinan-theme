@@ -24,3 +24,12 @@ number, owner, 2026-11-27). Examined on 2026-11-27. No credits spent.
   (clear) are one model: pear stone in a thin bezel, point to the handle, two-leaf calyx, S-scroll handle. 34's bowl
   looks a little narrower, most likely the angle; confirm on the real spoons before the site says "one model". 37–39
   are another model: a solid silver pear top (no stone), ribbed collar, narrower pointed bowl.
+- 2026-11-30: main photos, plain bright silver (owner: "don't ask me questions, do all of them"; decided from the
+  photos). One Nano Banana 2.1 edit (4k, 3 credits) of the best raw of each model, ring A for the look only:
+  relief 29 (fabcb8f4), long spoon with the red stone 31 (966e7882; the clear-stone 34 is the same model, no photo
+  of its own yet), long spoon without a stone 38 (b583aa74), rose 33 (399ea770), loop handle 35 (533577b0), charm
+  with patina 45 (dc2059a1), charm bright 44 (ee7374ab: the AI copied the patina from the second reference, so the
+  bowl was lightened locally with pieceflood.cjs gamma 0.68, free), fork 50 (8e8a1c91, three tines). 24 credits.
+  Each compared with its raw zoomed in (relief, rose, loop, symbols faithful). Finishing local: silver neutral (red
+  stone kept), bg-soft, dust specks removed, frame c; check-photo white passes. Saved per folder in `сребро` (charm
+  also `сребро с патина`); AI originals in `чернови`. Worn/scene photos later.
