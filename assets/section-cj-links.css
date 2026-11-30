@@ -77,33 +77,55 @@
   }
 }
 
-/* Social buttons, filled in each brand's own colour (owner, 2026-11-30: "add colors to the buttons"), the same colours
-   as the footer's follow buttons (crown.css): Instagram's gradient, Facebook #1877F2, Pinterest #E60023. Filled, not
-   outlined: phones have no hover. White label: 4.0–6.5:1 on these at this size and weight. */
-.cj-links .cj-links__button--instagram,
-.cj-links .cj-links__button--facebook,
-.cj-links .cj-links__button.cj-links__button--pinterest {
-  color: #FFFFFF;
-  --border-opacity: 0;
+/* Luxury pass (2026-11-30, owner: "does it look luxury ... if not change it"). The brand fills were the loudest
+   thing on the page; the colour stays only in the icons (Instagram #C13584 from its gradient, Facebook #1877F2,
+   Pinterest #E60023, the footer's), on white buttons. The name is set as the brand (footer, certificate): CULLINAN in
+   Bodoni Moda, spaced, JEWELRY small under it; a hairline in the logo's rose under the line. */
+.cj-links__name {
+  margin: 2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
 }
 
-.cj-links .cj-links__button--instagram::after,
-.cj-links .cj-links__button--facebook::after,
-.cj-links .cj-links__button--pinterest::after,
-.cj-links .cj-links__button--instagram::before,
-.cj-links .cj-links__button--facebook::before,
-.cj-links .cj-links__button--pinterest::before {
-  box-shadow: none;
+.cj-links__name-main {
+  font-family: "Bodoni Moda Theme", Didot, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  color: #000000;
 }
 
-.cj-links .cj-links__button.cj-links__button--instagram {
-  background: linear-gradient(45deg, #833AB4 0%, #E1306C 50%, #FD1D1D 100%);
+.cj-links__name-sub {
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-transform: uppercase;
+  color: rgb(0 0 0 / 0.7);
 }
 
-.cj-links .cj-links__button.cj-links__button--facebook {
-  background: #1877F2;
+.cj-links__text {
+  margin-top: 2rem;
 }
 
-.cj-links .cj-links__button.cj-links__button--pinterest {
-  background: #E60023;
+.cj-links__rule {
+  display: block;
+  width: 4.8rem;
+  height: 1px;
+  margin-top: 2.4rem;
+  background: #B76E79;
 }
+
+.cj-links__list {
+  margin-top: 3.2rem;
+}
+
+.cj-links .cj-links__button--instagram .svg-wrapper { color: #C13584; }
+.cj-links .cj-links__button--facebook .svg-wrapper { color: #1877F2; }
+.cj-links .cj-links__button--pinterest .svg-wrapper { color: #E60023; }

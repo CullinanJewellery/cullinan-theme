@@ -20,10 +20,19 @@
       height="240"
       loading="eager"
     >
-    <h1 class="cj-links__name">{{ shop.name | escape }}</h1>
+    {%- liquid
+      assign cj_words = shop.name | split: ' '
+      assign cj_rest = cj_words | slice: 1, 5 | join: ' '
+    -%}
+    {%- comment -%} The name set as the brand (footer and certificate): first word in Bodoni, the rest small under it. {%- endcomment -%}
+    <h1 class="cj-links__name">
+      <span class="cj-links__name-main">{{ cj_words | first | escape }}</span>
+      {%- if cj_rest != blank -%}<span class="cj-links__name-sub">{{ cj_rest | escape }}</span>{%- endif -%}
+    </h1>
     {%- if section.settings.text != blank -%}
       <p class="cj-links__text">{{ section.settings.text | escape }}</p>
     {%- endif -%}
+    <span class="cj-links__rule" aria-hidden="true"></span>
 
     <ul class="cj-links__list list-unstyled" role="list">
       <li>
