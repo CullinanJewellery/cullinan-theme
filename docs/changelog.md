@@ -18,6 +18,12 @@ fades into warm greige (scheme-2 #F2E4DE → scheme-6 #F5F3EF → white), white 
 - Same day (owner: "add colors to the buttons"): Instagram, Facebook and Pinterest are filled in their brand colours
   (the footer's: gradient #833AB4→#E1306C→#FD1D1D, #1877F2, #E60023), white labels; filled because phones have no
   hover. Shop stays black; call and e-mail stay white. Way back: revert 152e542f, 1fa8898c, 4d7ef3e3.
+- Same day, luxury pass (owner: "does it look luxury ... if not change it"): the three full brand fills were the least
+  premium thing on the page (it read as a generic link-in-bio page), so the brand colour now stays only in the icons
+  (Instagram #C13584, Facebook #1877F2, Pinterest #E60023) on the white buttons. **This reverses part of the owner's
+  "add colors"**; way back: revert 28344d3c (the fills return). Same commit: the name set as the brand, as in the
+  footer and on the certificate (CULLINAN in Bodoni Moda 500, 0.2em; JEWELRY small, 0.42em), and a 4.8rem hairline
+  in the logo's rose #B76E79 under the line.
 
 ## 2026-11-30 — New CJ on the website; the links page stands alone **(owner)**
 
