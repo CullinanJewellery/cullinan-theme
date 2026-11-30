@@ -1,5 +1,5 @@
 // Cullinan notification emails (Settings -> Notifications), our own layout "cj-brand v2" (2026-11-25).
-// One centred white card on #F5F3EF: logo, gold line, label, title, intro, black button, then the email's own
+// One centred white card on #F5F3EF: logo, rose line (the CJ logo's #B76E79 since 2026-12-01; gold before), label, title, intro, black button, then the email's own
 // sections, the blush footer inside the card. Inline styles only, so mail apps keep them.
 // Writes docs/email/<shopify-slug>.liquid; each file is pasted whole into that template's code editor.
 // Way back for any email: "Revert to -> Default" on its preview page in Shopify admin.
@@ -7,7 +7,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const F = "font-family:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;";
-const INK = '#2A1E1A', MUTE = '#7A6A64', LINE = '#EADFD8', GOLD = '#9A7A45', BODY = '#4A3C37';
+const INK = '#2A1E1A', MUTE = '#7A6A64', LINE = '#EADFD8', GOLD = '#B76E79', BODY = '#4A3C37';
 const IG = 'https://www.instagram.com/cullinan_jewellery.bg/';
 const FB = 'https://www.facebook.com/profile.php?id=61573474292352';
 
@@ -47,7 +47,7 @@ ${pre}
       <a href="{{ shop.url }}" style="${F}font-size:26px;color:${INK};text-decoration:none;">{{ shop.name }}</a>
     {%- endif -%}
   </td></tr>
-  <tr><td class="cj-pad" style="padding:0 40px;"><div style="height:1px;line-height:1px;font-size:1px;background:#D6C3A1;">&nbsp;</div></td></tr>
+  <tr><td class="cj-pad" style="padding:0 40px;"><div style="height:1px;line-height:1px;font-size:1px;background:#B76E79;">&nbsp;</div></td></tr>
 `;
 
 const button = (url, text) => `
