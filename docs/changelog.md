@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-30 — New CJ on the website; the links page stands alone **(owner)**
+
+- Owner approved the certificate canvas's new CJ ("change the logo in the website"): thin lines Bodoni Moda opsz 14
+  (were the automatic, much thinner ones), J 52/100 instead of 44, moved left and down so its top bar sits midway
+  between the C's arms (x 39, y 82; was 44, 80). New `assets/cj-logo.png` (188 × 240, transparent, made from white and
+  black renders) and `assets/cj-favicon.png` (on white); `width` attributes 199 → 188 in header, footer brand and
+  links page. Way back: the previous PNGs are in git history (commit before this one); put back 199.
+- Links page (`page.links`): no announcement bar, header or footer (`layout/theme.liquid` skips both section groups
+  when `template.suffix == 'links'`). Owner asked; agreed: people arrive from the certificate to choose where to go,
+  and the page's own logo and „Онлайн магазин“ button replace the header. Way back: remove the two `unless`.
+
 ## 2026-11-30 — „Връзки“: the page the certificate QR code opens **(owner)**
 
 Owner: a page inside the website that everyone can open with the QR code, "and there would be everything". New

@@ -11,7 +11,7 @@
 {%- assign cj_rest = cj_words | slice: 1, 5 | join: ' ' -%}
 <div class="cj-footer-brand-row page-width">
   <a class="cj-footer-brand" href="{{ routes.root_url }}">
-    <img class="cj-footer-brand__mark" src="{{ 'cj-logo.png' | asset_url }}" alt="" width="199" height="240" loading="lazy">
+    <img class="cj-footer-brand__mark" src="{{ 'cj-logo.png' | asset_url }}" alt="" width="188" height="240" loading="lazy">
     <span class="cj-footer-brand__name">{{ cj_words | first }}</span>
     {%- if cj_rest != blank -%}<span class="cj-footer-brand__sub">{{ cj_rest }}</span>{%- endif -%}
   </a>
