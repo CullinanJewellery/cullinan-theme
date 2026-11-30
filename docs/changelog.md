@@ -17,7 +17,8 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   сребро · ръчна изработка“ (the homepage title's own words). Everything sits in the centre, so a square crop
   (WhatsApp, Viber) keeps the logo.
 - Uploaded to Content → Files. Preferences' "Change image" opens the computer's own file window, which Claude cannot
-  use, so the owner picks the file there. Title and meta description unchanged.
+  use, so the owner picked the file there (done 2026-12-01; the store now gives out `files/preview.webp`, checked:
+  it is the new picture). Title and meta description unchanged.
 - Way back: pick the old image again in Preferences (it stays in Files).
 
 ## 2026-12-01 — The new CJ logo everywhere **(owner)**
