@@ -1,0 +1,50 @@
+/* Links page (sections/cj-links.liquid): the page the certificate's QR code opens. One centred column of
+   full-width square buttons, phone first. */
+.cj-links__inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cj-links__logo {
+  width: 6.4rem;
+  height: auto;
+  display: block;
+}
+
+.cj-links__name {
+  margin: 1.6rem 0 0;
+}
+
+.cj-links__text {
+  margin: 0.8rem 0 0;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.cj-links__list {
+  width: 100%;
+  margin: 3.2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.cj-links__button {
+  gap: 1rem;
+  min-height: 5.2rem;
+}
+
+.cj-links__button .svg-wrapper {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.cj-links__button .svg-wrapper svg {
+  width: 100%;
+  height: 100%;
+}
