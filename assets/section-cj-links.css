@@ -76,3 +76,34 @@
     display: none;
   }
 }
+
+/* Social buttons filled in each brand's own colour (owner, 2026-11-30: "add colors to the buttons"), the same colours
+   as the footer's follow buttons (crown.css): Instagram's gradient, Facebook #1877F2, Pinterest #E60023. Filled, not
+   outlined: phones have no hover. White label: 4.0–6.5:1 on these at this size and weight. */
+.cj-links .cj-links__button--instagram,
+.cj-links .cj-links__button--facebook,
+.cj-links .cj-links__button--pinterest {
+  color: #FFFFFF;
+  --border-opacity: 0;
+}
+
+.cj-links .cj-links__button--instagram::after,
+.cj-links .cj-links__button--facebook::after,
+.cj-links .cj-links__button--pinterest::after,
+.cj-links .cj-links__button--instagram::before,
+.cj-links .cj-links__button--facebook::before,
+.cj-links .cj-links__button--pinterest::before {
+  box-shadow: none;
+}
+
+.cj-links .cj-links__button--instagram {
+  background: linear-gradient(45deg, #833AB4 0%, #E1306C 50%, #FD1D1D 100%);
+}
+
+.cj-links .cj-links__button--facebook {
+  background: #1877F2;
+}
+
+.cj-links .cj-links__button--pinterest {
+  background: #E60023;
+}
