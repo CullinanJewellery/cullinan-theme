@@ -202,6 +202,8 @@
                       price_class: 'price--large'
                     -%}
                   </div>
+                  {%- comment -%} Natural stones on request (2026-11-30, owner): shown instead of the price. {%- endcomment -%}
+                  {%- render 'cj-natural-stones', product: product, part: 'price' -%}
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -1340,6 +1342,8 @@
                     </ul>
                   {%- endif -%}
                 {%- when 'buy_buttons' -%}
+                  {%- comment -%} Natural stones on request (2026-11-30, owner): shown instead of the buy row. {%- endcomment -%}
+                  {%- render 'cj-natural-stones', product: product, part: 'inquiry' -%}
                   {%- render 'buy-buttons',
                     block: block,
                     product: product,

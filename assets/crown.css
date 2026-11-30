@@ -11560,3 +11560,17 @@ html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box
     font-size: 1.9rem;
   }
 }
+
+/* Natural stones on request (2026-11-30, owner): hidden until a natural stone is chosen; the rest in
+   assets/cj-stone-tiles.css „Natural stones“ (loaded later, inside the variant picker). Here so they never flash. */
+html body .cj-natural-price:not(product-info.cj-natural-on *),
+html body .cj-natural-inquiry:not(product-info.cj-natural-on *) {
+  display: none;
+}
+
+/* The card's „Цена по запитване“ on Рубини, Изумруди, Диаманти (snippets/card-product.liquid). */
+html body .card-information .cj-card-ask {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}

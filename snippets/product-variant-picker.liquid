@@ -82,6 +82,15 @@
       Three passes since 2026-10-28: the metal, then the stone (owner: „like glamira for the stones“, where the
       stones come before the size), then the rest.
     {%- endcomment -%}
+    {%- liquid
+      assign cj_has_stone_option = false
+      for option in product.options_with_values
+        assign o = option.name | downcase
+        if o contains 'камък' or o contains 'камъни' or o contains 'stone' or o contains 'gem'
+          assign cj_has_stone_option = true
+        endif
+      endfor
+    -%}
     {%- for pass in (1..3) -%}
     {%- for option in product.options_with_values -%}
       {%- if shown_option and option.position == hidden_option.position -%}
@@ -175,6 +184,8 @@
               picker_type: 'stone',
               twin: twin
             %}
+            {%- comment -%} Natural stones on request (2026-11-30, owner): snippets/cj-natural-stones.liquid. {%- endcomment -%}
+            {%- render 'cj-natural-stones', product: product, part: 'tiles' -%}
           </div>
         </fieldset>
       {%- elsif picker_type == 'swatch' -%}
@@ -343,7 +354,15 @@
         </div>
       {%- endif -%}
     {%- endfor -%}
+      {%- comment -%}
+        Natural stones on request (2026-11-30, owner): a piece with no stone option of its own gets a stone choice
+        here, between the metal and the size: its own stone, then the natural ones (snippets/cj-natural-stones.liquid).
+      {%- endcomment -%}
+      {%- if pass == 2 and cj_has_stone_option == false -%}
+        {%- render 'cj-natural-stones', product: product, part: 'fieldset' -%}
+      {%- endif -%}
     {%- endfor -%}
+    {%- render 'cj-natural-stones', product: product, part: 'script' -%}
 
     <script type="application/json" data-selected-variant>
       {{ product.selected_or_first_available_variant | json }}

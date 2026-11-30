@@ -1,0 +1,78 @@
+{%- comment -%}
+  Natural stones on request (2026-11-30, owner: "add some of the models … to the real natural stones, they can be made
+  with them too, but maybe we can write there like запитване because we don't know the price, it always changes").
+
+  A piece that can be made with a natural stone carries a product tag „Естествен рубин“, „Естествен изумруд“ or
+  „Естествен диамант“ (any tag starting „Естествен “). Shopify allows three options and most pieces already use them
+  (size, metal, colour), so these are not variants: they are extra stone tiles on the product page. Choosing one puts
+  <product-info> in natural mode (assets/cj-natural-stones.js): the price reads „Цена по запитване“, the add-to-cart
+  row, the free-delivery bar and the delivery line are hidden, and „Изпратете запитване“ opens the product page's
+  question form (sections/custom-request.liquid) with the piece, its variant and the stone filled in. Nothing natural
+  can reach the cart. Styles: assets/cj-stone-tiles.css „Natural stones“.
+
+  Accepts:
+  - product: {Object}
+  - part: {String} 'tiles' (the natural tiles only, inside an existing stone choice), 'fieldset' (a whole stone choice
+    for a piece with no stone option: its own stone, then the natural ones), 'price' (the price line), 'inquiry'
+    (the note and button in place of the buy row), 'script' (the script tag)
+
+  Usage:
+  {% render 'cj-natural-stones', product: product, part: 'tiles' %}
+{%- endcomment -%}
+{%- liquid
+  assign cj_naturals = ''
+  for tag in product.tags
+    assign tag_down = tag | downcase
+    if tag_down contains 'естествен '
+      assign cj_naturals = cj_naturals | append: tag | append: '|'
+    endif
+  endfor
+  assign cj_natural_list = cj_naturals | split: '|'
+-%}
+{%- if cj_natural_list.size > 0 -%}
+  {%- case part -%}
+    {%- when 'tiles' -%}
+      {%- for n in cj_natural_list -%}
+        <button type="button" class="cj-stone-tile cj-stone-tile--natural" data-cj-natural="{{ n | escape }}" aria-pressed="false">
+          <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: n -%}</span>
+          <span class="cj-stone-tile__name">{{ n | escape }}</span>
+          <span class="cj-stone-tile__note">по запитване</span>
+        </button>
+      {%- endfor -%}
+    {%- when 'fieldset' -%}
+      {%- liquid
+        assign own = product.selected_or_first_available_variant.metafields.custom.stone.value | default: product.metafields.custom.stone.value | default: 'Цирконий'
+        assign own_down = own | downcase
+        if own_down == 'цирконий'
+          assign own = 'Бял цирконий'
+        endif
+      -%}
+      {{ 'cj-stone-tiles.css' | asset_url | stylesheet_tag }}
+      <fieldset class="product-form__input product-form__input--stone cj-natural-fieldset">
+        <legend class="form__label">
+          Изберете камък: <span data-selected-value>{{ own | escape }}</span>
+        </legend>
+        <div class="cj-stone-tiles">
+          <button type="button" class="cj-stone-tile" data-cj-natural="" aria-pressed="true">
+            <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: own -%}</span>
+            <span class="cj-stone-tile__name">{{ own | escape }}</span>
+          </button>
+          {%- render 'cj-natural-stones', product: product, part: 'tiles' -%}
+        </div>
+      </fieldset>
+    {%- when 'price' -%}
+      <p class="cj-natural-price">Цена по запитване</p>
+    {%- when 'inquiry' -%}
+      <div class="cj-natural-inquiry">
+        <p class="cj-natural-inquiry__text">
+          С <span data-cj-natural-name></span> бижуто се изработва по поръчка. Цената на естествените камъни се променя,
+          затова я даваме при запитване.
+        </p>
+        <button type="button" class="button button--full-width button--primary cj-natural-inquiry__button" data-enquiry-open aria-haspopup="dialog">
+          Изпратете запитване
+        </button>
+      </div>
+    {%- when 'script' -%}
+      <script src="{{ 'cj-natural-stones.js' | asset_url }}" defer="defer"></script>
+  {%- endcase -%}
+{%- endif -%}
