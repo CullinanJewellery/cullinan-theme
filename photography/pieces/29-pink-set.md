@@ -26,3 +26,6 @@ owner's hand); earrings 07, 10–15, 93–96, 99. Examined zoomed in on 2026-11-
 ## Status
 
 - 2026-11-27: raw photos filed; questions answered; no credits spent.
+- 2026-11-29/30: ring yellow main (job efed7a0e, an edit of raw 85 keeping its stone colours, 3 credits); white and
+  rose made locally from it like set 28; checked zoomed in. Saved in `Пръстен/{жълто,бяло,розово} злато`. Waiting for
+  the owner's OK.
