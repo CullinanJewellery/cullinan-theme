@@ -493,6 +493,21 @@
                         assign cj_metal_label = cj_metal_label | append: ' ' | append: cj_karat | append: ' карата'
                       endif
                     endif
+                    comment
+                      2026-11-30 (owner: stones shown like glamira's; our coloured stones are cubic zirconia,
+                      written „Червен цирконий“ etc., never „рубин“). A piece whose stone is chosen with a
+                      „Камък“ option (Корона, Коледна звезда) shows the chosen stone as its Камък row when no
+                      stone metafield gives one, and every zirconia gets one plain sentence under the specs.
+                    endcomment
+                    assign cj_stone_opt = ''
+                    assign cj_stone_shown = ''
+                    for option in product.options_with_values
+                      assign o = option.name | downcase
+                      if o contains 'камък' or o contains 'stone'
+                        assign cj_stone_opt = spec_variant.options[forloop.index0]
+                        break
+                      endif
+                    endfor
                     assign spec_keys = 'metal,proba,weight_g,stone,stone_count,stone_size,stone_weight_ct,cut,dimensions' | split: ','
                     comment
                       2026-11-22 (owner: „Детайли“ belongs in „Качество и детайли“, not in the
@@ -698,6 +713,12 @@
                                     if spec_value == blank and key == 'proba'
                                       assign spec_value = cj_proba
                                     endif
+                                    if spec_value == blank and key == 'stone'
+                                      assign spec_value = cj_stone_opt
+                                    endif
+                                    if key == 'stone' and spec_value != blank
+                                      assign cj_stone_shown = spec_value | append: '' | downcase
+                                    endif
                                     case key
                                       when 'metal'
                                         assign spec_label = 'Метал'
@@ -775,7 +796,16 @@
                                         {%- endif -%}
                                       </p>
                                   {%- endcase -%}
-                                  {%- if cj_has_stone -%}
+                                  {%- if cj_stone_shown contains 'цирконий' -%}
+                                    <p>
+                                      Цирконият е камък, създаден в лаборатория, с ярък блясък.
+                                      {%- if cj_stone_shown contains 'червен' %} Червеният цирконий е в цвят рубин.
+                                      {%- elsif cj_stone_shown contains 'зелен' %} Зеленият цирконий е в цвят изумруд.
+                                      {%- elsif cj_stone_shown contains 'син' %} Синият цирконий е в цвят сапфир.
+                                      {%- endif -%}
+                                    </p>
+                                  {%- endif -%}
+                                  {%- if cj_has_stone or cj_stone_opt != blank -%}
                                     <p>Камъните се оценяват от специалист с квалификация от HRD Antwerp.</p>
                                   {%- endif -%}
                                 </div>

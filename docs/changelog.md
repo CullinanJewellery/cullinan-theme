@@ -8,6 +8,29 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-30 — Stones named as what they are: „цирконий“, colour groups, a line on the product page **(owner)**
+
+Owner: our coloured stones look like ruby / emerald but are synthetic (owner thinks coloured zircons, i.e. cubic
+zirconia); they should be found with the ruby- and emerald-like stones while the stone field and description say what
+they are, „like moonmagic, glamira“. Research (CIBJO Gemstone Book 2022 §4.3.3–4.3.5; ЗЗП чл. 68д; glamira.bg's
+„Синтетичен цирконий“ group; Pandora's „red cubic zirconia“): only a real ruby or emerald (natural or lab-grown
+corundum / beryl) may be called „рубин“ / „изумруд“, with „синтетичен“ as prominent as the name; a coloured cubic
+zirconia is named as zirconia, and „в цвят рубин“ only describes its colour. Owner chose (2026-11-30): red and green
+as „Червен / Зелен цирконий“, found under colour groups „Червени камъни“ / „Зелени камъни“ (Рубини, Изумруди kept
+for real ones); and „Цирконий“ instead of „Циркон“ everywhere (циркон is a natural mineral).
+- Shopify data (Admin API): 31 products — custom.stone „Цирконий“ / „Червен цирконий“, descriptions („циркон(и)“ →
+  „цирконий / цирконии“, „Червен камък в цвят рубин“ → „Червен цирконий в цвят рубин“), tag Циркон → Цирконий, tags
+  „Червени камъни“ (Жар ×3, Корона, Коледна звезда ×2) and „Зелени камъни“ (Корона, Коледна звезда ×2), the Камък option
+  values of Корона and Коледна звезда → „Бял / Зелен / Червен цирконий“. Collections: „Циркон“ → „Цирконий“,
+  „… с циркони“ → „… с цирконий“ and their descriptions; handles unchanged, so links still work.
+- Theme: `sections/main-product.liquid` — a piece with a Камък option shows the chosen stone as its „Камък“ row; under
+  the specs a zirconia gets „Цирконият е камък, създаден в лаборатория, с ярък блясък.“ plus „Червеният цирконий е в
+  цвят рубин.“ (green: изумруд, blue: сапфир). `snippets/cj-menu-stone.liquid` — handles червени-камъни / зелени-камъни
+  get the ruby / emerald picture, meaning and colour. Homepage stone tile „Циркон“ → „Цирконий“.
+- Way back: the data before the change is in `docs/archive/data/*-before-zirconium-2026-11-30.json` (re-apply with
+  productUpdate / collectionUpdate); the theme parts by git revert. To be checked with the accountant / a lawyer with
+  the other legal texts.
+
 ## 2026-11-29 — Hero words in the Christmas theme's sizes **(owner)**
 
 Owner: "i like in the christmas theme how the size for the text are made". `assets/crown.css` „Hero words“: the

@@ -1,0 +1,1099 @@
+{
+  "data": {
+    "collections": {
+      "nodes": [
+        {
+          "id": "gid://shopify/Collection/726181151060",
+          "title": "Home page",
+          "handle": "frontpage",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/726351085908",
+          "title": "Пръстени",
+          "handle": "пръстени",
+          "descriptionHtml": "<p>Пръстенът е <strong>бижуто, което виждате всеки ден</strong>. Семпъл, който ви придружава навсякъде, или с камъни за вечерите, които ще помните.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/726351675732",
+          "title": "Гривни",
+          "handle": "гривни",
+          "descriptionHtml": "<p>Гривната е <strong>тихото напомняне на китката ви</strong>. Червен конец с малък детайл – кръст, сърце, цвете или дърво на живота – и нежната гривна Дантела.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/726351937876",
+          "title": "Обеци",
+          "handle": "обеци",
+          "descriptionHtml": "<p>Обеците са <strong>светлината, която рамкира лицето ви</strong>. Всяка двойка има висулка в същия дизайн, а повечето и пръстен – за завършен вид.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/726352101716",
+          "title": "Висулки",
+          "handle": "висулки",
+          "descriptionHtml": "<p>Висулката е <strong>бижуто, което носите най-близо до сърцето</strong>. Кръст, Богородица, вашата зодия или висулка от комплект – изберете тази, която разказва за вас. Ако желаете, ще добавим и верижка.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/727683531092",
+          "title": "Комплекти",
+          "handle": "комплекти",
+          "descriptionHtml": "<p>Комплектите са <strong>бижута, създадени едно за друго</strong>. Пръстен, обеци и висулка в един дизайн – за завършен вид или за подарък, който се допълва с времето.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/727683596628",
+          "title": "Диамант",
+          "handle": "диаманти",
+          "descriptionHtml": "<p>Диамантът е <strong>символ на вечната любов</strong> и на обещанието, което остава. Най-твърдият камък в природата е изборът за годежи, годишнини и мигове, които искате да запомните завинаги.<br>• Вечна любов<br>• Вярност<br>• Сила</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728157487444",
+          "title": "Сапфир",
+          "handle": "сапфири",
+          "descriptionHtml": "<p>Сапфирът от векове е <strong>символ на мъдростта и верността</strong>. Дълбокият му син цвят носи спокойствие и увереност и прави бижуто подарък, който се помни.<br>• Мъдрост<br>• Вярност<br>• Спокойствие</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728157552980",
+          "title": "Изумруд",
+          "handle": "изумруди",
+          "descriptionHtml": "<p>Изумрудът е <strong>символ на надеждата</strong> и на новото начало. Свежото му зелено напомня за пролетта и прави всяко бижу живо и запомнящо се.<br>• Надежда<br>• Ново начало<br>• Растеж</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728162632020",
+          "title": "Циркон",
+          "handle": "циркони",
+          "descriptionHtml": "<p>Цирконът е <strong>камъкът на яснотата и блясъка</strong>. Фасетите му улавят светлината при всяко движение и придават на бижуто ярък, празничен вид.<br>• Яснота<br>• Блясък<br>• Светлина</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728162697556",
+          "title": "Перла",
+          "handle": "перли",
+          "descriptionHtml": "<p>Перлата е <strong>знак за чистота и нежност</strong>. Мекият ѝ блясък е класика, която стои еднакво добре в ежедневието и в специален ден.<br>• Чистота<br>• Нежност<br>• Елегантност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728162795860",
+          "title": "Рубин",
+          "handle": "рубини",
+          "descriptionHtml": "<p>Рубинът е <strong>камъкът на страстта и любовта</strong>. Наситеното му червено носи топлина и смелост – подарък за човек, когото обичате.<br>• Страст<br>• Любов<br>• Смелост</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728162894164",
+          "title": "Оникс",
+          "handle": "оникс",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728163025236",
+          "title": "Опал",
+          "handle": "опал",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728163123540",
+          "title": "Топаз",
+          "handle": "топаз",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728163221844",
+          "title": "Цитрин",
+          "handle": "цитрин",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728164204884",
+          "title": "Камъни",
+          "handle": "камъни",
+          "descriptionHtml": "<p>Камъкът е <strong>това, което дава на бижуто цвят и значение</strong>. Циркони и перли, оценени от специалист с квалификация от HRD Антверпен.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169251156",
+          "title": "Пръстени с циркони",
+          "handle": "пръстени-с-циркони",
+          "descriptionHtml": "<p>Пръстените с циркони са <strong>бижута на блясъка</strong>. Фасетите улавят светлината при всяко движение.<br>• Яснота<br>• Блясък<br>• Светлина</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169283924",
+          "title": "Пръстени с диаманти",
+          "handle": "пръстени-с-диаманти",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169316692",
+          "title": "Пръстени с перли",
+          "handle": "пръстени-с-перли",
+          "descriptionHtml": "<p>Пръстените с перли са <strong>класика на нежността</strong>. Мекият блясък на перлата, обрамчен в злато или сребро.<br>• Чистота<br>• Нежност<br>• Елегантност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169414996",
+          "title": "Пръстени с оникс",
+          "handle": "пръстени-с-оникс",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169447764",
+          "title": "Пръстени със сапфири",
+          "handle": "пръстени-със-сапфири",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169480532",
+          "title": "Пръстени с рубини",
+          "handle": "пръстени-с-рубини",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169578836",
+          "title": "Пръстени с изумруди",
+          "handle": "пръстени-с-изумруди",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169611604",
+          "title": "Пръстени с опал",
+          "handle": "пръстени-с-опал",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169677140",
+          "title": "Пръстени с топаз",
+          "handle": "пръстени-с-топаз",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728169742676",
+          "title": "Пръстени с цитрин",
+          "handle": "пръстени-с-цитрин",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170463572",
+          "title": "Обеци с циркони",
+          "handle": "обеци-с-циркони",
+          "descriptionHtml": "<p>Обеците с циркони са <strong>бижута на блясъка</strong>. Фасетите улавят светлината при всяко движение.<br>• Яснота<br>• Блясък<br>• Светлина</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170496340",
+          "title": "Обеци с диаманти",
+          "handle": "обеци-с-диаманти",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170561876",
+          "title": "Обеци с перли",
+          "handle": "обеци-с-перли",
+          "descriptionHtml": "<p>Обеците с перли са <strong>класика за всеки ден</strong>. Мекият блясък на перлата, обрамчен в злато или сребро.<br>• Чистота<br>• Нежност<br>• Елегантност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170594644",
+          "title": "Обеци със сапфири",
+          "handle": "обеци-със-сапфири",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170627412",
+          "title": "Обеци с рубини",
+          "handle": "обеци-с-рубини",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170692948",
+          "title": "Обеци с изумруди",
+          "handle": "обеци-с-изумруди",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170758484",
+          "title": "Обеци с опал",
+          "handle": "обеци-с-опал",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170791252",
+          "title": "Висулки с циркони",
+          "handle": "висулки-с-циркони",
+          "descriptionHtml": "<p>Висулките с циркони са <strong>бижута на блясъка</strong>. Фасетите улавят светлината при всяко движение.<br>• Яснота<br>• Блясък<br>• Светлина</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170824020",
+          "title": "Висулки с диаманти",
+          "handle": "висулки-с-диаманти",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170889556",
+          "title": "Висулки с перли",
+          "handle": "висулки-с-перли",
+          "descriptionHtml": "<p>Висулките с перли са <strong>класика на нежността</strong>. Мекият блясък на перлата, обрамчен в злато или сребро.<br>• Чистота<br>• Нежност<br>• Елегантност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170922324",
+          "title": "Висулки със сапфири",
+          "handle": "висулки-със-сапфири",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728170955092",
+          "title": "Висулки с рубини",
+          "handle": "висулки-с-рубини",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171053396",
+          "title": "Висулки с изумруди",
+          "handle": "висулки-с-изумруди",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171086164",
+          "title": "Висулки с оникс",
+          "handle": "висулки-с-оникс",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171118932",
+          "title": "Висулки с опал",
+          "handle": "висулки-с-опал",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171151700",
+          "title": "Комплекти с циркони",
+          "handle": "комплекти-с-циркони",
+          "descriptionHtml": "<p>Комплектите с циркони са <strong>блясък в един дизайн</strong>. Пръстен, обеци и висулка с камъни, които улавят светлината.<br>• Яснота<br>• Блясък<br>• Светлина</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171184468",
+          "title": "Комплекти с перли",
+          "handle": "комплекти-с-перли",
+          "descriptionHtml": "<p>Комплектите с перли са <strong>нежност в един дизайн</strong>. Пръстен, обеци и висулка с мекия блясък на перлата.<br>• Чистота<br>• Нежност<br>• Елегантност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171381076",
+          "title": "Комплекти с рубини",
+          "handle": "комплекти-с-рубини",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171413844",
+          "title": "Комплекти с опал",
+          "handle": "комплекти-с-опал",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171446612",
+          "title": "Комплекти със сапфири",
+          "handle": "комплекти-със-сапфири",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171512148",
+          "title": "Комплекти с изумруди",
+          "handle": "комплекти-с-изумруди",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728171577684",
+          "title": "Гривни с циркони",
+          "handle": "гривни-с-циркони",
+          "descriptionHtml": "<p>Гривните с циркони са <strong>мъничък блясък на ръката</strong>. Червен конец с детайл, в който е поставен циркон.<br>• Яснота<br>• Блясък<br>• Светлина</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/728173347156",
+          "title": "Комплекти с диаманти",
+          "handle": "комплекти-с-диаманти",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/729313608020",
+          "title": "Аксесоари",
+          "handle": "аксесоари",
+          "descriptionHtml": "<p>Аксесоарите са <strong>детайлът, който завършва образа</strong>. Брошка за нейното палто, игла за неговата вратовръзка – малки бижута с голям характер.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/729313706324",
+          "title": "Дамски Пръстени",
+          "handle": "дамски",
+          "descriptionHtml": "<p>Дамските пръстени са <strong>семпли за всеки ден или с камъни за специален повод</strong>. Изберете метала, който най-много ви подхожда – злато в три цвята или сребро.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/729313771860",
+          "title": "Мъжки пръстени",
+          "handle": "мъжки-пръстени",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/729958285652",
+          "title": "Най-продавани",
+          "handle": "най-продавани",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/731801878868",
+          "title": "Кръстове",
+          "handle": "кръстове",
+          "descriptionHtml": "<p>Кръстът е <strong>символ на вярата и закрилата</strong>. Подарък за кръщене, имен ден или за самите вас, в различни форми и размери.<br>• Вяра<br>• Сила<br>• Надежда</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/731802173780",
+          "title": "Зодии",
+          "handle": "зодии",
+          "descriptionHtml": "<p>Зодията е <strong>частица от характера, с който сте родена</strong>. Висулка с вашата зодия или подарък за човек, когото обичате – плътна монета или ажурна рамка с мотив меандър.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732694118740",
+          "title": "Вяра и закрила",
+          "handle": "вяра-и-закрила",
+          "descriptionHtml": "<p>„Вяра и закрила“ е <strong>колекцията на бижутата с духовен смисъл</strong>. Кръстове, Богородици и червен конец с кръст – носят се близо до сърцето и се подаряват с добро пожелание.<br>• Вяра<br>• Закрила<br>• Надежда</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732696871252",
+          "title": "Овен",
+          "handle": "овен",
+          "descriptionHtml": "<p>Овенът е <strong>зодията на смелостта и новото начало</strong>. Родените в тази зодия са енергични, решителни и първи тръгват напред.<br>• Смелост • Енергия • Начало</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732696904020",
+          "title": "Телец",
+          "handle": "телец",
+          "descriptionHtml": "<p>Телецът е <strong>зодията на постоянството и спокойствието</strong>. Цени красивото, сигурното и нещата, които траят.<br>• Постоянство • Спокойствие • Вярност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697002324",
+          "title": "Близнаци",
+          "handle": "близнаци",
+          "descriptionHtml": "<p>Близнаците са <strong>зодията на любопитството и общуването</strong>. Бързи, весели и винаги с нова идея.<br>• Любопитство • Общуване • Лекота</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697035092",
+          "title": "Рак",
+          "handle": "рак",
+          "descriptionHtml": "<p>Ракът е <strong>зодията на дома и грижата</strong>. Чувствителен и предан, пази близките си.<br>• Грижа • Дом • Нежност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697100628",
+          "title": "Лъв",
+          "handle": "лъв",
+          "descriptionHtml": "<p>Лъвът е <strong>зодията на силата и щедростта</strong>. Уверен и топъл, обича да бъде сред хора.<br>• Сила • Щедрост • Увереност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697133396",
+          "title": "Дева",
+          "handle": "дева",
+          "descriptionHtml": "<p>Девата е <strong>зодията на прецизността и вниманието</strong>. Забелязва детайлите и прави всичко с мисъл.<br>• Прецизност • Внимание • Ред</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697166164",
+          "title": "Везни",
+          "handle": "везни",
+          "descriptionHtml": "<p>Везните са <strong>зодията на хармонията и красотата</strong>. Търсят баланс и справедливост във всичко.<br>• Хармония • Баланс • Красота</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697198932",
+          "title": "Скорпион",
+          "handle": "скорпион",
+          "descriptionHtml": "<p>Скорпионът е <strong>зодията на страстта и силата на волята</strong>. Дълбок, мистериозен и верен докрай.<br>• Страст • Воля • Вярност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697231700",
+          "title": "Стрелец",
+          "handle": "стрелец",
+          "descriptionHtml": "<p>Стрелецът е <strong>зодията на свободата и оптимизма</strong>. Обича пътуванията, новото и широките хоризонти.<br>• Свобода • Оптимизъм • Приключение</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697264468",
+          "title": "Козирог",
+          "handle": "козирог",
+          "descriptionHtml": "<p>Козирогът е <strong>зодията на амбицията и упоритостта</strong>. Търпелив, отговорен и стига до върха.<br>• Амбиция • Упоритост • Отговорност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697330004",
+          "title": "Водолей",
+          "handle": "водолей",
+          "descriptionHtml": "<p>Водолеят е <strong>зодията на свободния дух и идеите</strong>. Оригинален, независим и винаги различен.<br>• Независимост • Идеи • Оригиналност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/732697362772",
+          "title": "Риби",
+          "handle": "риби",
+          "descriptionHtml": "<p dir=\"ltr\">Рибите са <strong>зодията на мечтите и интуицията</strong>. Нежни, отзивчиви и с богато въображение.<br>• Интуиция • Мечти • Нежност</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738008629588",
+          "title": "Комплект Луна",
+          "handle": "комплект-луна",
+          "descriptionHtml": "<p>Комплектът Луна е <strong>пръстен, обеци и висулка с перли в един дизайн</strong>. Носете ги заедно за завършен вид или поотделно всеки ден.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738009645396",
+          "title": "Комплект Жар",
+          "handle": "комплект-жар",
+          "descriptionHtml": "<p>Комплектът Жар е <strong>пръстен, обеци и висулка в един дизайн</strong>. Носете ги заедно за завършен вид или поотделно всеки ден.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738009907540",
+          "title": "Комплект Капка",
+          "handle": "комплект-капка",
+          "descriptionHtml": "<p>Комплектът Капка е <strong>пръстен, обеци и висулка в един дизайн</strong>. Носете ги заедно за завършен вид или поотделно всеки ден.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738010267988",
+          "title": "Комплект Листопад",
+          "handle": "комплект-листопад",
+          "descriptionHtml": "<p>Комплектът Листопад е <strong>пръстен, обеци и висулка в един дизайн</strong>. Носете ги заедно за завършен вид или поотделно всеки ден.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738010530132",
+          "title": "Комплект Орбита",
+          "handle": "комплект-орбита",
+          "descriptionHtml": "<p>Комплектът Орбита е <strong>пръстен, обеци и висулка в един дизайн</strong>. Носете ги заедно за завършен вид или поотделно всеки ден.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738010890580",
+          "title": "Комплект Коледна звезда",
+          "handle": "комплект-коледна-звезда",
+          "descriptionHtml": "<p>Комплектът Коледна звезда е <strong>обеци и висулка в един дизайн</strong>. Носете ги заедно за завършен вид или поотделно всеки ден.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738010956116",
+          "title": "Комплект Цвят",
+          "handle": "комплект-цвят",
+          "descriptionHtml": "<p>Комплектът Цвят е <strong>пръстен, обеци и висулка в един дизайн</strong>. Носете ги заедно за завършен вид или поотделно всеки ден.</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738270118228",
+          "title": "Богородици",
+          "handle": "богородици",
+          "descriptionHtml": "<p>Богородица е <strong>закрилницата на дома и семейството</strong>. Медальонът с нейния образ се носи с вяра и се подарява с обич.<br>• Закрила<br>• Обич<br>• Утеха</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738270314836",
+          "title": "Червен конец с кръст",
+          "handle": "гривни-с-червен-конец",
+          "descriptionHtml": "<p>Червеният конец е <strong>символ на закрила и късмет</strong>. С малък кръст се носи на ръката всеки ден – подарък за кръщене, имен ден или за близък човек.<br>• Закрила<br>• Късмет<br>• Вяра</p>",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738351645012",
+          "title": "Пръстени с камъни",
+          "handle": "пръстени-с-камъни",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738351743316",
+          "title": "Пръстени без камъни",
+          "handle": "пръстени-без-камъни",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738351874388",
+          "title": "Пръстени от комплекти",
+          "handle": "пръстени-от-комплекти",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352038228",
+          "title": "Вдъхновени от природата",
+          "handle": "вдъхновени-от-природата",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352333140",
+          "title": "Висулки с камъни",
+          "handle": "висулки-с-камъни",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352365908",
+          "title": "Висулки от комплекти",
+          "handle": "висулки-от-комплекти",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352529748",
+          "title": "Зодии – монети",
+          "handle": "зодии-монети",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352595284",
+          "title": "Зодии – ажур",
+          "handle": "зодии-ажур",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352628052",
+          "title": "Червен конец",
+          "handle": "червен-конец",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352693588",
+          "title": "Твърди гривни",
+          "handle": "твърди-гривни",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352726356",
+          "title": "Брошки",
+          "handle": "брошки",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        },
+        {
+          "id": "gid://shopify/Collection/738352759124",
+          "title": "Щипки за вратовръзка",
+          "handle": "щипки-за-вратовръзка",
+          "descriptionHtml": "",
+          "seo": {
+            "title": null,
+            "description": null
+          },
+          "templateSuffix": null,
+          "image": null
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 29,
+      "actualQueryCost": 23,
+      "throttleStatus": {
+        "maximumAvailable": 2000,
+        "currentlyAvailable": 1977,
+        "restoreRate": 100
+      }
+    }
+  }
+}
