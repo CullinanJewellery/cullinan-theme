@@ -13,7 +13,7 @@
     var value = root.dataset.cjNatural || '';
     root.classList.toggle('cj-natural-on', value !== '');
 
-    root.querySelectorAll('[data-cj-natural]').forEach(function (button) {
+    root.querySelectorAll('button[data-cj-natural]').forEach(function (button) {
       var pressed = button.dataset.cjNatural === value ? 'true' : 'false';
       if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
     });
@@ -64,7 +64,7 @@
   }
 
   document.addEventListener('click', function (event) {
-    var button = event.target.closest('[data-cj-natural]');
+    var button = event.target.closest('button[data-cj-natural]');
     if (button) {
       var root = button.closest('product-info');
       if (!root) return;
@@ -94,7 +94,7 @@
     var wanted = new URLSearchParams(window.location.search).get('natural');
     if (!wanted) return;
     wanted = wanted.toLowerCase();
-    var tile = Array.prototype.find.call(document.querySelectorAll('[data-cj-natural]'), function (button) {
+    var tile = Array.prototype.find.call(document.querySelectorAll('button[data-cj-natural]'), function (button) {
       return button.dataset.cjNatural && button.dataset.cjNatural.toLowerCase() === wanted;
     });
     if (tile) set(tile.closest('product-info'), tile.dataset.cjNatural);

@@ -17,8 +17,8 @@ Pieces chosen by the owner carry a product tag „Естествен рубин�
   `assets/cj-stone-tiles.css`): extra stone tiles marked „по запитване“ (Shopify allows only three options, so they are
   not variants). Choosing one hides the price, the buy row, the free-delivery bar and the delivery line, shows „Цена по
   запитване“, a short note and „Изпратете запитване“, which opens the existing question form with the stone filled in.
-  Nothing natural can reach the cart. Choosing the piece's own stone goes back (the click is caught in the capture
-  phase: the stone tiles stop it from bubbling).
+  Nothing natural can reach the cart. Choosing the piece's own stone goes back (the click handler matches only the tile
+  buttons: the state attribute also sits on <product-info>, which first made every click inside it re-pick the stone).
 - The pieces were added to Рубини (6), Изумруди (3), Диаманти (7) and their sub-collections; there the card shows
   „Цена по запитване“ and opens the piece with that stone chosen (`?natural=`; `snippets/card-product.liquid`).
 - Main menu, Камъни: „Рубини“ and „Изумруди“ added at the end (the admin's reorder did not respond; move them by hand
