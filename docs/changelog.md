@@ -20,6 +20,19 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — The new CJ logo everywhere **(owner)**
+
+- Owner: "i like the new logo so do everything with it". Live in Shopify (checked in admin): the e-mail logo is the
+  new CJ set, and all 14 notification templates are saved with the rose (each one byte-identical to `docs/email/`
+  after saving; order confirmation looked at in Shopify's preview). The newsletters read the same logo
+  (`shop.email_logo_url`).
+- `docs/email/email-mockup.html`: the logo picture and the gold #B08D57 lines and labels → new logo and #B76E79.
+- Certificate canvas: the A5 front and back (Main, Back) take the new CJ in place of the „C“ in a circle (front 96 px,
+  a small one beside CULLINAN on the back) and the certificates' two colours only: white paper, black text, rose
+  lines. The old small certificates stay on the canvas as the "before" row.
+- Way back: e-mail logo `docs/email/cullinan-email-logo.png` in admin; `git revert` for the mockup; the canvas's
+  version history for Main and Back.
+
 ## 2026-12-01 — Weights of the new pieces 28–33 from the old site **(owner)**
 
 - Owner: "find in the old website the weights of every product on silver and gold … write them how we did the other
