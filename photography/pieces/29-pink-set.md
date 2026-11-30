@@ -38,3 +38,6 @@ owner's hand); earrings 07, 10–15, 93–96, 99. Examined zoomed in on 2026-11-
 - 2026-11-30: ring worn photo 03 (owner: size and place as in his photo, raw 23): ring finger, pear across the finger
   pointing left, cluster no wider than the finger; job cb69b113, gold made yellow locally; saved in `Пръстен/жълто злато`.
   12 credits over four rounds (log 28-29-nov27). The photo of both rings stacked (blue above, pink below, raw 22/27) not done yet.
+- 2026-11-30 (later): owner rejected the upright whole-hand photo and the lying one; wants raw 23 copied exactly. Job
+  e2409cea is right (ring finger, crop, size) but has 11 stones (extra olive at the top): not saved, waiting for the
+  owner. The earlier 03 stays in the folder until replaced. 21 credits on worn photos in all.

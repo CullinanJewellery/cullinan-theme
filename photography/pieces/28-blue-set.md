@@ -47,3 +47,5 @@ Raw photos (owner, 2026-11-27, in each `сурови снимки`): ring 01–1
 - 2026-11-30: ring worn photo NOT done: owner wants size and place as in his photo (raw 04/05: ring finger near the
   base, clear oval on top, blue pear below it, cluster about the finger's width). Four tries (12 credits) put it on the
   middle finger or doubled the band. 15 of 18 credits used on this ring; next try needs the owner's OK. Stacked photo with ring 29 (raw 22/27) also to do.
+- 2026-11-30 (later): owner: copy his hand photo (raw 04) exactly, elegant model hand, premium stones. Job 21632c10 does
+  (ring finger, same place and turn, 7 stones); saved `Пръстен/жълто злато/03 на ръка - жълто злато.png` (3:4). 21 credits on worn photos in all.

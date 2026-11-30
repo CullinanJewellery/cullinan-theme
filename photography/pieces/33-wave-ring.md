@@ -18,3 +18,4 @@ owner's hand).
 - 2026-11-29/30: main 01 in silver with patina (job 9aaf44fa, raw 66, 3 credits); finished locally (background, frame
   c, a seam on the band healed). Saved in `сребро с патина`. Waiting for the owner's OK.
 - 2026-11-30: worn photo (job 2cd636d4, an edit fixing 0e9ce04d whose relief crossed the top rim; 6 credits): middle finger like raw 72, red nails, cream linen. Saved `сребро с патина/03 на ръка - сребро с патина.png`.
+- 2026-11-30 (later): owner: "looks huge"; made smaller (job e1018cba, 3 credits), saved as 03; old one in `чернови`.
