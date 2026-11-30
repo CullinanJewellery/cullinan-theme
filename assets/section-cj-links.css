@@ -48,3 +48,31 @@
   width: 100%;
   height: 100%;
 }
+
+/* The page stands alone (no header or footer): a soft blush that fades into warm greige, the shop's own band colours
+   (scheme-2 #F2E4DE, scheme-6 #F5F3EF), filling the screen. White buttons sit on it like cards. */
+.cj-links {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #F2E4DE 0%, #F5F3EF 60%, #FFFFFF 100%);
+}
+
+.cj-links .cj-links__button.button--secondary {
+  background-color: #FFFFFF;
+}
+
+.cj-links__email {
+  margin: 2rem 0 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: rgba(var(--color-foreground), 0.75);
+  user-select: all;
+}
+
+/* A computer has nothing to dial with, so the call button shows only on touch devices (phones scan the QR code). */
+@media (hover: hover) and (pointer: fine) {
+  .cj-links__list li:has(.cj-links__button--call) {
+    display: none;
+  }
+}

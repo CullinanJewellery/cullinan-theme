@@ -1,6 +1,6 @@
 {%- comment -%}
   Links page (2026-11-30, owner): the page the certificate's QR code opens, inside the website so everyone can
-  open it: the online shop, Instagram, Facebook, Pinterest, a call button and e-mail. Social links come from the
+  open it: the online shop, Instagram, Facebook, Pinterest, a call button (phones only: a computer has nothing to dial with) and the contact page. Social links come from the
   theme's social settings (Theme settings → Social media); a button without a link is not shown.
   Template: templates/page.links.json. Styles: assets/section-cj-links.css.
 {%- endcomment -%}
@@ -57,19 +57,21 @@
       {%- endif -%}
       {%- if dial != blank -%}
         <li>
-          <a class="button button--secondary button--full-width cj-links__button" href="tel:{{ dial | escape }}">
+          <a class="button button--secondary button--full-width cj-links__button cj-links__button--call" href="tel:{{ dial | escape }}">
             {{- section.settings.phone_label | escape -}}
           </a>
         </li>
       {%- endif -%}
-      {%- if section.settings.email != blank -%}
-        <li>
-          <a class="button button--secondary button--full-width cj-links__button" href="mailto:{{ section.settings.email | escape }}">
-            {{- section.settings.email_label | escape -}}
-          </a>
-        </li>
-      {%- endif -%}
+      <li>
+        {%- comment -%} The contact page's form works on every device; a mailto: link does nothing without a mail app. {%- endcomment -%}
+        <a class="button button--secondary button--full-width cj-links__button" href="/pages/contact">
+          {{- section.settings.email_label | escape -}}
+        </a>
+      </li>
     </ul>
+    {%- if section.settings.email != blank -%}
+      <p class="cj-links__email">{{ section.settings.email | escape }}</p>
+    {%- endif -%}
   </div>
 </div>
 
@@ -96,7 +98,7 @@
     { "type": "text", "id": "shop_label", "label": "Shop button", "default": "Онлайн магазин" },
     { "type": "text", "id": "phone", "label": "Phone", "info": "The call button dials it; empty hides the button." },
     { "type": "text", "id": "phone_label", "label": "Call button", "default": "Обадете се" },
-    { "type": "text", "id": "email", "label": "E-mail", "info": "Empty hides the button." },
+    { "type": "text", "id": "email", "label": "E-mail", "info": "Shown as text under the buttons; the button opens the contact page." },
     { "type": "text", "id": "email_label", "label": "E-mail button", "default": "Пишете ни" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 48 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 64 }
