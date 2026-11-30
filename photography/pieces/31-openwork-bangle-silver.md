@@ -55,3 +55,4 @@ Folder: `pictures for the website/31 Ажурна сребърна гривна 
   AI originals in `чернови`. Still to come from the owner: sizes and band width in mm; number of plain blocks.
 - 2026-11-30: worn photo on the back of the wrist, patina version (job 3c9cf808, 3 credits); size as piece 20's wrist
   photo (owner: "use the one for the size that on the previous one"). Saved `сребро с патина/03 на китката - сребро с патина.png`.
+- 2026-12-01: gold versions (owner: "add the gold versions of the colors"), 0 credits: `photography/silver-to-gold.py` (BiRefNet outline, each pixel keeps its brightness and takes the gold colour) on the finished silver photo, then `gold-standard.cjs --metal yellow|rose --keep-sat` so the colour is F / the shop rose (check-photo colour passes; its "moved" note compares against the silver source and is not real: outside the outline every byte is kept). White gold = the bright silver photo (CLAUDE.md: silver is a copy of white).

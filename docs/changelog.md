@@ -1,14 +1,4 @@
-# Changelog
-
-Dated record of decisions, newest first. Each line says what changed and why in one or two sentences; the full
-reasoning, measurements and verification notes of everything up to 2026-10-04 are in
-`docs/archive/CLAUDE-original.md` (search for the component or date). **New detail goes here, not into CLAUDE.md.**
-
-Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no longer current.
-
----
-
-## 2026-12-01 — E-mails in the new CJ logo's colours **(owner)**
+# Ch## 2026-12-01 — E-mails in the new CJ logo's colours **(owner)**
 
 - Owner: "we should change the design for the emails and the things we did because we have a logo … i am not sure
   if the logo will be okay but lets do it". The 14 notification templates (`tools/email-templates.mjs`) and the 4
@@ -19,6 +9,29 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   Customize email templates → Logo, width 180) and the templates re-pasted from `docs/email/`.
 - Way back: `GOLD = '#9A7A45'` and line `#D6C3A1` in both generators, run them, re-paste; upload
   `docs/email/cullinan-email-logo.png` again.
+
+angelog
+
+Dated record of decisions, newest first. Each line says what changed and why in one or two sentences; the full
+reasoning, measurements and verification notes of everything up to 2026-10-04 are in
+`docs/archive/CLAUDE-original.md` (search for the component or date). **New detail goes here, not into CLAUDE.md.**
+
+Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no longer current.
+
+---
+
+## 2026-12-01 — Weights of the new pieces 28–33 from the old site **(owner)**
+
+- Owner: "find in the old website the weights of every product on silver and gold … write them how we did the other
+  jewelry". The old site (saved scrape of studio-cullinan.com, 2,038 items) was compared by picture with pieces 28–33.
+  Found, all as silver items: spoons s1072, s1261, s515 (not sure), s1386 (probably), s1240; bangle 31 = s3070 / gold
+  3070, the same number as Дантела голяма; fan set s952 / s953 / s954; wave ring s633. Not on the old site: the fork
+  and sets 28 and 29 (no weight).
+- `weights.csv` holds 14K weights only (owner, 2026-11-26), so a silver weight is turned into a 14K estimate by the
+  metals' density (14K ≈ 13.3 g/cm³, 925 silver ≈ 10.4, ×1.28), marked „изчислено“ with the silver figure in
+  „откъде“. Rows use working names (no products yet); the price script lists them as matching no product until the
+  products exist and the names are set. Bangle 31 takes the gold 3070 figure, 17.3 g.
+- Way back: delete the rows marked „работно име“.
 
 ## 2026-12-01 — Certificate QR code made **(owner)**
 

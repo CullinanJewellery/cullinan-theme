@@ -41,3 +41,9 @@ owner's hand); earrings 07, 10–15, 93–96, 99. Examined zoomed in on 2026-11-
 - 2026-11-30 (later): owner rejected the upright whole-hand photo and the lying one; wants raw 23 copied exactly. Job
   e2409cea is right (ring finger, crop, size) but has 11 stones (extra olive at the top): not saved, waiting for the
   owner. The earlier 03 stays in the folder until replaced. 21 credits on worn photos in all.
+- 2026-11-30/12-01: worn 03 redone at the base of the ring finger (job f16b2838, 3 credits; a top olive stone
+  replaced by a pink clone, an extra far-left stone removed locally). Owner, 12-01: stones still in the wrong places
+  and too pink (raw 23: one pale stone on top, a small pale + a cognac in a row at the far left; light stones almost
+  clear). The hand raws are too small and soft to copy each stone: **waiting for a new close hand photo** from the
+  owner. Stacked photo of both rings (job 0b39616b, 3 credits): right place, but ring 28 got a ghost 8th stone and
+  grainy stones; not saved, owner stopped the local repair. 27 credits on worn photos of 29 in all.
