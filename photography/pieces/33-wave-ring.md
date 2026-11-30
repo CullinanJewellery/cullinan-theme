@@ -15,3 +15,5 @@ owner's hand).
 ## Status
 
 - 2026-11-27: raw photos filed; no credits spent.
+- 2026-11-29/30: main 01 in silver with patina (job 9aaf44fa, raw 66, 3 credits); finished locally (background, frame
+  c, a seam on the band healed). Saved in `сребро с патина`. Waiting for the owner's OK.

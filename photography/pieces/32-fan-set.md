@@ -27,3 +27,7 @@ Raw photos (owner, 2026-11-27): earrings 55, 56, 57, 60; pendant 58, 59 (two dup
 ## Status
 
 - 2026-11-27: raw photos filed; no credits spent.
+- 2026-11-29/30: main 01 in silver with patina (B) for the ring (job 59164755, raw 65), pendant (a3153e51, raw 58) and
+  earrings (50bd8561, raw 55): 9 credits; finished locally (background, frame c; the earrings' patina lightened toward
+  raw 55). Saved in each piece's `сребро с патина`. The pendant has **11** balls round the centre (raw 58). Waiting for
+  the owner's OK.
