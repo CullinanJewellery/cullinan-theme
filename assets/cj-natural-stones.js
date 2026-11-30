@@ -78,7 +78,7 @@
       var ownRoot = own.closest('product-info');
       if (ownRoot && ownRoot.dataset.cjNatural) set(ownRoot, '');
     }
-    // Capture: the stone tiles' own scripts stop the click before it bubbles to the document.
+    // Capture phase: the stone tiles' own scripts stop the click before it reaches the document.
   }, true);
 
   function start() {

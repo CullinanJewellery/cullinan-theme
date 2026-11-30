@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-30 — Natural stones on request: „Цена по запитване“ **(owner)**
+
+Owner: some pieces can also be made with real stones, but their price always changes, so ask instead of a price.
+Pieces chosen by the owner carry a product tag „Естествен рубин“, „Естествен изумруд“ or „Естествен диамант“: Жар
+(рубин), Корона (рубин, изумруд), Коледна звезда (рубин, изумруд), the white-stone rings (диамант); 13 products.
+- Product page (`snippets/cj-natural-stones.liquid`, `assets/cj-natural-stones.js`, „Natural stones“ in
+  `assets/cj-stone-tiles.css`): extra stone tiles marked „по запитване“ (Shopify allows only three options, so they are
+  not variants). Choosing one hides the price, the buy row, the free-delivery bar and the delivery line, shows „Цена по
+  запитване“, a short note and „Изпратете запитване“, which opens the existing question form with the stone filled in.
+  Nothing natural can reach the cart. Choosing the piece's own stone goes back (the click is caught in the capture
+  phase: the stone tiles stop it from bubbling).
+- The pieces were added to Рубини (6), Изумруди (3), Диаманти (7) and their sub-collections; there the card shows
+  „Цена по запитване“ and opens the piece with that stone chosen (`?natural=`; `snippets/card-product.liquid`).
+- Main menu, Камъни: „Рубини“ and „Изумруди“ added at the end (the admin's reorder did not respond; move them by hand
+  if wanted).
+- Way back: revert 1c2d80a8 and the capture-phase fix; remove the tags and those collection memberships; delete the two
+  menu items.
+
 ## 2026-11-30 — Stones named as what they are: „цирконий“, colour groups, a line on the product page **(owner)**
 
 Owner: our coloured stones look like ruby / emerald but are synthetic (owner thinks coloured zircons, i.e. cubic
