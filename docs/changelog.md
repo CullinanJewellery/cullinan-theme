@@ -8,6 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Certificate QR code made **(owner)**
+
+Owner: make the QR code now, connect the domain later. `docs/certificate/cullinan-links-qr.svg` (segno 1.6.6, error
+level L, version 3, 29 × 29 modules) encodes `https://2fp38p-az.myshopify.com/pages/links`: the store's permanent
+address, which Shopify redirects to the primary domain once one is connected, so printed cards keep working. On the
+certificate canvas's new backs (3.5–6 cm) it replaces the dashed box; modules 0.36 mm on the 3.5 cm card, 0.62 mm on
+the 6 cm; every module of the rendered 3.5 and 6 cm backs checked against the data (0 mismatches). Until launch it
+opens the password page; after the theme is published choose template `links` on the page. Way back: delete the file;
+the canvas keeps the old backs.
+
 ## 2026-11-30 — Links page: background, working „Пишете ни“, call button on phones only **(owner)**
 
 Owner: „Обадете се“ and „Пишете ни“ "can't open"; "add something in the background". A `mailto:` link does nothing
