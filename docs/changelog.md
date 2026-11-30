@@ -15,6 +15,9 @@ without a mail app (the owner uses Gmail in the browser) and `tel:` has nothing 
 opens the contact page (its form works everywhere) and the address is shown as text under the buttons; „Обадете се“
 shows only on touch devices (`(hover: hover) and (pointer: fine)` hides it). Background: a full-screen soft blush that
 fades into warm greige (scheme-2 #F2E4DE → scheme-6 #F5F3EF → white), white buttons on it. Way back: revert f04643e2.
+- Same day (owner: "add colors to the buttons"): Instagram, Facebook and Pinterest are filled in their brand colours
+  (the footer's: gradient #833AB4→#E1306C→#FD1D1D, #1877F2, #E60023), white labels; filled because phones have no
+  hover. Shop stays black; call and e-mail stay white. Way back: revert 152e542f, 1fa8898c, 4d7ef3e3.
 
 ## 2026-11-30 — New CJ on the website; the links page stands alone **(owner)**
 
