@@ -40,4 +40,7 @@ Raw photos (owner, 2026-11-27, in each `сурови снимки`): ring 01–1
   (background seams, dust, a tile-seam patch on the left earring's metal, a prong seam, clear stones colourless);
   white and rose made again from it with metal-swap.cjs (keeps the yellow's polish pixel for pixel; wpolish.cjs and
   gold-standard --metal gave flat/blown metal), coloured stones put back whole from the yellow. Checked zoomed in
-  (photo-checker, three rounds). Old files in `Обеци/чернови/… преди почистване 2026-11-30`.
+  (photo-checker, three rounds). Old files in `Обеци/чернови/… преди почистване 2026-11-30`. Owner liked them.
+- 2026-11-30: ring main 01 in yellow, white and rose (AI original e19daf1c from raw 83, 3 credits on 2026-11-29;
+  finishing local): same method as the earrings so the set matches; orange stone from the AI original; checked
+  twice. Saved in `Пръстен/{жълто,бяло,розово} злато`. Waiting for the owner's OK.
