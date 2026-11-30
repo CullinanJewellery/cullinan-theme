@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-30 — Links page: background, working „Пишете ни“, call button on phones only **(owner)**
+
+Owner: „Обадете се“ and „Пишете ни“ "can't open"; "add something in the background". A `mailto:` link does nothing
+without a mail app (the owner uses Gmail in the browser) and `tel:` has nothing to dial on a computer. Now „Пишете ни“
+opens the contact page (its form works everywhere) and the address is shown as text under the buttons; „Обадете се“
+shows only on touch devices (`(hover: hover) and (pointer: fine)` hides it). Background: a full-screen soft blush that
+fades into warm greige (scheme-2 #F2E4DE → scheme-6 #F5F3EF → white), white buttons on it. Way back: revert f04643e2.
+
 ## 2026-11-30 — New CJ on the website; the links page stands alone **(owner)**
 
 - Owner approved the certificate canvas's new CJ ("change the logo in the website"): thin lines Bodoni Moda opsz 14
