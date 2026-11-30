@@ -27,6 +27,10 @@ for real ones); and „Цирконий“ instead of „Циркон“ everywh
   the specs a zirconia gets „Цирконият е камък, създаден в лаборатория, с ярък блясък.“ plus „Червеният цирконий е в
   цвят рубин.“ (green: изумруд, blue: сапфир). `snippets/cj-menu-stone.liquid` — handles червени-камъни / зелени-камъни
   get the ruby / emerald picture, meaning and colour. Homepage stone tile „Циркон“ → „Цирконий“.
+- Shopify admin: new automatic collections „Червени камъни“ (tag Червени камъни, 6 pieces) and „Зелени камъни“ (tag
+  Зелени камъни, 3 pieces), on the Online Store; Main menu „Камъни“: Рубини → Червени камъни, Изумруди → Зелени камъни,
+  Циркони → Цирконий; „С циркони“ under Обеци and Комплекти → „С цирконий“. `cj-menu-stone.liquid` also fixed: a menu
+  link typed as a plain URL took the current page's stone meaning (Shopify's global `handle`).
 - Way back: the data before the change is in `docs/archive/data/*-before-zirconium-2026-11-30.json` (re-apply with
   productUpdate / collectionUpdate); the theme parts by git revert. To be checked with the accountant / a lawyer with
   the other legal texts.

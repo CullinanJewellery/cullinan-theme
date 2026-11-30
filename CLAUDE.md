@@ -51,8 +51,10 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   exchange: our mistake, we pay both ways; theirs, a piece of the same price or the same piece in another size (they
   pay the extra gold), delivery theirs; made-to-size or engraved pieces are not exchanged. State none of this on the site until the policy is published.
 - **Owner, 2026-11-11**: delivery is free on orders over €500; below that the price depends on the order (no figure
-  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones: some natural, some
-  lab-created, depending on the piece (owner not certain; say so per piece only when known). Every piece carries its
+  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones (owner, 2026-11-30): most are synthetic;
+  the coloured ones are believed to be cubic zirconia, written „цирконий“ („Бял / Червен / Зелен цирконий“, „в цвят рубин“
+  only as a colour), never „рубин“ / „изумруд“, and found under „Червени камъни“ / „Зелени камъни“; Рубини, Изумруди are
+  only for real (natural or lab-grown) ones, always with „синтетичен“ as prominent as the name (changelog 2026-11-30). Every piece carries its
   hallmark (проба). Allergies (owner, 2026-11-21): the gold's ligature has no nickel, but the
   site never mentions nickel and never invites allergy questions ("i am not a doctor"). The FAQ says only: noble
   metals, every skin reacts in its own way, we take no responsibility for a skin's reaction. The promise band keeps „нежни към кожата“ (owner). Never „хипоалергенно“.
