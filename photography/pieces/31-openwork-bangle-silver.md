@@ -10,6 +10,41 @@ Folder: `pictures for the website/31 Ажурна сребърна гривна 
 - **Slides over the hand** (no clasp). It has sizes; the owner will ask what they are (to come).
 - Can be made in gold too.
 
+## The piece (raw photos examined zoomed in, 2026-11-29)
+
+- Kind: rigid round slip-on bangle, 925 silver, no stones; no hinge, clasp or opening in any photo.
+- Profile: a gently domed band with a thin plain raised rim along the top and the bottom edge (a groove beside each
+  rim). Width: about a fifth of the bangle's diameter in the photos (roughly 12–14 mm if the inner size is ~60 mm;
+  ask the real figure).
+- Face: pierced openwork of hand-engraved scrolls: C- and S-curls, acanthus leaves with engraved veins, long curving
+  stems; background shows through the openings. Panels divided by plain smooth vertical blocks: one left of the
+  centre and one at the right on the front (all four photos); the total round the bangle is not visible (ask).
+- Inside: the far side shows the same pierced pattern from behind; a vertical joint line inside at the right (49, 54).
+- Patina version (49, 54): black-grey in the engraved lines, the recesses and the grooves by the rims; raised scrolls,
+  rims and plain blocks bright. Bright version (52, 53): silver all over, the openings only shaded; the raws have a
+  cream cast from the light, not the metal.
+- The construction looks very like piece 20 (gold): kept as a separate piece per the owner.
+- All four raws are the same pose: lying on its side on a grey card, seen from the front a little above, the front
+  panel facing the camera; this already matches `staging.md` (bangles lie tilted, decorated part to the camera).
+  Best: **54** for the patina version (sharpest, clean contrast; 49 almost the same), **52** for the bright version
+  (53 almost the same).
+
+## Main photo (plan, no credits spent)
+
+- Prompt draft: `../prompts/31-bangle-main.md` (an edit of raw 54, ring A for the look; lesson 54). 3 credits per
+  version; the bright version a second photo only if the owner wants it.
+- Silver is checked as white (`check-photo.cjs white`); light-tent wording (lesson 45) so the polished faces do not
+  turn black, while the patina stays dark.
+
+## Questions for the owner
+
+1. Which version is the main photo: with patina (like sets 32 and 33, B) or bright? And should the other version get
+   its own photo (3 more credits), or is one photo enough?
+2. Is the bright version plain silver or silver with rhodium (variants „925 сребро“ / „925 сребро с родий“)?
+3. The sizes (inner diameter) and the band's width in mm.
+4. How many plain blocks are there all round (two show on the front)?
+5. Is a photo on the wrist wanted for this one now, or later?
+
 ## Status
 
 - 2026-11-27: raw photos filed; questions answered; sizes to come.

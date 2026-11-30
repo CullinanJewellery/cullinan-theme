@@ -11,8 +11,11 @@ owner's hand); earrings 07, 10–15, 93–96, 99. Examined zoomed in on 2026-11-
 - Metals (owner): **gold only, in every colour**; no silver.
 - Ring: smooth band; **10 stones** (owner confirmed): a pink-red pear, then 1 green, 3 cognac, 3 light pink (the
   bigger one next to the pear), 2 clear.
-- Earrings: studs, post and butterfly back, a mirrored pair. Each: a pink-red pear and about 11 small stones (green,
-  cognac, light pink, clear). **Exact count with a labelled picture before any prompt.**
+- Earrings: studs, post and butterfly back, a pair (not exact mirror images; the same mix). **Each: 11 stones** =
+  1 pink-red pear, 3 light pink, 3 cognac, 2 clear, 2 green (labelled picture `Обеци/чернови/обеци 29 - камъни.jpg`,
+  from raw 93; checked 2026-11-29 on the close-ups 95 and 96 on the cream box, where clear and pink separate: Л7, Д3,
+  Д10 clear like Л3, Л10 light pink like Л5; measured on the stones, clear = blue below green, pink = blue at or above
+  green with red above green).
 - Earrings sold as a pair; one can be ordered (owner).
 
 ## Shots

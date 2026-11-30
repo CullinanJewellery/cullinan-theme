@@ -36,3 +36,8 @@ Raw photos (owner, 2026-11-27, in each `сурови снимки`): ring 01–1
   the clear stones, coloured stones untouched); the earlier 01 is in `чернови`. Waiting for the OK.
 - 2026-11-29: owner approved A+; white and rose made free from it (gold-standard.cjs --metal, stones put back from the
   yellow); saved. No silver: this set is gold only.
+- 2026-11-29/30: owner: spots, and the white/rose polish "really bad". Redone locally (0 credits): the yellow cleaned
+  (background seams, dust, a tile-seam patch on the left earring's metal, a prong seam, clear stones colourless);
+  white and rose made again from it with metal-swap.cjs (keeps the yellow's polish pixel for pixel; wpolish.cjs and
+  gold-standard --metal gave flat/blown metal), coloured stones put back whole from the yellow. Checked zoomed in
+  (photo-checker, three rounds). Old files in `Обеци/чернови/… преди почистване 2026-11-30`.

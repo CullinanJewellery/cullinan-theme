@@ -20,3 +20,7 @@ number, owner, 2026-11-27). Examined on 2026-11-27. No credits spent.
 ## Status
 
 - 2026-11-27: raw photos filed; questions answered; to check: the long spoons' model (31, 32 vs 34, 37–39).
+- 2026-11-29: checked zoomed in (sheet `Дълга лъжичка/чернови/дълги лъжички - сравнение.jpg`): 31, 32 (red) and 34
+  (clear) are one model: pear stone in a thin bezel, point to the handle, two-leaf calyx, S-scroll handle. 34's bowl
+  looks a little narrower, most likely the angle; confirm on the real spoons before the site says "one model". 37–39
+  are another model: a solid silver pear top (no stone), ribbed collar, narrower pointed bowl.
