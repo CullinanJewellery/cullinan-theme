@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-11-30 — „Връзки“: the page the certificate QR code opens **(owner)**
+
+Owner: a page inside the website that everyone can open with the QR code, "and there would be everything". New
+`sections/cj-links.liquid` + `templates/page.links.json` (+ `assets/section-cj-links.css`): CJ logo, shop name, one
+line, then full-width buttons: Онлайн магазин, Instagram, Facebook, Pinterest (from Theme settings → Social media),
+Обадете се (+359 88 287 4895), Пишете ни (cullinanjewellery.bg@gmail.com). Page „Връзки“ created in admin, handle
+`links`, visible, default template (the published theme has no `page.links`; same as Отказ от договора): on this theme
+it shows with `?view=links`. After this theme is published: choose template `links` on the page, then the QR points to
+`https://<domain>/pages/links`. Domain: owner wants cullinanjewellery.com or similar (not bought yet); the QR is made
+only after it is connected. Way back: delete the page in admin and revert these commits.
+
 ## 2026-11-30 — Natural stones on request: „Цена по запитване“ **(owner)**
 
 Owner: some pieces can also be made with real stones, but their price always changes, so ask instead of a price.
