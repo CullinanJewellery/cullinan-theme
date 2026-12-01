@@ -570,46 +570,43 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Smaller photo, clearer arrows (2026-12-01, owner: "the buttons are not found easy, it is too big").
-   Computers (750px+ for the arrows, 990px+ for the layout): the photo column is 44% (was 55%), so the title, photo,
-   text and arrows fit on one screen (photo about 500px instead of 790px); the arrows sit right under the slide,
-   lined up with the text column (they were at the far left under a tall photo, below the screen's edge). Arrows
-   52px (were 44px); the next arrow is solid (ink, white arrow) so it reads as the way forward; the previous one
-   has a darker outline; the step marks are thicker. Phones keep their own joined control.
+   Smaller photo, plain arrows (2026-12-01, owner: "the buttons are not found easy, it is too big"; then "make
+   the arrows like the normal we have for the other section ... in the same row as стъпка 1 от 4 ... this arrow
+   that are in a box i don't want").
+   - Computers (990px+): the photo column is 44% (was 55%), so title, photo, text and arrows fit on one screen;
+     the arrows and step marks sit right under the slide, in line with the text column.
+   - Arrows everywhere: like the product rows' (Избрани бижута, Може да ви хареса): no box, no fill, no shadow,
+     a plain caret in the text colour, 44px tap area; one with nowhere to go is pale (25%).
+   - Phones: the two arrows at the right end of the „Стъпка 1 от 4“ line above the photo (that line is the
+     slideshow's first 2.4rem; the photo starts under it).
    Way back: delete this block.
    --------------------------------------------------------------------------- */
-@media screen and (min-width: 750px) {
-  .workshop .workshop__arrow {
-    width: 5.2rem;
-    height: 5.2rem;
-    border-width: 0.15rem;
-    border-color: rgba(var(--color-foreground), 0.6);
-  }
+.workshop.workshop--js .workshop__arrow,
+.workshop.workshop--js .workshop__arrow--next,
+.workshop.workshop--js .workshop__arrow--next:not([disabled]) {
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgb(var(--color-foreground));
+}
 
-  .workshop .workshop__arrow span {
-    width: 1.1rem;
-    height: 1.1rem;
-    border-top-width: 0.2rem;
-    border-right-width: 0.2rem;
-  }
+.workshop.workshop--js .workshop__arrow span {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-top-width: 0.15rem;
+  border-right-width: 0.15rem;
+}
 
-  .workshop .workshop__arrow--next:not([disabled]) {
-    border-color: rgb(var(--color-foreground));
-    background: rgb(var(--color-foreground));
-    color: rgb(var(--color-background));
-  }
+.workshop.workshop--js .workshop__arrow:hover:not([disabled]) {
+  background: transparent;
+  opacity: 0.7;
+}
 
-  .workshop .workshop__arrow--next:not([disabled]):hover {
-    opacity: 0.85;
-  }
-
-  .workshop .workshop__dot::before {
-    height: 0.3rem;
-  }
-
-  .workshop .workshop__dot[aria-current='step']::before {
-    height: 0.5rem;
-  }
+.workshop.workshop--js .workshop__arrow[disabled] {
+  opacity: 1;
+  color: rgba(var(--color-foreground), 0.25);
 }
 
 @media screen and (min-width: 990px) {
@@ -619,50 +616,24 @@
 
   .workshop.workshop--text.workshop--js .workshop__controls {
     margin-top: 2.4rem;
-    margin-left: calc((100% - 6.4rem) * 0.44 + 6.4rem);
+    margin-left: calc((100% - 6.4rem) * 0.44 + 6.4rem - 1.4rem);
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Phones: the arrows on the photo (2026-12-01, owner: "place the arrow somewhere closer not that far down and to
-   be seen better"). They were one small outlined control under the text, about 700px below the photo's top. Now
-   two white 52px squares with a soft shadow sit on the photo's left and right edges, at its middle: the photo is
-   4:5 and as wide as the slideshow (100cqw), its top 2.4rem down (under „Стъпка 1 от 4“), so its middle is
-   2.4rem + 62.5cqw. Only when the slides have photos. Way back: delete this block.
-   --------------------------------------------------------------------------- */
 @media screen and (max-width: 749px) {
-  .workshop.workshop--js:has(.workshop__slide--photo) .workshop__controls {
+  .workshop.workshop--js .workshop__controls,
+  .workshop--text.workshop--js .workshop__controls {
     position: absolute;
-    top: calc(2.4rem + 62.5cqw - 2.6rem);
-    left: 1rem;
-    right: 1rem;
+    top: -2.2rem;
+    right: -1.4rem;
+    left: auto;
     width: auto;
     margin: 0;
     border: 0;
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
+    gap: 0;
   }
 
-  .workshop.workshop--js:has(.workshop__slide--photo) .workshop__arrow {
-    pointer-events: auto;
-    width: 5.2rem;
-    height: 5.2rem;
-    border: 0;
-    background: rgba(255, 255, 255, 0.94);
-    color: #1c1410;
-    box-shadow: 0 0.2rem 1.2rem rgba(0, 0, 0, 0.2);
-  }
-
-  .workshop.workshop--js:has(.workshop__slide--photo) .workshop__arrow span {
-    width: 1.1rem;
-    height: 1.1rem;
-    border-top-width: 0.2rem;
-    border-right-width: 0.2rem;
-  }
-
-  .workshop.workshop--js:has(.workshop__slide--photo) .workshop__arrow[disabled] {
-    opacity: 0;
-    pointer-events: none;
+  .workshop.workshop--js .workshop__arrow--next {
+    border-left: 0;
   }
 }
