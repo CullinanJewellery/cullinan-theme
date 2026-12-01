@@ -31,7 +31,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
 - Engraving on request (name, date or message); terms unknown.
 - A chain can be added to a pendant if the customer wants one, chosen like the parts of a set (owner, 2026-11-10); chain price and kinds not yet given, so never say a chain is included.
 - Some pieces are ready, others are made to order (owner, 2026-11-11, replacing „3–20 работни дни“ of 2026-11-03): pieces in
-  stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). The
+  stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). The
   product page line follows the variant's Shopify stock (quantity tracked and above 0 = in stock). A piece can be made
   with another stone, metal or size.
 - Delivery with Econt and Speedy to an office or address in Bulgaria. Cash on delivery is the **intended** method, but

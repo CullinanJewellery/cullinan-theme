@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Delivery line without stock counting **(owner)**
+
+Owner: "i don't want to count everytime"; they also sell to shops, so stock numbers would not stay right. New product metafield **custom.fast_delivery** (True or false, name „Бърза доставка (3–5 дни)“, pinned on the product page in admin). Product page delivery line (`sections/main-product.liquid`, block delivery_note): ticked product → „Доставка: 3–5 работни дни“ (new settings fast_label / fast_text); counted stock above 0 still → „В наличност: доставка 3–5 работни дни“; everything else → „Изработка по поръчка: 3–15 работни дни“ (owner: 3–15 for pieces made, replacing 10–15). Same 3–15 in the product page's delivery tab and FAQ and on За нас. Econt's own app not installed: rating 2.1 and two shops reported losing money in August 2026; owner asked whether an app is needed at all. Way back: untick the products, or put 10–15 back in `templates/product.json` / `page.about.json`; the fast branch does nothing while no product is ticked.
+
+---
+
 ## 2026-12-01 — Launch gaps: what was done in the admin **(owner)**
 
 Owner's answers to the N2 audit (`docs/tasks.md`): 1 Econt, 2 ok, 3 do it, 4 firm registered, 5 waiting, 6 do it, 7 explain, 8 do it, 9 explain.
