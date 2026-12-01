@@ -535,6 +535,19 @@
         "margin_bottom": 40
       }
     },
+    "gifts_for_her_him": {
+      "type": "cj-gift-guide",
+      "settings": {
+        "content_side": "left",
+        "eyebrow": "Подаръци",
+        "heading": "За нея и за него",
+        "text": "<p>Бижу за човека, когото обичате – ръчно изработено и подбрано с мисъл.</p>",
+        "button_label": "За нея",
+        "button_link": "/collections/подаръци-за-нея",
+        "button_2_label": "За него",
+        "button_2_link": "/collections/подаръци-за-него"
+      }
+    },
     "gifts_by_price": {
       "type": "cj-gift-guide",
       "settings": {
@@ -1010,6 +1023,7 @@
     "hero_facts",
     "image_marquee",
     "featured_collection",
+    "gifts_for_her_him",
     "category_mosaic",
     "gifts_by_price",
     "zodiac",
