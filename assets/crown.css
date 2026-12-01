@@ -4132,6 +4132,29 @@ card-swatches {
   color: rgb(var(--color-foreground));
 }
 
+/* 2026-12-01 (owner): the Christmas order deadline, a second line under the delivery time while
+   the date in the block has not passed. Sentence case at body size: a full sentence in 11px
+   capitals reads as shouting and is hard to take in. The delivery line above it gives up most
+   of its 24px so the two read as one group; the 24px moves under this line. */
+.product .product-delivery-note:has(+ .product-delivery-note--xmas) {
+  margin-bottom: 0.6rem;
+}
+
+.product .product-delivery-note.product-delivery-note--xmas {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+@media screen and (max-width: 749px) {
+  .product .product-delivery-note.product-delivery-note--xmas {
+    font-size: 1.25rem;
+    letter-spacing: 0.01em;
+  }
+}
+
 /* The options -- metal and size -- are a group of their own, and the line above the
    button and the button itself are another (2026-10-03). Dawn leaves 1.5rem under
    the options, which with the 8px inside the last row of size boxes read as 23px

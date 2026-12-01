@@ -1259,6 +1259,33 @@
                         assign dn_text = block.settings.ready_text
                       endif
                     endif
+                    comment
+                      2026-12-01 (owner: "a Christmas order deadline"): a second line under the delivery time
+                      until a set date, one date for pieces that arrive in 3–5 working days (in stock or
+                      custom.fast_delivery) and one for made-to-order pieces (3–15). Dates count working days back
+                      from 23.12 (24.12 is a public holiday): 16.12 for 3–5, 02.12 for 3–15. A date is written
+                      YYYY-MM-DD; after it (shop time, as Shopify renders the page) the line disappears. Empty text
+                      or date shows nothing.
+                    endcomment
+                    assign dn_fast = dn_ready
+                    if product.metafields.custom.fast_delivery.value == true
+                      assign dn_fast = true
+                    endif
+                    if dn_fast
+                      assign dn_xmas_text = block.settings.xmas_fast_text
+                      assign dn_xmas_until = block.settings.xmas_fast_until
+                    else
+                      assign dn_xmas_text = block.settings.xmas_text
+                      assign dn_xmas_until = block.settings.xmas_until
+                    endif
+                    assign dn_xmas_show = false
+                    if dn_xmas_text != blank and dn_xmas_until != blank
+                      assign dn_today = 'now' | date: '%Y%m%d' | plus: 0
+                      assign dn_until = dn_xmas_until | remove: '-' | strip | plus: 0
+                      if dn_until >= dn_today
+                        assign dn_xmas_show = true
+                      endif
+                    endif
                     assign dn_show = false
                     if dn_variant.available
                       if dn_label != blank or dn_text != blank
@@ -1285,6 +1312,11 @@
                           </span>
                         {%- endif -%}
                       </p>
+                      {%- if dn_xmas_show -%}
+                        <p class="product-delivery-note product-delivery-note--xmas">
+                          {{- dn_xmas_text | escape -}}
+                        </p>
+                      {%- endif -%}
                     {%- endif -%}
                   </div>
                 {%- when 'phone_order' -%}
@@ -1896,6 +1928,31 @@
           "id": "fast_text",
           "label": "Always made: text after it",
           "default": "3–5 работни дни"
+        },
+        {
+          "type": "header",
+          "content": "Christmas line"
+        },
+        {
+          "type": "text",
+          "id": "xmas_fast_text",
+          "label": "Fast pieces (3–5 days): text",
+          "info": "Shown under the delivery time until the date below. Empty hides it."
+        },
+        {
+          "type": "text",
+          "id": "xmas_fast_until",
+          "label": "Fast pieces: last day (YYYY-MM-DD)"
+        },
+        {
+          "type": "text",
+          "id": "xmas_text",
+          "label": "Made to order (3–15 days): text"
+        },
+        {
+          "type": "text",
+          "id": "xmas_until",
+          "label": "Made to order: last day (YYYY-MM-DD)"
         }
       ]
     },
@@ -1978,7 +2035,8 @@
             { "value": "engraving-pen", "label": "Engraving pen" },
             { "value": "phone", "label": "Phone" },
             { "value": "gem", "label": "Gem" },
-            { "value": "certificate", "label": "Certificate" }
+            { "value": "certificate", "label": "Certificate" },
+            { "value": "box", "label": "Box" }
           ],
           "default": "cash"
         },
@@ -1999,7 +2057,8 @@
             { "value": "engraving-pen", "label": "Engraving pen" },
             { "value": "phone", "label": "Phone" },
             { "value": "gem", "label": "Gem" },
-            { "value": "certificate", "label": "Certificate" }
+            { "value": "certificate", "label": "Certificate" },
+            { "value": "box", "label": "Box" }
           ],
           "default": "return-arrow"
         },
@@ -2020,7 +2079,8 @@
             { "value": "engraving-pen", "label": "Engraving pen" },
             { "value": "phone", "label": "Phone" },
             { "value": "gem", "label": "Gem" },
-            { "value": "certificate", "label": "Certificate" }
+            { "value": "certificate", "label": "Certificate" },
+            { "value": "box", "label": "Box" }
           ],
           "default": "delivery-van"
         },
