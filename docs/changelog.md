@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Workshop slides easier to use; category text; trust strip on the homepage **(owner)**
+
+- „Как се ражда едно бижу“ (owner: "the buttons are not found easy, it is too big"): `assets/section-workshop-slides.css`
+  block „Smaller photo, clearer arrows“: computers, the photo column 44% (was 55%, photo about 500px instead of 790px),
+  so title, photo, text and arrows fit on one screen; the arrows sit right under the slide in line with the text (they
+  were under a tall photo, below the screen); arrows 52px, the next one solid ink. Phones keep their joined control.
+- Step 1's photo (owner: "quality is a little bit bad"): it is the owner's 1919 x 1026 screenshot, cut to 1026 x 1026
+  and shown about 790px wide (now about 500px, which already helps). An AI upscale (Higgsfield, 2 credits) garbled the
+  program's words („Saiid“, „Touis“) and was not used. A sharper photo needs a bigger capture from MatrixGold.
+- „Разгледайте по категория“ intro (owner: no town name, „старата столица“, shorter): „От 1991 г. създаваме бижута на
+  ръка в ателието си в старата столица. Всяко идва със собствен сертификат.“ (was „… във Велико Търново. Изберете
+  своето – в злато или сребро, със собствен сертификат.“).
+- The collections' strip of three (free delivery over €500, handmade since 1991, certificate) also at the end of the
+  homepage, above the footer: new `sections/cj-trust-strip.liquid` (renders `cj-collection-extras` part 'strip').
+- Way back: delete the CSS block; put the old intro back; remove `trust_strip` from `templates/index.json`.
+
 ## 2026-12-01 — Christmas hero with a model; gifts for her and him as two panels; gifts by price removed **(owner)**
 
 - Owner: "a hole woman model ... art ... more naked ... for computer in the right side and for phone in the midle and

@@ -1019,6 +1019,13 @@
         "padding_top": 72,
         "padding_bottom": 40
       }
+    },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     }
   },
   "order": [
@@ -1041,7 +1048,8 @@
     "new_arrivals",
     "promise_band",
     "social_follow",
-    "newsletter"
+    "newsletter",
+    "trust_strip"
   ]
 }
 
