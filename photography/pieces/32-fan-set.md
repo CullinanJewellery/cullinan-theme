@@ -44,3 +44,11 @@ spots removed, balls mirror-polished; design checked zoomed (pendant 11 centre b
 Then gold-standard.cjs --metal yellow / rose on the AI file, bg-soft.cjs, 2048, shrunk as before (pendant 0.82, earrings 0.85);
 check-photo pass (yellow 218,184,127 / rose 220,163,131). White left as it was (not asked; gold-standard white read washed out).
 Old files in each piece's чернови/преди полиране 2026-12-01; AI originals in чернови.
+
+2026-12-01, spots and bail (owner: spots still seen, the bail not polished; "I want it perfect"; then "do whatever you think is best"):
+earrings: Nano Banana 2.1 4k edit eae632ae from the gold AI file: dark dots on the centre balls and dark specks gone, texture kept.
+Pendant: edit fec461db rejected (it smoothed away the hammered relief, a design change); local despeckle/blur rejected (soft, blotchy);
+edit 6ef03df7 with the silver photo as texture reference kept every hammer mark, removed the sandy grain, polished the bail;
+locally only the darkest reflection specks on the 11 centre balls lifted (below 105, x0.55, ring round the hole). Then gold-standard
+yellow/rose, bg-soft, 2048, shrink 0.82 / 0.85; check-photo pass. 9 credits; set 32 now at 27 (over the 18 cap, owner's go-ahead).
+Old files in чернови/преди почистване на петна 2026-12-01. White not changed.
