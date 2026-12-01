@@ -79,19 +79,50 @@
         comment
           Never a link to an empty collection: a collection link whose collection has no pieces yet shows
           „Очаквайте скоро“ instead of the button, and becomes the button by itself once pieces are added.
+          2026-12-01 (owner: the gift price groups belong on the homepage, not in the menu): up to three buttons.
+          With one button the band is exactly as before; with two or three they sit in a row of smaller buttons,
+          and a button whose collection is empty is left out (the soon line shows only when none is left).
         endcomment
-        assign cj_band_soon = false
-        if section.settings.button_link contains '/collections/'
-          assign cj_handle = section.settings.button_link | split: '/collections/' | last | split: '?' | first | split: '/' | first | url_decode
-          if cj_handle != 'all' and collections[cj_handle].products_count == 0
-            assign cj_band_soon = true
+        assign cj_buttons = ''
+        assign cj_button_count = 0
+        assign cj_any_soon = false
+        for cj_i in (1..3)
+          if cj_i == 1
+            assign cj_label = section.settings.button_label
+            assign cj_link = section.settings.button_link
+          else
+            assign cj_label_key = 'button_' | append: cj_i | append: '_label'
+            assign cj_link_key = 'button_' | append: cj_i | append: '_link'
+            assign cj_label = section.settings[cj_label_key]
+            assign cj_link = section.settings[cj_link_key]
           endif
-        endif
+          if cj_label == blank or cj_link == blank
+            continue
+          endif
+          if cj_link contains '/collections/'
+            assign cj_handle = cj_link | split: '/collections/' | last | split: '?' | first | split: '/' | first | url_decode
+            if cj_handle != 'all' and collections[cj_handle].products_count == 0
+              assign cj_any_soon = true
+              continue
+            endif
+          endif
+          capture cj_button
+            echo '<a class="gift-guide__button" href="'
+            echo cj_link
+            echo '">'
+            echo cj_label | escape
+            echo '</a>'
+          endcapture
+          assign cj_buttons = cj_buttons | append: cj_button
+          assign cj_button_count = cj_button_count | plus: 1
+        endfor
       -%}
-      {%- if cj_band_soon -%}
+      {%- if cj_button_count == 0 and cj_any_soon -%}
         <p class="gift-guide__soon">Очаквайте скоро</p>
-      {%- elsif section.settings.button_label != blank and section.settings.button_link != blank -%}
-        <a class="gift-guide__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- elsif cj_button_count == 1 -%}
+        {{ cj_buttons }}
+      {%- elsif cj_button_count > 1 -%}
+        <div class="gift-guide__buttons">{{ cj_buttons }}</div>
       {%- endif -%}
     </div>
   </div>
@@ -154,6 +185,34 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "More buttons (optional)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Two or three buttons sit in a row of smaller buttons. A button whose collection is empty is hidden."
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Button 2"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "text",
+      "id": "button_3_label",
+      "label": "Button 3"
+    },
+    {
+      "type": "url",
+      "id": "button_3_link",
+      "label": "Button 3 link"
     }
   ],
   "presets": [
