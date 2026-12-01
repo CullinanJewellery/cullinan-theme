@@ -15,6 +15,13 @@
   whichever colour happens to come first, which would put a rose-gold colour on a
   silver order.
 
+  Two-tone materials (Cullinan, 2026-12-01): "14К жълто и бяло злато" contains "бяло
+  злато" whole but is the yellow variant, so it was paired with white, a combination
+  that does not exist, and the product showed „Неналично“. A colour now also counts
+  when its first and last words are both in the material ("жълто" and "злато"), and
+  among the candidates the one whose first word comes earliest in the material wins
+  (the first-named colour); on a tie the longest name still wins.
+
   Prints the colour value's own name (exactly as the Admin has it) or nothing.
 
   Accepts:
@@ -28,15 +35,32 @@
 {% endcomment %}
 {%- liquid
   assign material_down = material_name | downcase | replace: 'silver', 'сребро'
+  assign material_length = material_down | size
+  assign best_position = material_length | plus: 1
   assign best_length = 0
   assign best_name = ''
 
   for colour_value in colour_option.values
-    assign colour_down = colour_value.name | downcase | replace: 'silver', 'сребро'
-    if colour_down != blank and material_down contains colour_down
+    assign colour_down = colour_value.name | downcase | replace: 'silver', 'сребро' | strip
+    if colour_down == blank
+      continue
+    endif
+    assign colour_words = colour_down | split: ' '
+    assign first_word = colour_words | first
+    assign last_word = colour_words | last
+    assign is_candidate = false
+    if material_down contains colour_down
+      assign is_candidate = true
+    elsif material_down contains first_word and material_down contains last_word
+      assign is_candidate = true
+    endif
+    if is_candidate
+      assign before_first = material_down | split: first_word | first
+      assign colour_position = before_first | size
       assign colour_length = colour_down | size
-      if colour_length > best_length
+      if colour_position < best_position or colour_position == best_position and colour_length > best_length
         assign best_name = colour_value.name
+        assign best_position = colour_position
         assign best_length = colour_length
       endif
     endif

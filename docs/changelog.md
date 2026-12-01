@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Two-tone pieces could not be bought
+
+Found in the site audit: Орбита (`/products/orbita-prasten`) opened with „Неналично“ and no variant, though every
+variant is for sale. Its materials are two-tone („14К жълто и бяло злато“, „14К розово и бяло злато“) and the hidden
+colours are „жълто / бяло / розово злато“; `product-twin-match.liquid` took the longest colour found inside the
+material, so every two-tone value matched „бяло злато“, a pairing that does not exist. Now a colour also counts when
+its first and last words are both in the material, and the colour named first in the material wins (ties: longest
+name, as before). One-tone materials pick the same colour as before. Way back: revert this commit.
+
 ## 2026-12-01 — Delivery line without stock counting **(owner)**
 
 Owner: "i don't want to count everytime"; they also sell to shops, so stock numbers would not stay right. New product metafield **custom.fast_delivery** (True or false, name „Бърза доставка (3–5 дни)“, pinned on the product page in admin). Product page delivery line (`sections/main-product.liquid`, block delivery_note): ticked product → „Доставка: 3–5 работни дни“ (new settings fast_label / fast_text); counted stock above 0 still → „В наличност: доставка 3–5 работни дни“; everything else → „Изработка по поръчка: 3–15 работни дни“ (owner: 3–15 for pieces made, replacing 10–15). Same 3–15 in the product page's delivery tab and FAQ and on За нас. Econt's own app not installed: rating 2.1 and two shops reported losing money in August 2026; owner asked whether an app is needed at all. Way back: untick the products, or put 10–15 back in `templates/product.json` / `page.about.json`; the fast branch does nothing while no product is ticked.
