@@ -568,3 +568,57 @@
     outline-offset: -0.3rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Smaller photo, clearer arrows (2026-12-01, owner: "the buttons are not found easy, it is too big").
+   Computers (750px+ for the arrows, 990px+ for the layout): the photo column is 44% (was 55%), so the title, photo,
+   text and arrows fit on one screen (photo about 500px instead of 790px); the arrows sit right under the slide,
+   lined up with the text column (they were at the far left under a tall photo, below the screen's edge). Arrows
+   52px (were 44px); the next arrow is solid (ink, white arrow) so it reads as the way forward; the previous one
+   has a darker outline; the step marks are thicker. Phones keep their own joined control.
+   Way back: delete this block.
+   --------------------------------------------------------------------------- */
+@media screen and (min-width: 750px) {
+  .workshop .workshop__arrow {
+    width: 5.2rem;
+    height: 5.2rem;
+    border-width: 0.15rem;
+    border-color: rgba(var(--color-foreground), 0.6);
+  }
+
+  .workshop .workshop__arrow span {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-top-width: 0.2rem;
+    border-right-width: 0.2rem;
+  }
+
+  .workshop .workshop__arrow--next:not([disabled]) {
+    border-color: rgb(var(--color-foreground));
+    background: rgb(var(--color-foreground));
+    color: rgb(var(--color-background));
+  }
+
+  .workshop .workshop__arrow--next:not([disabled]):hover {
+    opacity: 0.85;
+  }
+
+  .workshop .workshop__dot::before {
+    height: 0.3rem;
+  }
+
+  .workshop .workshop__dot[aria-current='step']::before {
+    height: 0.5rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .workshop.workshop--text .workshop__slide--photo {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  }
+
+  .workshop.workshop--text.workshop--js .workshop__controls {
+    margin-top: 2.4rem;
+    margin-left: calc((100% - 6.4rem) * 0.44 + 6.4rem);
+  }
+}
