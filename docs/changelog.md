@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Christmas hero: a wide photo for computers, the tall one for phones; gifts for him **(owner)**
+
+- Owner: the bell hero "is not sized well". It was a 941 × 1672 portrait stretched over a wide screen (chain cut, blown
+  up). Higgsfield outpaint to 16:9 (2 credits), then a Nano Banana 2 edit for a fuller bust (owner: "the tits should be
+  bigger", 3 credits; dress, chain and bell unchanged, checked zoomed). File `hero-koleda-kambanka.jpg` (Shopify Files).
+- `sections/image-banner.liquid`: new optional **Phone image** (`image_mobile`); when set (and no second image) phones
+  under 750px get it through `<picture>`; `assets/crown.css` makes the `<picture>` display: contents so every existing
+  hero rule still applies. Homepage: Image = the new wide photo, Phone image = the old portrait (owner: "do we have
+  for phone and for computer").
+- „Подаръци за него“ (manual collection): added „Спаси и съхрани“ (the big cross, owner) and „Детелина“ (owner's
+  message about it; Детелина already had all three silver variants). Homepage band `gifts_for_her_him` („За нея и за
+  него“, buttons „За нея“ / „За него“) after the featured collection; photo to come from the owner.
+- Way back: clear Phone image and set Image back to `ChatGPT_Image_Aug_31_2026_08_09_00_PM.png` in the theme editor.
+
 ## 2026-12-01 — Gifts by price move from the menu to the homepage **(owner)**
 
 Owner: "i don't think the ones with the prices are good to be in the menu i want them in the home page make a section";
