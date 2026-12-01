@@ -11642,16 +11642,32 @@ html body .card-information .cj-card-ask {
 
 /* ---------------------------------------------------------------------------
    Christmas hero with a model (2026-12-01, owner: a whole woman, art-like; on a computer she is on the right,
-   on a phone in the middle with the jewellery above the words, zoomed so the jewellery is seen better).
-   - Computers: the photograph (16:9, the woman in the right half, the bell near the bottom) is anchored to its
-     bottom edge so the bell is never cut (was 50% 70% for the old close-up).
-   - Phones: the hero is 2:3 (was 4:5) and its phone photograph is 2:3 too, so the whole photo shows: face at the
-     top, the bell just above the middle, the dark lower part under the words.
+   on a phone in the middle with the jewellery above the words; "the woman should be seen the hole picture").
+   The hero box takes the exact shape of its photograph, so the whole picture shows and nothing is cut:
+   - Computers: the photo is 21:9 (5090 x 2160), so the box is 5090 / 2160, no minimum height, and the picture sits
+     in the box (not fixed to the screen, no zoom on scroll, which both cut it).
+   - Phones: the phone photo is 2:3 and so is the box.
+   If the photographs change shape, change these two ratios with them.
    Way back: delete this block (the older rules above take over again).
    --------------------------------------------------------------------------- */
 @media screen and (min-width: 750px) {
-  [id^="shopify-section-"][id$="__hero_image"] .banner:has(.banner__media:not(.banner__media--empty)) .banner__media img {
-    object-position: 50% 100%;
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner {
+    min-height: 0;
+  }
+
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__content {
+    min-height: 0;
+    aspect-ratio: 5090 / 2160;
+  }
+
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    scale: 1;
   }
 }
 
@@ -11660,7 +11676,8 @@ html body .card-information .cj-card-ask {
     aspect-ratio: 2 / 3;
   }
 
-  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom):has(.banner__media:not(.banner__media--empty)) .banner__media img {
-    object-position: 50% 0%;
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media img {
+    object-position: 50% 50%;
+    scale: 1;
   }
 }
