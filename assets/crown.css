@@ -11660,7 +11660,8 @@ html body .card-information .cj-card-ask {
     aspect-ratio: 5090 / 2160;
   }
 
-  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media img {
+  /* The class is repeated to outrank Dawn's zoom-in rule (.banner__media.animate--zoom-in > img:not():not()). */
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media.banner__media.banner__media img {
     position: absolute;
     inset: 0;
     width: 100%;
