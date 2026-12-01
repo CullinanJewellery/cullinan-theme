@@ -11639,3 +11639,28 @@ html body .card-information .cj-card-ask {
     object-fit: cover;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Christmas hero with a model (2026-12-01, owner: a whole woman, art-like; on a computer she is on the right,
+   on a phone in the middle with the jewellery above the words, zoomed so the jewellery is seen better).
+   - Computers: the photograph (16:9, the woman in the right half, the bell near the bottom) is anchored to its
+     bottom edge so the bell is never cut (was 50% 70% for the old close-up).
+   - Phones: the hero is 2:3 (was 4:5) and its phone photograph is 2:3 too, so the whole photo shows: face at the
+     top, the bell just above the middle, the dark lower part under the words.
+   Way back: delete this block (the older rules above take over again).
+   --------------------------------------------------------------------------- */
+@media screen and (min-width: 750px) {
+  [id^="shopify-section-"][id$="__hero_image"] .banner:has(.banner__media:not(.banner__media--empty)) .banner__media img {
+    object-position: 50% 100%;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__content {
+    aspect-ratio: 2 / 3;
+  }
+
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom):has(.banner__media:not(.banner__media--empty)) .banner__media img {
+    object-position: 50% 0%;
+  }
+}
