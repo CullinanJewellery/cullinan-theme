@@ -1,0 +1,221 @@
+/*
+  Gifts for her and for him (sections/cj-gift-duo.liquid), 2026-12-01, owner: two panels next to each other,
+  "something cool and luxury". Centred heading, then two tall framed panels; white words over a soft bottom shade.
+*/
+.gift-duo {
+  padding-top: clamp(4.8rem, 6vw, 8rem);
+  padding-bottom: clamp(4.8rem, 6vw, 8rem);
+}
+
+.gift-duo__header {
+  max-width: 60rem;
+  margin: 0 auto clamp(3.2rem, 4vw, 5.6rem);
+  text-align: center;
+}
+
+.gift-duo__eyebrow {
+  margin: 0 0 1.4rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.gift-duo__heading {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  font-size: clamp(3rem, 3.4vw, 4.8rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.gift-duo__text {
+  margin-top: 1.8rem;
+  font-size: 1.7rem;
+  line-height: 1.55;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.gift-duo__text p {
+  margin: 0;
+}
+
+.gift-duo__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.4vw, 2rem);
+  max-width: 128rem;
+  margin: 0 auto;
+}
+
+.gift-duo__panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  color: rgb(255 255 255);
+  text-decoration: none;
+  background: rgb(42 30 26);
+}
+
+/* No photograph yet: deep, warm grounds with a soft light from above, so the panels look finished. */
+.gift-duo__panel--empty.gift-duo__panel--rose {
+  background: radial-gradient(110% 90% at 50% 15%, rgb(168 112 102) 0%, rgb(112 66 60) 45%, rgb(58 32 30) 100%);
+}
+
+.gift-duo__panel--empty.gift-duo__panel--espresso {
+  background: radial-gradient(110% 90% at 50% 15%, rgb(110 84 70) 0%, rgb(58 42 36) 45%, rgb(22 16 14) 100%);
+}
+
+.gift-duo__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.gift-duo__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* The shade: only the lower part, where the words are. */
+.gift-duo__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(24, 14, 9, 0.62) 0%, rgba(24, 14, 9, 0.3) 30%, rgba(24, 14, 9, 0) 55%);
+  pointer-events: none;
+}
+
+.gift-duo__panel--empty::before {
+  display: none;
+}
+
+/* The thin frame line inside the edge; it closes in on hover. */
+.gift-duo__frame {
+  position: absolute;
+  inset: 1.6rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  transition: inset 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.6s ease;
+}
+
+.gift-duo__content {
+  position: relative;
+  padding: 0 3.2rem clamp(3.6rem, 4.5vw, 5.6rem);
+  text-align: center;
+}
+
+.gift-duo__name {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  font-size: clamp(3rem, 3.6vw, 5.2rem);
+  line-height: 1.1;
+}
+
+.gift-duo__line {
+  max-width: 34rem;
+  margin: 1.2rem auto 0;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.gift-duo__cta {
+  position: relative;
+  display: inline-block;
+  margin-top: 2.4rem;
+  padding-bottom: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.gift-duo__cta::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 60%;
+  height: 0.1rem;
+  background: currentColor;
+  transform: translateX(-50%);
+  transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.gift-duo__cta--soon::after {
+  display: none;
+}
+
+a.gift-duo__panel:hover .gift-duo__image,
+a.gift-duo__panel:focus-visible .gift-duo__image {
+  transform: scale(1.05);
+}
+
+a.gift-duo__panel:hover .gift-duo__frame,
+a.gift-duo__panel:focus-visible .gift-duo__frame {
+  inset: 1rem;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+a.gift-duo__panel:hover .gift-duo__cta::after,
+a.gift-duo__panel:focus-visible .gift-duo__cta::after {
+  width: 100%;
+}
+
+a.gift-duo__panel:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-duo__image,
+  .gift-duo__frame,
+  .gift-duo__cta::after {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .gift-duo__text {
+    font-size: 1.5rem;
+  }
+
+  .gift-duo__panel {
+    aspect-ratio: 3 / 4.4;
+  }
+
+  .gift-duo__frame {
+    inset: 0.8rem;
+  }
+
+  .gift-duo__content {
+    padding: 0 1.2rem 2.4rem;
+  }
+
+  .gift-duo__name {
+    font-size: 2.4rem;
+  }
+
+  .gift-duo__line {
+    display: none;
+  }
+
+  .gift-duo__cta {
+    margin-top: 1.2rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+  }
+}
