@@ -11688,3 +11688,32 @@ html body .card-information .cj-card-ask {
     scale: 1;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Hero button in the Christmas theme's size (2026-12-01, owner: „разгледайте колекцията“ "bigger the same size
+   as the one in the christmas theme"). Copied from the experiments theme's „Hero words, Christmas“ (2026-11-19):
+   wider tracking; phones full width, 52px tall; computers (990px+) at least 300px wide, 60px tall.
+   Way back: delete this block.
+   --------------------------------------------------------------------------- */
+html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box .banner__buttons .button {
+  letter-spacing: 0.16em;
+}
+
+@media screen and (max-width: 749px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__box .banner__buttons {
+    width: 100%;
+  }
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__box .banner__buttons .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 5.2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box .banner__buttons .button {
+    min-width: 30rem;
+    min-height: 6rem;
+    padding: 0 4.4rem;
+  }
+}
