@@ -16,6 +16,9 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   in all for this hero today, owner's request): `hero-koleda-model-kompyutar-2.jpg` (21:9, the woman in the right
   half, bare shoulders, the bell) and `hero-koleda-model-telefon-2.jpg` (2:3; replaced the same evening by `hero-koleda-model-telefon-3.jpg`, made from scratch for the phone with natural low-key light, owner: "make the picture form the begining"; the same woman centred, the bell above
   the words). The first try (dresses, centred) and a purple, broad-shouldered phone photo were not used.
+- Hero button „Разгледайте колекцията“ in the Christmas (experiments) theme's size (owner): `assets/crown.css` block
+  „Hero button in the Christmas theme's size“: wider tracking, phones full width 52px tall, computers 300px+ wide and
+  60px+ tall (seen on the preview: 386 x 70 at 1920px, 320 x 52 at 375px). Way back: delete the block.
 - `assets/crown.css` (block „Christmas hero with a model“): the hero box takes the photo's exact shape on the
   full-width `.banner` (21:9 computers, 2:3 phones), no minimum height, no fixed/zoom picture, so the whole photo shows.
   Change the two ratios if the photos change shape.
