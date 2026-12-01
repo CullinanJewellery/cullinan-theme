@@ -22,6 +22,9 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   своето – в злато или сребро, със собствен сертификат.“).
 - The collections' strip of three (free delivery over €500, handmade since 1991, certificate) also at the end of the
   homepage, above the footer: new `sections/cj-trust-strip.liquid` (renders `cj-collection-extras` part 'strip').
+- Then (owner): the strip full width and touching the footer exactly as on collections (no page-width box, bottom
+  padding 0); phones, the workshop arrows sit on the photo (white 52px squares at the photo's middle, left and right;
+  the one with nowhere to go is hidden) instead of a small outlined control under the text.
 - Way back: delete the CSS block; put the old intro back; remove `trust_strip` from `templates/index.json`.
 
 ## 2026-12-01 — Christmas hero with a model; gifts for her and him as two panels; gifts by price removed **(owner)**
