@@ -52,3 +52,9 @@ edit 6ef03df7 with the silver photo as texture reference kept every hammer mark,
 locally only the darkest reflection specks on the 11 centre balls lifted (below 105, x0.55, ring round the hole). Then gold-standard
 yellow/rose, bg-soft, 2048, shrink 0.82 / 0.85; check-photo pass. 9 credits; set 32 now at 27 (over the 18 cap, owner's go-ahead).
 Old files in чернови/преди почистване на петна 2026-12-01. White not changed.
+
+2026-12-01, holes cut out (owner: "spots everywhere ... there should be holes ... outline and cut ... every time"): gold-standard.cjs
+had painted the cream paper seen through the openings gold, so the pieces read as solid plates. New photography/cutout-holes.py
+(tiled BiRefNet outline of the AI 4k file; metal from gold-standard, every opening back to neutral paper with its own soft shading,
+outer shadow kept): pendant 102 openings, earrings 95. Then bg-soft, shrink, far background evened; check-photo pass. No credits.
+Old files in чернови/преди изрязване на дупките 2026-12-01. White not changed yet.
