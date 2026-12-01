@@ -11599,7 +11599,7 @@ html body .card-information .cj-card-ask {
 }
 
 /* ---------------------------------------------------------------------------
-   Banner phone image (2026-12-01, owner: a photo for phone and for computer)
+   Banner phone image (2026-12-01, owner: a photo for phone and for computer). 
 
    sections/image-banner.liquid wraps the image in <picture> when a Phone image is set, with a
    <source> for screens under 750px. The <picture> takes no box (display: contents) and its img
