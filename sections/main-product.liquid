@@ -1233,6 +1233,11 @@
                     quantity and it is above 0) is ready: 3–5 working days. Any other variant that can be bought
                     is made to order: 10–15 working days in all (owner, 2026-11-11). The line follows the chosen
                     variant (DeliveryNote id, assets/product-info.js). A variant that cannot be bought shows none.
+                    2026-12-01 (owner): no stock counting ("i don't want to count everytime"). A product the
+                    atelier always makes is ticked in admin (product metafield custom.fast_delivery, true/false)
+                    and shows the fast line (fast_label / fast_text, 3–5 working days); every other piece is made
+                    to order, now 3–15 working days (owner, replacing 10–15). Pieces with a tracked quantity above
+                    0 still show the in-stock line, so counting stays possible but is not needed.
                   {%- endcomment -%}
                   {%- liquid
                     assign dn_variant = product.selected_or_first_available_variant
@@ -1242,6 +1247,12 @@
                     endif
                     assign dn_label = block.settings.label
                     assign dn_text = block.settings.text
+                    if dn_ready == false and product.metafields.custom.fast_delivery.value == true
+                      if block.settings.fast_label != blank or block.settings.fast_text != blank
+                        assign dn_label = block.settings.fast_label
+                        assign dn_text = block.settings.fast_text
+                      endif
+                    endif
                     if dn_ready
                       if block.settings.ready_label != blank or block.settings.ready_text != blank
                         assign dn_label = block.settings.ready_label
@@ -1858,7 +1869,7 @@
           "type": "text",
           "id": "text",
           "label": "Made to order: text after it",
-          "default": "10–15 работни дни"
+          "default": "3–15 работни дни"
         },
         {
           "type": "text",
@@ -1872,6 +1883,19 @@
           "id": "ready_text",
           "label": "In stock: text after it",
           "default": "доставка 3–5 работни дни"
+        },
+        {
+          "type": "text",
+          "id": "fast_label",
+          "label": "Always made: bold label",
+          "info": "Shown for a product ticked „Бърза доставка (3–5 дни)“ in admin (metafield custom.fast_delivery), when it has no counted stock.",
+          "default": "Доставка:"
+        },
+        {
+          "type": "text",
+          "id": "fast_text",
+          "label": "Always made: text after it",
+          "default": "3–5 работни дни"
         }
       ]
     },
