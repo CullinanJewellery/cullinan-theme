@@ -8,6 +8,21 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Gifts by price move from the menu to the homepage **(owner)**
+
+Owner: "i don't think the ones with the prices are good to be in the menu i want them in the home page make a section";
+the menu should have gifts for her, for him, for couples instead.
+- `sections/cj-gift-guide.liquid`: up to three buttons (button 2 and 3 settings). One button: unchanged. Two or three:
+  a row of smaller white buttons (`.gift-guide__buttons`, `assets/section-gift-guide.css`); a button whose collection
+  is empty is left out.
+- Homepage: new band `gifts_by_price` after „Разгледайте по категория“, words on the right: „Идеи за подарък / Подарък
+  за всеки бюджет“, a sentence, buttons „До €100“, „€100 – €200“, „Над €200“ (price high to low). No photograph yet:
+  the band shows its espresso background until the owner's photo is set in the theme editor.
+- Header menu: „Подаръци“ and its three price entries removed (the collections stay). „За нея / За него / За двойки“
+  wait for the owner to say which pieces are for him and for couples: the men's rings collection is empty and no
+  piece is a couple's piece yet, and the menu never links to an empty collection.
+- Way back: remove `gifts_by_price` from `templates/index.json`; re-add the menu entries.
+
 ## 2026-12-01 — Box line, Christmas order-by line, gifts by price **(owner)**
 
 Owner chose these from the website audit („2,3,4 do them“).
