@@ -2,6 +2,11 @@
 
 **Uploaded 2026-11-22: all 87 products are live on Shopify (active), with these photos** (changelog 2026-11-22; generator `tools/products-csv.py`). New photos of a piece: re-run `tools/upload-copies.cjs`, upload to Files, edit the product.
 
+**2026-12-01: pieces 28–33 added to `_за качване`** (`tools/upload-copies.cjs 28` … `33`; the tool now also copies
+„сребро с патина“ as `…-srebro-patina-NN.jpg`, alt text „925 сребро с патина“). Left out on purpose: ring 29's worn photo
+(owner: stones in the wrong place; waiting for a new hand photo) and the stacked two-ring photo (not made). Not yet on
+Shopify: these pieces have no products yet (names, prices, weights for the fork and sets 28/29 still with the owner).
+
 **Owner, 2026-11-22: everything is ready.** The new worn photos (set 21, every metal) and ring 05's fixed white and silver 01 were the last changes.
 
 The list to start uploading from in the next session. A piece is **ready** when its main photo exists in every metal it
