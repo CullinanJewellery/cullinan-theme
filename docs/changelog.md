@@ -8,6 +8,25 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Box line, Christmas order-by line, gifts by price **(owner)**
+
+Owner chose these from the website audit („2,3,4 do them“).
+- Product page, trust lines: line 3 „Всяко бижу пристига в кутия“ with the existing box icon (`box` added to the
+  trust-line icon list). Confirmed fact (owner, 2026-11-11).
+- Product page, delivery block: a sentence-case line under the delivery time, „За доставка преди Коледа поръчайте до
+  16 декември.“ for pieces that arrive in 3–5 working days (in stock or custom.fast_delivery) and „… до 2 декември.“
+  for made-to-order pieces (3–15). Counted back from 23.12 (24.12 is a public holiday): 5 and 15 working days. Each
+  date is a block setting (YYYY-MM-DD); after it the line is not rendered (server time, so a cached page can lag a
+  little). Way back: empty the two texts in the template.
+- Admin: three automatic collections, „Подаръци до €100“ (price < 101 and > 0.01; 20 pieces), „Подаръци от €100 до
+  €200“ (< 201 and > 100.99; 48), „Подаръци над €200“ (> 200.99; 28); a product appears where any variant's price
+  falls. Handles are Latin (podaratsi-…), unlike the older Cyrillic ones. Header menu: „Подаръци“ at the end with
+  „До €100“, „От €100 до €200“, „Над €200“, linked with `?sort_by=price-descending` so the better pieces come first.
+  The admin's collection page froze Chrome screenshots throughout; values were checked by reading the page.
+  Way back: delete the menu entry and the three collections.
+- Not done (owner): free cleaning (it is not free); gift wrap or card (later). The free-delivery bar and favourites
+  already existed.
+
 ## 2026-12-01 — Two-tone pieces could not be bought
 
 Found in the site audit: Орбита (`/products/orbita-prasten`) opened with „Неналично“ and no variant, though every

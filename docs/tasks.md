@@ -23,6 +23,15 @@ apart: theme work we can do now, decisions only the owner can make, and Shopify-
 
 **Meta (2026-12-01):** business portfolio renamed studio_cullinan → **Cullinan Jewelry** (Meta refused the underscore name), id 971376225316018; primary page Бижутерия Кулинан; business details filled (legal name, seat address, owner's phone, website the myshopify address until the domain, ЕИК as tax ID). Ad account **Cullinan Jewelry** created by the owner (EUR, Europe/Sofia), no card yet (company bank account pending). Instagram logged in by the owner (checked, no "Login needed"). Open: website → the domain when bought; Facebook & Instagram channel in Shopify at launch. The owner's old personal ad account (USD) was left out of the portfolio.
 
+**Website audit (2026-12-01, owner's answers):** competitor research (ASTO, Aristo, Moonmagic, Pomellato, Ole Lynggaard).
+Done: Орбита two-tone bug fixed; „Всяко бижу пристига в кутия“ under the button; Christmas order-by line (16.12 fast,
+02.12 made to order; disappears after the date; change in the product template's delivery block); „Подаръци“ in the
+header menu with three automatic collections (до €100, €100–200, над €200; price above €0 so Корона and Листопад stay
+out until they have prices; menu links sort by price, high to low). Free-delivery bar and favourites already existed.
+Owner: cleaning after a sale is **not free** (never say free); gift wrap / card with a message: later, not now.
+Open: the „Подаръци“ panel on computers has no picture (add a „Mega menu image panel“ block in the header if wanted);
+after Christmas remove nothing (the lines hide themselves) but set the 3–5 transit time (27.12, above).
+
 ## N. Shopify admin audit before launch (2026-11-21, read-only; nothing changed)
 
 **Done 2026-11-21 (owner's OK):** 1 cash on delivery active (Manual → Cash on Delivery, with a short Bulgarian note; cards wait for the bank account); 3 shipping phone **required**; 4 business details saved (Private corporation „Кулинан Джулари“ ЕООД, ЕИК, seat address; the owner added the representative themself); 6 product-page tax line removed in the theme (both branches); 7 home page title „Cullinan Jewelry | Бижута от злато и сребро, ръчна изработка“ and meta description saved; sharing image A uploaded by the owner (file: `pictures for the website/Снимка за споделяне/`); 10 product definitions custom.metal, proba, weight_g (text, „3,2“), stone, stone_count (integer), stone_size, dimensions; variant definitions metal, proba, weight_g, dimensions (owner: no stone weight, no cut). Reminder for 6 Dec scheduled (plan €1 → €27). Open: 2 delivery (owner to choose app or two fixed prices), 9 products with the photos, 8 domain later.
