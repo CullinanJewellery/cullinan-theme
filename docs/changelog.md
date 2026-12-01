@@ -18,10 +18,14 @@ the menu should have gifts for her, for him, for couples instead.
 - Homepage: new band `gifts_by_price` after „Разгледайте по категория“, words on the right: „Идеи за подарък / Подарък
   за всеки бюджет“, a sentence, buttons „До €100“, „€100 – €200“, „Над €200“ (price high to low). No photograph yet:
   the band shows its espresso background until the owner's photo is set in the theme editor.
-- Header menu: „Подаръци“ and its three price entries removed (the collections stay). „За нея / За него / За двойки“
-  wait for the owner to say which pieces are for him and for couples: the men's rings collection is empty and no
-  piece is a couple's piece yet, and the menu never links to an empty collection.
-- Way back: remove `gifts_by_price` from `templates/index.json`; re-add the menu entries.
+- Header menu: the three price entries removed (the collections stay, used by the band). „Подаръци“ is now
+  „За нея“ and „За него“ (owner's answers): „Подаръци за него“ (manual: Щипка за вратовръзка, Куршум) and „Подаръци
+  за нея“ (automatic: owner wants "only cheaper pieces", no limit given, so price under €151 and above €0, and
+  every piece in „Подаръци за него“ excluded; 39 pieces). Handles Cyrillic like the other collections. „За двойки“
+  left out until there are pair pieces (owner). The parent „Подаръци“ links to „за нея“.
+- The band's first sentence named „злато и сребро“; the site colours metal words (cj-metals), which went dark on the
+  dark band, so the sentence now has no metal words.
+- Way back: remove `gifts_by_price` from `templates/index.json`; in admin, change the menu entries back.
 
 ## 2026-12-01 — Box line, Christmas order-by line, gifts by price **(owner)**
 

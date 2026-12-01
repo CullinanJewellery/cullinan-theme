@@ -29,6 +29,9 @@ Done: Орбита two-tone bug fixed; „Всяко бижу пристига �
 header menu with three automatic collections (до €100, €100–200, над €200; price above €0 so Корона and Листопад stay
 out until they have prices; menu links sort by price, high to low). Free-delivery bar and favourites already existed.
 Owner: cleaning after a sale is **not free** (never say free); gift wrap / card with a message: later, not now.
+Later the same day (owner): price groups moved to a homepage band („Подарък за всеки бюджет“, photo to come: set it in
+the theme editor → Homepage → the band after „Разгледайте по категория“); the menu's „Подаръци“ is „За нея“ (pieces under
+€150) and „За него“ (Щипка, Куршум; add men's pieces to „Подаръци за него“ as they come). „За двойки“ when there are pair pieces.
 Open: the „Подаръци“ panel on computers has no picture (add a „Mega menu image panel“ block in the header if wanted);
 after Christmas remove nothing (the lines hide themselves) but set the 3–5 transit time (27.12, above).
 
