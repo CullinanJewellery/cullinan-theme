@@ -45,8 +45,8 @@
       ],
       "settings": {
         "show_review_rating": true,
-        "image": "shopify://shop_images/hero-koleda-kambanka.jpg",
-        "image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_31_2026_08_09_00_PM.png",
+        "image": "shopify://shop_images/hero-koleda-model-kompyutar.jpg",
+        "image_mobile": "shopify://shop_images/hero-koleda-model-telefon.jpg",
         "video_url": "",
         "image_overlay_opacity": 0,
         "image_height": "large",
