@@ -8,6 +8,26 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Christmas hero with a model; gifts for her and him as two panels; gifts by price removed **(owner)**
+
+- Owner: "a hole woman model ... art ... more naked ... for computer in the right side and for phone in the midle and
+  the jewelry ... above the text ... zoomed"; then "the body is like of a man", colours "like for the computer", and
+  "the woman should be seen the hole picture". New photos (Higgsfield, Nano Banana 2 + outpaint + upscale, 36 credits
+  in all for this hero today, owner's request): `hero-koleda-model-kompyutar-2.jpg` (21:9, the woman in the right
+  half, bare shoulders, the bell) and `hero-koleda-model-telefon-2.jpg` (2:3; replaced the same evening by `hero-koleda-model-telefon-3.jpg`, made from scratch for the phone with natural low-key light, owner: "make the picture form the begining"; the same woman centred, the bell above
+  the words). The first try (dresses, centred) and a purple, broad-shouldered phone photo were not used.
+- `assets/crown.css` (block „Christmas hero with a model“): the hero box takes the photo's exact shape on the
+  full-width `.banner` (21:9 computers, 2:3 phones), no minimum height, no fixed/zoom picture, so the whole photo shows.
+  Change the two ratios if the photos change shape.
+- `sections/image-banner.liquid` „Phone image“ first failed to save on Shopify: a filter inside a `for` tag is not
+  allowed (the whole section file was rejected silently; the template then lost its new setting and had to be re-sent).
+- Homepage: „Подарък за всеки бюджет“ band removed (owner); the price collections stay in admin, unlinked. „За нея и
+  за него“ is now `sections/cj-gift-duo.liquid` (+ `assets/section-gift-duo.css`): centred heading, two framed panels
+  side by side (square on computers, tall on phones), deep rose and espresso until the owner's photos are set, each a
+  link to its collection („Очаквайте скоро“ if empty).
+- Way back: hero, clear Phone image and pick the earlier image in the theme editor and delete the crown.css block;
+  gifts, put the `cj-gift-guide` bands back from git history (commit 168f7bb0).
+
 ## 2026-12-01 — Christmas hero: a wide photo for computers, the tall one for phones; gifts for him **(owner)**
 
 - Owner: the bell hero "is not sized well". It was a 941 × 1672 portrait stretched over a wide screen (chain cut, blown
