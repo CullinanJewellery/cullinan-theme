@@ -36,3 +36,11 @@ Raw photos (owner, 2026-11-27): earrings 55, 56, 57, 60; pendant 58, 59 (two dup
 - 2026-12-01: owner: the ring's band "to bright not polished so it looks fake". Local, 0 credits: the band only (BiRefNet outline under the fan) got a mirror-polish S-curve on the silver patina photo (strength 7, mid 0.6, floor 70); the golds and white rebuilt in the band from that light pattern with the shop's gold/rose/white colours (lift 0.75), not by darkening (darkened yellow went olive). The fan is untouched. Old files in `Пръстен/чернови/преди полиране на халката 2026-12-01`. The checker's background-band note is old (the cut shadow at the left edge, same before the edit).
 - 2026-12-01: owner: the ring "to big, i want it to look like the other": all four main photos scaled to 82% round the centre (piece now about 0.63 × 0.59 of the frame, like ring 28's 0.65 wide); the margin filled from the edge and softened. Old files in `Пръстен/чернови/преди уменшаване 2026-12-01`.
 - 2026-12-01: owner: "edit the earrings and the pendant in this set too": pendant scaled to 82% (now 0.53 × 0.63 of the frame, like the ring), earrings to 85% (pair 0.63 wide), all four metals, margin filled from the edge and softened. The pendant's bail already reads polished, so no tone change. Old files in each piece's `чернови/преди уменшаване 2026-12-01`.
+
+2026-12-01, pendant and earrings yellow/rose again (owner: polish wrong, patina still showing, spots, balls not polished enough):
+the local gold-from-silver kept the patina's dark pattern. Two Nano Banana 2.1 4k edits from the pre-shrink silver-with-patina
+photos (pendant job a57562da, earrings job 815c7a4e; 6 credits; set 32 now at its 18-credit cap): polished gold, no patina,
+spots removed, balls mirror-polished; design checked zoomed (pendant 11 centre balls, earrings 3 balls each, strands unchanged).
+Then gold-standard.cjs --metal yellow / rose on the AI file, bg-soft.cjs, 2048, shrunk as before (pendant 0.82, earrings 0.85);
+check-photo pass (yellow 218,184,127 / rose 220,163,131). White left as it was (not asked; gold-standard white read washed out).
+Old files in each piece's чернови/преди полиране 2026-12-01; AI originals in чернови.
