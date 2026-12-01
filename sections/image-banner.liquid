@@ -152,8 +152,9 @@
         the img still sits in .banner__media as before. 
       {%- endcomment -%}
       {%- if section.settings.image_mobile != blank and section.settings.image_2 == blank -%}
+        {%- assign mobile_widths = '375,550,750,1100,1500' | split: ',' -%}
         {%- capture mobile_srcset -%}
-          {%- for mobile_width in '375,550,750,1100,1500' | split: ',' -%}
+          {%- for mobile_width in mobile_widths -%}
             {%- assign mobile_width_number = mobile_width | plus: 0 -%}
             {%- if mobile_width_number <= section.settings.image_mobile.width or forloop.first -%}
               {%- unless forloop.first %}, {% endunless -%}
