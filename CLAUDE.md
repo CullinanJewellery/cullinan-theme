@@ -37,7 +37,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
 - Delivery with Econt and Speedy to an office or address in Bulgaria. Cash on delivery is the **intended** method, but
   its checkout configuration is unverified and no online payment method is set up yet (`docs/tasks.md` A2): never
   claim online payments are ready.
-- The atelier cleans and repairs pieces after a sale (terms unknown).
+- The atelier cleans and repairs pieces after a sale (terms unknown; **not free**, owner 2026-12-01: never say free).
 - **The shop is not ours (owner, 2026-11-16)**: its address, бул. Васил Левски 21, Велико Търново, stays in the footer;
   no "visit us", nothing in policies. **Owner, 2026-11-24**: the opening hours are back under the address (Пон – Пет
   09:30 – 19:00, Събота 10:00 – 18:00, Неделя почивен ден) and the address and the menu's „Магазин“ open the owner's Google
