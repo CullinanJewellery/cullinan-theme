@@ -145,17 +145,55 @@
           assign sizes = full_width
         endif
       -%}
-      {{
-        section.settings.image
-        | image_url: width: 3840
-        | image_tag:
-          width: section.settings.image.width,
-          height: image_height,
-          class: image_class,
-          sizes: sizes,
-          widths: widths,
-          fetchpriority: fetch_priority
-      }}
+      {%- comment -%}
+        Phone image (2026-12-01, owner: "do we have for phone and for computer"): when set, and
+        there is no second image, phones (under 750px) get it instead of Image, so a wide photo
+        for computers and a tall one for phones. <picture> is display: contents (crown.css), so
+        the img still sits in .banner__media as before.
+      {%- endcomment -%}
+      {%- if section.settings.image_mobile != blank and section.settings.image_2 == blank -%}
+        {%- capture mobile_srcset -%}
+          {%- for mobile_width in '375,550,750,1100,1500' | split: ',' -%}
+            {%- assign mobile_width_number = mobile_width | plus: 0 -%}
+            {%- if mobile_width_number <= section.settings.image_mobile.width or forloop.first -%}
+              {%- unless forloop.first %}, {% endunless -%}
+              {{- section.settings.image_mobile | image_url: width: mobile_width_number }} {{ mobile_width_number }}w
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        <picture>
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ mobile_srcset }}"
+            sizes="100vw"
+            width="{{ section.settings.image_mobile.width }}"
+            height="{{ section.settings.image_mobile.width | divided_by: section.settings.image_mobile.aspect_ratio | round }}"
+          >
+          {{
+            section.settings.image
+            | image_url: width: 3840
+            | image_tag:
+              width: section.settings.image.width,
+              height: image_height,
+              class: image_class,
+              sizes: sizes,
+              widths: widths,
+              fetchpriority: fetch_priority
+          }}
+        </picture>
+      {%- else -%}
+        {{
+          section.settings.image
+          | image_url: width: 3840
+          | image_tag:
+            width: section.settings.image.width,
+            height: image_height,
+            class: image_class,
+            sizes: sizes,
+            widths: widths,
+            fetchpriority: fetch_priority
+        }}
+      {%- endif -%}
     </div>
   {%- elsif section.settings.image_2 == blank -%}
     <div class="banner__media media{% if section.settings.image == blank and section.settings.image_2 == blank %} banner__media--empty{% endif %}{% if section.settings.image_2 != blank %} banner__media-half{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
@@ -323,6 +361,12 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "t:sections.image-banner.settings.image_2.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Phone image (optional)",
+      "info": "Shown on phones instead of Image. Leave empty to use Image everywhere. Not used with a second image or a video."
     },
     {
       "type": "paragraph",

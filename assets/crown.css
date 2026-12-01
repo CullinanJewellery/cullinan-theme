@@ -11597,3 +11597,45 @@ html body .card-information .cj-card-ask {
   font-size: 1.3rem;
   letter-spacing: 0.02em;
 }
+
+/* ---------------------------------------------------------------------------
+   Banner phone image (2026-12-01, owner: a photo for phone and for computer)
+
+   sections/image-banner.liquid wraps the image in <picture> when a Phone image is set, with a
+   <source> for screens under 750px. The <picture> takes no box (display: contents) and its img
+   gets what Dawn and the hero rules give a direct img child: fills .banner__media, cover; on
+   computers Dawn's zoom-in on scroll (fixed, 100vh, scale); on phones the hero's own square
+   rule (absolute, cover). Rules that read `.banner__media img` reach it already.
+   Way back: clear the Phone image in the theme editor (the markup falls back to a plain img).
+   --------------------------------------------------------------------------- */
+.banner .banner__media.media > picture {
+  display: contents;
+}
+
+.banner .banner__media.media > picture > img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner .banner__media.animate--zoom-in > picture > img {
+  position: fixed;
+  height: 100vh;
+  transition: scale var(--duration-short) linear;
+  scale: var(--zoom-in-ratio);
+}
+
+@media screen and (max-width: 749px) {
+  [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media.animate--zoom-in > picture > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
