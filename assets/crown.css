@@ -11651,13 +11651,15 @@ html body .card-information .cj-card-ask {
    Way back: delete this block (the older rules above take over again).
    --------------------------------------------------------------------------- */
 @media screen and (min-width: 750px) {
+  /* The shape sits on the full-width .banner: .banner__content is page-width, narrower than the screen. */
   html body [id^="shopify-section-"][id$="__hero_image"] .banner {
     min-height: 0;
+    aspect-ratio: 5090 / 2160;
   }
 
   html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__content {
     min-height: 0;
-    aspect-ratio: 5090 / 2160;
+    aspect-ratio: auto;
   }
 
   /* The class is repeated to outrank Dawn's zoom-in rule (.banner__media.animate--zoom-in > img:not():not()). */
@@ -11673,8 +11675,12 @@ html body .card-information .cj-card-ask {
 }
 
 @media screen and (max-width: 749px) {
-  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__content {
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) {
     aspect-ratio: 2 / 3;
+  }
+
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__content {
+    aspect-ratio: auto;
   }
 
   html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media img {
