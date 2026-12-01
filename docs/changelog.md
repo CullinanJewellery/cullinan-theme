@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-01 — Launch gaps: what was done in the admin **(owner)**
+
+Owner's answers to the N2 audit (`docs/tasks.md`): 1 Econt, 2 ok, 3 do it, 4 firm registered, 5 waiting, 6 do it, 7 explain, 8 do it, 9 explain.
+- **Delivery estimates** (Settings → Shipping): Automated → **Off**. Automated promised next-business-day dispatch and a Christmas line, wrong for 10–15-day made-to-order pieces. Way back: same screen, Automated.
+- **Rate „Стандартна“** (Markets → Bulgaria → Shipping) was priced in **BGN**: 8.99 лв, free over 70 лв (≈ €36), transit 3–5 days. Owner: "we work only with euro". Now **EUR**: €4.60 (same amount, 8.99 / 1.95583), **free over €500** (owner, 2026-11-11), transit **3 to 15 business days** (stock 3–5, made to order 10–15). The €4.60 is the old figure converted, not an owner price; the Econt app will replace it.
+- **Withdrawal page** was already Visible; the draft theme's footer already links it (`?view=withdrawal`); checked on the preview: form renders. The audit's "hidden" was wrong.
+- **Categories**: Щипка за вратовръзка → Tie Clips (Clothing Accessories); Роза and Панделка → Brooches (Brooches & Lapel Pins). Only the category changed. Way back: clear the category field.
+- **Abandoned-checkout e-mail** (Messaging → template „Възстановяване на незавършен процес на поръчка“): CJ logo header, heading „Избраните бижута Ви очакват“, line „Запазихме поръчката Ви. Можете да я завършите, когато пожелаете.“, preview „Поръчката Ви е запазена – завършете я с едно натискане.“, black button, blush #F2E4DE footer with black text. Saved as **draft**: Messaging will not turn it on while the sender is a Gmail address („verify email or authenticate domain“); it needs the shop's own domain. Goes to marketing subscribers only, 10 hours after a checkout is left.
+
+---
+
 ## 2026-12-01 — Checkout in the shop's style **(owner)**
 
 - Owner: "center it better and make it bigger … change … colors background luxury style". Checkout editor → Settings:
