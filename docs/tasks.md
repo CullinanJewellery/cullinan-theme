@@ -3,6 +3,20 @@
 Kept current: remove an item when it is done (and add a line to `docs/changelog.md`). Three kinds of work are kept
 apart: theme work we can do now, decisions only the owner can make, and Shopify-admin data.
 
+## N2. Launch gaps found 2026-12-01 (admin read-only + research; owner decides what to add)
+
+| # | Gap | Found | Proposal |
+|---|---|---|---|
+| 1 | Econt / Speedy office choice | No courier app; one flat rate „Стандартна“; the checkout only takes an address | A courier app (Sendway, CourierHub, TochkaBG, Pratka, Dostavi.bg): office/locker picker, real prices, labels, COD sums. Owner picks; trial first |
+| 2 | Delivery dates at checkout | Shipping → Delivery estimates: „Automated dates“ | Check what the checkout promises; made-to-order is 10–15 working days, so turn automated dates off or match the rule |
+| 3 | Withdrawal function | Page „Отказ от договора“ hidden; Directive 2023/2673 applies since 19.06.2026 | Must be visible and in the footer at launch (with the returns policy) |
+| 4 | Sales document for COD (Н-18) | Shopify „Фактура“ template untouched; no e-shop registration noted | Accountant: what document goes in each parcel, НАП e-shop registration if cards come |
+| 5 | Precious-metals registration (Валутен закон чл. 13) | Not on the legal notice | Owner/accountant: certificate № for the Правна информация page |
+| 6 | Abandoned-checkout e-mail | Messaging → Automations empty | Add one in our e-mail style (Bulgarian) |
+| 7 | Google / Instagram / Facebook | Sales channels: Online Store, POS, Shop only | Google & YouTube (Merchant Center, free listings), Facebook & Instagram (shop tags) after launch |
+| 8 | Product categories | Щипка, Роза, Панделка have none | Set categories (needed for Google feeds) |
+| 9 | Stock | Every product „Inventory not tracked“ | Track pieces that are ready, so „3–5 работни дни“ shows |
+
 ## N. Shopify admin audit before launch (2026-11-21, read-only; nothing changed)
 
 **Done 2026-11-21 (owner's OK):** 1 cash on delivery active (Manual → Cash on Delivery, with a short Bulgarian note; cards wait for the bank account); 3 shipping phone **required**; 4 business details saved (Private corporation „Кулинан Джулари“ ЕООД, ЕИК, seat address; the owner added the representative themself); 6 product-page tax line removed in the theme (both branches); 7 home page title „Cullinan Jewelry | Бижута от злато и сребро, ръчна изработка“ and meta description saved; sharing image A uploaded by the owner (file: `pictures for the website/Снимка за споделяне/`); 10 product definitions custom.metal, proba, weight_g (text, „3,2“), stone, stone_count (integer), stone_size, dimensions; variant definitions metal, proba, weight_g, dimensions (owner: no stone weight, no cut). Reminder for 6 Dec scheduled (plan €1 → €27). Open: 2 delivery (owner to choose app or two fixed prices), 9 products with the photos, 8 domain later.
