@@ -58,3 +58,8 @@ had painted the cream paper seen through the openings gold, so the pieces read a
 (tiled BiRefNet outline of the AI 4k file; metal from gold-standard, every opening back to neutral paper with its own soft shading,
 outer shadow kept): pendant 102 openings, earrings 95. Then bg-soft, shrink, far background evened; check-photo pass. No credits.
 Old files in чернови/преди изрязване на дупките 2026-12-01. White not changed yet.
+
+2026-12-01, owner approved the yellow/rose pendant and earrings ("now they are good"); white done the same way ("do it"):
+metals-from-yellow.cjs from the approved cut-out yellow, then the metal (yellow's coloured pixels) given gamma 1.6 so it reads as
+polished white metal on white paper like the ring's white (gold-standard --metal white alone came out pale and ghostly).
+check-photo pass (168,163,164 / 164,160,160). Openings stay cut. Old files in чернови/преди новото бяло злато 2026-12-01. No credits.
