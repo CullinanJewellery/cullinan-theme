@@ -535,6 +535,21 @@
         "margin_bottom": 40
       }
     },
+    "gifts_by_price": {
+      "type": "cj-gift-guide",
+      "settings": {
+        "content_side": "right",
+        "eyebrow": "Идеи за подарък",
+        "heading": "Подарък за всеки бюджет",
+        "text": "<p>Ръчно изработени бижута от злато и сребро – за рожден ден, имен ден, годишнина или просто така.</p>",
+        "button_label": "До €100",
+        "button_link": "/collections/podaratsi-do-100?sort_by=price-descending",
+        "button_2_label": "€100 – €200",
+        "button_2_link": "/collections/podaratsi-ot-100-do-200?sort_by=price-descending",
+        "button_3_label": "Над €200",
+        "button_3_link": "/collections/podaratsi-nad-200?sort_by=price-descending"
+      }
+    },
     "gift_guide": {
       "type": "cj-gift-guide",
       "settings": {
@@ -996,6 +1011,7 @@
     "image_marquee",
     "featured_collection",
     "category_mosaic",
+    "gifts_by_price",
     "zodiac",
     "gift_guide",
     "stones",
