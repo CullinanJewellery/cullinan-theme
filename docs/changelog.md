@@ -25,6 +25,10 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 - Then (owner): the strip full width and touching the footer exactly as on collections (no page-width box, bottom
   padding 0); phones, the workshop arrows sit on the photo (white 52px squares at the photo's middle, left and right;
   the one with nowhere to go is hidden) instead of a small outlined control under the text.
+- Then (owner: "make the arrows like the normal we have for the other section ... in the same row as стъпка 1 от 4
+  ... this arrow that are in a box i don't want"): plain ‹ › carets, no boxes or fill, like the product rows; the one
+  with nowhere to go is pale. Phones: at the right end of the „Стъпка 1 от 4“ line; computers: under the text with the
+  step marks. Way back: the earlier blocks above „Smaller photo, plain arrows“ in `section-workshop-slides.css`.
 - Way back: delete the CSS block; put the old intro back; remove `trust_strip` from `templates/index.json`.
 
 ## 2026-12-01 — Christmas hero with a model; gifts for her and him as two panels; gifts by price removed **(owner)**
