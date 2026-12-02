@@ -46,6 +46,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   backdrop, no jewellery. Saved in `Кутии/за Instagram и Facebook 2026-12-02` (4k and 1080 x 1350). The group photo
   misspelt two web addresses („studia“, „cullinas“) and needed one edit; the blue box's logo, tinted red by the model,
   was turned back to gold locally. 21 credits.
+- Then (owner: "the background is bad ... do research ... look at the big brands"): looked at Bulgari, Tiffany, Cartier,
+  Monica Vinader and Missoma packaging photos. All use a **seamless backdrop** (one colour from floor to wall, no
+  table edge, no stone pattern): Tiffany its own colour, Cartier white, Monica Vinader cream (or a deep contrast
+  colour), Bulgari warm beige; soft daylight and a soft shadow. Ours had a stone tabletop and a separate grey wall.
+  Chosen: one warm cream-blush seamless sweep for all six, measured and evened locally to background median
+  239, 226, 219 (close to the site's soft blush band #F2E4DE, so the photos sit on the site and look like one set
+  on Instagram; boxes untouched, outlined with BiRefNet). Backgrounds changed by one Nano Banana edit each (18);
+  the group's blue logo again recoloured gold locally. Stone versions kept in „стар фон (камък)“. 39 credits in all.
 
 ## 2026-12-01 — Workshop slides easier to use; category text; trust strip on the homepage **(owner)**
 
