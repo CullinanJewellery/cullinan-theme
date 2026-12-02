@@ -31,8 +31,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   silver pieces are estimates (silver × 1.28) and are not printed (no „Тегло“ line in these descriptions). SKUs only
   where the match is sure: s952–s954, s633, 3070, s1261, s1240, s1072. **No weight, so €0**: Лазур ×2, Зора ×2,
   Дълга лъжичка, Вилица (not on the old site; s1072 was given to the spoon with the stone).
-- **Not done**: adding the 16 products and 3 collections to the Online Store channel (CLI has no publications scope;
-  Chrome was not connected), so they are not on the site yet.
+- Online Store: the 16 products (bulk „Include in sales channels“) and the three set collections (each collection's
+  channel switch) added in admin the same day; the CLI has no publications scope and API-made collections are not
+  published. Checked on the preview: all 16 product pages open, set collections list their pieces, „От същия
+  комплект“ shows on Ветрило and Лазур, spoon page on a 375 px phone without sideways scroll.
+- Categories (owner: "add categories on the spoons and the fork ... do research first"): Shopify's taxonomy has exact
+  ones, so the spoons are Home & Garden › Kitchen & Dining › Tableware › Flatware › Spoons, the fork › Forks (the
+  general ones: their use is not known, so no dessert/coffee sub-type); Лъжичка талисман is a charm (owner: a charm,
+  not a pendant), so Apparel & Accessories › Jewelry › Charms & Pendants › Charms. The theme does not read the
+  category; only the automatic „Пръстени“ collection does (rings only). Way back: clear the category in admin.
 - Way back: delete the 16 products and the three „Комплект“ collections in admin; rename the weights.csv rows back.
 
 ## 2026-12-02 — Gift boxes: which piece goes in which; social photos **(owner)**
