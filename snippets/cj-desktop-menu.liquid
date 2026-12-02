@@ -232,9 +232,9 @@
                       assign cj_link_tail = cj_link_url | split: '/collections/' | last
                       assign cj_promo_tail = cj_promo_url | split: '/collections/' | last
                     -%}
-                    {%- if cj_child_tail == cj_link_tail or cj_child_tail == cj_promo_tail -%}
-                      {%- continue -%}
-                    {%- endif -%}
+                    {%- comment -%} 2026-12-02: in „Подаръци“ the picture opens all products, so „За нея“ stays. {%- endcomment -%}
+                    {%- if cj_child_tail == cj_promo_tail -%}{%- continue -%}{%- endif -%}
+                    {%- if cj_child_tail == cj_link_tail and cj_boxes_file == blank -%}{%- continue -%}{%- endif -%}
                   {%- endif -%}
                   {%- liquid
                     assign cj_fly = false
