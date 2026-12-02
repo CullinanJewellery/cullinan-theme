@@ -251,3 +251,40 @@
     letter-spacing: 0.06em;
   }
 }
+
+/* Dark words (2026-12-02, the silver band on pale marble): for a light photograph the words are espresso with no
+   shade, and the button is the site's black button with a white label (outlined on hover). Setting „Words“.
+   Way back: delete this block and the setting. */
+.gift-guide--dark .gift-guide__content {
+  color: rgb(42 30 26);
+}
+
+.gift-guide--dark .gift-guide__content::before {
+  display: none;
+}
+
+.gift-guide--dark .gift-guide__button {
+  border-color: rgb(18 18 18);
+  background-color: rgb(18 18 18);
+  color: rgb(255 255 255);
+}
+
+.gift-guide--dark .gift-guide__button:active {
+  background-color: transparent;
+  color: rgb(18 18 18);
+}
+
+@media (hover: hover) {
+  .gift-guide--dark .gift-guide__button:hover {
+    background-color: transparent;
+    color: rgb(18 18 18);
+  }
+}
+
+.gift-guide--dark .gift-guide__button:focus-visible {
+  outline-color: rgb(18 18 18);
+}
+
+.gift-guide--dark .gift-guide__soon {
+  border-bottom-color: rgba(42, 30, 26, 0.6);
+}

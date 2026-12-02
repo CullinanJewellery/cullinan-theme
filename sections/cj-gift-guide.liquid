@@ -17,7 +17,7 @@
   button and the shade on the right (computers; phones as before).
 {%- endcomment -%}
 
-<div class="gift-guide{% if section.settings.content_side == 'right' %} gift-guide--right{% endif %}{% if section.settings.image == blank %} gift-guide--empty{% endif %}">
+<div class="gift-guide{% if section.settings.content_side == 'right' %} gift-guide--right{% endif %}{% if section.settings.text_tone == 'dark' and section.settings.image != blank %} gift-guide--dark{% endif %}{% if section.settings.image == blank %} gift-guide--empty{% endif %}">
   <div class="gift-guide__media">
     {%- if section.settings.image != blank -%}
       {%- if section.settings.image_mobile != blank -%}
@@ -144,6 +144,16 @@
       ],
       "default": "left",
       "info": "Computers. On phones the words sit over the bottom of the photograph either way."
+    },
+    {
+      "type": "select",
+      "id": "text_tone",
+      "label": "Words",
+      "options": [
+        { "value": "light", "label": "White, on a soft shade (dark photograph)" },
+        { "value": "dark", "label": "Dark, no shade (light photograph)" }
+      ],
+      "default": "light"
     },
     {
       "type": "image_picker",
