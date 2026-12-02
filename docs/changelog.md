@@ -56,7 +56,7 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   ×0.85; Вълна ×0.86; Ветрило – пръстен ×1.12, Ветрило – обеци ×1.32; Лазур and Зора – обеци ×1.06 (the stone earrings
   stay smaller than the others). Swapped on Shopify in place (same position, variants relinked, old photo removed).
 - Menu on computers, „Подаръци“ (owner: "where is the picture here that i wanted like in the others"): a picture
-  panel like the other items (header block „mega-promo-gifts“), the Christmas model photo already used by the hero,
+  panel like the other items (header block „mega-promo-gifts“), the Christmas model photo already used by the hero (its wide computer version, so the pendant shows),
   label „Подаръци за нея“ (the parent link opens that collection). Change the picture in the theme editor: Header →
   „Mega menu image panel“ Подаръци. Way back: remove the block.
 - Way back: restore the mega_menu_promo loop in header-drawer (git history) ; delete the two collections and the menu
