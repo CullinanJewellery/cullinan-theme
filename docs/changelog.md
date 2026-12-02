@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-02 — Gift boxes: which piece goes in which; social photos **(owner)**
+
+- Box usage (owner, 2026-12-02): pink and dark brown boxes (lift-off lid) for rings, perhaps also a single pendant
+  (owner's idea, not decided); red hinged box for earrings or a ring, perhaps two pieces such as pendant + earrings or
+  ring + pendant; the big blue and peach drawer boxes with satin ribbon handles for sets. All carry the gold foil
+  „Cullinan“ and www.studio-cullinan.com (the old site; the owner is fine with it showing).
+- Instagram/Facebook photos (owner: one of each box and one of all, big boxes with handles up): Nano Banana 2.1 at 4k
+  from the owner's raw photos (`pictures for the website/Кутии/сурови снимки 2026-12-02`), warm ivory stone and greige
+  backdrop, no jewellery. Saved in `Кутии/за Instagram и Facebook 2026-12-02` (4k and 1080 x 1350). The group photo
+  misspelt two web addresses („studia“, „cullinas“) and needed one edit; the blue box's logo, tinted red by the model,
+  was turned back to gold locally. 21 credits.
+
 ## 2026-12-01 — Workshop slides easier to use; category text; trust strip on the homepage **(owner)**
 
 - „Как се ражда едно бижу“ (owner: "the buttons are not found easy, it is too big"): `assets/section-workshop-slides.css`
