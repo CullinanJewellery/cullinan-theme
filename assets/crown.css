@@ -11455,6 +11455,16 @@ html body .card__silver-price {
   color: rgb(var(--color-foreground) / 0.75);
 }
 
+/* 2026-12-02 (owner: the silver price "more seeable ... so the eye can see it on the moment", every product): the
+   logo's rose, deepened for small text (#9B4F5C, 6:1 on white), semi-bold. The rule above had an invalid colour
+   (comma rgb with a slash), so the line was plain ink. Way back: delete this rule. */
+html body .card__silver-price {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #9b4f5c;
+}
+
 html body .card__silver-price[hidden] {
   display: none;
 }
