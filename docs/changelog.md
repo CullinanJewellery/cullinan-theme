@@ -55,6 +55,10 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   `чернови/преди мащабиране 2026-12-02/`. Scales: Луна, Листопад, Цвят ×0.88 (Цвят – обеци ×0.85); Зора – пръстен
   ×0.85; Вълна ×0.86; Ветрило – пръстен ×1.12, Ветрило – обеци ×1.32; Лазур and Зора – обеци ×1.06 (the stone earrings
   stay smaller than the others). Swapped on Shopify in place (same position, variants relinked, old photo removed).
+- Menu on computers, „Подаръци“ (owner: "where is the picture here that i wanted like in the others"): a picture
+  panel like the other items (header block „mega-promo-gifts“), the Christmas model photo already used by the hero,
+  label „Подаръци за нея“ (the parent link opens that collection). Change the picture in the theme editor: Header →
+  „Mega menu image panel“ Подаръци. Way back: remove the block.
 - Way back: restore the mega_menu_promo loop in header-drawer (git history) ; delete the two collections and the menu
   item in admin; revert the card-product and crown.css commit (41fbbc51); copy the originals back from
   `преди мащабиране 2026-12-02` and upload them again.
