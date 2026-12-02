@@ -61,6 +61,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   239, 226, 219 (close to the site's soft blush band #F2E4DE, so the photos sit on the site and look like one set
   on Instagram; boxes untouched, outlined with BiRefNet). Backgrounds changed by one Nano Banana edit each (18);
   the group's blue logo again recoloured gold locally. Stone versions kept in „стар фон (камък)“. 39 credits in all.
+- Then (owner: luxury, "more thrilling", good text, Christmas): Christmas posts for Instagram/Facebook in
+  `Кутии/Коледа 2026 Instagram и Facebook`. Research: Tiffany's 2025 holiday campaign puts the box at the centre with
+  ribbon and a cinematic feel; Cartier's festive page uses gift boxes in a snowy night with warm lights. Scene: deep
+  emerald evening, warm gold bokeh and a tree, polished walnut (brown box on cream marble so it stands out), frosted
+  fir, gold baubles, light snow; calm top quarter for text. Nano Banana 2.1 from the blush photos, 18 credits; all
+  logos checked. Text set locally (site fonts: „CULLINAN“ in Bodoni Moda, Jost 500/400), only confirmed facts: every
+  piece in a box, handmade, gold and silver, sets in the big box, free delivery over €500. Each post also without text.
 
 ## 2026-12-01 — Workshop slides easier to use; category text; trust strip on the homepage **(owner)**
 
