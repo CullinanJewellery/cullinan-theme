@@ -11767,6 +11767,13 @@ html body .cj-menu-boxes--desktop {
   margin-top: 2.4rem;
 }
 
+/* Phones (2026-12-02, owner: the line under the box "the same font" as the silver one): the picture row's label
+   style (.menu-drawer__featured-label): 12px, 600, capitals, wide tracking, ink colour. */
 html body .cj-menu-boxes--phone .cj-menu-boxes__caption {
-  font-size: 1.3rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }

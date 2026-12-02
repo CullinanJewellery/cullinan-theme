@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-02 — Phone menu: the two picture lines in one style **(owner)**
+
+Owner: the text under the pictures between „Контакти“ and the flag in the same font as the silver one; something
+different for silver; the box text shorter. The box line on phones now uses the silver label's style (12px, 600,
+capitals, wide tracking; `assets/crown.css` in „Menu gift-box picture“) and reads „Подаръчна кутия“ (was „Всяко
+бижу пристига в подаръчна кутия“, three lines in capitals); computers keep the long line. Silver: „Сребро“ →
+„Бижута от сребро“. Way back: the old font-size 1.3rem rule, the old texts in `snippets/cj-menu-boxes.liquid` and
+`snippets/header-drawer.liquid`.
+
 ## 2026-12-02 — „злато“ / „сребро“ seen on photographs **(owner)**
 
 Owner: in „Вашата зодия / Бижута по зодия“ the word „злато“ was black on the dark photograph and could not be seen.
