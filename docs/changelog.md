@@ -8,6 +8,32 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-02 — Phone menu: box and Сребро; silver cards; photo sizes evened out **(owner)**
+
+- Phone menu (owner: "remove the other and keep the one for presents there and put next to it for silver"): in
+  `snippets/header-drawer.liquid` the collection squares (mega-menu promo blocks) no longer show; the gift-box square
+  stays and a **Сребро** square follows, opening the new „Сребро“ collection, only while it has products. Its picture:
+  header setting „Снимка за сребро (телефон)“ (empty grey square until the owner picks one). Computers unchanged.
+- New collections, published to the Online Store in admin: **Сребро** (automatic, variant title contains „сребро“,
+  24 pieces; text „Бижута, които изработваме и в сребро 925: без покритие, с родий или с патина.“) and **Лъжички и
+  вилици** (automatic, type Лъжичка or Вилица, 7 pieces) under Аксесоари in the main menu (owner: "you can there kitchen
+  cookware collection").
+- Silver collection cards (owner: "the start to be in silver photo when you click for yellow gold to apear the price
+  for gold"): in „Сребро“ only, `snippets/card-product.liquid` starts each card on its plain-silver variant (not
+  rhodium or patina): silver photo, silver price and a pressed silver circle first; the gold circles switch photo and
+  price as before (`assets/card-swatches.js` unchanged).
+- Silver price under the gold price on every card (owner: "more seable color"): `assets/crown.css` sets
+  `.card__silver-price` to 1.4rem, weight 600, deep rose #9b4f5c (the old colour value was invalid, so it showed
+  in plain ink).
+- Photo sizes (owner: "the sizes shouldn't be so drastic between the models"): `photography/rescale-main.py` scales a
+  finished 01 photo round its centre on its own paper colour, nothing else changed; originals in each piece's
+  `чернови/преди мащабиране 2026-12-02/`. Scales: Луна, Листопад, Цвят ×0.88 (Цвят – обеци ×0.85); Зора – пръстен
+  ×0.85; Вълна ×0.86; Ветрило – пръстен ×1.12, Ветрило – обеци ×1.32; Лазур and Зора – обеци ×1.06 (the stone earrings
+  stay smaller than the others). Swapped on Shopify in place (same position, variants relinked, old photo removed).
+- Way back: restore the mega_menu_promo loop in header-drawer (git history) ; delete the two collections and the menu
+  item in admin; revert the card-product and crown.css commit (41fbbc51); copy the originals back from
+  `преди мащабиране 2026-12-02` and upload them again.
+
 ## 2026-12-02 — Pieces 28–33 on Shopify: 16 new products **(owner)**
 
 - Owner: "upload the new products ... do them like the others if they don't have weight try to find it in the old
