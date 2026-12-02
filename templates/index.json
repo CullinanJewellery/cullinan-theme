@@ -657,6 +657,20 @@
         "padding_bottom": 88
       }
     },
+    "silver_band": {
+      "type": "cj-gift-guide",
+      "settings": {
+        "content_side": "left",
+        "text_tone": "dark",
+        "image": "shopify://shop_images/home-silver-band.jpg",
+        "image_mobile": "shopify://shop_images/home-silver-band-phone.jpg",
+        "eyebrow": "Сребро 925",
+        "heading": "Бижута от сребро",
+        "text": "<p>Без покритие, с родий или с патина – изработени ръчно в нашето ателие.</p>",
+        "button_label": "Разгледайте среброто",
+        "button_link": "/collections/сребро"
+      }
+    },
     "faith_band": {
       "type": "cj-gift-guide",
       "settings": {
@@ -1040,6 +1054,7 @@
     "gift_guide",
     "stones",
     "faith_band",
+    "silver_band",
     "workshop",
     "atelier",
     "review_cards",

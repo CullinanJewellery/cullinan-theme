@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-02 — Homepage: silver band **(owner)**
+
+- Owner: "a section for silver in the home page do it and make a picture of some of the products on silver for both
+  phone and computer". A new band after „Вяра и закрила“, the same section as Зодии and Вяра и закрила
+  (`cj-gift-guide`, block silver_band): eyebrow „Сребро 925“, heading „Бижута от сребро“, „Без покритие, с родий или с
+  патина – изработени ръчно в нашето ателие.“, button „Разгледайте среброто“ → „Сребро“ (button turns into „Очаквайте
+  скоро“ by itself if the collection is ever empty).
+- Pictures: AI still life (Nano Banana 2.1, 4k) from the bright-silver main photos of Акант, Ветрило – висулка /
+  обеци / пръстен and Вълна, on pale cool Carrara marble, soft daylight; computer 21:9 (pieces on the right, words
+  left), phone 4:5 (pieces in the top part). Compared piece by piece with the real photos zoomed in; a 34-pixel red
+  speck in Вълна's groove made grey. Files home-silver-band.jpg (3200 wide) and home-silver-band-phone.jpg (1500 ×
+  1875), uploaded to Files; sources in „Начална страница - плочки/Сребро“. 6 credits.
+- The pale picture needed dark words: new section setting „Words“ (White on a soft shade / Dark, no shade); dark =
+  espresso words, the site's black button with a white label, no shade. The other bands keep white words.
+- Way back: remove silver_band from templates/index.json; the setting and its CSS block can stay or go (git history).
+
 ## 2026-12-02 — Worn photos of 28, 31, 32, 33 in every metal; gift-box picture in the menu **(owner)**
 
 - Owner: "you didn't add the worn photos for the new products ... if you didn't edit the colors do it". The worn photos
