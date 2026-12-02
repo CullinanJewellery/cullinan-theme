@@ -36,6 +36,12 @@ Handles (web addresses) keep their old words. Replaces the 2026-10-28 virtue nam
 | 24 | brooches | Панделка, Роза |
 | 26 | tie clip | Щипка за вратовръзка (Игла until 2026-11-24) |
 | 27 | bullet pendant | Куршум |
+| 28 | multicolour set, blue pear | Лазур – пръстен / обеци (2026-12-02) |
+| 29 | multicolour set, pink pear | Зора – пръстен / обеци |
+| 30 | spoons and fork | Лъжичка с релеф / с камък / с роза / с халка, Дълга лъжичка, Лъжичка талисман, Вилица |
+| 31 | openwork silver bangle | Акант |
+| 32 | fan set | Ветрило – висулка / обеци / пръстен |
+| 33 | wave ring | Вълна |
 
 ## Earlier names (owner, 2026-10-28; kept for finding pieces)
 

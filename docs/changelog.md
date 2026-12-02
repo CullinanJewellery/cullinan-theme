@@ -8,6 +8,33 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-02 — Pieces 28–33 on Shopify: 16 new products **(owner)**
+
+- Owner: "upload the new products ... do them like the others if they don't have weight try to find it in the old
+  website". `tools/new-products-28-33.mjs` (Shopify CLI, staged photo uploads, `productSet`) made 16 ACTIVE products in
+  the structure of the 87 of 2026-11-22: options Ring size (rings, 53–60) / Jewelry material / hidden Color, photo alt
+  = material, yellow first, variants not tracked and sold when out of stock, description „text + Детайли“ list,
+  metafields metal, proba, stone. Silver variants: plain silver photo where one exists, patina photo for patina,
+  rhodium the white photo.
+- Names (my choice, one word that pictures the design, `docs/product-names.md`): 28 **Лазур** – пръстен / обеци (blue
+  pear), 29 **Зора** – пръстен / обеци (pink pear), 32 **Ветрило** – висулка / обеци / пръстен, 33 **Вълна**, 31
+  **Акант** (acanthus scrolls), 30 Лъжичка с релеф, Лъжичка с камък (long, red stone), Дълга лъжичка (long, no stone),
+  Лъжичка талисман (the currency charm; no chain line, owner: not a pendant), Лъжичка с роза, Лъжичка с халка, Вилица.
+- Metals per the piece sheets: 28/29 gold only; 32, 33 and spoons every metal (3 gold + 3 silver); fork no patina;
+  bangle gold, silver, silver with patina (no rhodium said; no sizes yet). Stones of 28/29 written „цирконий“ (CLAUDE.md
+  rule for coloured synthetic stones), counts from the piece sheets.
+- Collections: kinds, Комплекти, Цирконий / Камъни / … с цирконий for 28–29, Дамски Пръстени; Вълна also Мъжки
+  пръстени and Подаръци за него (owner: "for women and men"); spoons and fork in Аксесоари. New automatic
+  „Комплект Лазур / Зора / Ветрило“ (title contains „<Name> –“) and each set piece's custom.komplekt.
+- Weights: the 2026-12-01 old-site search; `weights.csv` rows renamed to the titles; `update-prices.mjs --apply`
+  priced 143 variants on 10 products (e.g. Ветрило – висулка 14K €1,997, silver €185, rhodium €216). Gold weights of the
+  silver pieces are estimates (silver × 1.28) and are not printed (no „Тегло“ line in these descriptions). SKUs only
+  where the match is sure: s952–s954, s633, 3070, s1261, s1240, s1072. **No weight, so €0**: Лазур ×2, Зора ×2,
+  Дълга лъжичка, Вилица (not on the old site; s1072 was given to the spoon with the stone).
+- **Not done**: adding the 16 products and 3 collections to the Online Store channel (CLI has no publications scope;
+  Chrome was not connected), so they are not on the site yet.
+- Way back: delete the 16 products and the three „Комплект“ collections in admin; rename the weights.csv rows back.
+
 ## 2026-12-02 — Gift boxes: which piece goes in which; social photos **(owner)**
 
 - Box usage (owner, 2026-12-02): pink and dark brown boxes (lift-off lid) for rings, perhaps also a single pendant
