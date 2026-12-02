@@ -11717,3 +11717,36 @@ html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box
     padding: 0 4.4rem;
   }
 }
+
+/* Menu gift-box picture, 2026-12-02 (owner): a square picture of the gift boxes between „Контакти“ and the flag, on
+   computers (left column of the menu panel, all five boxes) and on phones (the first square of the picture row, the
+   red box); snippets/cj-menu-boxes.liquid. No words on the photo; one live line under it. Pictures and Christmas /
+   main switch: header setting „Снимка с кутиите в менюто“. Way back: delete this block and the two renders. */
+html body .cj-menu-boxes {
+  margin: 0;
+}
+
+html body .cj-menu-boxes__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+html body .cj-menu-boxes__caption {
+  display: block;
+  margin-top: 1rem;
+  color: rgba(var(--color-foreground), 0.85);
+  font-family: var(--font-body-family);
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+html body .cj-menu-boxes--desktop {
+  margin-top: 2.4rem;
+}
+
+html body .cj-menu-boxes--phone .cj-menu-boxes__caption {
+  font-size: 1.3rem;
+}

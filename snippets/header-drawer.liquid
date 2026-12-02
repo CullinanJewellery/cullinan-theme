@@ -232,6 +232,11 @@
             -%}
             {%- if has_featured -%}
               <ul class="menu-drawer__featured list-unstyled" role="list">
+                {%- comment -%} 2026-12-02 (owner): the gift-box picture first, between „Контакти“ and the flag. {%- endcomment -%}
+                {%- capture cj_menu_boxes -%}{%- render 'cj-menu-boxes', context: 'phone', section: section -%}{%- endcapture -%}
+                {%- if cj_menu_boxes != blank -%}
+                  <li class="menu-drawer__featured-item">{{ cj_menu_boxes }}</li>
+                {%- endif -%}
                 {%- for block in section.blocks -%}
                   {%- if block.type == 'mega_menu_promo' -%}
                     <li class="menu-drawer__featured-item" {{ block.shopify_attributes }}>

@@ -1,0 +1,40 @@
+{%- comment -%}
+  The gift-box picture in the menu (2026-12-02, owner): between „Контакти“ and the flag, on computers
+  (snippets/cj-desktop-menu.liquid, all five boxes) and on phones (snippets/header-drawer.liquid, the
+  red box, the first square of the picture row). The header setting „Снимка с кутиите в менюто“
+  chooses the Christmas or the main (blush) pictures, or none. Pictures are theme assets
+  cj-menu-boxes-{christmas|main}-{desktop|phone}.jpg, square, made from the box photos without text.
+  The line under the picture is live text and a confirmed fact; the picture links nowhere (no page
+  about the boxes exists). Styles: crown.css „Menu gift-box picture“.
+
+  Accepts:
+  - context: {String} 'desktop' or 'phone'
+  - section: {Object} the header section (its menu_boxes_season setting)
+
+  Usage:
+  {% render 'cj-menu-boxes', context: 'desktop' %}
+{%- endcomment -%}
+{%- liquid
+  assign cj_season = section.settings.menu_boxes_season | default: 'christmas'
+-%}
+{%- unless cj_season == 'none' -%}
+  {%- liquid
+    assign cj_file = 'cj-menu-boxes-' | append: cj_season | append: '-' | append: context | append: '.jpg'
+    if context == 'desktop'
+      assign cj_size = 1000
+    else
+      assign cj_size = 900
+    endif
+  -%}
+  <figure class="cj-menu-boxes cj-menu-boxes--{{ context }}">
+    <img
+      class="cj-menu-boxes__image"
+      src="{{ cj_file | asset_url }}"
+      width="{{ cj_size }}"
+      height="{{ cj_size }}"
+      loading="lazy"
+      alt="Подаръчни кутии {{ shop.name | escape }}"
+    >
+    <figcaption class="cj-menu-boxes__caption">Всяко бижу пристига в подаръчна кутия</figcaption>
+  </figure>
+{%- endunless -%}
