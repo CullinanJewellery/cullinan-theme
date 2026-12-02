@@ -68,6 +68,8 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   fir, gold baubles, light snow; calm top quarter for text. Nano Banana 2.1 from the blush photos, 18 credits; all
   logos checked. Text set locally (site fonts: „CULLINAN“ in Bodoni Moda, Jost 500/400), only confirmed facts: every
   piece in a box, handmade, gold and silver, sets in the big box, free delivery over €500. Each post also without text.
+- Then (owner: the box comes without a ribbon, „не идват с панделка“): the blue post's line is „Комплектите пристигат в
+  голяма подаръчна кутия“ (was „… в голяма кутия с панделки“). Never say a box comes with a ribbon.
 
 ## 2026-12-01 — Workshop slides easier to use; category text; trust strip on the homepage **(owner)**
 
