@@ -241,15 +241,24 @@
                   2026-12-02 (owner): on phones only the gift-box picture and, next to it, silver; the
                   collection pictures (the "Mega menu image panel" blocks) stay in the computer menu only.
                   Silver: header setting „Снимка за сребро“; while it is empty, the silver photo of the ring
-                  „Ветрило – пръстен“ (owner, 2026-12-02: "the picture of the silver ring ветрило"), its
-                  plain „925 сребро“ variant's photo. Shown only while the automatic collection „Сребро“ has
+                  „Ветрило – пръстен“ worn on the hand (owner, 2026-12-02: "the picture of the silver ring ветрило",
+                  "the worn for the ring photo not the main"), the bright-silver (white) hand photo; if it is
+                  missing, the plain „925 сребро“ variant's photo. Shown only while the automatic collection „Сребро“ has
                   pieces (never a link to an empty one).
                 {%- endcomment -%}
                 {%- liquid
                   assign cj_silver = collections['сребро']
                   assign cj_silver_img = section.settings.menu_silver_image
+                  assign cj_vetrilo = all_products['vetrilo-prasten']
                   if cj_silver_img == blank
-                    assign cj_vetrilo = all_products['vetrilo-prasten']
+                    for m in cj_vetrilo.media
+                      if m.preview_image.src contains 'prasten-byalo-03'
+                        assign cj_silver_img = m.preview_image
+                        break
+                      endif
+                    endfor
+                  endif
+                  if cj_silver_img == blank
                     for v in cj_vetrilo.variants
                       if v.title contains 'сребро' and v.featured_media
                         unless v.title contains 'родий' or v.title contains 'патина'

@@ -64,7 +64,8 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   - On computers the **„Подаръци“ column's picture is all five boxes** (Коледа or Основна by the same header
     setting), label „Всички подаръци“, linking to all products (`/collections/all`; no all-gifts collection exists).
     Header block „mega-promo-gifts“ holds the label and link. Replaces the model photo used for one hour the same day.
-  - Phone „Сребро“ square: the plain-silver photo of „Ветрило – пръстен“ while the header picture setting is empty.
+  - Phone „Сребро“ square: the worn (hand) photo of „Ветрило – пръстен“ in bright silver (owner: "the worn for the
+    ring photo not the main"), while the header picture setting is empty.
   - Way back: put the render of cj-menu-boxes back in cj-desktop-menu, remove the cj_boxes_file lines and the
     block, and the cj_silver_img fallback in header-drawer (git history).
 - Way back: restore the mega_menu_promo loop in header-drawer (git history) ; delete the two collections and the menu
