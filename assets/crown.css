@@ -9809,6 +9809,16 @@ html body .collection-hero:not(.cj-hero--image) .collection-hero__description:ha
   color: #000000;
 }
 
+/* Words over a photograph (2026-12-02, owner: „злато“ black and unseen in the zodiac band): where the text around
+   them is white (the gift and faith bands with light words, a collection heading with a picture, any dark colour
+   scheme), the metals keep the bold and take the white of the text. Way back: delete this rule. */
+html body .gift-guide:not(.gift-guide--dark) .cj-metal,
+html body .collection-hero.cj-hero--image .cj-metal,
+html body .color-scheme-3 .cj-metal,
+html body .color-scheme-4 .cj-metal {
+  color: inherit;
+}
+
 /* ===== Collection colour: dots and bold words (2026-11-23, owner) =====
    Owner: the quality dots in a colour linked with each collection, and the bold words of the description in the same
    colour, still bold. The colour is --cj-stone-colour on the heading (sections/main-collection-banner.liquid; stones

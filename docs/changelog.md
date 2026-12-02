@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-02 — „злато“ / „сребро“ seen on photographs **(owner)**
+
+Owner: in „Вашата зодия / Бижута по зодия“ the word „злато“ was black on the dark photograph and could not be seen.
+Cause: the metals rule of 2026-11-23 (bold black, `snippets/cj-metals.liquid`) applied everywhere, also where the
+text is white. Now, where the surrounding text is white (gift and faith bands with light words, a collection heading
+with a picture, the dark colour schemes 3 and 4), the metals stay bold and take the white. Checked the other places
+that use the snippet (atelier facts, category intro, about page, product drop-downs, collection headings without a
+picture): all on light backgrounds, unchanged. Way back: delete the „Words over a photograph“ rule in `assets/crown.css`.
+
 ## 2026-12-02 — Homepage: silver band **(owner)**
 
 - Owner: "a section for silver in the home page do it and make a picture of some of the products on silver for both
