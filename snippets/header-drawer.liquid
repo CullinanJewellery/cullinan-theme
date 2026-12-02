@@ -237,31 +237,34 @@
                 {%- if cj_menu_boxes != blank -%}
                   <li class="menu-drawer__featured-item">{{ cj_menu_boxes }}</li>
                 {%- endif -%}
-                {%- for block in section.blocks -%}
-                  {%- if block.type == 'mega_menu_promo' -%}
-                    <li class="menu-drawer__featured-item" {{ block.shopify_attributes }}>
-                      <a href="{{ block.settings.link | default: '#' }}" class="menu-drawer__featured-link">
-                        {%- if block.settings.image != blank -%}
-                          {{
-                            block.settings.image
-                            | image_url: width: 600
-                            | image_tag:
-                              class: 'menu-drawer__featured-image',
-                              widths: '240, 360, 480, 600',
-                              sizes: '60vw',
-                              loading: 'lazy',
-                              alt: ''
-                          }}
-                        {%- else -%}
-                          <span class="menu-drawer__featured-image menu-drawer__featured-image--empty" aria-hidden="true"></span>
-                        {%- endif -%}
-                        {%- if block.settings.label != blank -%}
-                          <span class="menu-drawer__featured-label">{{ block.settings.label | escape }}</span>
-                        {%- endif -%}
-                      </a>
-                    </li>
-                  {%- endif -%}
-                {%- endfor -%}
+                {%- comment -%}
+                  2026-12-02 (owner): on phones only the gift-box picture and, next to it, silver; the
+                  collection pictures (the "Mega menu image panel" blocks) stay in the computer menu only.
+                  Silver: header setting „Снимка за сребро“ (empty flat square until the owner picks one);
+                  shown only while the automatic collection „Сребро“ has pieces (never a link to an empty one).
+                {%- endcomment -%}
+                {%- assign cj_silver = collections['сребро'] -%}
+                {%- if cj_silver.products_count > 0 -%}
+                  <li class="menu-drawer__featured-item">
+                    <a href="{{ cj_silver.url }}" class="menu-drawer__featured-link">
+                      {%- if section.settings.menu_silver_image != blank -%}
+                        {{
+                          section.settings.menu_silver_image
+                          | image_url: width: 900
+                          | image_tag:
+                            class: 'menu-drawer__featured-image',
+                            widths: '360, 600, 900',
+                            sizes: '90vw',
+                            loading: 'lazy',
+                            alt: ''
+                        }}
+                      {%- else -%}
+                        <span class="menu-drawer__featured-image menu-drawer__featured-image--empty" aria-hidden="true"></span>
+                      {%- endif -%}
+                      <span class="menu-drawer__featured-label">Сребро</span>
+                    </a>
+                  </li>
+                {%- endif -%}
               </ul>
             {%- endif -%}
           </nav>
