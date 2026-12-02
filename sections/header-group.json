@@ -112,10 +112,9 @@
         "mega-promo-gifts": {
           "type": "mega_menu_promo",
           "settings": {
-            "image": "shopify://shop_images/hero-koleda-model-kompyutar-2.jpg",
             "menu_item": "Подаръци",
-            "label": "Подаръци за нея",
-            "link": "/collections/подаръци-за-нея"
+            "label": "Всички подаръци",
+            "link": "/collections/all"
           }
         },
         "mega-promo-zodiac": {

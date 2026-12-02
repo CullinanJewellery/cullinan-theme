@@ -123,8 +123,10 @@
           {%- endfor -%}
         </ul>
 
-        {%- comment -%} 2026-12-02 (owner): the gift-box picture between „Контакти“ and the flag. {%- endcomment -%}
-        {%- render 'cj-menu-boxes', context: 'desktop', section: section -%}
+        {%- comment -%}
+          2026-12-02 (owner): the gift-box picture between „Контакти“ and the flag is for phones only ("only for
+          phone"); on computers the boxes are the picture of the „Подаръци“ column (below).
+        {%- endcomment -%}
 
         {%- comment -%} 2026-10-13 (owner, as on swarovski.com): a line, the country and its flag. {%- endcomment -%}
         <div class="cj-dmenu__country">
@@ -183,8 +185,21 @@
                     assign cj_href = cj_promo.settings.link
                   endif
                 endif
+                comment
+                  2026-12-02 (owner: "where you put this have to be all the boxes and there should be written
+                  something like all the gifts"): the „Подаръци“ column's picture is all five gift boxes, Christmas or
+                  main by the header setting „Снимка с кутиите в менюто“ (assets cj-menu-boxes-*-desktop.jpg); label
+                  and link from its „Mega menu image panel“ block (Всички подаръци, all products).
+                endcomment
+                assign cj_boxes_file = blank
+                if cj_menu_key == 'подаръци' or link.title contains 'Подаръци'
+                  assign cj_season = section.settings.menu_boxes_season | default: 'christmas'
+                  if cj_season != 'none'
+                    assign cj_boxes_file = 'cj-menu-boxes-' | append: cj_season | append: '-desktop.jpg'
+                  endif
+                endif
                 assign cj_has_promo = false
-                if cj_promo or cj_img != blank
+                if cj_promo or cj_img != blank or cj_boxes_file != blank
                   assign cj_has_promo = true
                 endif
                 assign cj_parent_index = forloop.index
@@ -307,7 +322,16 @@
 
               {%- if cj_has_promo -%}
                 <a class="cj-dmenu__promo" href="{{ cj_href }}">
-                  {%- if cj_img != blank -%}
+                  {%- if cj_boxes_file != blank -%}
+                    <img
+                      class="cj-dmenu__promo-image"
+                      src="{{ cj_boxes_file | asset_url }}"
+                      width="1000"
+                      height="1000"
+                      loading="lazy"
+                      alt="Подаръчни кутии {{ shop.name | escape }}"
+                    >
+                  {%- elsif cj_img != blank -%}
                     {{
                       cj_img
                       | image_url: width: 1000

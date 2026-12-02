@@ -55,10 +55,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   `чернови/преди мащабиране 2026-12-02/`. Scales: Луна, Листопад, Цвят ×0.88 (Цвят – обеци ×0.85); Зора – пръстен
   ×0.85; Вълна ×0.86; Ветрило – пръстен ×1.12, Ветрило – обеци ×1.32; Лазур and Зора – обеци ×1.06 (the stone earrings
   stay smaller than the others). Swapped on Shopify in place (same position, variants relinked, old photo removed).
-- Menu on computers, „Подаръци“ (owner: "where is the picture here that i wanted like in the others"): a picture
-  panel like the other items (header block „mega-promo-gifts“), the Christmas model photo already used by the hero (its wide computer version, so the pendant shows),
-  label „Подаръци за нея“ (the parent link opens that collection). Change the picture in the theme editor: Header →
-  „Mega menu image panel“ Подаръци. Way back: remove the block.
+- Menu pictures corrected (owner: "the one between the things i said is only for phone ... where you put this have
+  to be all the boxes and there should be written something like all the gifts ... for the silver on phone ... the
+  picture of the silver ring ветрило"):
+  - The box picture between „Контакти“ and the flag is on **phones only** (the computer render in
+    `snippets/cj-desktop-menu.liquid` removed): Коледа = the red box on the Christmas background, Основна = the red box
+    on the plain background.
+  - On computers the **„Подаръци“ column's picture is all five boxes** (Коледа or Основна by the same header
+    setting), label „Всички подаръци“, linking to all products (`/collections/all`; no all-gifts collection exists).
+    Header block „mega-promo-gifts“ holds the label and link. Replaces the model photo used for one hour the same day.
+  - Phone „Сребро“ square: the plain-silver photo of „Ветрило – пръстен“ while the header picture setting is empty.
+  - Way back: put the render of cj-menu-boxes back in cj-desktop-menu, remove the cj_boxes_file lines and the
+    block, and the cj_silver_img fallback in header-drawer (git history).
 - Way back: restore the mega_menu_promo loop in header-drawer (git history) ; delete the two collections and the menu
   item in admin; revert the card-product and crown.css commit (41fbbc51); copy the originals back from
   `преди мащабиране 2026-12-02` and upload them again.
