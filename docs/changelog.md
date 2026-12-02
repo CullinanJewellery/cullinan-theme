@@ -18,8 +18,11 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 - Pictures: AI still life (Nano Banana 2.1, 4k) from the bright-silver main photos of Акант, Ветрило – висулка /
   обеци / пръстен and Вълна, on pale cool Carrara marble, soft daylight; computer 21:9 (pieces on the right, words
   left), phone 4:5 (pieces in the top part). Compared piece by piece with the real photos zoomed in; a 34-pixel red
-  speck in Вълна's groove made grey. Files home-silver-band.jpg (3200 wide) and home-silver-band-phone.jpg (1500 ×
-  1875), uploaded to Files; sources in „Начална страница - плочки/Сребро“. 6 credits.
+  speck in Вълна's groove made grey. Files home-silver-band.jpg (3200 wide) and home-silver-band-phone-2.jpg (1500 ×
+  1875), uploaded to Files; sources in „Начална страница - плочки/Сребро“. Checked on the phone preview, the words
+  covered the lower pieces, so the phone picture was moved up: its empty top cut off, the marble below extended by a
+  Higgsfield outpaint (low resolution, used only for the new marble; the sharp picture kept, seams blended); the first
+  phone file stays in Files unused. 8 credits in all.
 - The pale picture needed dark words: new section setting „Words“ (White on a soft shade / Dark, no shade); dark =
   espresso words, the site's black button with a white label, no shade. The other bands keep white words.
 - Way back: remove silver_band from templates/index.json; the setting and its CSS block can stay or go (git history).
