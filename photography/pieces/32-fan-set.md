@@ -63,3 +63,4 @@ Old files in чернови/преди изрязване на дупките 20
 metals-from-yellow.cjs from the approved cut-out yellow, then the metal (yellow's coloured pixels) given gamma 1.6 so it reads as
 polished white metal on white paper like the ring's white (gold-standard --metal white alone came out pale and ghostly).
 check-photo pass (168,163,164 / 164,160,160). Openings stay cut. Old files in чернови/преди новото бяло злато 2026-12-01. No credits.
+- 2026-12-02: worn photos in the other metals (owner: "add the worn photos ... edit the colors"), 0 credits: ring 03 on the hand in yellow, rose, white (`worn-metals/worn-silver-to-gold.py plain`, box .32,.16,.68,.64). On Shopify.

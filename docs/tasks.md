@@ -106,6 +106,11 @@ payment-provider or checkout setting is to be changed from here.**
 
 ## H. Owner how-tos (2026-10-04)
 
+**Menu gift-box picture: Christmas → main (after the holidays, 2026-12-02).** Both sets of pictures are already in the
+theme. Online Store → Themes → Customize → Header → „Снимка с кутиите в менюто“ → **„Основна (без Коледа)“** → Save
+(or in code: `"menu_boxes_season": "main"` in the header's settings in `sections/header-group.json`). „Без снимка“
+hides it. Computers show all five boxes, phones one box (Christmas: red box; main: the blush red box).
+
 **Test the product enquiry form** (real Shopify data; **passed 2026-10-04** on the ring — keep for re-testing):
 1. Open a product on the preview link, pick a size and metal, click „Попитайте за това бижу“.
 2. Fill name, your own email and a question; send. Expect „Благодарим ви…“ in place of the form.

@@ -8,6 +8,31 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-02 — Worn photos of 28, 31, 32, 33 in every metal; gift-box picture in the menu **(owner)**
+
+- Owner: "you didn't add the worn photos for the new products ... if you didn't edit the colors do it". The worn photos
+  existed in one metal only (28 yellow; 31, 32, 33 silver with patina). Made locally, 0 credits, the piece unchanged:
+  - 31 bangle, 32 ring, 33 ring: yellow, rose and white gold from the patina photo
+    (`photography/worn-metals/worn-silver-to-gold.py`: BiRefNet outline of a box round the piece, each pixel keeps its
+    brightness and takes the gold colour, patina lifted with gamma 0.6 as on their 01 photos). On the wrist the grey
+    sleeve is dropped from the outline. 31 also gets plain silver (copy of white).
+  - 28 earrings (03, 04 on the ear) and ring (03 on the hand): white and rose with `metal-swap.cjs`, kept only inside the
+    piece's outline (BiRefNet on the box upscaled 2×; at 1× it missed most of the earring on skin) minus a disc over every
+    warm or pale stone (`photography/worn-metals/worn-stones-swap.py`; colour alone cannot tell this gold from the
+    yellow, orange and cognac stones). Blue and purple stones are not warm, so the swap leaves them. Every stone
+    checked zoomed against the yellow photo.
+- Saved in each piece's metal folders („03 на ухото / 04 на ухото 2 / 03 на ръка / 03 на китката - <metal>.png“), upload
+  copies made, and **added to the Shopify products** with `tools/add-worn-28-33.mjs` (16 photos, alt = material, appended
+  after the existing photos; nothing else changed): Лазур – пръстен +2, Лазур – обеци +4, Ветрило – пръстен +3, Вълна +3,
+  Акант +4. Ring 29 (Зора) still has no worn photo (waiting for the owner's hand photo).
+- Way back: delete those photos in each product's media in admin (file names `…-noseno.jpg` of these metals).
+- Menu gift-box picture (owner: "between the contacts and the flag ... for christmas ... and for the main"): new
+  `snippets/cj-menu-boxes.liquid`, rendered in `cj-desktop-menu.liquid` (all five boxes) and as the first square of the
+  phone menu's picture row (`header-drawer.liquid`, the red box), with the live line „Всяко бижу пристига в подаръчна
+  кутия“. Header setting „Снимка с кутиите в менюто“: Коледа (default) / Основна (без Коледа) / Без снимка; assets
+  `cj-menu-boxes-{christmas|main}-{desktop|phone}.jpg` (square, from the box photos without text). How to switch after
+  the holidays: `docs/tasks.md` §H. Way back: set „Без снимка“, or revert commit dc075328.
+
 ## 2026-12-02 — Phone menu: box and Сребро; silver cards; photo sizes evened out **(owner)**
 
 - Phone menu (owner: "remove the other and keep the one for presents there and put next to it for silver"): in

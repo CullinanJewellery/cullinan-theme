@@ -49,3 +49,4 @@ Raw photos (owner, 2026-11-27, in each `сурови снимки`): ring 01–1
   middle finger or doubled the band. 15 of 18 credits used on this ring; next try needs the owner's OK. Stacked photo with ring 29 (raw 22/27) also to do.
 - 2026-11-30 (later): owner: copy his hand photo (raw 04) exactly, elegant model hand, premium stones. Job 21632c10 does
   (ring finger, same place and turn, 7 stones); saved `Пръстен/жълто злато/03 на ръка - жълто злато.png` (3:4). 21 credits on worn photos in all.
+- 2026-12-02: worn photos in the other metals (owner: "add the worn photos ... edit the colors"), 0 credits: earrings 03, 04 and ring 03 in white and rose, metal-swap.cjs inside the BiRefNet outline (2x) minus a disc per warm or pale stone (`worn-metals/worn-stones-swap.py`); stones checked zoomed. On Shopify.

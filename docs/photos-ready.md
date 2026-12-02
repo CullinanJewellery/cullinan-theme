@@ -7,6 +7,9 @@
 (owner: stones in the wrong place; waiting for a new hand photo) and the stacked two-ring photo (not made). Not yet on
 Shopify: these pieces have no products yet (names, prices, weights for the fork and sets 28/29 still with the owner).
 
+**2026-12-02: worn photos of 28 (white, rose), 31, 32, 33 (yellow, rose, white; 31 also plain silver)** made, copied to
+`_за качване` and added to their Shopify products (`tools/add-worn-28-33.mjs`, changelog 2026-12-02).
+
 **Owner, 2026-11-22: everything is ready.** The new worn photos (set 21, every metal) and ring 05's fixed white and silver 01 were the last changes.
 
 The list to start uploading from in the next session. A piece is **ready** when its main photo exists in every metal it
