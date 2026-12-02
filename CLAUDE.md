@@ -98,8 +98,8 @@ Full list in `docs/theme-guide.md` §1. The ones that have cost the most time:
 - Pushed assets can be read at `https://2fp38p-az.myshopify.com/cdn/shop/t/2/assets/<file>?v=<anything>`; Liquid, JSON
   and locales can only be seen on a preview.
 - Preview links expire; with the owner signed in, copy a new one in admin (Online Store → theme „…“ → Preview →
-  preview bar „…“ → Copy preview link). Current (main, 2026-11-30):
-  https://qrvwj4ehhwufy9wi-107185537364.shopifypreview.com; experiments theme (fluid-sizes, 2026-11-21): https://cn9ko3kvyfywmzyc-107185537364.shopifypreview.com
+  preview bar „…“ → Copy preview link). Current (main, 2026-12-02):
+  https://abltjtmcsqm3c1mz-107185537364.shopifypreview.com; experiments theme (fluid-sizes, 2026-11-21): https://cn9ko3kvyfywmzyc-107185537364.shopifypreview.com
 
 ## How we work
 
