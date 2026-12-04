@@ -8,6 +8,21 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-04 — Product page sale price redesigned; „Лъжичка с халка“ → „Ажурна лъжичка“ **(owner)**
+
+Owner: the spoon "there is no халка remove that"; "the product page prices they look ugly made them look good in every
+way".
+- **Spoon:** the handle ends in an open drop-shaped frame with a leaf, not a ring. Title „Ажурна лъжичка“, handle
+  azhurna-lazhichka (Shopify redirect from lazhichka-s-halka), description „Лъжичка с релефна дръжка, която завършва с
+  ажурен край.“ Renamed in tools/prices/weights.csv, docs/product-names.md, photography/pieces/30-silver-spoons.md.
+- **Sale price on the product page** (`snippets/price.liquid`, `assets/crown.css` „Product page sale price“): before,
+  the old and the new price at the same 22px, „(-10%)“ in brackets and a brown „Разпродажба“ (clearance) badge below.
+  Now the price you pay first (22px, ink), the old price after it (16px, grey, thin line through), a small square ruby
+  tag „−10%“, and under them „Спестявате €174“ (amount ruby). The badge is hidden on the product page. Without a sale
+  nothing changes; product cards unchanged.
+Way back: delete the crown.css block and the two `price--large` branches in snippets/price.liquid; rename the product
+back in admin (delete the redirect first).
+
 ## 2026-12-04 — Обеци in the menu: С камъни, С английско закопчаване, На винт (owner, admin only)
 
 Owner: remove „С цирконий“ and „С перли“ from Обеци, make it „with stones“, add earrings with English lock and with

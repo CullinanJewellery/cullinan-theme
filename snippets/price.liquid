@@ -122,10 +122,22 @@
 
         {%- if compare_at_price > price -%}
           {%- assign saved_percent = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round -%}
-          <span class="price-item price-item--saved">(-{{ saved_percent }}%)</span>
+          {%- comment -%}
+            Product page (price--large, 2026-12-04, owner: the prices "look ugly"): a small square tag „−10%“ instead
+            of „(-10%)“; crown.css „Product page sale price“. Cards keep „(-10%)“.
+          {%- endcomment -%}
+          {%- if price_class contains 'price--large' -%}
+            <span class="price-item price-item--saved cj-price-chip">−{{ saved_percent }}%</span>
+          {%- else -%}
+            <span class="price-item price-item--saved">(-{{ saved_percent }}%)</span>
+          {%- endif -%}
 
         {%- endif -%}
       </div>
+      {%- if compare_at_price > price and price_class contains 'price--large' -%}
+        {%- assign cj_saved_money = compare_at_price | minus: price | money_without_trailing_zeros -%}
+        <p class="cj-price-saving">Спестявате <span class="cj-price-saving__amount">{{ cj_saved_money }}</span></p>
+      {%- endif -%}
       {%- if product.selected_or_first_available_variant.unit_price_measurement -%}
         {% render 'unit-price', price: product.selected_or_first_available_variant.unit_price, measurement: product.selected_or_first_available_variant.unit_price_measurement %}
       {%- endif -%}
