@@ -240,34 +240,16 @@
                 {%- comment -%}
                   2026-12-02 (owner): on phones only the gift-box picture and, next to it, silver; the
                   collection pictures (the "Mega menu image panel" blocks) stay in the computer menu only.
-                  Silver: header setting „Снимка за сребро“; while it is empty, the silver photo of the ring
-                  „Ветрило – пръстен“ worn on the hand (owner, 2026-12-02: "the picture of the silver ring ветрило",
-                  "the worn for the ring photo not the main"), the bright-silver (white) hand photo; if it is
-                  missing, the plain „925 сребро“ variant's photo. Shown only while the automatic collection „Сребро“ has
+                  Silver: header setting „Снимка за сребро“; while it is empty, the theme asset
+                  cj-menu-silver-phone.jpg (2026-12-04, owner: "add picture for the silver of products you choose"):
+                  an AI still life of Богородица – голям медальон, Детелина and Вълна in bright silver on the pale
+                  marble of the homepage silver band (that band shows Акант, Ветрило and Вълна). Before: the worn
+                  photo of „Ветрило – пръстен“ (git history). Shown only while the automatic collection „Сребро“ has
                   pieces (never a link to an empty one).
                 {%- endcomment -%}
                 {%- liquid
                   assign cj_silver = collections['сребро']
                   assign cj_silver_img = section.settings.menu_silver_image
-                  assign cj_vetrilo = all_products['vetrilo-prasten']
-                  if cj_silver_img == blank
-                    for m in cj_vetrilo.media
-                      if m.preview_image.src contains 'prasten-byalo-03'
-                        assign cj_silver_img = m.preview_image
-                        break
-                      endif
-                    endfor
-                  endif
-                  if cj_silver_img == blank
-                    for v in cj_vetrilo.variants
-                      if v.title contains 'сребро' and v.featured_media
-                        unless v.title contains 'родий' or v.title contains 'патина'
-                          assign cj_silver_img = v.featured_media
-                          break
-                        endunless
-                      endif
-                    endfor
-                  endif
                 -%}
                 {%- if cj_silver.products_count > 0 -%}
                   <li class="menu-drawer__featured-item">
@@ -284,7 +266,14 @@
                             alt: ''
                         }}
                       {%- else -%}
-                        <span class="menu-drawer__featured-image menu-drawer__featured-image--empty" aria-hidden="true"></span>
+                        <img
+                          class="menu-drawer__featured-image"
+                          src="{{ 'cj-menu-silver-phone.jpg' | asset_url }}"
+                          width="900"
+                          height="900"
+                          loading="lazy"
+                          alt=""
+                        >
                       {%- endif -%}
                       <span class="menu-drawer__featured-label">Бижута от сребро</span>
                     </a>

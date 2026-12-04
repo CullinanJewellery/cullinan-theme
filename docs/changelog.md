@@ -8,8 +8,75 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
-## 2026-12-04 — Experiments (Christmas) theme: main's work brought over, Christmas parts kept **(owner)**
+## 2026-12-04 — Product page sale price redesigned; „Лъжичка с халка“ → „Ажурна лъжичка“ **(owner)**
 
+Owner: the spoon "there is no халка remove that"; "the product page prices they look ugly made them look good in every
+way".
+- **Spoon:** the handle ends in an open drop-shaped frame with a leaf, not a ring. Title „Ажурна лъжичка“, handle
+  azhurna-lazhichka (Shopify redirect from lazhichka-s-halka), description „Лъжичка с релефна дръжка, която завършва с
+  ажурен край.“ Renamed in tools/prices/weights.csv, docs/product-names.md, photography/pieces/30-silver-spoons.md.
+- **Sale price on the product page** (`snippets/price.liquid`, `assets/crown.css` „Product page sale price“): before,
+  the old and the new price at the same 22px, „(-10%)“ in brackets and a brown „Разпродажба“ (clearance) badge below.
+  Now the price you pay first (22px, ink), the old price after it (16px, grey, thin line through), a small square ruby
+  tag „−10%“, and under them „Спестявате €174“ (amount ruby). The badge is hidden on the product page. Without a sale
+  nothing changes; product cards unchanged.
+Way back: delete the crown.css block and the two `price--large` branches in snippets/price.liquid; rename the product
+back in admin (delete the redirect first).
+
+## 2026-12-04 — Обеци in the menu: С камъни, С английско закопчаване, На винт (owner, admin only)
+
+Owner: remove „С цирконий“ and „С перли“ from Обеци, make it „with stones“, add earrings with English lock and with
+screw backs; names to be researched. Research: Bulgarian jewellers (aristo.bg) name the closures „английска
+закопчалка“ / „английско закопчаване“, studs „карамфили“, and in everyday Bulgarian shop use „обеци на винт“; the big
+brands (Pomellato, Ole Lynggaard) do not split by closure at all (Ole Lynggaard: pairs / singles / drops). Chosen:
+short menu labels like the other columns. No theme file changed.
+- Clasp from the photos (checked one by one): English lock (hinged, closes with a click) on Жар, Листопад, Цвят;
+  studs with a back on Луна, Капка, Орбита, Коледна звезда, Лазур, Зора, Ветрило. Tags „Английско закопчаване“ (3) and
+  „Винт“ (7) added.
+- New automated collections (type Обеци + tag), published to the Online Store: „Обеци с камъни“ (tag С камъни, 9),
+  „Обеци с английско закопчаване“ (3), „Обеци на винт“ (7), each with a one-line description.
+- Main menu, Обеци: „С цирконий“ → „С камъни“ (same item, new link), „С перли“ → „С английско закопчаване“, new
+  „На винт“. The collections „Обеци с цирконий“ and „Обеци с перли“ stay (still used by the stone pages).
+- Note: collections made through the API (2026-10) start unpublished; publish them in admin (collection → channels →
+  Online Store). Shopify's newest API (2027-01) creates rule collections with `sources`, not `ruleSet`; the CLI's
+  `--version 2026-10` still takes `ruleSet`.
+Way back: in Navigation rename/relink the two items back and delete „На винт“; delete the three collections; remove
+the two tags.
+
+## 2026-12-04 — Four more ads, one per metal **(owner)**
+
+Owner: "okay do for more no matter the material". Same method as the Ветрило ad: Мъниста (yellow, champagne satin,
+golden-hour light), Жар (yellow with red cubic zirconia, burgundy velvet, Christmas lights), Зора (rose, blush silk and
+roses), Лазур (white, pale blue stone and water). Every piece checked zoomed in against its `-01` photo. Text as before;
+on the two light scenes it is dark (espresso, navy). Captions say „червен цирконий“ / „цветни циркони“, never ruby or
+sapphire. Each in its own folder in `pictures for instagram and facebook/` (… реклама 2026-12-04), overview
+`Реклами 2026-12-04 - преглед.jpg`. 20 credits (4 × 3 scenes, 4 × 2 outpaints).
+
+## 2026-12-04 — Facebook/Instagram ad: the silver Ветрило set **(owner)**
+
+Owner: "what i wanted was an facebook add and instagram" (the menu picture made before stays as it is: "keep that").
+Chosen piece: Ветрило (pendant, earrings, ring), the most striking silver set. Scene made whole by Nano Banana 2.1 from
+the three white `-01` photos: midnight-blue velvet, frost crystals, cool light, warm bokeh far behind (winter, art-like,
+per the ad rules); checked zoomed in against the product photos, no chain shown. Text set locally (ads may carry text,
+site photos never): CULLINAN in Bodoni Moda, „Ветрило“, „Комплект от сребро 925“, „РЪЧНА ИЗРАБОТКА“; no 1991 or Veliko
+Tarnovo. Files 4:5 (1080×1350, 2160×2700) and 9:16 story, each also without text, plus `текст.txt` (post and ad
+captions) in `pictures for instagram and facebook/Сребро Ветрило реклама 2026-12-04/`. 5 credits (jobs 5d1b5581, 552d9bff).
+Paid ads cannot link to the shop while it is private; the caption suggests a message button until then.
+
+## 2026-12-04 — Phone menu: a silver picture of its own **(owner)**
+
+- Owner: "add picture for the silver of products you choose". The „Бижута от сребро“ square in the phone menu showed
+  the worn photo of „Ветрило – пръстен“; it now shows a new still life of **Богородица – голям медальон, Детелина and
+  Вълна** in bright silver (my choice: three different kinds, a faith piece, a pendant and a ring, none of them
+  repeated from the homepage silver band except Вълна) on the band's pale marble, so silver keeps one look.
+- Nano Banana 2.1, 4k, 1:1, from the three bright-silver 01 photos and the band picture as style reference (job
+  8f21504f, **3 credits**). Each piece compared zoomed with its own photo (clover leaves, dots and star; the face and
+  folds of the medallion; the ring's relief and rims); two small coloured specks in the ring's groove greyed locally.
+  Asset `assets/cj-menu-silver-phone.jpg` (900 × 900, centre 80% of the picture); sources in „Начална страница -
+  плочки/Сребро“ (`menu-silver.png`, AI original in `чернови`).
+- `snippets/header-drawer.liquid`: header setting „Снимка за сребро (телефон)“ still wins when filled; empty, the asset
+  (the Ветрило lookup removed). Way back: revert this commit.
+## 2026-12-04 — Experiments (Christmas) theme: main's work brought over, Christmas parts kept **(owner)**
 Owner: "all the new thing that we do do them to the christmas theme so everything is the same just the theme". Branch
 `fluid-sizes` merged with main (125 commits since 2026-11-27: silver band, menu pictures and gift boxes, metal words
 on photographs, phone menu lines, gifts for her and him, product and collection work). Kept from this theme: its hero

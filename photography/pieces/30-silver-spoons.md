@@ -8,7 +8,7 @@ number, owner, 2026-11-27). Examined on 2026-11-27. No credits spent.
 | Лъжичка с релеф | 25, 26, 28–30 | What it is used for: "don't know". |
 | Дълга лъжичка | 31, 32, 34, 37–39 | The long spoons **with stones** are one model in different stone colours ("if i am not wrong just check the model": compare 31, 32 with the others before saying so on the site). The long spoon **without a stone** is another model. |
 | Лъжичка с роза | 33 | Sold on its own. |
-| Лъжичка с халка | 35, 36 | Sold on its own. |
+| Ажурна лъжичка (Лъжичка с халка until 2026-12-04) | 35, 36 | Sold on its own. |
 | Лъжичка висулка | 40–42, 44–47 | The currency spoon is a **charm**, sold in both versions (with patina and bright). **Not a pendant: never offer a chain with it.** |
 | Вилица | 43, 48, 50, 51 | Sold on its own. |
 

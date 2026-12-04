@@ -12099,3 +12099,72 @@ html body .cj-menu-boxes--phone .cj-menu-boxes__caption {
   line-height: 1.5;
   text-transform: uppercase;
 }
+
+/* ===== Product page sale price (2026-12-04, owner: the product page prices "look ugly, make them look good in every
+   way") =====
+   On sale: the price you pay first, large and in ink; the old price after it, smaller, grey, a thin line through;
+   a small square ruby tag „−10%“ (snippets/price.liquid, product page only); under it „Спестявате €…“. The brown
+   „Разпродажба“ badge is hidden on the product page (it read as a clearance). Without a sale nothing changes. Cards
+   unchanged. Way back: delete this block and the two price--large branches in snippets/price.liquid. ===== */
+html body .product .product__info-container .price--on-sale .price__container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+html body .product .product__info-container .price--on-sale .price__sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.2rem;
+  row-gap: 0.4rem;
+}
+
+html body .product .product__info-container .price--on-sale .price-item--sale {
+  order: 1;
+  margin: 0;
+  color: rgb(42 30 26);
+  font-weight: 500;
+}
+
+html body .product .product__info-container .price--on-sale .price__sale > span:has(s) {
+  order: 2;
+}
+
+html body .product .product__info-container .price--on-sale .price__sale s.price-item--regular {
+  margin: 0;
+  color: rgb(42 30 26 / 0.5);
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+}
+
+html body .product .product__info-container .price .cj-price-chip {
+  order: 3;
+  align-self: center;
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  background: #c41d3f;
+  color: rgb(255 255 255);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+html body .product .product__info-container .price .price__badge-sale {
+  display: none;
+}
+
+html body .product .product__info-container .cj-price-saving {
+  flex-basis: 100%;
+  margin: 0.6rem 0 0;
+  color: rgb(42 30 26 / 0.7);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+html body .product .product__info-container .cj-price-saving__amount {
+  color: #c41d3f;
+  font-weight: 600;
+}
