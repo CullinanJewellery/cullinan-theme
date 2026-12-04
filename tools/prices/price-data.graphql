@@ -11,6 +11,7 @@ query PriceData($cursor: String) {
           id
           sku
           price
+          compareAtPrice
           selectedOptions { name value }
           weight: metafield(namespace: "custom", key: "weight_g") { value }
         }

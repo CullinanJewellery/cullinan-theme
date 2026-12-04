@@ -17,6 +17,16 @@
 // the weight ... make the price through the weight of the gold"); no weight is written to a silver variant.
 // A variant with no known weight keeps its price.
 //
+// Sale (owner, 2026-12-02: Christmas -10% on all jewellery until 6 January): tools/prices/sale.csv holds the percent.
+// While it is above 0, every variant's full price goes to „compare at“ (shown crossed out, with „(-10%)“ and the sale
+// badge) and the price becomes the full price less the percent, rounded to the whole euro. Variants with no weight (and
+// 18K) keep their full price and get the same sale. Percent 0 ends the sale: the full price comes back and „compare at“
+// is cleared.
+//   node tools/prices/update-prices.mjs --raise-unweighted 10 --apply
+//                     one-off: raises by 10% (rounded up) the full price of every variant this script cannot price
+//                     from a weight (owner, 2026-12-02: all prices 10% higher; the weighed ones through rates.csv).
+//                     Never run it twice for one raise.
+//
 // Needs Shopify CLI, signed in once with:
 //   shopify store auth --store 2fp38p-az.myshopify.com --scopes read_products,write_products
 
@@ -29,6 +39,9 @@ import { fileURLToPath } from 'node:url';
 const STORE = '2fp38p-az.myshopify.com';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const APPLY = process.argv.includes('--apply');
+const RAISE_AT = process.argv.indexOf('--raise-unweighted');
+const RAISE = RAISE_AT > 0 ? Number(process.argv[RAISE_AT + 1]) / 100 : 0;
+if (RAISE_AT > 0 && !(RAISE > 0 && RAISE < 1)) throw new Error('--raise-unweighted needs a percent, e.g. 10');
 const TMP = mkdtempSync(join(tmpdir(), 'cj-prices-'));
 
 // ---------- CSV (semicolon or comma separated, BOM tolerated, decimal comma or point) ----------
@@ -66,6 +79,31 @@ const rates = readCsv(join(HERE, 'rates.csv')).map((r) => ({
   to: num(r['до (г)']) ?? Infinity,
   perGram: num(r['евро на грам']),
 }));
+// sale.csv: one row, column „намаление (%)“ (0 = no sale); „до“ is a note for people, the script does not read it.
+const SALE = (num(readCsv(join(HERE, 'sale.csv'))[0]?.['намаление (%)']) ?? 0) / 100;
+// Whole euros when the rounded price still shows the sale's percent; else the exact price with cents (cheap silver:
+// €34 → €31 would show „-9%“, so €30,60), so the „(-10%)“ next to every price is true.
+const saleOf = (full) => {
+  if (!(SALE > 0 && full > 0)) return full;
+  const whole = Math.round(full * (1 - SALE));
+  if (Math.round(((full - whole) / full) * 100) === Math.round(SALE * 100)) return whole;
+  return Math.round(full * (1 - SALE) * 100) / 100;
+};
+// The variant's full price now: „compare at“ while a sale runs, else the price.
+const fullNow = (v) => {
+  const pr = Math.round(parseFloat(v.price)); const ca = v.compareAtPrice ? Math.round(parseFloat(v.compareAtPrice)) : 0;
+  return ca > pr ? ca : pr;
+};
+// What to write so the variant shows `full` (with the sale if one runs); null when nothing changes.
+function target(v, full) {
+  const price = saleOf(full);
+  const compare = SALE > 0 && full > 0 ? full : null;
+  const nowPrice = Math.round(parseFloat(v.price) * 100) / 100;
+  const nowCompare = v.compareAtPrice && parseFloat(v.compareAtPrice) > 0 ? Math.round(parseFloat(v.compareAtPrice)) : null;
+  if (nowPrice === price && nowCompare === compare) return null;
+  return { price: String(price), compareAtPrice: compare == null ? null : String(compare) };
+}
+
 function priceFor(metal, grams, rhodium = false) {
   const w = Math.round(grams * 100) / 100;
   const rate = rates.find((r) => r.metal === metal && w >= r.from && w <= r.to);
@@ -116,7 +154,7 @@ do {
 } while (cursor);
 
 const goldMin = new Map(); // product id -> its lowest gold price after this run
-const rows = [['бижу', 'вариант', 'метал', 'тегло (г)', 'откъде е теглото', 'цена сега', 'нова цена', 'промяна']];
+const rows = [['бижу', 'вариант', 'метал', 'тегло (г)', 'откъде е теглото', 'цена сега', 'нова цена', 'промяна', 'зачеркната цена']];
 const missing = [];
 const plan = [];
 const single = (x) => (/^\s*\d+(?:[.,]\d+)?\s*(?:г|гр|g)?\.?\s*$/i.test(x || '') ? num(x) : null);
@@ -128,8 +166,17 @@ for (const p of products) {
   const ordered = [...p.variants.nodes].sort((a, b) => (metalOf(a) === 'gold' ? 0 : 1) - (metalOf(b) === 'gold' ? 0 : 1));
   for (const v of ordered) {
     const metal = metalOf(v);
-    if (!metal) continue;
     const label = v.selectedOptions.map((o) => o.value).join(' / ');
+    // A variant priced by hand (no metal this script knows, or no weight): its full price, raised once with
+    // --raise-unweighted, with the sale if one runs.
+    const byHand = () => {
+      const was = fullNow(v);
+      const full = RAISE && was > 0 ? Math.ceil(Math.round(was * (1 + RAISE) * 100) / 100) : was;
+      const t = target(v, full);
+      if (metal === 'gold' && full > 0) goldMin.set(p.id, Math.min(goldMin.get(p.id) ?? Infinity, Math.floor(saleOf(full))));
+      if (t) { updates.push({ id: v.id, ...t }); rows.push([p.title, label, 'по ръка', '', '', Math.round(parseFloat(v.price)), t.price, 'да', t.compareAtPrice ?? '']); }
+    };
+    if (!metal) { byHand(); continue; }
     let grams = null; let source = '';
     if (metal === 'gold') {
       // Only a single number counts („0,85 / 1,05“ on a product with two sizes falls through to weights.csv).
@@ -141,19 +188,17 @@ for (const p of products) {
       grams = goldBySize.get(sizeKey(v)) ?? tableWeight(p, v, 'gold') ?? [...goldBySize.values()][0] ?? null;
       source = grams ? 'тегло на златото' : '';
     }
-    if (grams == null) {
-      const kept = Math.round(parseFloat(v.price));
-      if (metal === 'gold' && kept > 0) goldMin.set(p.id, Math.min(goldMin.get(p.id) ?? Infinity, kept));
-      missing.push(`${p.title} — ${label}`); continue;
-    }
+    if (grams == null) { byHand(); missing.push(`${p.title} — ${label}`); continue; }
     const rhodium = metal === 'silver' && v.selectedOptions.some((o) => o.value.toLowerCase().includes('родий'));
     const price = priceFor(metal, grams, rhodium);
     if (price == null) { missing.push(`${p.title} — ${label} (no rate for ${grams} g)`); continue; }
     const now = Math.round(parseFloat(v.price));
-    if (metal === 'gold' && price > 0) goldMin.set(p.id, Math.min(goldMin.get(p.id) ?? Infinity, price));
-    rows.push([p.title, label, metal === 'gold' ? '14K злато' : rhodium ? 'сребро с родий' : 'сребро', String(grams).replace('.', ','), source, now, price, now === price ? '' : 'да']);
+    const t = target(v, price);
+    const shown = t ? String(t.price).replace('.', ',') : now;
+    if (metal === 'gold' && price > 0) goldMin.set(p.id, Math.min(goldMin.get(p.id) ?? Infinity, Math.floor(saleOf(price))));
+    rows.push([p.title, label, metal === 'gold' ? '14K злато' : rhodium ? 'сребро с родий' : 'сребро', String(grams).replace('.', ','), source, now, shown, t ? 'да' : '', SALE > 0 && price > 0 ? price : '']);
     const u = { id: v.id };
-    if (now !== price) u.price = String(price);
+    if (t) { u.price = t.price; u.compareAtPrice = t.compareAtPrice; }
     if (metal === 'gold' && !v.weight?.value && source === 'weights.csv') {
       u.metafields = [{ namespace: 'custom', key: 'weight_g', type: 'single_line_text_field', value: String(grams).replace('.', ',') }];
     }
@@ -166,7 +211,8 @@ const csv = rows.map((r) => r.map((c) => (/[;"\n]/.test(String(c)) ? `"${String(
 writeFileSync(join(HERE, 'preview.csv'), '﻿' + csv);
 const priceChanges = plan.reduce((a, p) => a + p.variants.filter((v) => v.price).length, 0);
 const weightAdds = plan.reduce((a, p) => a + p.variants.filter((v) => v.metafields).length, 0);
-console.log(`${products.length} products; ${priceChanges} prices to change, ${weightAdds} missing weights to add; ${missing.length} variants with no weight (price kept).`);
+console.log(`Sale: ${Math.round(SALE * 100)}%${RAISE ? `; raising hand-priced variants by ${Math.round(RAISE * 100)}%` : ''}.`);
+console.log(`${products.length} products; ${priceChanges} prices to change, ${weightAdds} missing weights to add; ${missing.length} variants with no weight (full price kept, sale applied).`);
 console.log('Every variant with its old and new price: tools/prices/preview.csv');
 if (missing.length) console.log('No weight yet:\n  ' + [...new Set(missing.map((m) => m.split(' — ')[0]))].join('\n  '));
 const unused = table.filter((r) => !products.some((p) => norm(p.title) === norm(r['бижу'])));

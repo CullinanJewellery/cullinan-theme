@@ -8,6 +8,29 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-04 — All prices +10%, Christmas -10% on all jewellery until 6 January **(owner)**
+
+Owner: "make all of the prices 10% bigger then make a promotion that is for all the jewelry to be -10% for christmas
+only"; shown as a crossed-out old price (owner's choice), ending 6 January.
+- `tools/prices/rates.csv`: every rate ×1.1 (14K 140→154 and 130→143 €/g; silver 22→24,2, 15→16,5, 12→13,2; rhodium
+  2→2,2). The tool still rounds up to the whole euro.
+- New `tools/prices/sale.csv` (percent, now 10). `update-prices.mjs` is sale-aware: the full price goes to
+  „compare at“, the price is the full price less 10%, whole euros when the rounded price still shows „(-10%)“, else
+  exact with cents (42 cheap silver variants, e.g. €34 → €30,60), so the „(-10%)“ the theme prints is true. Variants
+  with no weight keep their full price and get the same sale (none priced today: all are €0). New flag
+  `--raise-unweighted N` for a one-off raise of those (not used this time). The price filter's lowest gold price uses
+  the sale price.
+- Applied: 753 variants on 103 products; the 140 €0 variants stay €0. Example: Съзвездие 1,4 g was €182, now €201
+  crossed out, €181.
+- Theme unchanged: cards and product pages already show the crossed-out price, „(-10%)“ and the sale badge.
+- Before: `tools/prices/prices-before-2026-12-02.csv` (every variant's price and id).
+- **Note for the owner/accountant:** in the EU (Omnibus rule, in Bulgaria the consumer protection law) a shop that
+  announces a reduction must show as the old price the lowest price of the previous 30 days. The +10% prices were never
+  charged before the -10%, so the accountant should confirm this before the store opens.
+- **End (6 January, after the last day):** set `намаление (%)` to 0 in `sale.csv`, run
+  `node tools/prices/update-prices.mjs --apply`: the +10% prices stay, „compare at“ is cleared. Way back to the old
+  prices entirely: the old rates (above) and sale 0, then `--apply`.
+
 ## 2026-12-02 — Phone menu: the two picture lines in one style **(owner)**
 
 Owner: the text under the pictures between „Контакти“ and the flag in the same font as the silver one; something

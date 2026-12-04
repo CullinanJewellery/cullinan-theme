@@ -3,6 +3,8 @@
 Kept current: remove an item when it is done (and add a line to `docs/changelog.md`). Three kinds of work are kept
 apart: theme work we can do now, decisions only the owner can make, and Shopify-admin data.
 
+
+**Christmas sale ends 6 January 2027 (owner, 2026-12-04):** on 7 January set `tools/prices/sale.csv` to 0 and run `node tools/prices/update-prices.mjs --apply` (changelog 2026-12-04). Accountant: confirm the „-10%“ with the 30-day lowest-price rule before the store opens.
 ## N2. Launch gaps found 2026-12-01 (admin read-only + research; owner decides what to add)
 
 | # | Gap | Found | Proposal |
