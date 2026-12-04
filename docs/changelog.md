@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-04 — Facebook/Instagram ad: the silver Ветрило set **(owner)**
+
+Owner: "what i wanted was an facebook add and instagram" (the menu picture made before stays as it is: "keep that").
+Chosen piece: Ветрило (pendant, earrings, ring), the most striking silver set. Scene made whole by Nano Banana 2.1 from
+the three white `-01` photos: midnight-blue velvet, frost crystals, cool light, warm bokeh far behind (winter, art-like,
+per the ad rules); checked zoomed in against the product photos, no chain shown. Text set locally (ads may carry text,
+site photos never): CULLINAN in Bodoni Moda, „Ветрило“, „Комплект от сребро 925“, „РЪЧНА ИЗРАБОТКА“; no 1991 or Veliko
+Tarnovo. Files 4:5 (1080×1350, 2160×2700) and 9:16 story, each also without text, plus `текст.txt` (post and ad
+captions) in `pictures for instagram and facebook/Сребро Ветрило реклама 2026-12-04/`. 5 credits (jobs 5d1b5581, 552d9bff).
+Paid ads cannot link to the shop while it is private; the caption suggests a message button until then.
+
 ## 2026-12-04 — Phone menu: a silver picture of its own **(owner)**
 
 - Owner: "add picture for the silver of products you choose". The „Бижута от сребро“ square in the phone menu showed
