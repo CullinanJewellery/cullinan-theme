@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-04 — Phone menu: a silver picture of its own **(owner)**
+
+- Owner: "add picture for the silver of products you choose". The „Бижута от сребро“ square in the phone menu showed
+  the worn photo of „Ветрило – пръстен“; it now shows a new still life of **Богородица – голям медальон, Детелина and
+  Вълна** in bright silver (my choice: three different kinds, a faith piece, a pendant and a ring, none of them
+  repeated from the homepage silver band except Вълна) on the band's pale marble, so silver keeps one look.
+- Nano Banana 2.1, 4k, 1:1, from the three bright-silver 01 photos and the band picture as style reference (job
+  8f21504f, **3 credits**). Each piece compared zoomed with its own photo (clover leaves, dots and star; the face and
+  folds of the medallion; the ring's relief and rims); two small coloured specks in the ring's groove greyed locally.
+  Asset `assets/cj-menu-silver-phone.jpg` (900 × 900, centre 80% of the picture); sources in „Начална страница -
+  плочки/Сребро“ (`menu-silver.png`, AI original in `чернови`).
+- `snippets/header-drawer.liquid`: header setting „Снимка за сребро (телефон)“ still wins when filled; empty, the asset
+  (the Ветрило lookup removed). Way back: revert this commit.
+
 ## 2026-12-04 — All prices +10%, Christmas -10% on all jewellery until 6 January **(owner)**
 
 Owner: "make all of the prices 10% bigger then make a promotion that is for all the jewelry to be -10% for christmas
