@@ -8,6 +8,26 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-04 — Обеци in the menu: С камъни, С английско закопчаване, На винт (owner, admin only)
+
+Owner: remove „С цирконий“ and „С перли“ from Обеци, make it „with stones“, add earrings with English lock and with
+screw backs; names to be researched. Research: Bulgarian jewellers (aristo.bg) name the closures „английска
+закопчалка“ / „английско закопчаване“, studs „карамфили“, and in everyday Bulgarian shop use „обеци на винт“; the big
+brands (Pomellato, Ole Lynggaard) do not split by closure at all (Ole Lynggaard: pairs / singles / drops). Chosen:
+short menu labels like the other columns. No theme file changed.
+- Clasp from the photos (checked one by one): English lock (hinged, closes with a click) on Жар, Листопад, Цвят;
+  studs with a back on Луна, Капка, Орбита, Коледна звезда, Лазур, Зора, Ветрило. Tags „Английско закопчаване“ (3) and
+  „Винт“ (7) added.
+- New automated collections (type Обеци + tag), published to the Online Store: „Обеци с камъни“ (tag С камъни, 9),
+  „Обеци с английско закопчаване“ (3), „Обеци на винт“ (7), each with a one-line description.
+- Main menu, Обеци: „С цирконий“ → „С камъни“ (same item, new link), „С перли“ → „С английско закопчаване“, new
+  „На винт“. The collections „Обеци с цирконий“ and „Обеци с перли“ stay (still used by the stone pages).
+- Note: collections made through the API (2026-10) start unpublished; publish them in admin (collection → channels →
+  Online Store). Shopify's newest API (2027-01) creates rule collections with `sources`, not `ruleSet`; the CLI's
+  `--version 2026-10` still takes `ruleSet`.
+Way back: in Navigation rename/relink the two items back and delete „На винт“; delete the three collections; remove
+the two tags.
+
 ## 2026-12-04 — Four more ads, one per metal **(owner)**
 
 Owner: "okay do for more no matter the material". Same method as the Ветрило ad: Мъниста (yellow, champagne satin,
