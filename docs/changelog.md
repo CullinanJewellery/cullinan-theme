@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-04 — Four more ads, one per metal **(owner)**
+
+Owner: "okay do for more no matter the material". Same method as the Ветрило ad: Мъниста (yellow, champagne satin,
+golden-hour light), Жар (yellow with red cubic zirconia, burgundy velvet, Christmas lights), Зора (rose, blush silk and
+roses), Лазур (white, pale blue stone and water). Every piece checked zoomed in against its `-01` photo. Text as before;
+on the two light scenes it is dark (espresso, navy). Captions say „червен цирконий“ / „цветни циркони“, never ruby or
+sapphire. Each in its own folder in `pictures for instagram and facebook/` (… реклама 2026-12-04), overview
+`Реклами 2026-12-04 - преглед.jpg`. 20 credits (4 × 3 scenes, 4 × 2 outpaints).
+
 ## 2026-12-04 — Facebook/Instagram ad: the silver Ветрило set **(owner)**
 
 Owner: "what i wanted was an facebook add and instagram" (the menu picture made before stays as it is: "keep that").
