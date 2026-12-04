@@ -4132,6 +4132,29 @@ card-swatches {
   color: rgb(var(--color-foreground));
 }
 
+/* 2026-12-01 (owner): the Christmas order deadline, a second line under the delivery time while
+   the date in the block has not passed. Sentence case at body size: a full sentence in 11px
+   capitals reads as shouting and is hard to take in. The delivery line above it gives up most
+   of its 24px so the two read as one group; the 24px moves under this line. */
+.product .product-delivery-note:has(+ .product-delivery-note--xmas) {
+  margin-bottom: 0.6rem;
+}
+
+.product .product-delivery-note.product-delivery-note--xmas {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+@media screen and (max-width: 749px) {
+  .product .product-delivery-note.product-delivery-note--xmas {
+    font-size: 1.25rem;
+    letter-spacing: 0.01em;
+  }
+}
+
 /* The options -- metal and size -- are a group of their own, and the line above the
    button and the button itself are another (2026-10-03). Dawn leaves 1.5rem under
    the options, which with the 8px inside the last row of size boxes read as 23px
@@ -9786,6 +9809,16 @@ html body .collection-hero:not(.cj-hero--image) .collection-hero__description:ha
   color: #000000;
 }
 
+/* Words over a photograph (2026-12-02, owner: „злато“ black and unseen in the zodiac band): where the text around
+   them is white (the gift and faith bands with light words, a collection heading with a picture, any dark colour
+   scheme), the metals keep the bold and take the white of the text. Way back: delete this rule. */
+html body .gift-guide:not(.gift-guide--dark) .cj-metal,
+html body .collection-hero.cj-hero--image .cj-metal,
+html body .color-scheme-3 .cj-metal,
+html body .color-scheme-4 .cj-metal {
+  color: inherit;
+}
+
 /* ===== Collection colour: dots and bold words (2026-11-23, owner) =====
    Owner: the quality dots in a colour linked with each collection, and the bold words of the description in the same
    colour, still bold. The colour is --cj-stone-colour on the heading (sections/main-collection-banner.liquid; stones
@@ -11754,6 +11787,315 @@ html body .card__silver-price {
   color: rgb(var(--color-foreground) / 0.75);
 }
 
+/* 2026-12-02 (owner: the silver price "more seeable ... so the eye can see it on the moment", every product): the
+   logo's rose, deepened for small text (#9B4F5C, 6:1 on white), semi-bold. The rule above had an invalid colour
+   (comma rgb with a slash), so the line was plain ink. Way back: delete this rule. */
+html body .card__silver-price {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #9b4f5c;
+}
+
 html body .card__silver-price[hidden] {
   display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   CJ monogram (2026-11-28, owner: the certificate's CJ "in the website", "in the footer too, not just in the menu").
+   assets/cj-logo.png: black C, rose gold J (#B76E79), drawn from Bodoni Moda 600 (the shop name's typeface).
+   Header: the monogram alone in the centre, the name only for screen readers (owner, same day: "remove the text
+   cullinan jewelry in the menu and make the logo bigger and in the center"; for an hour it stood before the name at
+   3.8rem). Footer: the monogram above the name, centred, before the bottom row (snippets/cj-footer-brand.liquid).
+   Way back: delete this block, the <img> in sections/header.liquid (and put back <span class="h2">) and the render
+   in sections/footer.liquid.
+   --------------------------------------------------------------------------- */
+html body .header__heading-link:has(.cj-header-mark) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+html body .cj-header-mark {
+  display: block;
+  flex-shrink: 0;
+  width: auto;
+  height: 5.4rem;
+}
+
+@media screen and (max-width: 749px) {
+  html body .cj-header-mark {
+    height: 4.4rem;
+  }
+}
+
+html body .cj-footer-brand-row {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 2.4rem;
+}
+
+html body .cj-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: #000;
+  text-decoration: none;
+}
+
+html body .cj-footer-brand__mark {
+  display: block;
+  width: auto;
+  height: 5.6rem;
+}
+
+html body .cj-footer-brand__name {
+  font-family: "Bodoni Moda Theme", Didot, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  text-transform: uppercase;
+}
+
+html body .cj-footer-brand__sub {
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-transform: uppercase;
+  color: rgb(0 0 0 / 0.7);
+}
+
+html body .cj-footer-brand:focus-visible {
+  outline: 0.2rem solid rgb(0 0 0);
+  outline-offset: 0.4rem;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Hero words (2026-11-29, owner: "i like in the christmas theme how the size for the text are made"): the
+   experiments theme's „Hero words, Christmas“ (2026-11-19), text only; the button keeps main's size. Spec: one clear hierarchy over the photo. Heading larger with a tighter line (phone 36px,
+   computer 64px); the line under it 16 / 19px; the eyebrow 12.5 / 14px; a faint shadow under the words so
+   they hold over the tree lights; the ruby button (owner exception) in wider tracking, full width on
+   phones (52px tall), 300px+ and 60px tall on computers. Way back: delete this block.
+   --------------------------------------------------------------------------- */
+html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__heading {
+  font-size: 3.6rem;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-shadow: 0 1px 18px rgba(10, 6, 4, 0.35);
+}
+
+html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text:not(.caption-with-letter-spacing) {
+  font-size: 1.6rem;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+  text-wrap: balance;
+  text-shadow: 0 1px 12px rgba(10, 6, 4, 0.35);
+}
+
+html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing.caption-with-letter-spacing {
+  font-size: 1.25rem;
+}
+
+html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box .banner__buttons .button {
+  letter-spacing: 0.16em;
+}
+
+@media screen and (min-width: 750px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__heading {
+    font-size: 5.2rem;
+  }
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing.caption-with-letter-spacing {
+    font-size: 1.4rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__heading {
+    font-size: 6.4rem;
+  }
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text:not(.caption-with-letter-spacing) {
+    font-size: 1.9rem;
+  }
+}
+
+/* Natural stones on request (2026-11-30, owner): hidden until a natural stone is chosen; the rest in
+   assets/cj-stone-tiles.css „Natural stones“ (loaded later, inside the variant picker). Here so they never flash. */
+html body .cj-natural-price:not(product-info.cj-natural-on *),
+html body .cj-natural-inquiry:not(product-info.cj-natural-on *) {
+  display: none;
+}
+
+/* The card's „Цена по запитване“ on Рубини, Изумруди, Диаманти (snippets/card-product.liquid). */
+html body .card-information .cj-card-ask {
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------------------------
+   Banner phone image (2026-12-01, owner: a photo for phone and for computer). 
+
+   sections/image-banner.liquid wraps the image in <picture> when a Phone image is set, with a
+   <source> for screens under 750px. The <picture> takes no box (display: contents) and its img
+   gets what Dawn and the hero rules give a direct img child: fills .banner__media, cover; on
+   computers Dawn's zoom-in on scroll (fixed, 100vh, scale); on phones the hero's own square
+   rule (absolute, cover). Rules that read `.banner__media img` reach it already.
+   Way back: clear the Phone image in the theme editor (the markup falls back to a plain img).
+   --------------------------------------------------------------------------- */
+.banner .banner__media.media > picture {
+  display: contents;
+}
+
+.banner .banner__media.media > picture > img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner .banner__media.animate--zoom-in > picture > img {
+  position: fixed;
+  height: 100vh;
+  transition: scale var(--duration-short) linear;
+  scale: var(--zoom-in-ratio);
+}
+
+@media screen and (max-width: 749px) {
+  [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media.animate--zoom-in > picture > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Christmas hero with a model (2026-12-01, owner: a whole woman, art-like; on a computer she is on the right,
+   on a phone in the middle with the jewellery above the words; "the woman should be seen the hole picture").
+   The hero box takes the exact shape of its photograph, so the whole picture shows and nothing is cut:
+   - Computers: the photo is 21:9 (5090 x 2160), so the box is 5090 / 2160, no minimum height, and the picture sits
+     in the box (not fixed to the screen, no zoom on scroll, which both cut it).
+   - Phones: the phone photo is 2:3 and so is the box.
+   If the photographs change shape, change these two ratios with them.
+   Way back: delete this block (the older rules above take over again).
+   --------------------------------------------------------------------------- */
+@media screen and (min-width: 750px) {
+  /* The shape sits on the full-width .banner: .banner__content is page-width, narrower than the screen. */
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner {
+    min-height: 0;
+    aspect-ratio: 5090 / 2160;
+  }
+
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__content {
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  /* The class is repeated to outrank Dawn's zoom-in rule (.banner__media.animate--zoom-in > img:not():not()). */
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media.banner__media.banner__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    scale: 1;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) {
+    aspect-ratio: 2 / 3;
+  }
+
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__content {
+    aspect-ratio: auto;
+  }
+
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media img {
+    object-position: 50% 50%;
+    scale: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero button in the Christmas theme's size (2026-12-01, owner: „разгледайте колекцията“ "bigger the same size
+   as the one in the christmas theme"). Copied from the experiments theme's „Hero words, Christmas“ (2026-11-19):
+   wider tracking; phones full width, 52px tall; computers (990px+) at least 300px wide, 60px tall.
+   Way back: delete this block.
+   --------------------------------------------------------------------------- */
+html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box .banner__buttons .button {
+  letter-spacing: 0.16em;
+}
+
+@media screen and (max-width: 749px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__box .banner__buttons {
+    width: 100%;
+  }
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__box .banner__buttons .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 5.2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box .banner__buttons .button {
+    min-width: 30rem;
+    min-height: 6rem;
+    padding: 0 4.4rem;
+  }
+}
+
+/* Menu gift-box picture, 2026-12-02 (owner): a square picture of the gift boxes between „Контакти“ and the flag, on
+   computers (left column of the menu panel, all five boxes) and on phones (the first square of the picture row, the
+   red box); snippets/cj-menu-boxes.liquid. No words on the photo; one live line under it. Pictures and Christmas /
+   main switch: header setting „Снимка с кутиите в менюто“. Way back: delete this block and the two renders. */
+html body .cj-menu-boxes {
+  margin: 0;
+}
+
+html body .cj-menu-boxes__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+html body .cj-menu-boxes__caption {
+  display: block;
+  margin-top: 1rem;
+  color: rgba(var(--color-foreground), 0.85);
+  font-family: var(--font-body-family);
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+html body .cj-menu-boxes--desktop {
+  margin-top: 2.4rem;
+}
+
+/* Phones (2026-12-02, owner: the line under the box "the same font" as the silver one): the picture row's label
+   style (.menu-drawer__featured-label): 12px, 600, capitals, wide tracking, ink colour. */
+html body .cj-menu-boxes--phone .cj-menu-boxes__caption {
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }

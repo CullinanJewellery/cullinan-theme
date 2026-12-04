@@ -8,6 +8,536 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-04 — Experiments (Christmas) theme: main's work brought over, Christmas parts kept **(owner)**
+
+Owner: "all the new thing that we do do them to the christmas theme so everything is the same just the theme". Branch
+`fluid-sizes` merged with main (125 commits since 2026-11-27: silver band, menu pictures and gift boxes, metal words
+on photographs, phone menu lines, gifts for her and him, product and collection work). Kept from this theme: its hero
+pictures (computer and phone), the „xmas_band“ section (both it and main's „За нея и за него“ stay on the homepage),
+the Christmas styles in crown.css, the gift-box icons, its header and footer settings. `sections/image-banner.liquid`:
+both branches had added a phone picture; main's version kept (one `image_mobile` setting). Way back: revert the merge
+commit on `fluid-sizes`.
+
+## 2026-12-04 — All prices +10%, Christmas -10% on all jewellery until 6 January **(owner)**
+
+Owner: "make all of the prices 10% bigger then make a promotion that is for all the jewelry to be -10% for christmas
+only"; shown as a crossed-out old price (owner's choice), ending 6 January.
+- `tools/prices/rates.csv`: every rate ×1.1 (14K 140→154 and 130→143 €/g; silver 22→24,2, 15→16,5, 12→13,2; rhodium
+  2→2,2). The tool still rounds up to the whole euro.
+- New `tools/prices/sale.csv` (percent, now 10). `update-prices.mjs` is sale-aware: the full price goes to
+  „compare at“, the price is the full price less 10%, whole euros when the rounded price still shows „(-10%)“, else
+  exact with cents (42 cheap silver variants, e.g. €34 → €30,60), so the „(-10%)“ the theme prints is true. Variants
+  with no weight keep their full price and get the same sale (none priced today: all are €0). New flag
+  `--raise-unweighted N` for a one-off raise of those (not used this time). The price filter's lowest gold price uses
+  the sale price.
+- Applied: 753 variants on 103 products; the 140 €0 variants stay €0. Example: Съзвездие 1,4 g was €182, now €201
+  crossed out, €181.
+- Theme unchanged: cards and product pages already show the crossed-out price, „(-10%)“ and the sale badge.
+- Before: `tools/prices/prices-before-2026-12-02.csv` (every variant's price and id).
+- **Note for the owner/accountant:** in the EU (Omnibus rule, in Bulgaria the consumer protection law) a shop that
+  announces a reduction must show as the old price the lowest price of the previous 30 days. The +10% prices were never
+  charged before the -10%, so the accountant should confirm this before the store opens.
+- **End (6 January, after the last day):** set `намаление (%)` to 0 in `sale.csv`, run
+  `node tools/prices/update-prices.mjs --apply`: the +10% prices stay, „compare at“ is cleared. Way back to the old
+  prices entirely: the old rates (above) and sale 0, then `--apply`.
+
+## 2026-12-02 — Phone menu: the two picture lines in one style **(owner)**
+
+Owner: the text under the pictures between „Контакти“ and the flag in the same font as the silver one; something
+different for silver; the box text shorter. The box line on phones now uses the silver label's style (12px, 600,
+capitals, wide tracking; `assets/crown.css` in „Menu gift-box picture“) and reads „Подаръчна кутия“ (was „Всяко
+бижу пристига в подаръчна кутия“, three lines in capitals); computers keep the long line. Silver: „Сребро“ →
+„Бижута от сребро“. Way back: the old font-size 1.3rem rule, the old texts in `snippets/cj-menu-boxes.liquid` and
+`snippets/header-drawer.liquid`.
+
+## 2026-12-02 — „злато“ / „сребро“ seen on photographs **(owner)**
+
+Owner: in „Вашата зодия / Бижута по зодия“ the word „злато“ was black on the dark photograph and could not be seen.
+Cause: the metals rule of 2026-11-23 (bold black, `snippets/cj-metals.liquid`) applied everywhere, also where the
+text is white. Now, where the surrounding text is white (gift and faith bands with light words, a collection heading
+with a picture, the dark colour schemes 3 and 4), the metals stay bold and take the white. Checked the other places
+that use the snippet (atelier facts, category intro, about page, product drop-downs, collection headings without a
+picture): all on light backgrounds, unchanged. Way back: delete the „Words over a photograph“ rule in `assets/crown.css`.
+
+## 2026-12-02 — Homepage: silver band **(owner)**
+
+- Owner: "a section for silver in the home page do it and make a picture of some of the products on silver for both
+  phone and computer". A new band after „Вяра и закрила“, the same section as Зодии and Вяра и закрила
+  (`cj-gift-guide`, block silver_band): eyebrow „Сребро 925“, heading „Бижута от сребро“, „Без покритие, с родий или с
+  патина – изработени ръчно в нашето ателие.“, button „Разгледайте среброто“ → „Сребро“ (button turns into „Очаквайте
+  скоро“ by itself if the collection is ever empty).
+- Pictures: AI still life (Nano Banana 2.1, 4k) from the bright-silver main photos of Акант, Ветрило – висулка /
+  обеци / пръстен and Вълна, on pale cool Carrara marble, soft daylight; computer 21:9 (pieces on the right, words
+  left), phone 4:5 (pieces in the top part). Compared piece by piece with the real photos zoomed in; a 34-pixel red
+  speck in Вълна's groove made grey. Files home-silver-band.jpg (3200 wide) and home-silver-band-phone-2.jpg (1500 ×
+  1875), uploaded to Files; sources in „Начална страница - плочки/Сребро“. Checked on the phone preview, the words
+  covered the lower pieces, so the phone picture was moved up: its empty top cut off, the marble below extended by a
+  Higgsfield outpaint (low resolution, used only for the new marble; the sharp picture kept, seams blended); the first
+  phone file stays in Files unused. 8 credits in all.
+- The pale picture needed dark words: new section setting „Words“ (White on a soft shade / Dark, no shade); dark =
+  espresso words, the site's black button with a white label, no shade. The other bands keep white words.
+- Way back: remove silver_band from templates/index.json; the setting and its CSS block can stay or go (git history).
+
+## 2026-12-02 — Worn photos of 28, 31, 32, 33 in every metal; gift-box picture in the menu **(owner)**
+
+- Owner: "you didn't add the worn photos for the new products ... if you didn't edit the colors do it". The worn photos
+  existed in one metal only (28 yellow; 31, 32, 33 silver with patina). Made locally, 0 credits, the piece unchanged:
+  - 31 bangle, 32 ring, 33 ring: yellow, rose and white gold from the patina photo
+    (`photography/worn-metals/worn-silver-to-gold.py`: BiRefNet outline of a box round the piece, each pixel keeps its
+    brightness and takes the gold colour, patina lifted with gamma 0.6 as on their 01 photos). On the wrist the grey
+    sleeve is dropped from the outline. 31 also gets plain silver (copy of white).
+  - 28 earrings (03, 04 on the ear) and ring (03 on the hand): white and rose with `metal-swap.cjs`, kept only inside the
+    piece's outline (BiRefNet on the box upscaled 2×; at 1× it missed most of the earring on skin) minus a disc over every
+    warm or pale stone (`photography/worn-metals/worn-stones-swap.py`; colour alone cannot tell this gold from the
+    yellow, orange and cognac stones). Blue and purple stones are not warm, so the swap leaves them. Every stone
+    checked zoomed against the yellow photo.
+- Saved in each piece's metal folders („03 на ухото / 04 на ухото 2 / 03 на ръка / 03 на китката - <metal>.png“), upload
+  copies made, and **added to the Shopify products** with `tools/add-worn-28-33.mjs` (16 photos, alt = material, appended
+  after the existing photos; nothing else changed): Лазур – пръстен +2, Лазур – обеци +4, Ветрило – пръстен +3, Вълна +3,
+  Акант +4. Ring 29 (Зора) still has no worn photo (waiting for the owner's hand photo).
+- Way back: delete those photos in each product's media in admin (file names `…-noseno.jpg` of these metals).
+- Menu gift-box picture (owner: "between the contacts and the flag ... for christmas ... and for the main"): new
+  `snippets/cj-menu-boxes.liquid`, rendered in `cj-desktop-menu.liquid` (all five boxes) and as the first square of the
+  phone menu's picture row (`header-drawer.liquid`, the red box), with the live line „Всяко бижу пристига в подаръчна
+  кутия“. Header setting „Снимка с кутиите в менюто“: Коледа (default) / Основна (без Коледа) / Без снимка; assets
+  `cj-menu-boxes-{christmas|main}-{desktop|phone}.jpg` (square, from the box photos without text). How to switch after
+  the holidays: `docs/tasks.md` §H. Way back: set „Без снимка“, or revert commit dc075328.
+
+## 2026-12-02 — Phone menu: box and Сребро; silver cards; photo sizes evened out **(owner)**
+
+- Phone menu (owner: "remove the other and keep the one for presents there and put next to it for silver"): in
+  `snippets/header-drawer.liquid` the collection squares (mega-menu promo blocks) no longer show; the gift-box square
+  stays and a **Сребро** square follows, opening the new „Сребро“ collection, only while it has products. Its picture:
+  header setting „Снимка за сребро (телефон)“ (empty grey square until the owner picks one). Computers unchanged.
+- New collections, published to the Online Store in admin: **Сребро** (automatic, variant title contains „сребро“,
+  24 pieces; text „Бижута, които изработваме и в сребро 925: без покритие, с родий или с патина.“) and **Лъжички и
+  вилици** (automatic, type Лъжичка or Вилица, 7 pieces) under Аксесоари in the main menu (owner: "you can there kitchen
+  cookware collection").
+- Silver collection cards (owner: "the start to be in silver photo when you click for yellow gold to apear the price
+  for gold"): in „Сребро“ only, `snippets/card-product.liquid` starts each card on its plain-silver variant (not
+  rhodium or patina): silver photo, silver price and a pressed silver circle first; the gold circles switch photo and
+  price as before (`assets/card-swatches.js` unchanged).
+- Silver price under the gold price on every card (owner: "more seable color"): `assets/crown.css` sets
+  `.card__silver-price` to 1.4rem, weight 600, deep rose #9b4f5c (the old colour value was invalid, so it showed
+  in plain ink).
+- Photo sizes (owner: "the sizes shouldn't be so drastic between the models"): `photography/rescale-main.py` scales a
+  finished 01 photo round its centre on its own paper colour, nothing else changed; originals in each piece's
+  `чернови/преди мащабиране 2026-12-02/`. Scales: Луна, Листопад, Цвят ×0.88 (Цвят – обеци ×0.85); Зора – пръстен
+  ×0.85; Вълна ×0.86; Ветрило – пръстен ×1.12, Ветрило – обеци ×1.32; Лазур and Зора – обеци ×1.06 (the stone earrings
+  stay smaller than the others). Swapped on Shopify in place (same position, variants relinked, old photo removed).
+- Menu pictures corrected (owner: "the one between the things i said is only for phone ... where you put this have
+  to be all the boxes and there should be written something like all the gifts ... for the silver on phone ... the
+  picture of the silver ring ветрило"):
+  - The box picture between „Контакти“ and the flag is on **phones only** (the computer render in
+    `snippets/cj-desktop-menu.liquid` removed): Коледа = the red box on the Christmas background, Основна = the red box
+    on the plain background.
+  - On computers the **„Подаръци“ column's picture is all five boxes** (Коледа or Основна by the same header
+    setting), label „Всички подаръци“, linking to all products (`/collections/all`; no all-gifts collection exists).
+    Header block „mega-promo-gifts“ holds the label and link. Replaces the model photo used for one hour the same day.
+  - Phone „Сребро“ square: the worn (hand) photo of „Ветрило – пръстен“ in bright silver (owner: "the worn for the
+    ring photo not the main"), while the header picture setting is empty.
+  - Way back: put the render of cj-menu-boxes back in cj-desktop-menu, remove the cj_boxes_file lines and the
+    block, and the cj_silver_img fallback in header-drawer (git history).
+- Way back: restore the mega_menu_promo loop in header-drawer (git history) ; delete the two collections and the menu
+  item in admin; revert the card-product and crown.css commit (41fbbc51); copy the originals back from
+  `преди мащабиране 2026-12-02` and upload them again.
+
+## 2026-12-02 — Pieces 28–33 on Shopify: 16 new products **(owner)**
+
+- Owner: "upload the new products ... do them like the others if they don't have weight try to find it in the old
+  website". `tools/new-products-28-33.mjs` (Shopify CLI, staged photo uploads, `productSet`) made 16 ACTIVE products in
+  the structure of the 87 of 2026-11-22: options Ring size (rings, 53–60) / Jewelry material / hidden Color, photo alt
+  = material, yellow first, variants not tracked and sold when out of stock, description „text + Детайли“ list,
+  metafields metal, proba, stone. Silver variants: plain silver photo where one exists, patina photo for patina,
+  rhodium the white photo.
+- Names (my choice, one word that pictures the design, `docs/product-names.md`): 28 **Лазур** – пръстен / обеци (blue
+  pear), 29 **Зора** – пръстен / обеци (pink pear), 32 **Ветрило** – висулка / обеци / пръстен, 33 **Вълна**, 31
+  **Акант** (acanthus scrolls), 30 Лъжичка с релеф, Лъжичка с камък (long, red stone), Дълга лъжичка (long, no stone),
+  Лъжичка талисман (the currency charm; no chain line, owner: not a pendant), Лъжичка с роза, Лъжичка с халка, Вилица.
+- Metals per the piece sheets: 28/29 gold only; 32, 33 and spoons every metal (3 gold + 3 silver); fork no patina;
+  bangle gold, silver, silver with patina (no rhodium said; no sizes yet). Stones of 28/29 written „цирконий“ (CLAUDE.md
+  rule for coloured synthetic stones), counts from the piece sheets.
+- Collections: kinds, Комплекти, Цирконий / Камъни / … с цирконий for 28–29, Дамски Пръстени; Вълна also Мъжки
+  пръстени and Подаръци за него (owner: "for women and men"); spoons and fork in Аксесоари. New automatic
+  „Комплект Лазур / Зора / Ветрило“ (title contains „<Name> –“) and each set piece's custom.komplekt.
+- Weights: the 2026-12-01 old-site search; `weights.csv` rows renamed to the titles; `update-prices.mjs --apply`
+  priced 143 variants on 10 products (e.g. Ветрило – висулка 14K €1,997, silver €185, rhodium €216). Gold weights of the
+  silver pieces are estimates (silver × 1.28) and are not printed (no „Тегло“ line in these descriptions). SKUs only
+  where the match is sure: s952–s954, s633, 3070, s1261, s1240, s1072. **No weight, so €0**: Лазур ×2, Зора ×2,
+  Дълга лъжичка, Вилица (not on the old site; s1072 was given to the spoon with the stone).
+- Online Store: the 16 products (bulk „Include in sales channels“) and the three set collections (each collection's
+  channel switch) added in admin the same day; the CLI has no publications scope and API-made collections are not
+  published. Checked on the preview: all 16 product pages open, set collections list their pieces, „От същия
+  комплект“ shows on Ветрило and Лазур, spoon page on a 375 px phone without sideways scroll.
+- Categories (owner: "add categories on the spoons and the fork ... do research first"): Shopify's taxonomy has exact
+  ones, so the spoons are Home & Garden › Kitchen & Dining › Tableware › Flatware › Spoons, the fork › Forks (the
+  general ones: their use is not known, so no dessert/coffee sub-type); Лъжичка талисман is a charm (owner: a charm,
+  not a pendant), so Apparel & Accessories › Jewelry › Charms & Pendants › Charms. The theme does not read the
+  category; only the automatic „Пръстени“ collection does (rings only). Way back: clear the category in admin.
+- Way back: delete the 16 products and the three „Комплект“ collections in admin; rename the weights.csv rows back.
+
+## 2026-12-02 — Gift boxes: which piece goes in which; social photos **(owner)**
+
+- Box usage (owner, 2026-12-02): pink and dark brown boxes (lift-off lid) for rings, perhaps also a single pendant
+  (owner's idea, not decided); red hinged box for earrings or a ring, perhaps two pieces such as pendant + earrings or
+  ring + pendant; the big blue and peach drawer boxes with satin ribbon handles for sets. All carry the gold foil
+  „Cullinan“ and www.studio-cullinan.com (the old site; the owner is fine with it showing).
+- Instagram/Facebook photos (owner: one of each box and one of all, big boxes with handles up): Nano Banana 2.1 at 4k
+  from the owner's raw photos (`pictures for the website/Кутии/сурови снимки 2026-12-02`), warm ivory stone and greige
+  backdrop, no jewellery. Saved in `Кутии/за Instagram и Facebook 2026-12-02` (4k and 1080 x 1350). The group photo
+  misspelt two web addresses („studia“, „cullinas“) and needed one edit; the blue box's logo, tinted red by the model,
+  was turned back to gold locally. 21 credits.
+- Then (owner: "the background is bad ... do research ... look at the big brands"): looked at Bulgari, Tiffany, Cartier,
+  Monica Vinader and Missoma packaging photos. All use a **seamless backdrop** (one colour from floor to wall, no
+  table edge, no stone pattern): Tiffany its own colour, Cartier white, Monica Vinader cream (or a deep contrast
+  colour), Bulgari warm beige; soft daylight and a soft shadow. Ours had a stone tabletop and a separate grey wall.
+  Chosen: one warm cream-blush seamless sweep for all six, measured and evened locally to background median
+  239, 226, 219 (close to the site's soft blush band #F2E4DE, so the photos sit on the site and look like one set
+  on Instagram; boxes untouched, outlined with BiRefNet). Backgrounds changed by one Nano Banana edit each (18);
+  the group's blue logo again recoloured gold locally. Stone versions kept in „стар фон (камък)“. 39 credits in all.
+- Then (owner: luxury, "more thrilling", good text, Christmas): Christmas posts for Instagram/Facebook in
+  `Кутии/Коледа 2026 Instagram и Facebook`. Research: Tiffany's 2025 holiday campaign puts the box at the centre with
+  ribbon and a cinematic feel; Cartier's festive page uses gift boxes in a snowy night with warm lights. Scene: deep
+  emerald evening, warm gold bokeh and a tree, polished walnut (brown box on cream marble so it stands out), frosted
+  fir, gold baubles, light snow; calm top quarter for text. Nano Banana 2.1 from the blush photos, 18 credits; all
+  logos checked. Text set locally (site fonts: „CULLINAN“ in Bodoni Moda, Jost 500/400), only confirmed facts: every
+  piece in a box, handmade, gold and silver, sets in the big box, free delivery over €500. Each post also without text.
+- Then (owner: the box comes without a ribbon, „не идват с панделка“): the blue post's line is „Комплектите пристигат в
+  голяма подаръчна кутия“ (was „… в голяма кутия с панделки“). Never say a box comes with a ribbon.
+
+## 2026-12-01 — Workshop slides easier to use; category text; trust strip on the homepage **(owner)**
+
+- „Как се ражда едно бижу“ (owner: "the buttons are not found easy, it is too big"): `assets/section-workshop-slides.css`
+  block „Smaller photo, clearer arrows“: computers, the photo column 44% (was 55%, photo about 500px instead of 790px),
+  so title, photo, text and arrows fit on one screen; the arrows sit right under the slide in line with the text (they
+  were under a tall photo, below the screen); arrows 52px, the next one solid ink. Phones keep their joined control.
+- Step 1's photo (owner: "quality is a little bit bad"): it is the owner's 1919 x 1026 screenshot, cut to 1026 x 1026
+  and shown about 790px wide (now about 500px, which already helps). An AI upscale (Higgsfield, 2 credits) garbled the
+  program's words („Saiid“, „Touis“) and was not used. A sharper photo needs a bigger capture from MatrixGold.
+- „Разгледайте по категория“ intro (owner: no town name, „старата столица“, shorter): „От 1991 г. създаваме бижута на
+  ръка в ателието си в старата столица. Всяко идва със собствен сертификат.“ (was „… във Велико Търново. Изберете
+  своето – в злато или сребро, със собствен сертификат.“).
+- The collections' strip of three (free delivery over €500, handmade since 1991, certificate) also at the end of the
+  homepage, above the footer: new `sections/cj-trust-strip.liquid` (renders `cj-collection-extras` part 'strip').
+- Then (owner): the strip full width and touching the footer exactly as on collections (no page-width box, bottom
+  padding 0); phones, the workshop arrows sit on the photo (white 52px squares at the photo's middle, left and right;
+  the one with nowhere to go is hidden) instead of a small outlined control under the text.
+- Then (owner: "make the arrows like the normal we have for the other section ... in the same row as стъпка 1 от 4
+  ... this arrow that are in a box i don't want"): plain ‹ › carets, no boxes or fill, like the product rows; the one
+  with nowhere to go is pale. Phones: at the right end of the „Стъпка 1 от 4“ line; computers: under the text with the
+  step marks. Way back: the earlier blocks above „Smaller photo, plain arrows“ in `section-workshop-slides.css`.
+- Way back: delete the CSS block; put the old intro back; remove `trust_strip` from `templates/index.json`.
+
+## 2026-12-01 — Christmas hero with a model; gifts for her and him as two panels; gifts by price removed **(owner)**
+
+- Owner: "a hole woman model ... art ... more naked ... for computer in the right side and for phone in the midle and
+  the jewelry ... above the text ... zoomed"; then "the body is like of a man", colours "like for the computer", and
+  "the woman should be seen the hole picture". New photos (Higgsfield, Nano Banana 2 + outpaint + upscale, 36 credits
+  in all for this hero today, owner's request): `hero-koleda-model-kompyutar-2.jpg` (21:9, the woman in the right
+  half, bare shoulders, the bell) and `hero-koleda-model-telefon-2.jpg` (2:3; replaced the same evening by `hero-koleda-model-telefon-3.jpg`, made from scratch for the phone with natural low-key light, owner: "make the picture form the begining"; the same woman centred, the bell above
+  the words). The first try (dresses, centred) and a purple, broad-shouldered phone photo were not used.
+- Hero button „Разгледайте колекцията“ in the Christmas (experiments) theme's size (owner): `assets/crown.css` block
+  „Hero button in the Christmas theme's size“: wider tracking, phones full width 52px tall, computers 300px+ wide and
+  60px+ tall (seen on the preview: 386 x 70 at 1920px, 320 x 52 at 375px). Way back: delete the block.
+- `assets/crown.css` (block „Christmas hero with a model“): the hero box takes the photo's exact shape on the
+  full-width `.banner` (21:9 computers, 2:3 phones), no minimum height, no fixed/zoom picture, so the whole photo shows.
+  Change the two ratios if the photos change shape.
+- `sections/image-banner.liquid` „Phone image“ first failed to save on Shopify: a filter inside a `for` tag is not
+  allowed (the whole section file was rejected silently; the template then lost its new setting and had to be re-sent).
+- Homepage: „Подарък за всеки бюджет“ band removed (owner); the price collections stay in admin, unlinked. „За нея и
+  за него“ is now `sections/cj-gift-duo.liquid` (+ `assets/section-gift-duo.css`): centred heading, two framed panels
+  side by side (square on computers, tall on phones), deep rose and espresso until the owner's photos are set, each a
+  link to its collection („Очаквайте скоро“ if empty).
+- Way back: hero, clear Phone image and pick the earlier image in the theme editor and delete the crown.css block;
+  gifts, put the `cj-gift-guide` bands back from git history (commit 168f7bb0).
+
+## 2026-12-01 — Christmas hero: a wide photo for computers, the tall one for phones; gifts for him **(owner)**
+
+- Owner: the bell hero "is not sized well". It was a 941 × 1672 portrait stretched over a wide screen (chain cut, blown
+  up). Higgsfield outpaint to 16:9 (2 credits), then a Nano Banana 2 edit for a fuller bust (owner: "the tits should be
+  bigger", 3 credits; dress, chain and bell unchanged, checked zoomed). File `hero-koleda-kambanka.jpg` (Shopify Files).
+- `sections/image-banner.liquid`: new optional **Phone image** (`image_mobile`); when set (and no second image) phones
+  under 750px get it through `<picture>`; `assets/crown.css` makes the `<picture>` display: contents so every existing
+  hero rule still applies. Homepage: Image = the new wide photo, Phone image = the old portrait (owner: "do we have
+  for phone and for computer").
+- „Подаръци за него“ (manual collection): added „Спаси и съхрани“ (the big cross, owner) and „Детелина“ (owner's
+  message about it; Детелина already had all three silver variants). Homepage band `gifts_for_her_him` („За нея и за
+  него“, buttons „За нея“ / „За него“) after the featured collection; photo to come from the owner.
+- Way back: clear Phone image and set Image back to `ChatGPT_Image_Aug_31_2026_08_09_00_PM.png` in the theme editor.
+
+## 2026-12-01 — Gifts by price move from the menu to the homepage **(owner)**
+
+Owner: "i don't think the ones with the prices are good to be in the menu i want them in the home page make a section";
+the menu should have gifts for her, for him, for couples instead.
+- `sections/cj-gift-guide.liquid`: up to three buttons (button 2 and 3 settings). One button: unchanged. Two or three:
+  a row of smaller white buttons (`.gift-guide__buttons`, `assets/section-gift-guide.css`); a button whose collection
+  is empty is left out.
+- Homepage: new band `gifts_by_price` after „Разгледайте по категория“, words on the right: „Идеи за подарък / Подарък
+  за всеки бюджет“, a sentence, buttons „До €100“, „€100 – €200“, „Над €200“ (price high to low). No photograph yet:
+  the band shows its espresso background until the owner's photo is set in the theme editor.
+- Header menu: the three price entries removed (the collections stay, used by the band). „Подаръци“ is now
+  „За нея“ and „За него“ (owner's answers): „Подаръци за него“ (manual: Щипка за вратовръзка, Куршум) and „Подаръци
+  за нея“ (automatic: owner wants "only cheaper pieces", no limit given, so price under €151 and above €0, and
+  every piece in „Подаръци за него“ excluded; 39 pieces). Handles Cyrillic like the other collections. „За двойки“
+  left out until there are pair pieces (owner). The parent „Подаръци“ links to „за нея“.
+- The band's first sentence named „злато и сребро“; the site colours metal words (cj-metals), which went dark on the
+  dark band, so the sentence now has no metal words.
+- Way back: remove `gifts_by_price` from `templates/index.json`; in admin, change the menu entries back.
+
+## 2026-12-01 — Box line, Christmas order-by line, gifts by price **(owner)**
+
+Owner chose these from the website audit („2,3,4 do them“).
+- Product page, trust lines: line 3 „Всяко бижу пристига в кутия“ with the existing box icon (`box` added to the
+  trust-line icon list). Confirmed fact (owner, 2026-11-11).
+- Product page, delivery block: a sentence-case line under the delivery time, „За доставка преди Коледа поръчайте до
+  16 декември.“ for pieces that arrive in 3–5 working days (in stock or custom.fast_delivery) and „… до 2 декември.“
+  for made-to-order pieces (3–15). Counted back from 23.12 (24.12 is a public holiday): 5 and 15 working days. Each
+  date is a block setting (YYYY-MM-DD); after it the line is not rendered (server time, so a cached page can lag a
+  little). Way back: empty the two texts in the template.
+- Admin: three automatic collections, „Подаръци до €100“ (price < 101 and > 0.01; 20 pieces), „Подаръци от €100 до
+  €200“ (< 201 and > 100.99; 48), „Подаръци над €200“ (> 200.99; 28); a product appears where any variant's price
+  falls. Handles are Latin (podaratsi-…), unlike the older Cyrillic ones. Header menu: „Подаръци“ at the end with
+  „До €100“, „От €100 до €200“, „Над €200“, linked with `?sort_by=price-descending` so the better pieces come first.
+  The admin's collection page froze Chrome screenshots throughout; values were checked by reading the page.
+  Way back: delete the menu entry and the three collections.
+- Not done (owner): free cleaning (it is not free); gift wrap or card (later). The free-delivery bar and favourites
+  already existed.
+
+## 2026-12-01 — Two-tone pieces could not be bought
+
+Found in the site audit: Орбита (`/products/orbita-prasten`) opened with „Неналично“ and no variant, though every
+variant is for sale. Its materials are two-tone („14К жълто и бяло злато“, „14К розово и бяло злато“) and the hidden
+colours are „жълто / бяло / розово злато“; `product-twin-match.liquid` took the longest colour found inside the
+material, so every two-tone value matched „бяло злато“, a pairing that does not exist. Now a colour also counts when
+its first and last words are both in the material, and the colour named first in the material wins (ties: longest
+name, as before). One-tone materials pick the same colour as before. Way back: revert this commit.
+
+## 2026-12-01 — Delivery line without stock counting **(owner)**
+
+Owner: "i don't want to count everytime"; they also sell to shops, so stock numbers would not stay right. New product metafield **custom.fast_delivery** (True or false, name „Бърза доставка (3–5 дни)“, pinned on the product page in admin). Product page delivery line (`sections/main-product.liquid`, block delivery_note): ticked product → „Доставка: 3–5 работни дни“ (new settings fast_label / fast_text); counted stock above 0 still → „В наличност: доставка 3–5 работни дни“; everything else → „Изработка по поръчка: 3–15 работни дни“ (owner: 3–15 for pieces made, replacing 10–15). Same 3–15 in the product page's delivery tab and FAQ and on За нас. Econt's own app not installed: rating 2.1 and two shops reported losing money in August 2026; owner asked whether an app is needed at all. Way back: untick the products, or put 10–15 back in `templates/product.json` / `page.about.json`; the fast branch does nothing while no product is ticked.
+
+---
+
+## 2026-12-01 — Launch gaps: what was done in the admin **(owner)**
+
+Owner's answers to the N2 audit (`docs/tasks.md`): 1 Econt, 2 ok, 3 do it, 4 firm registered, 5 waiting, 6 do it, 7 explain, 8 do it, 9 explain.
+- **Delivery estimates** (Settings → Shipping): Automated → **Off**. Automated promised next-business-day dispatch and a Christmas line, wrong for 10–15-day made-to-order pieces. Way back: same screen, Automated.
+- **Rate „Стандартна“** (Markets → Bulgaria → Shipping) was priced in **BGN**: 8.99 лв, free over 70 лв (≈ €36), transit 3–5 days. Owner: "we work only with euro". Now **EUR**: €4.60 (same amount, 8.99 / 1.95583), **free over €500** (owner, 2026-11-11), transit **3 to 15 business days** (stock 3–5, made to order 10–15). The €4.60 is the old figure converted, not an owner price; the Econt app will replace it.
+- **Withdrawal page** was already Visible; the draft theme's footer already links it (`?view=withdrawal`); checked on the preview: form renders. The audit's "hidden" was wrong.
+- **Categories**: Щипка за вратовръзка → Tie Clips (Clothing Accessories); Роза and Панделка → Brooches (Brooches & Lapel Pins). Only the category changed. Way back: clear the category field.
+- **Abandoned-checkout e-mail** (Messaging → template „Възстановяване на незавършен процес на поръчка“): CJ logo header, heading „Избраните бижута Ви очакват“, line „Запазихме поръчката Ви. Можете да я завършите, когато пожелаете.“, preview „Поръчката Ви е запазена – завършете я с едно натискане.“, black button, blush #F2E4DE footer with black text. Saved as **draft**: Messaging will not turn it on while the sender is a Gmail address („verify email or authenticate domain“); it needs the shop's own domain. Goes to marketing subscribers only, 10 hours after a checkout is left.
+
+---
+
+## 2026-12-01 — Checkout in the shop's style **(owner)**
+
+- Owner: "center it better and make it bigger … change … colors background luxury style". Checkout editor → Settings:
+  logo centred, 180 px wide (was left, 130); palette black, white, grey, rose #B76E79, blush #F2E4DE; header
+  background blush (a band like the site's), header accent (cart icon) and Accent (links, selections) rose, buttons
+  black; headings and body Jost. Main background white and the order summary's grey stay Shopify's (this plan has no
+  setting for the summary or for corner radius). PayPal's yellow express button is PayPal's own and cannot be styled.
+  Saved; seen in the editor's preview.
+- Way back: each setting back to „Default“ in the checkout editor (alignment Left, width 130).
+
+## 2026-12-01 — New CJ logo in Brand settings and on the checkout **(owner)**
+
+- Owner: "yes put the new logo in both". Settings → Brand (was empty): default logo `docs/brand/cullinan-brand-logo.png`
+  (722 × 532, transparent, CJ over CULLINAN / JEWELRY, source `brand-set.html`) and square logo
+  `cullinan-brand-square.png` (1000 × 1000, transparent, CJ only at 78 % so a circle crop keeps it, source
+  `brand-square.html`). Checkout (Settings → Checkout → Customize → Logo): the same default logo, width 130 px
+  (Shopify's 100 px made „JEWELRY“ too small), aligned left; it replaces the plain text „Cullinan Jewelry“. Saved and
+  seen in the checkout editor's preview. Nothing else on the checkout changed: its blue buttons and links are
+  Shopify's defaults, left for the owner to decide.
+- Way back: Brand → Remove on each logo; checkout editor → Logo → remove the image.
+
+## 2026-12-01 — Social sharing image with the new CJ logo **(owner)**
+
+- Owner: the sharing picture (Online Store → Preferences → Social sharing image) still showed the old „CULLINAN
+  JEWELRY“ wordmark with a grey fade; "we can change that too if it will make it better". New picture
+  `docs/brand/cullinan-social-share.png` (2400 × 1256, Facebook's 1.91 : 1; source `docs/brand/social.html`): the
+  links page's blush gradient, CJ, CULLINAN in Bodoni Moda, small JEWELRY, a rose hairline and „Бижута от злато и
+  сребро · ръчна изработка“ (the homepage title's own words). Everything sits in the centre, so a square crop
+  (WhatsApp, Viber) keeps the logo.
+- Uploaded to Content → Files. Preferences' "Change image" opens the computer's own file window, which Claude cannot
+  use, so the owner picked the file there (done 2026-12-01; the store now gives out `files/preview.webp`, checked:
+  it is the new picture). Title and meta description unchanged.
+- Way back: pick the old image again in Preferences (it stays in Files).
+
+## 2026-12-01 — The new CJ logo everywhere **(owner)**
+
+- Owner: "i like the new logo so do everything with it". Live in Shopify (checked in admin): the e-mail logo is the
+  new CJ set, and all 14 notification templates are saved with the rose (each one byte-identical to `docs/email/`
+  after saving; order confirmation looked at in Shopify's preview). The newsletters read the same logo
+  (`shop.email_logo_url`).
+- `docs/email/email-mockup.html`: the logo picture and the gold #B08D57 lines and labels → new logo and #B76E79.
+- Certificate canvas: the A5 front and back (Main, Back) take the new CJ in place of the „C“ in a circle (front 96 px,
+  a small one beside CULLINAN on the back) and the certificates' two colours only: white paper, black text, rose
+  lines. The old small certificates stay on the canvas as the "before" row.
+- Way back: e-mail logo `docs/email/cullinan-email-logo.png` in admin; `git revert` for the mockup; the canvas's
+  version history for Main and Back.
+
+## 2026-12-01 — E-mails in the new CJ logo's colours **(owner)**
+
+- Owner: "we should change the design for the emails and the things we did because we have a logo … i am not sure
+  if the logo will be okay but lets do it". The 14 notification templates (`tools/email-templates.mjs`) and the 4
+  newsletters (`tools/newsletter-emails.mjs`) take the logo's rose #B76E79 in place of the old gold #9A7A45 (links,
+  small labels) and the line under the logo #D6C3A1; nothing else in the templates changed (28 + 8 lines).
+- New e-mail logo `docs/email/cullinan-email-logo-cj.png` (564 × 404, white): the CJ monogram over „CULLINAN“ (Bodoni
+  Moda) and „JEWELRY“ (Jost), the same set as the links page. It is uploaded in admin (Settings → Notifications →
+  Customize email templates → Logo, width 180) and the templates re-pasted from `docs/email/`.
+- Way back: `GOLD = '#9A7A45'` and line `#D6C3A1` in both generators, run them, re-paste; upload
+  `docs/email/cullinan-email-logo.png` again.
+
+## 2026-12-01 — Weights of the new pieces 28–33 from the old site **(owner)**
+
+- Owner: "find in the old website the weights of every product on silver and gold … write them how we did the other
+  jewelry". The old site (saved scrape of studio-cullinan.com, 2,038 items) was compared by picture with pieces 28–33.
+  Found, all as silver items: spoons s1072, s1261, s515 (not sure), s1386 (probably), s1240; bangle 31 = s3070 / gold
+  3070, the same number as Дантела голяма; fan set s952 / s953 / s954; wave ring s633. Not on the old site: the fork
+  and sets 28 and 29 (no weight).
+- `weights.csv` holds 14K weights only (owner, 2026-11-26), so a silver weight is turned into a 14K estimate by the
+  metals' density (14K ≈ 13.3 g/cm³, 925 silver ≈ 10.4, ×1.28), marked „изчислено“ with the silver figure in
+  „откъде“. Rows use working names (no products yet); the price script lists them as matching no product until the
+  products exist and the names are set. Bangle 31 takes the gold 3070 figure, 17.3 g.
+- Way back: delete the rows marked „работно име“.
+
+## 2026-12-01 — Certificate QR code made **(owner)**
+
+Owner: make the QR code now, connect the domain later. `docs/certificate/cullinan-links-qr.svg` (segno 1.6.6, error
+level L, version 3, 29 × 29 modules) encodes `https://2fp38p-az.myshopify.com/pages/links`: the store's permanent
+address, which Shopify redirects to the primary domain once one is connected, so printed cards keep working. On the
+certificate canvas's new backs (3.5–6 cm) it replaces the dashed box; modules 0.36 mm on the 3.5 cm card, 0.62 mm on
+the 6 cm; every module of the rendered 3.5 and 6 cm backs checked against the data (0 mismatches). Until launch it
+opens the password page; after the theme is published choose template `links` on the page. Way back: delete the file;
+the canvas keeps the old backs.
+
+## 2026-11-30 — Links page: background, working „Пишете ни“, call button on phones only **(owner)**
+
+Owner: „Обадете се“ and „Пишете ни“ "can't open"; "add something in the background". A `mailto:` link does nothing
+without a mail app (the owner uses Gmail in the browser) and `tel:` has nothing to dial on a computer. Now „Пишете ни“
+opens the contact page (its form works everywhere) and the address is shown as text under the buttons; „Обадете се“
+shows only on touch devices (`(hover: hover) and (pointer: fine)` hides it). Background: a full-screen soft blush that
+fades into warm greige (scheme-2 #F2E4DE → scheme-6 #F5F3EF → white), white buttons on it. Way back: revert f04643e2.
+- Same day (owner: "add colors to the buttons"): Instagram, Facebook and Pinterest are filled in their brand colours
+  (the footer's: gradient #833AB4→#E1306C→#FD1D1D, #1877F2, #E60023), white labels; filled because phones have no
+  hover. Shop stays black; call and e-mail stay white. Way back: revert 152e542f, 1fa8898c, 4d7ef3e3.
+- Same day, luxury pass (owner: "does it look luxury ... if not change it"): the three full brand fills were the least
+  premium thing on the page (it read as a generic link-in-bio page), so the brand colour now stays only in the icons
+  (Instagram #C13584, Facebook #1877F2, Pinterest #E60023) on the white buttons. **This reverses part of the owner's
+  "add colors"**; way back: revert 28344d3c (the fills return). Same commit: the name set as the brand, as in the
+  footer and on the certificate (CULLINAN in Bodoni Moda 500, 0.2em; JEWELRY small, 0.42em), and a 4.8rem hairline
+  in the logo's rose #B76E79 under the line.
+
+## 2026-11-30 — New CJ on the website; the links page stands alone **(owner)**
+
+- Owner approved the certificate canvas's new CJ ("change the logo in the website"): thin lines Bodoni Moda opsz 14
+  (were the automatic, much thinner ones), J 52/100 instead of 44, moved left and down so its top bar sits midway
+  between the C's arms (x 39, y 82; was 44, 80). New `assets/cj-logo.png` (188 × 240, transparent, made from white and
+  black renders) and `assets/cj-favicon.png` (on white); `width` attributes 199 → 188 in header, footer brand and
+  links page. Way back: the previous PNGs are in git history (commit before this one); put back 199.
+- Links page (`page.links`): no announcement bar, header or footer (`layout/theme.liquid` skips both section groups
+  when `template.suffix == 'links'`). Owner asked; agreed: people arrive from the certificate to choose where to go,
+  and the page's own logo and „Онлайн магазин“ button replace the header. Way back: remove the two `unless`.
+
+## 2026-11-30 — „Връзки“: the page the certificate QR code opens **(owner)**
+
+Owner: a page inside the website that everyone can open with the QR code, "and there would be everything". New
+`sections/cj-links.liquid` + `templates/page.links.json` (+ `assets/section-cj-links.css`): CJ logo, shop name, one
+line, then full-width buttons: Онлайн магазин, Instagram, Facebook, Pinterest (from Theme settings → Social media),
+Обадете се (+359 88 287 4895), Пишете ни (cullinanjewellery.bg@gmail.com). Page „Връзки“ created in admin, handle
+`links`, visible, default template (the published theme has no `page.links`; same as Отказ от договора): on this theme
+it shows with `?view=links`. After this theme is published: choose template `links` on the page, then the QR points to
+`https://<domain>/pages/links`. Domain: owner wants cullinanjewellery.com or similar (not bought yet); the QR is made
+only after it is connected. Way back: delete the page in admin and revert these commits.
+
+## 2026-11-30 — Natural stones on request: „Цена по запитване“ **(owner)**
+
+Owner: some pieces can also be made with real stones, but their price always changes, so ask instead of a price.
+Pieces chosen by the owner carry a product tag „Естествен рубин“, „Естествен изумруд“ or „Естествен диамант“: Жар
+(рубин), Корона (рубин, изумруд), Коледна звезда (рубин, изумруд), the white-stone rings (диамант); 13 products.
+- Product page (`snippets/cj-natural-stones.liquid`, `assets/cj-natural-stones.js`, „Natural stones“ in
+  `assets/cj-stone-tiles.css`): extra stone tiles marked „по запитване“ (Shopify allows only three options, so they are
+  not variants). Choosing one hides the price, the buy row, the free-delivery bar and the delivery line, shows „Цена по
+  запитване“, a short note and „Изпратете запитване“, which opens the existing question form with the stone filled in.
+  Nothing natural can reach the cart. Choosing the piece's own stone goes back (the click handler matches only the tile
+  buttons: the state attribute also sits on <product-info>, which first made every click inside it re-pick the stone).
+- The pieces were added to Рубини (6), Изумруди (3), Диаманти (7) and their sub-collections; there the card shows
+  „Цена по запитване“ and opens the piece with that stone chosen (`?natural=`; `snippets/card-product.liquid`).
+- Main menu, Камъни: „Рубини“ and „Изумруди“ added at the end (the admin's reorder did not respond; move them by hand
+  if wanted).
+- Way back: revert 1c2d80a8 and the capture-phase fix; remove the tags and those collection memberships; delete the two
+  menu items.
+
+## 2026-11-30 — Stones named as what they are: „цирконий“, colour groups, a line on the product page **(owner)**
+
+Owner: our coloured stones look like ruby / emerald but are synthetic (owner thinks coloured zircons, i.e. cubic
+zirconia); they should be found with the ruby- and emerald-like stones while the stone field and description say what
+they are, „like moonmagic, glamira“. Research (CIBJO Gemstone Book 2022 §4.3.3–4.3.5; ЗЗП чл. 68д; glamira.bg's
+„Синтетичен цирконий“ group; Pandora's „red cubic zirconia“): only a real ruby or emerald (natural or lab-grown
+corundum / beryl) may be called „рубин“ / „изумруд“, with „синтетичен“ as prominent as the name; a coloured cubic
+zirconia is named as zirconia, and „в цвят рубин“ only describes its colour. Owner chose (2026-11-30): red and green
+as „Червен / Зелен цирконий“, found under colour groups „Червени камъни“ / „Зелени камъни“ (Рубини, Изумруди kept
+for real ones); and „Цирконий“ instead of „Циркон“ everywhere (циркон is a natural mineral).
+- Shopify data (Admin API): 31 products — custom.stone „Цирконий“ / „Червен цирконий“, descriptions („циркон(и)“ →
+  „цирконий / цирконии“, „Червен камък в цвят рубин“ → „Червен цирконий в цвят рубин“), tag Циркон → Цирконий, tags
+  „Червени камъни“ (Жар ×3, Корона, Коледна звезда ×2) and „Зелени камъни“ (Корона, Коледна звезда ×2), the Камък option
+  values of Корона and Коледна звезда → „Бял / Зелен / Червен цирконий“. Collections: „Циркон“ → „Цирконий“,
+  „… с циркони“ → „… с цирконий“ and their descriptions; handles unchanged, so links still work.
+- Theme: `sections/main-product.liquid` — a piece with a Камък option shows the chosen stone as its „Камък“ row; under
+  the specs a zirconia gets „Цирконият е камък, създаден в лаборатория, с ярък блясък.“ plus „Червеният цирконий е в
+  цвят рубин.“ (green: изумруд, blue: сапфир). `snippets/cj-menu-stone.liquid` — handles червени-камъни / зелени-камъни
+  get the ruby / emerald picture, meaning and colour. Homepage stone tile „Циркон“ → „Цирконий“.
+- Shopify admin: new automatic collections „Червени камъни“ (tag Червени камъни, 6 pieces) and „Зелени камъни“ (tag
+  Зелени камъни, 3 pieces), on the Online Store; Main menu „Камъни“: Рубини → Червени камъни, Изумруди → Зелени камъни,
+  Циркони → Цирконий; „С циркони“ under Обеци and Комплекти → „С цирконий“. `cj-menu-stone.liquid` also fixed: a menu
+  link typed as a plain URL took the current page's stone meaning (Shopify's global `handle`).
+- Way back: the data before the change is in `docs/archive/data/*-before-zirconium-2026-11-30.json` (re-apply with
+  productUpdate / collectionUpdate); the theme parts by git revert. To be checked with the accountant / a lawyer with
+  the other legal texts.
+
+## 2026-11-29 — Hero words in the Christmas theme's sizes **(owner)**
+
+Owner: "i like in the christmas theme how the size for the text are made". `assets/crown.css` „Hero words“: the
+experiments theme's hero text rules copied to main (heading 36 / 52 / 64px, line under it 16 / 19px, eyebrow
+12.5 / 14px, faint text shadow, wider button tracking). Text only; the button's size is unchanged. Way back: delete
+the block.
+
+## 2026-11-29 — Комплекти on a phone: one swipe row per set **(owner)**
+
+Owner: the sets on the Комплекти page "look somehow bad" on a phone, "make it how you think is better". Seen at 390px:
+each set was about two screens tall (one large photo plus two), names wrapped beside the circles, Комплект Жар's six
+circles broke onto two rows, prices fell under names, and the „Купувайте спокойно“ tile took half the row with an empty
+gap. Now, phones only (`assets/section-cj-sets.css`): the set's name on its own line, the metal and the circles under
+it in one row; the pieces in one swipe row (each 78% wide, the next peeking in, square photos), so a set is about one
+screen; the trust tile takes the whole row on this page. `assets/cj-set-card.js`: changing metal keeps the piece in
+view. Computer unchanged. Way back: restore the phone block of `section-cj-sets.css` and `pick()` in
+`cj-set-card.js` from git before this entry.
+
+## 2026-11-29 — Silver with rhodium: +€2 per gram **(owner)**
+
+- Owner: "for the silver with rhodium i want for every gram to add two euro because the rhodium cost a lot". New row
+  `родий (добавка);0;1000;2` in `tools/prices/rates.csv`; `update-prices.mjs` adds it to silver's euro per gram for a
+  variant whose value names „родий“ (on the gold weight, as all silver), then rounds up as before. Applied: 18
+  variants (e.g. 1,4 g €31 → €34, 5,8 g €70 → €82); a re-run shows 0 changes. Plain silver and patina unchanged.
+- Way back: delete the row and run `node tools/prices/update-prices.mjs --apply`.
+
+## 2026-11-28 — Header: the CJ alone, bigger, in the centre **(owner)**
+
+- Owner: "remove the text cullinan jewelry in the menu and make the logo bigger and in the center". The shop name in
+  the header is now only for screen readers (`visually-hidden`); the CJ is 5.4rem on computers, 4.4rem on phones
+  (was 3.8 / 2.8 beside the name), centred in the bar. The footer keeps the CJ with the name.
+- Way back: revert this commit (the previous one has the CJ beside the name).
+
+## 2026-11-28 — CJ monogram in the header, the footer and the browser tab **(owner)**
+
+- Owner chose the certificate's CJ (Bodoni C with a smaller italic J tucked in) in our colours, black C and rose gold
+  J #B76E79, and asked for it on the website, "in the footer too". New `assets/cj-logo.png` (drawn from Bodoni Moda
+  600 in a browser, transparent, 199 × 240). Header: before the shop name (`sections/header.liquid`, both logo
+  positions); phones: 2.8rem and the name's size gives up the monogram's width so it still never breaks. Footer:
+  monogram over the name, centred, above the bottom row (`snippets/cj-footer-brand.liquid`). Favicon
+  `assets/cj-favicon.png` is now the CJ on white (was a „C“ on blush). Styles: `crown.css` „CJ monogram“.
+- Trademark: TMview check and certificate notes in `docs/legal/certificate-requirements.md`.
+- Way back: revert this commit (the old favicon is in git history).
 ## 2026-11-27 — Experiments (Christmas) theme: this week's main work brought over **(owner)**
 
 - Owner: "yes" to bringing the new work to the Christmas theme. `main` merged into `fluid-sizes`: prices by weight

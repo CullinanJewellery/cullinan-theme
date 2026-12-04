@@ -3,6 +3,40 @@
 Kept current: remove an item when it is done (and add a line to `docs/changelog.md`). Three kinds of work are kept
 apart: theme work we can do now, decisions only the owner can make, and Shopify-admin data.
 
+
+**Christmas sale ends 6 January 2027 (owner, 2026-12-04):** on 7 January set `tools/prices/sale.csv` to 0 and run `node tools/prices/update-prices.mjs --apply` (changelog 2026-12-04). Accountant: confirm the „-10%“ with the 30-day lowest-price rule before the store opens.
+## N2. Launch gaps found 2026-12-01 (admin read-only + research; owner decides what to add)
+
+| # | Gap | Found | Proposal |
+|---|---|---|---|
+| 1 | Econt / Speedy office choice | No courier app; one flat rate „Стандартна“; the checkout only takes an address | A courier app (Sendway, CourierHub, TochkaBG, Pratka, Dostavi.bg): office/locker picker, real prices, labels, COD sums. Owner picks; trial first |
+| 2 | Delivery dates at checkout | Shipping → Delivery estimates: „Automated dates“ | Check what the checkout promises; made-to-order is 10–15 working days, so turn automated dates off or match the rule |
+| 3 | Withdrawal function | Page „Отказ от договора“ hidden; Directive 2023/2673 applies since 19.06.2026 | Must be visible and in the footer at launch (with the returns policy) |
+| 4 | Sales document for COD (Н-18) | Shopify „Фактура“ template untouched; no e-shop registration noted | Accountant: what document goes in each parcel, НАП e-shop registration if cards come |
+| 5 | Precious-metals registration (Валутен закон чл. 13) | Not on the legal notice | Owner/accountant: certificate № for the Правна информация page |
+| 6 | Abandoned-checkout e-mail | Messaging → Automations empty | Add one in our e-mail style (Bulgarian) |
+| 7 | Google / Instagram / Facebook | Sales channels: Online Store, POS, Shop only | Google & YouTube (Merchant Center, free listings), Facebook & Instagram (shop tags) after launch |
+| 8 | Product categories | Щипка, Роза, Панделка have none | Set categories (needed for Google feeds) |
+| 9 | Stock | Every product „Inventory not tracked“ | Track pieces that are ready, so „3–5 работни дни“ shows |
+
+**Owner's answers and status (2026-12-01):** 1 Econt chosen: install an Econt app (owner signs in with the Econt e-shop account; the app's install needs the owner's OK in admin). 2 done (estimates off; rate in EUR, €4.60, free over €500, 3–15 days). 3 done (page was visible; footer link in the draft theme). 4 company registered 12.11.2026; the parcel document is still the accountant's question. 5 waiting for the certificate; the jewellery-making document comes next year. 6 e-mail ready as a draft; turn on after the domain is connected and authenticated. 7 after launch and the domain: owner connects Google and Meta accounts, then I set up the feeds. 8 done. 9 explained: quantities on ready pieces make „3–5 работни дни“ show.
+
+**Owner, 2026-12-01 (second answers):** 1 Econt needs a contract first, then the account; the app is „Deliver with Econt“ (Econt Express, free to install); install it when the owner says, set it up after the contract. 2 transit **3–15 days only for Christmas; after Christmas (from 27.12) change to 3–5** (Markets → Bulgaria → Shipping → „Стандартна“ → Transit time; ask the owner first). 4 cash on delivery paid out to the bank (пощенски паричен превод): no fiscal receipt, no НАП e-shop registration needed; the customer gets a sales document on paper or by e-mail with name and address, ЕИК, each piece (tax group „А“, quantity, value), total and payment method (Н-18 amendment, ДВ бр. 8/2020); accountant to confirm; cards later change this. 7 owner opens a Meta business account (Facebook Page + Instagram professional), then connects it to Shopify. **Owner, 2026-12-01: start without a courier app**; after the Econt contract, add a checkout rate „До офис на Еконт“ (customer writes the office) with the contract prices; shipments made by hand in Econt's system; an app later if orders grow.
+
+**Meta (2026-12-01):** business portfolio renamed studio_cullinan → **Cullinan Jewelry** (Meta refused the underscore name), id 971376225316018; primary page Бижутерия Кулинан; business details filled (legal name, seat address, owner's phone, website the myshopify address until the domain, ЕИК as tax ID). Ad account **Cullinan Jewelry** created by the owner (EUR, Europe/Sofia), no card yet (company bank account pending). Instagram logged in by the owner (checked, no "Login needed"). Open: website → the domain when bought; Facebook & Instagram channel in Shopify at launch. The owner's old personal ad account (USD) was left out of the portfolio.
+
+**Website audit (2026-12-01, owner's answers):** competitor research (ASTO, Aristo, Moonmagic, Pomellato, Ole Lynggaard).
+Done: Орбита two-tone bug fixed; „Всяко бижу пристига в кутия“ under the button; Christmas order-by line (16.12 fast,
+02.12 made to order; disappears after the date; change in the product template's delivery block); „Подаръци“ in the
+header menu with three automatic collections (до €100, €100–200, над €200; price above €0 so Корона and Листопад stay
+out until they have prices; menu links sort by price, high to low). Free-delivery bar and favourites already existed.
+Owner: cleaning after a sale is **not free** (never say free); gift wrap / card with a message: later, not now.
+Later the same day (owner): price groups moved to a homepage band („Подарък за всеки бюджет“, photo to come: set it in
+the theme editor → Homepage → the band after „Разгледайте по категория“); the menu's „Подаръци“ is „За нея“ (pieces under
+€150) and „За него“ (Щипка, Куршум; add men's pieces to „Подаръци за него“ as they come). „За двойки“ when there are pair pieces.
+Open: the „Подаръци“ panel on computers has no picture (add a „Mega menu image panel“ block in the header if wanted);
+after Christmas remove nothing (the lines hide themselves) but set the 3–5 transit time (27.12, above).
+
 ## N. Shopify admin audit before launch (2026-11-21, read-only; nothing changed)
 
 **Done 2026-11-21 (owner's OK):** 1 cash on delivery active (Manual → Cash on Delivery, with a short Bulgarian note; cards wait for the bank account); 3 shipping phone **required**; 4 business details saved (Private corporation „Кулинан Джулари“ ЕООД, ЕИК, seat address; the owner added the representative themself); 6 product-page tax line removed in the theme (both branches); 7 home page title „Cullinan Jewelry | Бижута от злато и сребро, ръчна изработка“ and meta description saved; sharing image A uploaded by the owner (file: `pictures for the website/Снимка за споделяне/`); 10 product definitions custom.metal, proba, weight_g (text, „3,2“), stone, stone_count (integer), stone_size, dimensions; variant definitions metal, proba, weight_g, dimensions (owner: no stone weight, no cut). Reminder for 6 Dec scheduled (plan €1 → €27). Open: 2 delivery (owner to choose app or two fixed prices), 9 products with the photos, 8 domain later.
@@ -18,7 +52,7 @@ Read in the owner's signed-in admin at the owner's request. Order = what blocks 
 | 5 | Policies | All six **published**, texts are our drafts (refund dated 16.11.2026) | Accountant's check still not confirmed |
 | 6 | Taxes | Not collecting (not VAT-registered) | Product page prints „С включени данъци“: ask the accountant or hide the line |
 | 7 | SEO / sharing | Home page title and meta description empty; Google preview shows 2fp38p-az.myshopify.com; no social sharing image | Title, description, 1200×628 image |
-| 8 | Domain / e-mail | Only 2fp38p-az.myshopify.com; customer e-mails come from store+107185537364@shopifyemail.com (Gmail cannot send) | Buy or connect a domain (e.g. cullinan…bg) and a domain e-mail |
+| 8 | Domain / e-mail | Only 2fp38p-az.myshopify.com; customer e-mails come from store+107185537364@shopifyemail.com (Gmail cannot send) | **E-mail (owner, 2026-11-30): cullinanjewellery.bg@gmail.com for everything connected to the website; no domain e-mail.** Domain: owner wants „the Shopify domain“ (bought in Shopify, .com ≈ $16/yr; Shopify does not sell .bg); needed before the certificate QR is printed |
 | 9 | Products | 34 active; **test products active**: dsfsd, sdfsdf, dasd, Пръстен1; vendor mixed „Cullinan Jewelry“/„Jewellery“; odd categories (Водолек-ажур = Body Jewelry, М кръст = Jewelry); inventory mostly not tracked (all show made to order); some €0 | Test products to draft/delete; real prices; categories; stock where pieces are ready |
 | 10 | Custom data | No custom.* product definitions; **no variant metafield definitions** | Create them (see D) before weights/stones can be entered |
 | 11 | Store access | Private mode on (password) | Correct until launch |
@@ -73,6 +107,11 @@ payment-provider or checkout setting is to be changed from here.**
 8. **Product-data checklist** for the owner using the fields the theme supports (see D and H).
 
 ## H. Owner how-tos (2026-10-04)
+
+**Menu gift-box picture: Christmas → main (after the holidays, 2026-12-02).** Both sets of pictures are already in the
+theme. Online Store → Themes → Customize → Header → „Снимка с кутиите в менюто“ → **„Основна (без Коледа)“** → Save
+(or in code: `"menu_boxes_season": "main"` in the header's settings in `sections/header-group.json`). „Без снимка“
+hides it. Computers show all five boxes, phones one box (Christmas: red box; main: the blush red box).
 
 **Test the product enquiry form** (real Shopify data; **passed 2026-10-04** on the ring — keep for re-testing):
 1. Open a product on the preview link, pick a size and metal, click „Попитайте за това бижу“.

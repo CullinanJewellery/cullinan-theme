@@ -568,3 +568,72 @@
     outline-offset: -0.3rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Smaller photo, plain arrows (2026-12-01, owner: "the buttons are not found easy, it is too big"; then "make
+   the arrows like the normal we have for the other section ... in the same row as стъпка 1 от 4 ... this arrow
+   that are in a box i don't want").
+   - Computers (990px+): the photo column is 44% (was 55%), so title, photo, text and arrows fit on one screen;
+     the arrows and step marks sit right under the slide, in line with the text column.
+   - Arrows everywhere: like the product rows' (Избрани бижута, Може да ви хареса): no box, no fill, no shadow,
+     a plain caret in the text colour, 44px tap area; one with nowhere to go is pale (25%).
+   - Phones: the two arrows at the right end of the „Стъпка 1 от 4“ line above the photo (that line is the
+     slideshow's first 2.4rem; the photo starts under it).
+   Way back: delete this block.
+   --------------------------------------------------------------------------- */
+.workshop.workshop--js .workshop__arrow,
+.workshop.workshop--js .workshop__arrow--next,
+.workshop.workshop--js .workshop__arrow--next:not([disabled]) {
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgb(var(--color-foreground));
+}
+
+.workshop.workshop--js .workshop__arrow span {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-top-width: 0.15rem;
+  border-right-width: 0.15rem;
+}
+
+.workshop.workshop--js .workshop__arrow:hover:not([disabled]) {
+  background: transparent;
+  opacity: 0.7;
+}
+
+.workshop.workshop--js .workshop__arrow[disabled] {
+  opacity: 1;
+  color: rgba(var(--color-foreground), 0.25);
+}
+
+@media screen and (min-width: 990px) {
+  .workshop.workshop--text .workshop__slide--photo {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  }
+
+  .workshop.workshop--text.workshop--js .workshop__controls {
+    margin-top: 2.4rem;
+    margin-left: calc((100% - 6.4rem) * 0.44 + 6.4rem - 1.4rem);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .workshop.workshop--js .workshop__controls,
+  .workshop--text.workshop--js .workshop__controls {
+    position: absolute;
+    top: -2.2rem;
+    right: -1.4rem;
+    left: auto;
+    width: auto;
+    margin: 0;
+    border: 0;
+    gap: 0;
+  }
+
+  .workshop.workshop--js .workshop__arrow--next {
+    border-left: 0;
+  }
+}

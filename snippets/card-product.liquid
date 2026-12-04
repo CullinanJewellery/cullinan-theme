@@ -50,6 +50,30 @@
       No script, no dots, no swipe. No relevant second photo: no preview (Dawn's
       any-second-photo hover is not used there).
     endcomment
+    comment
+      2026-12-02 (owner): in the collection „Сребро“ a card starts on silver: the plain silver variant's photo and
+      price, a pressed silver circle before the gold ones; a gold circle switches to that gold's photo and price.
+    endcomment
+    assign cj_silver_start = null
+    if template.name == 'collection' and collection.handle == 'сребро'
+      for v in card_product.variants
+        assign cj_v_down = v.title | downcase
+        if cj_v_down contains 'сребро'
+          if cj_silver_start == null
+            assign cj_silver_start = v
+          endif
+          unless cj_v_down contains 'родий' or cj_v_down contains 'патина'
+            assign cj_silver_start = v
+            break
+          endunless
+        endif
+      endfor
+    endif
+    assign card_main_media = card_product.featured_media
+    if cj_silver_start and cj_silver_start.featured_media
+      assign card_main_media = cj_silver_start.featured_media
+    endif
+
     assign card_photo_mode = ''
     if template.name == 'collection'
       assign card_photo_mode = 'swipe'
@@ -127,6 +151,27 @@
     if template.name == 'collection' and collection and collection.handle != blank and collection.handle != 'all'
       assign card_url = card_product.url | within: collection
     endif
+    comment
+      Natural stones on request (2026-11-30, owner): on Рубини, Изумруди, Диаманти and their „… с рубини“ pages a piece
+      tagged „Естествен рубин“ (изумруд, диамант) shows „Цена по запитване“ and opens with that stone chosen
+      (snippets/cj-natural-stones.liquid). Its own price stays on every other page.
+    endcomment
+    assign cj_card_natural = ''
+    if template.name == 'collection' and collection
+      assign cj_card_want = ''
+      if collection.handle contains 'рубин'
+        assign cj_card_want = 'Естествен рубин'
+      elsif collection.handle contains 'изумруд'
+        assign cj_card_want = 'Естествен изумруд'
+      elsif collection.handle contains 'диамант'
+        assign cj_card_want = 'Естествен диамант'
+      endif
+      if cj_card_want != blank and card_product.tags contains cj_card_want
+        assign cj_card_natural = cj_card_want
+        assign cj_card_natural_q = cj_card_natural | url_encode
+        assign card_url = card_url | append: '?natural=' | append: cj_card_natural_q
+      endif
+    endif
     assign ratio = 1
     if card_product.featured_media and media_aspect_ratio == 'portrait'
       assign ratio = 0.8
@@ -191,23 +236,23 @@
                 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
                 <img
                   srcset="
-                    {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 533 -%}{{ card_product.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
-                    {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
-                    {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
+                    {%- if card_main_media.width >= 165 -%}{{ card_main_media | image_url: width: 165 }} 165w,{%- endif -%}
+                    {%- if card_main_media.width >= 360 -%}{{ card_main_media | image_url: width: 360 }} 360w,{%- endif -%}
+                    {%- if card_main_media.width >= 533 -%}{{ card_main_media | image_url: width: 533 }} 533w,{%- endif -%}
+                    {%- if card_main_media.width >= 720 -%}{{ card_main_media | image_url: width: 720 }} 720w,{%- endif -%}
+                    {%- if card_main_media.width >= 940 -%}{{ card_main_media | image_url: width: 940 }} 940w,{%- endif -%}
+                    {%- if card_main_media.width >= 1066 -%}{{ card_main_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                    {{ card_main_media | image_url }} {{ card_main_media.width }}w
                   "
-                  src="{{ card_product.featured_media | image_url: width: 533 }}"
+                  src="{{ card_main_media | image_url: width: 533 }}"
                   sizes="(min-width: 990px) calc((100vw - 130px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc((100vw - 35px) / 2)"
-                  alt="{{ card_product.featured_media.alt | escape }}"
+                  alt="{{ card_main_media.alt | escape }}"
                   class="motion-reduce"
                   {% unless lazy_load == false %}
                     loading="lazy"
                   {% endunless %}
-                  width="{{ card_product.featured_media.width }}"
-                  height="{{ card_product.featured_media.height }}"
+                  width="{{ card_main_media.width }}"
+                  height="{{ card_main_media.height }}"
                 >
                 {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
 
@@ -385,7 +430,47 @@
               {%- for option in card_product.options_with_values -%}
                 {%- if option.values.first.swatch != blank or option.position == card_metal_position -%}
                   {%- assign card_pressed_taken = false -%}
+                  {%- if cj_silver_start -%}{%- assign card_pressed_taken = true -%}{%- endif -%}
                   <ul class="card__swatches" role="list">
+                    {%- if cj_silver_start -%}
+                      {%- liquid
+                        assign cj_sm = cj_silver_start.featured_media | default: card_main_media
+                        assign cj_s_name = '925 сребро'
+                        for o in cj_silver_start.options
+                          assign o_down = o | downcase
+                          if o_down contains 'сребро'
+                            assign cj_s_name = o
+                            break
+                          endif
+                        endfor
+                      -%}
+                      <li class="card__swatch">
+                        <button
+                          type="button"
+                          aria-pressed="true"
+                          aria-label="{{ cj_s_name }}"
+                          data-variant-id="{{ cj_silver_start.id }}"
+                          data-price="{{ cj_silver_start.price | money_without_trailing_zeros }}"
+                          data-compare-at-price=""
+                          data-saved-percent="0"
+                          data-available="{{ cj_silver_start.available }}"
+                          {%- if cj_sm %}
+                            data-image-src="{{ cj_sm | image_url: width: 533 }}"
+                            data-image-srcset="
+                              {%- if cj_sm.width >= 360 -%}{{ cj_sm | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if cj_sm.width >= 533 -%}{{ cj_sm | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if cj_sm.width >= 720 -%}{{ cj_sm | image_url: width: 720 }} 720w,{%- endif -%}
+                              {%- if cj_sm.width >= 1066 -%}{{ cj_sm | image_url: width: 1066 }} 1066w,{%- endif -%}
+                              {{ cj_sm | image_url }} {{ cj_sm.width }}w
+                            "
+                            data-image-alt="{{ cj_sm.alt | escape }}"
+                          {%- endif %}
+                        >
+                          {% render 'swatch', swatch: null, metal: cj_s_name %}
+                          <span class="visually-hidden">{{ cj_s_name }}</span>
+                        </button>
+                      </li>
+                    {%- endif -%}
                     {%- comment -%}
                       2026-11-26 (owner): the circles show the gold only; silver is not a circle. A product's silver
                       price shows under the price when the white gold circle is picked (card__silver-price below).
@@ -675,12 +760,18 @@
                   endif
                 endfor
               -%}
-              {%- if card_price_variant -%}
+              {%- if cj_silver_start -%}
+                {%- assign card_price_variant = cj_silver_start -%}
+                {%- assign card_price_white = false -%}
+              {%- endif -%}
+              {%- if cj_card_natural != blank -%}
+                <span class="cj-card-ask">Цена по запитване</span>
+              {%- elsif card_price_variant -%}
                 {% render 'price', product: card_product, variant: card_price_variant, price_class: '', show_compare_at_price: true %}
               {%- else -%}
                 {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
               {%- endif -%}
-              {%- if card_silver_variant -%}
+              {%- if card_silver_variant and cj_card_natural == blank -%}
                 <p class="card__silver-price"{% unless card_price_white %} hidden{% endunless %}>
                   Сребро: {{ card_silver_variant.price | money_without_trailing_zeros }}
                 </p>

@@ -232,31 +232,64 @@
             -%}
             {%- if has_featured -%}
               <ul class="menu-drawer__featured list-unstyled" role="list">
-                {%- for block in section.blocks -%}
-                  {%- if block.type == 'mega_menu_promo' -%}
-                    <li class="menu-drawer__featured-item" {{ block.shopify_attributes }}>
-                      <a href="{{ block.settings.link | default: '#' }}" class="menu-drawer__featured-link">
-                        {%- if block.settings.image != blank -%}
-                          {{
-                            block.settings.image
-                            | image_url: width: 600
-                            | image_tag:
-                              class: 'menu-drawer__featured-image',
-                              widths: '240, 360, 480, 600',
-                              sizes: '60vw',
-                              loading: 'lazy',
-                              alt: ''
-                          }}
-                        {%- else -%}
-                          <span class="menu-drawer__featured-image menu-drawer__featured-image--empty" aria-hidden="true"></span>
-                        {%- endif -%}
-                        {%- if block.settings.label != blank -%}
-                          <span class="menu-drawer__featured-label">{{ block.settings.label | escape }}</span>
-                        {%- endif -%}
-                      </a>
-                    </li>
-                  {%- endif -%}
-                {%- endfor -%}
+                {%- comment -%} 2026-12-02 (owner): the gift-box picture first, between „Контакти“ and the flag. {%- endcomment -%}
+                {%- capture cj_menu_boxes -%}{%- render 'cj-menu-boxes', context: 'phone', section: section -%}{%- endcapture -%}
+                {%- if cj_menu_boxes != blank -%}
+                  <li class="menu-drawer__featured-item">{{ cj_menu_boxes }}</li>
+                {%- endif -%}
+                {%- comment -%}
+                  2026-12-02 (owner): on phones only the gift-box picture and, next to it, silver; the
+                  collection pictures (the "Mega menu image panel" blocks) stay in the computer menu only.
+                  Silver: header setting „Снимка за сребро“; while it is empty, the silver photo of the ring
+                  „Ветрило – пръстен“ worn on the hand (owner, 2026-12-02: "the picture of the silver ring ветрило",
+                  "the worn for the ring photo not the main"), the bright-silver (white) hand photo; if it is
+                  missing, the plain „925 сребро“ variant's photo. Shown only while the automatic collection „Сребро“ has
+                  pieces (never a link to an empty one).
+                {%- endcomment -%}
+                {%- liquid
+                  assign cj_silver = collections['сребро']
+                  assign cj_silver_img = section.settings.menu_silver_image
+                  assign cj_vetrilo = all_products['vetrilo-prasten']
+                  if cj_silver_img == blank
+                    for m in cj_vetrilo.media
+                      if m.preview_image.src contains 'prasten-byalo-03'
+                        assign cj_silver_img = m.preview_image
+                        break
+                      endif
+                    endfor
+                  endif
+                  if cj_silver_img == blank
+                    for v in cj_vetrilo.variants
+                      if v.title contains 'сребро' and v.featured_media
+                        unless v.title contains 'родий' or v.title contains 'патина'
+                          assign cj_silver_img = v.featured_media
+                          break
+                        endunless
+                      endif
+                    endfor
+                  endif
+                -%}
+                {%- if cj_silver.products_count > 0 -%}
+                  <li class="menu-drawer__featured-item">
+                    <a href="{{ cj_silver.url }}" class="menu-drawer__featured-link">
+                      {%- if cj_silver_img != blank -%}
+                        {{
+                          cj_silver_img
+                          | image_url: width: 900
+                          | image_tag:
+                            class: 'menu-drawer__featured-image',
+                            widths: '360, 600, 900',
+                            sizes: '90vw',
+                            loading: 'lazy',
+                            alt: ''
+                        }}
+                      {%- else -%}
+                        <span class="menu-drawer__featured-image menu-drawer__featured-image--empty" aria-hidden="true"></span>
+                      {%- endif -%}
+                      <span class="menu-drawer__featured-label">Бижута от сребро</span>
+                    </a>
+                  </li>
+                {%- endif -%}
               </ul>
             {%- endif -%}
           </nav>

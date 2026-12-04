@@ -31,13 +31,13 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
 - Engraving on request (name, date or message); terms unknown.
 - A chain can be added to a pendant if the customer wants one, chosen like the parts of a set (owner, 2026-11-10); chain price and kinds not yet given, so never say a chain is included.
 - Some pieces are ready, others are made to order (owner, 2026-11-11, replacing „3–20 работни дни“ of 2026-11-03): pieces in
-  stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). The
+  stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). The
   product page line follows the variant's Shopify stock (quantity tracked and above 0 = in stock). A piece can be made
   with another stone, metal or size.
 - Delivery with Econt and Speedy to an office or address in Bulgaria. Cash on delivery is the **intended** method, but
   its checkout configuration is unverified and no online payment method is set up yet (`docs/tasks.md` A2): never
   claim online payments are ready.
-- The atelier cleans and repairs pieces after a sale (terms unknown).
+- The atelier cleans and repairs pieces after a sale (terms unknown; **not free**, owner 2026-12-01: never say free).
 - **The shop is not ours (owner, 2026-11-16)**: its address, бул. Васил Левски 21, Велико Търново, stays in the footer;
   no "visit us", nothing in policies. **Owner, 2026-11-24**: the opening hours are back under the address (Пон – Пет
   09:30 – 19:00, Събота 10:00 – 18:00, Неделя почивен ден) and the address and the menu's „Магазин“ open the owner's Google
@@ -51,8 +51,10 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   exchange: our mistake, we pay both ways; theirs, a piece of the same price or the same piece in another size (they
   pay the extra gold), delivery theirs; made-to-size or engraved pieces are not exchanged. State none of this on the site until the policy is published.
 - **Owner, 2026-11-11**: delivery is free on orders over €500; below that the price depends on the order (no figure
-  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones: some natural, some
-  lab-created, depending on the piece (owner not certain; say so per piece only when known). Every piece carries its
+  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones (owner, 2026-11-30): most are synthetic;
+  the coloured ones are believed to be cubic zirconia, written „цирконий“ („Бял / Червен / Зелен цирконий“, „в цвят рубин“
+  only as a colour), never „рубин“ / „изумруд“, and found under „Червени камъни“ / „Зелени камъни“; Рубини, Изумруди are
+  only for real (natural or lab-grown) ones, always with „синтетичен“ as prominent as the name (changelog 2026-11-30). Every piece carries its
   hallmark (проба). Allergies (owner, 2026-11-21): the gold's ligature has no nickel, but the
   site never mentions nickel and never invites allergy questions ("i am not a doctor"). The FAQ says only: noble
   metals, every skin reacts in its own way, we take no responsibility for a skin's reaction. The promise band keeps „нежни към кожата“ (owner). Never „хипоалергенно“.
@@ -96,8 +98,8 @@ Full list in `docs/theme-guide.md` §1. The ones that have cost the most time:
 - Pushed assets can be read at `https://2fp38p-az.myshopify.com/cdn/shop/t/2/assets/<file>?v=<anything>`; Liquid, JSON
   and locales can only be seen on a preview.
 - Preview links expire; with the owner signed in, copy a new one in admin (Online Store → theme „…“ → Preview →
-  preview bar „…“ → Copy preview link). Current (main, 2026-11-23):
-  https://3cukedh49s043b1z-107185537364.shopifypreview.com; experiments theme (fluid-sizes, 2026-11-21): https://cn9ko3kvyfywmzyc-107185537364.shopifypreview.com
+  preview bar „…“ → Copy preview link). Current (main, 2026-12-04):
+  https://nrlev90hou9x0slh-107185537364.shopifypreview.com; experiments theme (fluid-sizes, 2026-11-21): https://cn9ko3kvyfywmzyc-107185537364.shopifypreview.com
 
 ## How we work
 

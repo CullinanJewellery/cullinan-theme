@@ -146,19 +146,29 @@
         endif
       -%}
       {%- comment -%}
-        Phone image (2026-11-19, experiments theme, Christmas): when set, phones (under 750px) get their own
-        picture, like the gift-guide bands; computers keep Image. Styles in crown.css („Hero phone image“).
+        Phone image (2026-12-01, owner: "do we have for phone and for computer"): when set, and
+        there is no second image, phones (under 750px) get it instead of Image, so a wide photo
+        for computers and a tall one for phones. <picture> is display: contents (crown.css), so
+        the img still sits in .banner__media as before. 
       {%- endcomment -%}
       {%- if section.settings.image_mobile != blank and section.settings.image_2 == blank -%}
+        {%- assign mobile_widths = '375,550,750,1100,1500' | split: ',' -%}
+        {%- capture mobile_srcset -%}
+          {%- for mobile_width in mobile_widths -%}
+            {%- assign mobile_width_number = mobile_width | plus: 0 -%}
+            {%- if mobile_width_number <= section.settings.image_mobile.width or forloop.first -%}
+              {%- unless forloop.first %}, {% endunless -%}
+              {{- section.settings.image_mobile | image_url: width: mobile_width_number }} {{ mobile_width_number }}w
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
         <picture>
           <source
             media="(max-width: 749px)"
-            srcset="
-              {{ section.settings.image_mobile | image_url: width: 750 }} 750w,
-              {{ section.settings.image_mobile | image_url: width: 1100 }} 1100w,
-              {{ section.settings.image_mobile | image_url: width: 1500 }} 1500w
-            "
+            srcset="{{ mobile_srcset }}"
             sizes="100vw"
+            width="{{ section.settings.image_mobile.width }}"
+            height="{{ section.settings.image_mobile.width | divided_by: section.settings.image_mobile.aspect_ratio | round }}"
           >
           {{
             section.settings.image
@@ -350,14 +360,14 @@
     },
     {
       "type": "image_picker",
-      "id": "image_mobile",
-      "label": "Снимка за телефон",
-      "info": "По желание. На телефон се показва тази снимка вместо първата (4:5)."
+      "id": "image_2",
+      "label": "t:sections.image-banner.settings.image_2.label"
     },
     {
       "type": "image_picker",
-      "id": "image_2",
-      "label": "t:sections.image-banner.settings.image_2.label"
+      "id": "image_mobile",
+      "label": "Phone image (optional)",
+      "info": "Shown on phones instead of Image. Leave empty to use Image everywhere. Not used with a second image or a video."
     },
     {
       "type": "paragraph",

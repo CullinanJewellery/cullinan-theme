@@ -276,3 +276,5 @@ Since 2026-10-14 every piece follows `workflow.md`: `staging.md` (how real jewel
 `pieces/`, prompts in `prompts/`, `check-photo.cjs` for every result, a log in `log/`, and `lessons.md`. Ring C's
 sheet (`pieces/03-ring-c.md`) is the first, with the owner's corrections (five stones, rhodium only on the stone cups,
 stones facing the camera when lying down).
+
+**Openwork pieces (owner, 2026-12-01, fan set 32): always outline and cut.** After `gold-standard.cjs` run `photography/cutout-holes.py <AI 4k> <gold-standard out> <out>` so every opening shows the paper; gold-standard paints the cream paper seen through openings gold. Check the mask: strands and balls white, openings black; nothing that is metal may be cut.

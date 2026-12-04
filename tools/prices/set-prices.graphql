@@ -1,6 +1,6 @@
 mutation SetPrices($productId: ID!, $variants: [ProductVariantsBulkInput!]!) {
   productVariantsBulkUpdate(productId: $productId, variants: $variants) {
-    productVariants { id price }
+    productVariants { id price compareAtPrice }
     userErrors { field message }
   }
 }

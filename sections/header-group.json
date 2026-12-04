@@ -125,6 +125,14 @@
             "link": "/collections/вяра-и-закрила"
           }
         },
+        "mega-promo-gifts": {
+          "type": "mega_menu_promo",
+          "settings": {
+            "menu_item": "Подаръци",
+            "label": "Всички подаръци",
+            "link": "/collections/all"
+          }
+        },
         "mega-promo-zodiac": {
           "type": "mega_menu_promo",
           "settings": {
@@ -143,7 +151,8 @@
         "mega-promo-sets",
         "mega-promo-accessories",
         "mega-promo-faith",
-        "mega-promo-zodiac"
+        "mega-promo-zodiac",
+        "mega-promo-gifts"
       ],
       "settings": {
         "logo_position": "middle-center",

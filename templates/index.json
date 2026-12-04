@@ -22,7 +22,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Блясък без усилие",
+            "heading": "Блясък без усилие", 
             "heading_size": "h1"
           }
         },
@@ -396,7 +396,7 @@
       "settings": {
         "all_label": "Вижте всички бижута",
         "heading": "Разгледайте по категория",
-        "intro": "От 1991 г. изработваме всяко бижу на ръка в ателието ни във Велико Търново. Изберете своето – в злато или сребро, със собствен сертификат.",
+        "intro": "От 1991 г. създаваме бижута на ръка в ателието си в старата столица. Всяко идва със собствен сертификат.",
         "color_scheme": "scheme-1",
         "caption_position": "over",
         "scrim_opacity": 55,
@@ -555,6 +555,37 @@
         "margin_bottom": 40
       }
     },
+    "gifts_duo": {
+      "type": "cj-gift-duo",
+      "blocks": {
+        "her": {
+          "type": "panel",
+          "settings": {
+            "tone": "rose",
+            "heading": "За нея",
+            "text": "Нежни бижута за всеки ден и за специален повод.",
+            "link_label": "Разгледайте",
+            "link": "/collections/подаръци-за-нея"
+          }
+        },
+        "him": {
+          "type": "panel",
+          "settings": {
+            "tone": "espresso",
+            "heading": "За него",
+            "text": "Щипки за вратовръзка, кръстове и талисмани.",
+            "link_label": "Разгледайте",
+            "link": "/collections/подаръци-за-него"
+          }
+        }
+      },
+      "block_order": ["her", "him"],
+      "settings": {
+        "eyebrow": "Подаръци",
+        "heading": "За нея и за него",
+        "text": "<p>Бижу за човека, когото обичате – ръчно изработено и подбрано с мисъл.</p>"
+      }
+    },
     "gift_guide": {
       "type": "cj-gift-guide",
       "settings": {
@@ -621,7 +652,7 @@
           "settings": {
             "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_43_02_PM.png",
             "meaning": "Яснота и блясък",
-            "name": "Циркон",
+            "name": "Цирконий",
             "link": "/collections/циркони"
           }
         }
@@ -643,6 +674,20 @@
         "margin_bottom": 40,
         "padding_top": 88,
         "padding_bottom": 88
+      }
+    },
+    "silver_band": {
+      "type": "cj-gift-guide",
+      "settings": {
+        "content_side": "left",
+        "text_tone": "dark",
+        "image": "shopify://shop_images/home-silver-band.jpg",
+        "image_mobile": "shopify://shop_images/home-silver-band-phone-2.jpg",
+        "eyebrow": "Сребро 925",
+        "heading": "Бижута от сребро",
+        "text": "<p>Без покритие, с родий или с патина – изработени ръчно в нашето ателие.</p>",
+        "button_label": "Разгледайте среброто",
+        "button_link": "/collections/сребро"
       }
     },
     "faith_band": {
@@ -1007,6 +1052,13 @@
         "padding_top": 72,
         "padding_bottom": 40
       }
+    },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
@@ -1016,11 +1068,13 @@
     "image_marquee",
     "featured_collection",
     "xmas_band",
+    "gifts_duo",
     "category_mosaic",
     "zodiac",
     "gift_guide",
     "stones",
     "faith_band",
+    "silver_band",
     "workshop",
     "atelier",
     "review_cards",
@@ -1029,7 +1083,9 @@
     "new_arrivals",
     "promise_band",
     "social_follow",
-    "newsletter"
+    "newsletter",
+    "trust_strip"
   ]
 }
 
+ 

@@ -1,0 +1,131 @@
+/* Links page (sections/cj-links.liquid): the page the certificate's QR code opens. One centred column of
+   full-width square buttons, phone first. */
+.cj-links__inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cj-links__logo {
+  width: 6.4rem;
+  height: auto;
+  display: block;
+}
+
+.cj-links__name {
+  margin: 1.6rem 0 0;
+}
+
+.cj-links__text {
+  margin: 0.8rem 0 0;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.cj-links__list {
+  width: 100%;
+  margin: 3.2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.cj-links__button {
+  gap: 1rem;
+  min-height: 5.2rem;
+}
+
+.cj-links__button .svg-wrapper {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.cj-links__button .svg-wrapper svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* The page stands alone (no header or footer): a soft blush that fades into warm greige, the shop's own band colours
+   (scheme-2 #F2E4DE, scheme-6 #F5F3EF), filling the screen. White buttons sit on it like cards. */
+.cj-links {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #F2E4DE 0%, #F5F3EF 60%, #FFFFFF 100%);
+}
+
+.cj-links .cj-links__button.button--secondary {
+  background-color: #FFFFFF;
+}
+
+.cj-links__email {
+  margin: 2rem 0 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: rgba(var(--color-foreground), 0.75);
+  user-select: all;
+}
+
+/* A computer has nothing to dial with, so the call button shows only on touch devices (phones scan the QR code). */
+@media (hover: hover) and (pointer: fine) {
+  .cj-links__list li:has(.cj-links__button--call) {
+    display: none;
+  }
+}
+
+/* Luxury pass (2026-11-30, owner: "does it look luxury ... if not change it"). The brand fills were the loudest
+   thing on the page; the colour stays only in the icons (Instagram #C13584 from its gradient, Facebook #1877F2,
+   Pinterest #E60023, the footer's), on white buttons. The name is set as the brand (footer, certificate): CULLINAN in
+   Bodoni Moda, spaced, JEWELRY small under it; a hairline in the logo's rose under the line. */
+.cj-links__name {
+  margin: 2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cj-links__name-main {
+  font-family: "Bodoni Moda Theme", Didot, Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.cj-links__name-sub {
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-transform: uppercase;
+  color: rgb(0 0 0 / 0.7);
+}
+
+.cj-links__text {
+  margin-top: 2rem;
+}
+
+.cj-links__rule {
+  display: block;
+  width: 4.8rem;
+  height: 1px;
+  margin-top: 2.4rem;
+  background: #B76E79;
+}
+
+.cj-links__list {
+  margin-top: 3.2rem;
+}
+
+.cj-links .cj-links__button--instagram .svg-wrapper { color: #C13584; }
+.cj-links .cj-links__button--facebook .svg-wrapper { color: #1877F2; }
+.cj-links .cj-links__button--pinterest .svg-wrapper { color: #E60023; }

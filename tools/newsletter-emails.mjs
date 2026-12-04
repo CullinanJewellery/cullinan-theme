@@ -1,5 +1,5 @@
 // Cullinan marketing emails for Shopify Messaging ("Code your own"), same look as the order emails (cj-brand v2):
-// one white 560px card on #F5F3EF, logo, gold line, black square buttons, blush footer inside the card.
+// one white 560px card on #F5F3EF, logo, rose line (CJ logo's #B76E79 since 2026-12-01), black square buttons, blush footer inside the card.
 // Output: docs/email/newsletter/<name>.html (readable) and tools/out/newsletter.json (one line each, for typing
 // into the Messaging code editor, which auto-indents new lines). Shopify Messaging needs {{ unsubscribe_link }} and
 // {{ open_tracking_block }}; the visible link uses {{ unsubscribe_url }} so it can read „Отпишете се“.
@@ -8,7 +8,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const F = "font-family:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;";
-const INK = '#2A1E1A', MUTE = '#7A6A64', GOLD = '#9A7A45', BODY = '#4A3C37', LINE = '#EADFD8';
+const INK = '#2A1E1A', MUTE = '#7A6A64', GOLD = '#B76E79', BODY = '#4A3C37', LINE = '#EADFD8';
 const IG = 'https://www.instagram.com/cullinan_jewellery.bg/';
 const FB = 'https://www.facebook.com/profile.php?id=61573474292352';
 const CDN = 'https://cdn.shopify.com/s/files/1/1071/8553/7364/files/';
@@ -51,7 +51,7 @@ a { color: ${INK}; }
 <tr><td align="center" style="padding:28px 10px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#FFFFFF;border-collapse:collapse;">
 <tr><td align="center" class="cj-pad" style="padding:36px 40px 26px;"><a href="{{ shop.url }}"><img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="170" style="display:block;border:0;max-width:100%;height:auto;"></a></td></tr>
-<tr><td class="cj-pad" style="padding:0 40px;"><div style="height:1px;line-height:1px;font-size:1px;background:#D6C3A1;">&nbsp;</div></td></tr>
+<tr><td class="cj-pad" style="padding:0 40px;"><div style="height:1px;line-height:1px;font-size:1px;background:#B76E79;">&nbsp;</div></td></tr>
 ${inner}
 <tr><td style="height:36px;line-height:36px;font-size:1px;">&nbsp;</td></tr>
 <tr><td align="center" bgcolor="#E3CAC2" class="cj-pad" style="background:#E3CAC2;padding:26px 40px 28px;${F}color:${INK};">

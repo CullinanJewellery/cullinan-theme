@@ -201,11 +201,85 @@
   }
 }
 
-/* Phones: one per row, with thumb-sized circles. */
+/* Phones (2026-11-29, owner: the sets "look somehow bad" on a phone). One set per row; the name on its own line, the
+   metal and the circles under it; the pieces in one swipe row (each 78% wide, the next one peeking in), square photos,
+   so a set is about one screen instead of two. The computer keeps the grid above.
+   Way back: replace this block with the one in git before 2026-11-29 (circles 4.4rem, pieces stacked). */
 @media screen and (max-width: 749px) {
+  .cj-set-card {
+    padding: 1.2rem 0 1.2rem;
+  }
+
+  .cj-set-card__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.2rem 0.8rem;
+    padding: 0 1.2rem 0.8rem;
+  }
+
+  .cj-set-card__titles {
+    display: contents;
+  }
+
+  .cj-set-card__title {
+    grid-column: 1 / -1;
+  }
+
+  .cj-set-card__current {
+    grid-column: 1;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .cj-set-card__rail {
+    grid-column: 2;
+    flex-wrap: nowrap;
+    max-width: none;
+    margin-right: -0.6rem;
+  }
+
   .cj-set-card__metal {
-    width: 4.4rem;
+    width: 3.6rem;
     height: 4.4rem;
+  }
+
+  .cj-set-card__layer {
+    display: flex;
+    gap: 0.8rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.2rem;
+    padding: 0 1.2rem;
+    scrollbar-width: none;
+  }
+
+  .cj-set-card__layer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cj-set-card__tile,
+  .cj-set-card__tile--lead,
+  .cj-set-card__tile:last-child:nth-child(2) {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  .cj-set-card__tile--lead .cj-set-card__photo,
+  .cj-set-card__tile:last-child:nth-child(2) .cj-set-card__photo {
+    aspect-ratio: 1;
+  }
+
+  .cj-set-card__caption {
+    flex-wrap: nowrap;
+    padding: 0.8rem 0.4rem 0.3rem;
+  }
+
+  /* The trust tile between the sets takes the whole row here (the other collections have two columns). */
+  html body .cj-sets-grid .cj-tile {
+    width: 100%;
+    max-width: 100%;
   }
 
   .cj-set-card__dot {

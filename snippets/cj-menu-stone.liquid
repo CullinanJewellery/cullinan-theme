@@ -11,6 +11,10 @@
   With part: 'hero' and a collection handle it prints the meaning for a stone collection's heading, in the stone's
   colour (2026-10-21, owner, as moonmagic's „MOONSTONE Intuition“ on their collection pages; sections/main-collection-banner).
 
+  Colour groups (2026-11-30, owner): our red and green stones are cubic zirconia, so they are found under
+  „Червени камъни“ / „Зелени камъни“ (handles червени-камъни, зелени-камъни), never under Рубини / Изумруди; the
+  ruby and emerald pictures stand for the colour.
+
   Prints nothing at all for a link that is not one of these stone collections, or when the file is missing.
 
   Accepts:
@@ -28,9 +32,20 @@
   assign cj_stone_file = ''
   assign cj_stone_meaning = ''
   assign cj_stone_colour = ''
-  assign cj_stone_handle = handle
-  if link.type == 'collection_link' and link.object
-    assign cj_stone_handle = link.object.handle
+  comment
+    2026-11-30: with a link, only that link's collection counts. Shopify's page-wide `handle` (the current page's)
+    is also visible here, so a menu link typed as a plain URL („/collections/…“) used to take the page's stone
+    meaning; such a link now reads its collection handle from the URL instead.
+  endcomment
+  assign cj_stone_handle = ''
+  if link != blank
+    if link.type == 'collection_link' and link.object
+      assign cj_stone_handle = link.object.handle
+    elsif link.url contains '/collections/'
+      assign cj_stone_handle = link.url | split: '/collections/' | last | split: '?' | first | split: '/' | first | url_decode
+    endif
+  else
+    assign cj_stone_handle = handle
   endif
   if cj_stone_handle != blank
     case cj_stone_handle
@@ -54,6 +69,14 @@
         assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_05_PM.png'
         assign cj_stone_meaning = 'Чистота и нежност'
         assign cj_stone_colour = '#7e6b53'
+      when 'червени-камъни'
+        assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_14_PM.png'
+        assign cj_stone_meaning = 'Страст и любов'
+        assign cj_stone_colour = '#a8243b'
+      when 'зелени-камъни'
+        assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_18_PM.png'
+        assign cj_stone_meaning = 'Надежда'
+        assign cj_stone_colour = '#1f7a4d'
       when 'циркони'
         assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_43_02_PM.png'
         assign cj_stone_meaning = 'Яснота и блясък'

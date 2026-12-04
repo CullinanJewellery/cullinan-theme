@@ -34,10 +34,10 @@
       <a href="{{ shop.url }}" style="font-family:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:26px;color:#2A1E1A;text-decoration:none;">{{ shop.name }}</a>
     {%- endif -%}
   </td></tr>
-  <tr><td class="cj-pad" style="padding:0 40px;"><div style="height:1px;line-height:1px;font-size:1px;background:#D6C3A1;">&nbsp;</div></td></tr>
+  <tr><td class="cj-pad" style="padding:0 40px;"><div style="height:1px;line-height:1px;font-size:1px;background:#B76E79;">&nbsp;</div></td></tr>
 
   <tr><td align="center" class="cj-pad" style="padding:34px 40px 8px;font-family:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;">
-    <p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#9A7A45;">За екипа</p>
+    <p style="margin:0;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#B76E79;">За екипа</p>
     <h1 class="cj-title" style="margin:12px 0 0;font-size:26px;line-height:1.25;font-weight:500;color:#2A1E1A;font-family:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;">{{ email_title }}</h1>
     
     <p style="margin:10px 0 0;font-size:15px;color:#4A3C37;">{% if customer.name %}{{ customer.name }}{% else %}Нов клиент{% endif %} · {{ total_price | money }}</p>
@@ -73,11 +73,11 @@
           {%- endfor -%}
           {%- if line.sku != blank -%}<p style="margin:3px 0 0;font-size:13px;color:#7A6A64;">Код: {{ line.sku }}</p>{%- endif -%}
           {%- if line.variant.inventory_management == 'shopify' and line.variant.inventory_quantity >= 0 -%}
-            <p style="margin:6px 0 0;font-size:12px;letter-spacing:0.04em;color:#9A7A45;">Налично</p>
+            <p style="margin:6px 0 0;font-size:12px;letter-spacing:0.04em;color:#B76E79;">Налично</p>
           {%- elsif line.variant.inventory_management == 'shopify' -%}
-            <p style="margin:6px 0 0;font-size:12px;letter-spacing:0.04em;color:#9A7A45;">За изработка</p>
+            <p style="margin:6px 0 0;font-size:12px;letter-spacing:0.04em;color:#B76E79;">За изработка</p>
           {%- else -%}
-            <p style="margin:6px 0 0;font-size:12px;letter-spacing:0.04em;color:#9A7A45;">Наличността не се следи</p>
+            <p style="margin:6px 0 0;font-size:12px;letter-spacing:0.04em;color:#B76E79;">Наличността не се следи</p>
           {%- endif -%}
         </td>
         <td valign="top" align="right" style="padding:14px 0;border-bottom:1px solid #EADFD8;white-space:nowrap;font-family:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:15px;color:#2A1E1A;">

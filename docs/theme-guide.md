@@ -225,6 +225,8 @@ collection), **social band** („Още от нашите бижута“ / „�
   and price. `assets/product-info.js` swaps `CjSet-<section id>` on a variant change, so the rows follow the chosen
   metal. Hidden in the quick-add panel. `fallback_collection` is for testing only and stays empty on main.
   `sections/cj-set.liquid` (the row of 2026-11-05) is no longer in any template; kept for the way back.
+- **Връзки** (`templates/page.links.json`, `sections/cj-links.liquid`, 2026-11-30): the page the certificate QR code
+  opens (shop, social links from theme settings, call, e-mail). Page handle `links`; until this theme is published, `?view=links`.
 - **Размери на пръстени** (`templates/page.size-guide.json`, `sections/cj-size-guide.liquid`, 2026-11-03): the
   product popup's table (EU 48–64) and instructions as a page; its words are its own settings, defaults copied
   from the popup. Change both if the wording changes.
