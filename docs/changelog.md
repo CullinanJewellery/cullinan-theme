@@ -8,6 +8,11 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Strip of three a little smaller on phones **(owner)**
+- Owner: "make the three things ... bigger a little bit smaller for phone". Phone only: icon 2.8 → 2.6rem, words
+  1.5 → 1.4rem, capitals 1.3 → 1.2rem, rows 2 → 1.8rem (still larger than before today). Computer unchanged.
+  Way back: the previous values in the comment in crown.css „Strip of three, bigger“.
+
 ## 2026-12-05 — Yellow review stars, new carousel arrows; strip of three bigger and on more pages **(owner)**
 
 - Owner: "for the reviews the colors should be different so they can be seen better i want for the stars to be yellow
