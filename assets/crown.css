@@ -6899,11 +6899,19 @@ recently-viewed .slider-button[disabled] .icon {
   stroke: currentColor;
 }
 
-/* Quote marks: deep espresso instead of rose, so the yellow stars are the one colour on the card. */
-.review-cards .jdgm-testimonials-carousel .jdgm-quote-marks,
-.review-cards .jdgm-testimonials-carousel .jdgm-quote-marks * {
-  color: #2a1e1a;
-  fill: #2a1e1a;
+/* Quote marks: deep espresso instead of rose, so the yellow stars are the one colour on the card. Judge.me draws
+   them as a picture in the block's colour (stars_and_quote_marks_color, one setting for both), so the picture is used
+   as a mask over an espresso fill. */
+.review-cards .jdgm-testimonials-carousel .jdgm-quote-marks {
+  background: #2a1e1a !important;
+  -webkit-mask: var(--quote-bg) center / contain no-repeat;
+  mask: var(--quote-bg) center / contain no-repeat;
+}
+
+/* Judge.me's icon-font stars (the homepage carousel, the star badges, the cart's reviews) colour their ::before from
+   the block's own setting, which beats the span's colour: yellow there too (2026-12-05, owner). */
+body .jdgm-star::before {
+  color: #F5B301 !important;
 }
 
 @media screen and (max-width: 749px) {
