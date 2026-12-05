@@ -194,6 +194,9 @@
                 if filter.type == 'list' or filter.type == 'boolean'
                   assign cj_live = 0
                   for value in filter.values
+                    if filter.type == 'boolean' and value.value != '1'
+                      continue
+                    endif
                     if value.count > 0 or value.active
                       assign cj_live = cj_live | plus: 1
                     endif
@@ -278,6 +281,10 @@
                             assign active_filter_values = filter.values | where: 'active', true
                             assign inactive_filter_values = filter.values | where: 'active', false
                             assign sorted_values = active_filter_values | concat: inactive_filter_values
+                          endif
+                          # 2026-12-05: a yes/no filter („Бърза доставка (3–5 дни)“) offers only „Да“; „Не“ chooses nothing useful.
+                          if filter.type == 'boolean'
+                            assign sorted_values = sorted_values | where: 'value', '1'
                           endif
                         -%}
                         <ul
@@ -725,6 +732,9 @@
                 if filter.type == 'list' or filter.type == 'boolean'
                   assign cj_live = 0
                   for value in filter.values
+                    if filter.type == 'boolean' and value.value != '1'
+                      continue
+                    endif
                     if value.count > 0 or value.active
                       assign cj_live = cj_live | plus: 1
                     endif
@@ -786,6 +796,10 @@
                                 assign active_filter_values = filter.values | where: 'active', true
                                 assign inactive_filter_values = filter.values | where: 'active', false
                                 assign sorted_values = active_filter_values | concat: inactive_filter_values
+                              endif
+                              # 2026-12-05: a yes/no filter („Бърза доставка (3–5 дни)“) offers only „Да“; „Не“ chooses nothing useful.
+                              if filter.type == 'boolean'
+                                assign sorted_values = sorted_values | where: 'value', '1'
                               endif
                             -%}
                             {%- for value in sorted_values -%}

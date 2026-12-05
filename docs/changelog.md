@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Filters: fewer empty choices, stone data filled, „Бърза доставка (3–5 дни)“ **(owner)**
+
+Owner: "add more filter and remove some that are not even supposed to be there". Looked at every collection's filters.
+- **Removed where pointless** (snippets/facets.liquid): a list filter with one choice only is hidden (e.g. „Вид бижу:
+  Пръстен“ on Пръстени, „Вид бижу: Обеци“ on Обеци), unless that choice is on. Size stays on ring collections only.
+- **Stone filter fixed**: „Камък“ reads the product field custom.stone, which 13 pieces with white zircons lacked
+  (Панделка; Орбита, Капка, Цвят, Листопад – пръстен, обеци, висулка; zircons per docs/product-names.md and
+  photography/pieces/24-brooches.md). Set to „Цирконий“ through the API. Still without: Роза (stones not confirmed),
+  Корона and Коледна звезда (the stone is the customer's choice of three colours).
+- **Added**: „Бърза доставка (3–5 дни)“ (Search & Discovery, source custom.fast_delivery); only „Да“ is shown.
+  Only 4 pieces are ticked so far (Червен конец – безкрайност, Ветрило – висулка, Вълна, Лъжичка с релеф).
+Way back: delete the filter in Search & Discovery; revert the facets.liquid commits; the 13 stone values can be
+cleared in each product's metafields.
+
 ## 2026-12-05 — Econt only; fuller „Любими“; silver photos in the silver sub-collections **(owner)**
 
 - **Econt only** (owner: "we are going to work only with econt not speedy"): „Спиди“ removed from the site's own
