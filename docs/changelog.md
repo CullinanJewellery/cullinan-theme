@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Hero rating stars in gold; free-delivery bar in the cart **(owner)**
+
+- Owner: „Блясък без усилие“'s review stars "change it for the eye to be seen". The rose gold #B76E79 was lost on the
+  dark hero photo (computer and phone both put the line over it): bright warm gold #F2C46D, stars 1.6 → 1.9rem tall,
+  text 1.3 → 1.4rem (`assets/crown.css` „Hero rating line“). Way back: those three values.
+- Owner: "add in the cart the thing for the 500euro ... make it smaller ... stay over everything to be seen better".
+  **Reverses 2026-11-23** („to big ... don't do it“ for the drawer and /cart), now as a compact version: one centred 12px
+  line, a 3px bar with „€500“, no badge, no carrier line, ruby wash. Drawer: pinned under „Вашата количка“ above the
+  pieces (stays while they scroll); /cart: full width under the title. Only with something in the cart.
+  `snippets/cj-free-delivery.liquid` gets `compact` and `define_only` (the drawer is re-rendered with innerHTML, so the
+  element is defined once outside it, and waits for its children when defined before them).
+- Checked on the real preview: computer 1440 and phone 375, free (€708) and under €500 (€355: „Остават ви €145“, bar
+  71%), adding a piece to an empty cart, /cart; no sideways scroll. Test cart emptied.
+- Noticed, not changed: with reviews now published, Judge.me's own reviews block shows inside the cart drawer under
+  „Може да харесате също“ (it was hidden only while empty).
+- Way back: delete the „Free delivery bar, compact“ block in crown.css and the two renders (cart-drawer.liquid,
+  main-cart-items.liquid).
+
 ## 2026-12-05 — Published reviews in a jeweller's look **(owner)**
 
 Owner, on the first real review (Щипка за вратовръзка): "i don't like the design of the review can you make it look like

@@ -36,6 +36,8 @@
         {{- 'general.continue_shopping' | t -}}
       </a>
     </div>
+    {%- comment -%} Free delivery over €500, compact (2026-12-05, owner); hidden on an empty cart by crown.css. {%- endcomment -%}
+    {%- render 'cj-free-delivery', compact: true -%}
 
     <div class="cart__warnings">
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
