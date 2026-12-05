@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Experiments (Christmas) theme only: no Judge.me reviews in the cart drawer **(owner)**
+
+Owner: "2.4 do that just for the christmas theme". `assets/crown.css` on fluid-sizes hides `#jdgm-cart-drawer-widget`
+(the reviews the app puts under the suggestions), so „Общо“ and „Към плащане“ stay higher. Item 2.5 (gifts above
+categories on phones) needed nothing: „За нея и за него“ is already above „Разгледайте по категория“ in both themes.
+Way back: delete the rule „Cart drawer without Judge.me's reviews“.
+
 ## 2026-12-05 — Selling list, part one: menu, ring size, phone buy bar, „Избрани бижута“ **(owner)**
 
 Owner: "1.do it ; 2.okay do all of the 2", after the selling review.

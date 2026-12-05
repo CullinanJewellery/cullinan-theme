@@ -10595,6 +10595,13 @@ html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box
   }
 }
 
+/* Cart drawer without Judge.me's reviews (2026-12-05, experiments theme only; owner: "2.4 do that just for the
+   christmas theme"): the app adds its review list (#jdgm-cart-drawer-widget) under the suggestions, which pushed
+   „Общо“ and „Към плащане“ down. Product pages and the homepage keep their reviews. Way back: delete this rule. */
+#CartDrawer #jdgm-cart-drawer-widget {
+  display: none !important;
+}
+
 /* ---------------------------------------------------------------------------
    Christmas colours (2026-11-19, experiments theme; owner chose: emerald top bar with a gold star, the
    Christmas band in emerald, thin gold lines, the footer in dark emerald; our red buttons unchanged).
