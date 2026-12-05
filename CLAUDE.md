@@ -34,7 +34,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). The
   product page line follows the variant's Shopify stock (quantity tracked and above 0 = in stock). A piece can be made
   with another stone, metal or size.
-- Delivery with Econt and Speedy to an office or address in Bulgaria. Cash on delivery is the **intended** method, but
+- Delivery with **Econt only** (owner, 2026-12-05: "only with econt not speedy") to an office or address in Bulgaria. Cash on delivery is the **intended** method, but
   its checkout configuration is unverified and no online payment method is set up yet (`docs/tasks.md` A2): never
   claim online payments are ready.
 - The atelier cleans and repairs pieces after a sale (terms unknown; **not free**, owner 2026-12-01: never say free).

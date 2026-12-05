@@ -8,6 +8,38 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Filters: fewer empty choices, stone data filled, „Бърза доставка (3–5 дни)“ **(owner)**
+
+Owner: "add more filter and remove some that are not even supposed to be there". Looked at every collection's filters.
+- **Removed where pointless** (snippets/facets.liquid): a list filter with one choice only is hidden (e.g. „Вид бижу:
+  Пръстен“ on Пръстени, „Вид бижу: Обеци“ on Обеци), unless that choice is on. Size stays on ring collections only.
+- **Stone filter fixed**: „Камък“ reads the product field custom.stone, which 13 pieces with white zircons lacked
+  (Панделка; Орбита, Капка, Цвят, Листопад – пръстен, обеци, висулка; zircons per docs/product-names.md and
+  photography/pieces/24-brooches.md). Set to „Цирконий“ through the API. Still without: Роза (stones not confirmed),
+  Корона and Коледна звезда (the stone is the customer's choice of three colours).
+- **Added**: „Бърза доставка (3–5 дни)“ (Search & Discovery, source custom.fast_delivery); only „Да“ is shown.
+  Only 4 pieces are ticked so far (Червен конец – безкрайност, Ветрило – висулка, Вълна, Лъжичка с релеф).
+Way back: delete the filter in Search & Discovery; revert the facets.liquid commits; the 13 stone values can be
+cleared in each product's metafields.
+
+## 2026-12-05 — Econt only; fuller „Любими“; silver photos in the silver sub-collections **(owner)**
+
+- **Econt only** (owner: "we are going to work only with econt not speedy"): „Спиди“ removed from the site's own
+  copy: meta description (layout/theme.liquid), the free-delivery box („С Еконт до офис или адрес“), the product
+  page's delivery tab and „За нас“. **Not yet changed:** the four published policies (delivery, returns, terms,
+  privacy) still name Спиди, as do their drafts in docs/legal; legal text, asked the owner first. Shipping rates in
+  admin not touched (checkout).
+- **„Любими“** (owner: "looks empty"): the empty state now has a rose heart, a heading „Все още нямате любими бижута“,
+  „Натиснете сърцето върху бижу, което ви харесва, и ще го намерите тук.“ and the button, on the warm #f5f3ef band;
+  under it „Може да ви харесат“ (featured-collection, all products, like the homepage's „Най-продавани“).
+- **Silver sub-collections**: product cards start on silver (photo, price, pressed silver circle) in every collection
+  whose handle contains „сребърни-“, as in „Сребро“ since 2026-12-02 (snippets/card-product.liquid).
+- **Not changed:** the footer's „Отказ от договора“. The EU withdrawal-function rule (from 19 June 2026) asks for the
+  words "withdraw from contract here" or an equally unambiguous wording, so the link keeps „договора“; the owner was
+  told why. **Sharing picture:** already the CJ logo picture (checked: homepage, collections and the password page
+  give files/preview.webp, the 2026-12-01 picture); product pages share the product photo.
+Way back: revert this commit; the Speedy wording is in git history.
+
 ## 2026-12-05 — Product page: „Характеристики на бижуто“ and the trust strip; Сребро collections; gift descriptions **(owner)**
 
 Owner: rename „Качество и детайли“ to „Характеристики на бижуто“; put the homepage's three (free delivery over €500,

@@ -53,9 +53,17 @@
     comment
       2026-12-02 (owner): in the collection „Сребро“ a card starts on silver: the plain silver variant's photo and
       price, a pressed silver circle before the gold ones; a gold circle switches to that gold's photo and price.
+      2026-12-05 (owner): the same in the silver sub-collections (Сребърни пръстени, обеци, висулки, кръстове,
+      гривни: handles starting „сребърни-“).
     endcomment
     assign cj_silver_start = null
-    if template.name == 'collection' and collection.handle == 'сребро'
+    assign cj_silver_coll = false
+    if collection.handle == 'сребро'
+      assign cj_silver_coll = true
+    elsif collection.handle contains 'сребърни-'
+      assign cj_silver_coll = true
+    endif
+    if template.name == 'collection' and cj_silver_coll
       for v in card_product.variants
         assign cj_v_down = v.title | downcase
         if cj_v_down contains 'сребро'
