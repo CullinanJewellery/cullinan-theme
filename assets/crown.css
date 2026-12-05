@@ -12470,3 +12470,78 @@ html body .cj-coll-strip__item span {
     font-size: 1.2rem;
   }
 }
+
+/* ===== Buy helpers (2026-12-05, owner: "do all of the 2") =====
+   snippets/cj-buy-helpers.liquid. 1) Ring size not chosen in advance: while .cj-size-row--pending, the checked size
+   looks like the others and the legend shows no value; a press on „Добави в количката“ shows the red note.
+   2) Phone buy bar fixed to the bottom, under the cart drawer (z-index 1000) and over the page. Way back: remove the
+   render in sections/main-product.liquid. */
+.product .cj-size-row.cj-size-row--pending input[type='radio']:checked + label {
+  background-color: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0);
+  font-weight: 400;
+}
+
+html body .cj-size-row--pending legend [data-selected-value] {
+  display: none;
+}
+
+html body .cj-size-row__note {
+  margin: 0.4rem 0 1rem;
+  color: #c41d3f;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.cj-sticky-buy {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .cj-sticky-buy:not([hidden]) {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    background: #fff;
+    border-top: 1px solid rgba(42, 30, 26, 0.12);
+    box-shadow: 0 -0.4rem 1.2rem rgba(42, 30, 26, 0.06);
+  }
+
+  .cj-sticky-buy__copy {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .cj-sticky-buy__title,
+  .cj-sticky-buy__price {
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .cj-sticky-buy__title {
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  .cj-sticky-buy__price {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  html body .cj-sticky-buy__button {
+    flex: 0 0 auto;
+    min-height: 4.4rem;
+    min-width: 0;
+    padding: 0 1.8rem;
+    font-size: 1.4rem;
+  }
+}
