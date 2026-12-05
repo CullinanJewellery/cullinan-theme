@@ -10816,7 +10816,6 @@ html body #CartDrawer .cj-free-delivery--compact {
   margin: 0;
 }
 html body cart-items .cj-free-delivery--compact {
-  max-width: 48rem;
   margin: 0 0 2.4rem;
 }
 html body cart-items.is-empty .cj-free-delivery--compact {
