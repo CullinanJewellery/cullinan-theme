@@ -38,7 +38,29 @@
         2026-11-26 (owner: silver showed one big photo, "not like the others"): silver has no photos of its own and
         uses the white gold ones (owner, 2026-11-25), so a silver variant also shows the photos marked for white gold.
       endcomment
+      comment
+        2026-12-05 (owner: "the worn photo ... should be the same color as the main"): only while the silver has no
+        photo marked with its own value. Акант has its own silver photos and showed the white gold hand beside the
+        silver one. The selected variant's own photo is never left out.
+      endcomment
       if cj_selected contains 'сребро' and cj_alt contains 'бяло злато'
+        assign cj_own_silver = false
+        for m in product.media
+          assign m_alt = m.alt | strip | downcase
+          if m_alt contains 'сребро'
+            assign m_key = '|' | append: m_alt | append: '|'
+            if cj_selected contains m_key
+              assign cj_own_silver = true
+              break
+            endif
+          endif
+        endfor
+        unless cj_own_silver
+          assign cj_selected = cj_selected | append: cj_alt | append: '|'
+        endunless
+      endif
+      assign cj_variant_media = product.selected_or_first_available_variant.featured_media
+      if cj_variant_media and cj_variant_media.id == media.id
         assign cj_selected = cj_selected | append: cj_alt | append: '|'
       endif
       unless cj_selected contains cj_key
