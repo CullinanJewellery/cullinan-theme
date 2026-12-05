@@ -8,6 +8,26 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Selling list, part one: menu, ring size, phone buy bar, „Избрани бижута“ **(owner)**
+
+Owner: "1.do it ; 2.okay do all of the 2", after the selling review.
+- **Menu**: „Сребро“ moved from the end to sixth place, after „Гривни“ (Admin → Content → Menus → Main menu). Silver
+  is a cheaper second line: after the gold kinds, not first, so the gold pieces still lead. Way back: move it to the
+  end in the same menu.
+- **Ring size not chosen in advance** (`snippets/cj-buy-helpers.liquid`, rendered at the end of
+  `sections/main-product.liquid` on product pages): Shopify always has a variant, so 53 looked chosen and a customer
+  could buy a ring in a size they never picked (rings cannot be resized). Now the size row shows nothing chosen until
+  a size is tapped (53 included); „Добави в количката“ before that scrolls to the sizes and says „Моля, изберете
+  размер.“ Only for an option named „Размер“ with more than one value.
+- **Phone buy bar**: under 750px, once the page's own button is scrolled off screen, a white bar at the bottom shows
+  the name, the price and a black „Добави в количката“ that presses the page's own button (size check and cart drawer
+  as before). moonmagic and most big houses keep the buy button in reach on phones.
+  Look: `assets/crown.css` „Buy helpers“. Way back for both: remove the render line in main-product.liquid.
+- **„Най-продавани“ → „Избрани бижута“** on the homepage row (`templates/index.json`) and the search panel
+  (`sections/cj-search-start.liquid`): the shop has no sales yet, so "best-selling" was not true. Way back: put the
+  old words back in both once there are real sales. The about page's sort link „Най-продаваните“ (sort by best-selling)
+  is left as it is.
+
 ## 2026-12-05 — Cards open the product in the picked metal; worn photos always in the main photo's metal **(owner)**
 
 - Owner: "when you pick the metal color from the three circles when you open the product to be the one you pick ...

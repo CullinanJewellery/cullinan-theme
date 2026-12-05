@@ -12154,7 +12154,7 @@ html body .cj-coll-strip__item span {
    looks like the others and the legend shows no value; a press on „Добави в количката“ shows the red note.
    2) Phone buy bar fixed to the bottom, under the cart drawer (z-index 1000) and over the page. Way back: remove the
    render in sections/main-product.liquid. */
-html body .cj-size-row--pending input[type='radio']:checked + label {
+.product .cj-size-row.cj-size-row--pending input[type='radio']:checked + label {
   background-color: rgba(0, 0, 0, 0.04);
   border-color: rgba(0, 0, 0, 0);
   font-weight: 400;
