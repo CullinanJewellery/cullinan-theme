@@ -60,6 +60,11 @@
       'cj-free-delivery',
       class extends HTMLElement {
         connectedCallback() {
+          // In the cart drawer the element is defined before its children are parsed: wait for them.
+          if (!this.querySelector('.cj-free-delivery__fill')) {
+            document.addEventListener('DOMContentLoaded', () => this.connectedCallback(), { once: true });
+            return;
+          }
           const d = this.dataset;
           this.threshold = +d.threshold;
           this.cartTotal = +d.cartTotal;
