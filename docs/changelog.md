@@ -8,6 +8,26 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Cards open the product in the picked metal; worn photos always in the main photo's metal **(owner)**
+
+- Owner: "when you pick the metal color from the three circles when you open the product to be the one you pick ...
+  silver with patina ... also if they are in set the ones in the set to be the same pick, also the worn photo for every
+  product should be the same color as the main".
+- `assets/card-swatches.js`: every link of a card gets `?variant=` of the pressed circle, at load and on every pick, so
+  the product page opens on that metal (its photos, worn photo, material card, price). On the silver collections the
+  card starts on silver, so it opens in silver. Natural-stone links keep their `?natural=`.
+- Sets: nothing to change. The set cards on Комплекти already open each piece in the metal picked there (variant
+  links), and „От същия комплект“ on the product page follows the page's metal, which now comes from the card.
+- `snippets/card-product.liquid`: the hover/swipe worn photo is chosen for the card's first photo (`card_main_media`),
+  not the product's featured one; on the silver collections 7 cards showed the yellow hand under a silver photo
+  (Акант, Вълна, Ветрило, Дантела, Жар, two Червен конец crosses). The silver circle carries its own worn photo too.
+- `snippets/cj-metal-photo.liquid`: silver borrows the white gold photos only when it has no photo of its own (Акант
+  showed the white gold hand beside its silver one); the selected variant's own photo is never left out.
+- Checked on the real preview: all 51 cards with a second photo on all/сребро/комплекти/висулки/обеци/пръстени match;
+  all 377 product × metal pages show main and worn photo in one metal (lazur-obetsi and кръст-две-лица have two worn
+  photos of the same metal, as uploaded); the Акант card's link follows the circle and opens in silver and in rose.
+- Way back: revert these three files.
+
 ## 2026-12-05 — Strip of three a little smaller on phones **(owner)**
 - Owner: "make the three things ... bigger a little bit smaller for phone". Phone only: icon 2.8 → 2.6rem, words
   1.5 → 1.4rem, capitals 1.3 → 1.2rem, rows 2 → 1.8rem (still larger than before today). Computer unchanged.

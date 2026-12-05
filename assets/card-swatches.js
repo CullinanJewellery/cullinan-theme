@@ -21,6 +21,25 @@ if (!customElements.get('card-swatches')) {
         });
 
         this.watchPointerOverMedia();
+
+        // The card opens the product in the metal picked here (2026-12-05, owner): every link to the product gets
+        // ?variant= of the pressed circle, so the product page starts on that metal, its photos and its worn photo.
+        const pressed = this.buttons.find((button) => button.getAttribute('aria-pressed') === 'true');
+        if (pressed) this.applyLink(pressed);
+      }
+
+      applyLink(button) {
+        const id = button.dataset.variantId;
+        if (!id) return;
+        this.querySelectorAll('a[href*="/products/"]').forEach((link) => {
+          try {
+            const url = new URL(link.getAttribute('href'), window.location.origin);
+            url.searchParams.set('variant', id);
+            link.setAttribute('href', url.pathname + url.search + url.hash);
+          } catch (error) {
+            // leave a link we cannot read as it is
+          }
+        });
       }
 
       // Dawn's card carries a stretched link overlay (.card__heading a::after,
@@ -56,6 +75,7 @@ if (!customElements.get('card-swatches')) {
 
         this.applyImage(button);
         this.applyPrice(button);
+        this.applyLink(button);
 
         // The silver price shows only while the white gold circle is picked (2026-11-26, owner).
         const silver = this.querySelector('.card__silver-price');

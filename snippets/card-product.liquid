@@ -111,9 +111,14 @@
           assign card_metal_alts = card_metal_alts | append: card_value_down | append: '|'
         endfor
       endfor
+      comment
+        2026-12-05 (owner: "the worn photo for every product should be the same color as the main"): the owner is the
+        variant of the card's first photo, card_main_media, which is the silver photo on the silver collections (it
+        was the product's featured photo, so a silver card showed the yellow hand on hover).
+      endcomment
       assign card_owner_options = '|'
       for v in card_product.variants
-        if v.featured_media.id == card_product.featured_media.id
+        if v.featured_media.id == card_main_media.id
           for value in v.options
             assign card_value_down = value | append: '' | strip | downcase
             assign card_owner_options = card_owner_options | append: card_value_down | append: '|'
@@ -123,7 +128,7 @@
       endfor
       assign card_plain_second = null
       for m in card_product.media
-        if m.media_type != 'image' or m.id == card_product.featured_media.id
+        if m.media_type != 'image' or m.id == card_main_media.id
           continue
         endif
         assign m_key = ',' | append: m.id | append: ','
@@ -472,6 +477,15 @@
                               {{ cj_sm | image_url }} {{ cj_sm.width }}w
                             "
                             data-image-alt="{{ cj_sm.alt | escape }}"
+                          {%- endif %}
+                          {%- if card_second_media %}
+                            data-second-src="{{ card_second_media | image_url: width: 533 }}"
+                            data-second-srcset="
+                              {%- if card_second_media.width >= 360 -%}{{ card_second_media | image_url: width: 360 }} 360w,{%- endif -%}
+                              {%- if card_second_media.width >= 533 -%}{{ card_second_media | image_url: width: 533 }} 533w,{%- endif -%}
+                              {%- if card_second_media.width >= 720 -%}{{ card_second_media | image_url: width: 720 }} 720w,{%- endif -%}
+                              {{ card_second_media | image_url }} {{ card_second_media.width }}w
+                            "
                           {%- endif %}
                         >
                           {% render 'swatch', swatch: null, metal: cj_s_name %}
