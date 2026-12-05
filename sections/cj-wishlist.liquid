@@ -29,8 +29,14 @@
     ></ul>
   </div>
 
+  {%- comment -%}
+    2026-12-05 (owner: "the page любими looks empty"): the empty state got a heart, a heading and a line saying
+    how to save a piece; templates/collection.wishlist.json adds „Може да ви харесат“ (featured-collection) below.
+  {%- endcomment -%}
   <div class="cj-wishlist__empty" data-cj-wishlist-empty hidden>
-    <p class="cj-wishlist__empty-text">Все още нямате любими бижута.</p>
+    <span class="cj-wishlist__empty-icon" aria-hidden="true">{% render 'icon-heart' %}</span>
+    <h2 class="cj-wishlist__empty-heading">Все още нямате любими бижута</h2>
+    <p class="cj-wishlist__empty-text">Натиснете сърцето върху бижу, което ви харесва, и ще го намерите тук.</p>
     <a class="button" href="{{ routes.all_products_collection_url }}">Разгледайте бижутата</a>
   </div>
 

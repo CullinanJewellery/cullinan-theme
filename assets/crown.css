@@ -8400,8 +8400,49 @@ html body .cj-wishlist__empty[hidden] {
 }
 
 html body .cj-wishlist__empty-text {
+  max-width: 42rem;
   margin: 0;
-  font-size: 1.6rem;
+  color: rgba(var(--color-foreground), 0.75);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Empty „Любими“ (2026-12-05, owner: "looks empty"): heart, heading, how-to line, button, on the warm band. */
+html body .cj-wishlist__empty {
+  gap: 1.6rem;
+  padding: 5.6rem 2.4rem;
+  background: #f5f3ef;
+}
+
+html body .cj-wishlist__empty .button {
+  margin-top: 0.8rem;
+}
+
+html body .cj-wishlist__empty-icon {
+  display: inline-flex;
+  color: #b76e79;
+}
+
+html body .cj-wishlist__empty-icon svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+html body .cj-wishlist__empty-heading {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@media screen and (max-width: 749px) {
+  html body .cj-wishlist__empty {
+    padding: 4rem 1.6rem;
+  }
+
+  html body .cj-wishlist__empty-heading {
+    font-size: 2rem;
+  }
 }
 
 /* Phones: no account icon in the header (2026-10-07, owner, after moonmagic.com); sign-in is
