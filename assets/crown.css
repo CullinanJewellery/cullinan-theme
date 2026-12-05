@@ -12446,25 +12446,27 @@ html body .cj-coll-strip__item span {
 }
 
 @media screen and (max-width: 749px) {
+  /* phone a little smaller again (2026-12-05, owner: "a little bit smaller for phone"): icon 2.8 -> 2.6rem, words
+     1.5 -> 1.4rem, capitals 1.3 -> 1.2rem, rows 2 -> 1.8rem; still above the original 2.4 / 1.3 / 1.15 / 1.6. */
   html body .cj-coll-strip {
-    max-width: 40rem;
+    max-width: 38rem;
   }
 
   html body .cj-coll-strip__item {
-    gap: 1.8rem;
-    padding: 2rem 0.4rem;
+    gap: 1.7rem;
+    padding: 1.8rem 0.4rem;
   }
 
   html body .cj-coll-strip__item svg {
-    width: 2.8rem;
-    height: 2.8rem;
+    width: 2.6rem;
+    height: 2.6rem;
   }
 
   html body .cj-coll-strip__item span {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 
   html body .cj-coll-strip__item strong {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
 }
