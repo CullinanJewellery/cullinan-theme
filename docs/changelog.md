@@ -8,6 +8,23 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Published reviews in a jeweller's look **(owner)**
+
+Owner, on the first real review (Щипка за вратовръзка): "i don't like the design of the review can you make it look like
+in the big brands". Seen on the live page: each review card repeats Judge.me's teal in an inline style, so our
+widget-level colours never reached it (teal stars, letter-circle avatar, title left and button right).
+- `assets/crown.css` („Published reviews, in a jeweller's look“): rose stars on every card; one centred column of at
+  most 76rem; header stacked and centred (title, average, black button); sort and filter hidden until there are three
+  reviews; each review between hairline rules: stars, the words at 1.8rem, then the name in small capitals and the
+  date; no avatar circle.
+- Checked on the real preview, at 1440 px and 375 px (the CSS injected on the page before the push; no sideways scroll).
+- Not changeable from the theme: the date format (12/05/2026) and „5.0“ come from Judge.me's settings. The review is
+  not „verified“: Judge.me verifies only reviews tied to an order in this store; merchants cannot mark one themselves
+  (its support may verify with proof of purchase).
+- Judge.me (looked at, nothing changed): review requests are on, sent 14 days after an order is fulfilled, no reminder;
+  the request email is in Bulgarian but in Judge.me's teal with stock wording.
+- Way back: delete the block from `crown.css`.
+
 ## 2026-12-05 — Marketing emails redone in the site's look; old gold logo removed from Messaging **(owner)**
 
 Owner (screenshot of Messaging): "they are with the old logo and they look bad … i want like the big brand done".
