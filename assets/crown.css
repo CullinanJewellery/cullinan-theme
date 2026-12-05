@@ -6910,7 +6910,8 @@ recently-viewed .slider-button[disabled] .icon {
 
 /* Judge.me's icon-font stars (the homepage carousel, the star badges, the cart's reviews) colour their ::before from
    the block's own setting, which beats the span's colour: yellow there too (2026-12-05, owner). */
-body .jdgm-star::before {
+body .jdgm-star::before,
+body .jdgm-rating-star {
   color: #F5B301 !important;
 }
 
