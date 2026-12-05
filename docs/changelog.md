@@ -8,6 +8,27 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Marketing emails redone in the site's look; old gold logo removed from Messaging **(owner)**
+
+Owner (screenshot of Messaging): "they are with the old logo and they look bad … i want like the big brand done".
+- **Four campaign drafts** (Добре дошли, Ново от ателието: Луна, Идеи за коледен подарък, Благодарим ви…) replaced
+  with `tools/newsletter-emails.mjs` v3 (code view, pasted): black free-delivery bar, CJ logo, menu, a full-width
+  scene photo, rose label + light 30px title, black square button, product grid on #FCFBFC, scene tiles, a photo+text
+  story on sand, the site's three promises, blush #E3CAC2 footer with unsubscribe. Phone: the story and promises stack
+  (`box-sizing` fix after the first paste cut the story text). Thank-you preview text now matches the email.
+- **Two automations** (abandoned checkout „Завършете поръчката си“ and „Бижутата ви още ви чакат“, which still had the
+  gold script logo): section editor only, so the stock Header is **hidden** (eye icon) and the bold Arial heading
+  deleted; a Custom Liquid header (`docs/email/newsletter/automation-*-header.html`) and the trust band
+  (`automation-promises.html`) added; Shopify's product block kept (it lists the customer's pieces and the link back),
+  centred, Futura, ink #2A1E1A / muted #7A6A64, button Futura 14. Subject/preview: lowercase „ви“ like the campaigns.
+- **Messaging → Settings → Branding** (was not set up): CJ e-mail logo, Futura, text #2A1E1A, black buttons, footer
+  blush #E3CAC2 with ink text, so new emails start in this look.
+- Nothing sent or activated; all stay drafts (sender e-mail still unverified). Checked in the editors' previews,
+  desktop and phone. Not touched: the workflow „Recover abandoned checkout“ shows **Active** in Automations (it was
+  already), and the footer address „5006 Veliko Tarnovo“ comes from the store address (registry seat is 5000).
+- Way back: v2 of the generator in git history, re-paste into each draft; automations: un-hide Header, delete the two
+  Custom Liquid sections; Branding: Messaging → Settings → Branding, clear/restore.
+
 ## 2026-12-05 — Filters: fewer empty choices, stone data filled, „Бърза доставка (3–5 дни)“ **(owner)**
 
 Owner: "add more filter and remove some that are not even supposed to be there". Looked at every collection's filters.
