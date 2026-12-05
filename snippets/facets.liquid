@@ -201,6 +201,13 @@
                   if cj_live == 0
                     assign cj_show = false
                   endif
+                  comment
+                    2026-12-05 (owner: remove filters "not even supposed to be there"): a list with one choice only
+                    (e.g. „Вид бижу: Пръстен“ on Пръстени) chooses nothing, so it is hidden unless that choice is on.
+                  endcomment
+                  if filter.type == 'list' and cj_live < 2 and filter.active_values.size == 0
+                    assign cj_show = false
+                  endif
                 elsif filter.type == 'price_range'
                   if filter.range_max == blank or filter.range_max <= 0
                     assign cj_show = false
@@ -723,6 +730,13 @@
                     endif
                   endfor
                   if cj_live == 0
+                    assign cj_show = false
+                  endif
+                  comment
+                    2026-12-05 (owner: remove filters "not even supposed to be there"): a list with one choice only
+                    (e.g. „Вид бижу: Пръстен“ on Пръстени) chooses nothing, so it is hidden unless that choice is on.
+                  endcomment
+                  if filter.type == 'list' and cj_live < 2 and filter.active_values.size == 0
                     assign cj_show = false
                   endif
                 elsif filter.type == 'price_range'
