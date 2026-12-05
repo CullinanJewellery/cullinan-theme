@@ -6684,20 +6684,24 @@ recently-viewed .slider-button[disabled] .icon {
   gap: 0.8rem;
   margin: 0 0 1.2rem;
   font-family: var(--font-body-family);
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   letter-spacing: 0.04em;
   line-height: 1.4;
 }
 
+/* 2026-12-05 (owner: "change it for the eye to be seen"): the rose gold #B76E79
+   was lost on the dark hero photo (both computer and phone show the line over
+   the photo). Bright warm gold #F2C46D, and the stars 1.6 -> 1.9rem tall, text
+   1.3 -> 1.4rem. Way back: these three values. */
 .banner__rating .review-stars {
   display: inline-flex;
-  color: #b76e79;
+  color: #F2C46D;
 }
 
 .banner__rating .review-stars svg {
   display: block;
-  width: 8.6rem;
-  height: 1.6rem;
+  width: 10.2rem;
+  height: 1.9rem;
 }
 
 .banner__rating .review-stars__star {
@@ -10778,6 +10782,45 @@ html body .cj-free-delivery__goal {
 html body .cj-free-delivery__badge svg {
   width: 1.3rem;
   height: 1.3rem;
+}
+
+/* ===== Free delivery bar, compact, in the cart (2026-12-05, owner: "add in the cart the thing for the 500euro for
+   the delivery make it smaller or size it better ... stay over everything to be seen better")
+   Drawer: pinned under „Вашата количка“, above the pieces, so it stays in view while they scroll; /cart: under the
+   title. One centred 12px line on the same ruby wash, amount in ruby, a 3px bar with „€500“ at its end; no badge,
+   no carrier line, no frame. Only with something in the cart. Way back: delete this block and the two renders
+   (snippets/cart-drawer.liquid, sections/main-cart-items.liquid). ===== */
+html body .cj-free-delivery--compact {
+  margin: 0;
+  padding: 0.8rem 1.2rem 0.9rem;
+  border: 0;
+  background: #fbeef0;
+}
+html body .cj-free-delivery--compact .cj-free-delivery__row {
+  justify-content: center;
+  text-align: center;
+}
+html body .cj-free-delivery--compact .cj-free-delivery__text {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+html body .cj-free-delivery--compact .cj-free-delivery__track {
+  height: 0.3rem;
+  margin: 0.6rem 3.4rem 0 0;
+}
+html body .cj-free-delivery--compact .cj-free-delivery__goal {
+  font-size: 1rem;
+}
+html body #CartDrawer .cj-free-delivery--compact {
+  flex: 0 0 auto;
+  margin: 0;
+}
+html body cart-items .cj-free-delivery--compact {
+  max-width: 48rem;
+  margin: 0 0 2.4rem;
+}
+html body cart-items.is-empty .cj-free-delivery--compact {
+  display: none;
 }
 
 /* ===== Collection extras (2026-11-23, owner, after moonmagic.com's collection grid) =====

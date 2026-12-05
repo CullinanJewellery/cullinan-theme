@@ -9,19 +9,29 @@
   - Look (2026-11-23, owner: a colour the eye sees, better than moonmagic): the site's ruby, a badge that turns
     into a check at €500, the delivery line, the goal written at the end of the bar. crown.css „Free delivery bar“. Shopify admin's free shipping rate must start at €500 too (docs/tasks.md).
 
+  In the cart (2026-12-05, owner: "add in the cart the thing for the 500euro ... make it smaller ... stay over
+  everything to be seen better"): `compact: true` gives one line and a thin bar, no badge and no carrier line, pinned
+  under the cart's heading. The cart drawer is re-rendered with innerHTML (no scripts run), so the drawer renders
+  `define_only: true` once outside the part that is replaced, which only defines the element.
+
   Accepts:
   - product: {Object}
   - section_id: {String}
+  - compact: {Boolean} (optional)
+  - define_only: {Boolean} (optional)
 
   Usage:
   {% render 'cj-free-delivery', product: product, section_id: section.id %}
+  {% render 'cj-free-delivery', compact: true %}
 {%- endcomment -%}
+{%- unless define_only -%}
 <cj-free-delivery
-  class="cj-free-delivery"
+  class="cj-free-delivery{% if compact %} cj-free-delivery--compact{% endif %}"
   data-threshold="50000"
   data-cart-total="{{ cart.total_price }}"
 >
   <div class="cj-free-delivery__row">
+    {%- unless compact -%}
     <span class="cj-free-delivery__badge" aria-hidden="true">
       <svg class="cj-free-delivery__icon cj-free-delivery__icon--parcel" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
         <path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.2l8.5 4.6"/>
@@ -30,9 +40,12 @@
         <path d="m5 12.5 4.5 4.5L19 7.5"/>
       </svg>
     </span>
+    {%- endunless -%}
     <div class="cj-free-delivery__copy">
       <p class="cj-free-delivery__text" aria-live="polite"></p>
-      <p class="cj-free-delivery__note">С Еконт до офис или адрес</p>
+      {%- unless compact -%}
+        <p class="cj-free-delivery__note">С Еконт до офис или адрес</p>
+      {%- endunless -%}
     </div>
   </div>
   <div class="cj-free-delivery__track" aria-hidden="true">
@@ -40,6 +53,7 @@
     <span class="cj-free-delivery__goal">€500</span>
   </div>
 </cj-free-delivery>
+{%- endunless -%}
 <script>
   if (!customElements.get('cj-free-delivery')) {
     customElements.define(

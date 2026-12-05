@@ -18,6 +18,7 @@
 </style>
 
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
+  {%- render 'cj-free-delivery', define_only: true -%}
   <div id="CartDrawer" class="cart-drawer">
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
     <div
@@ -77,6 +78,9 @@
           </span>
         </button>
       </div>
+      {%- if cart != empty -%}
+        {%- render 'cj-free-delivery', compact: true -%}
+      {%- endif -%}
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
         view-event-trigger="manual"
