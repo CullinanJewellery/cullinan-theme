@@ -1,0 +1,173 @@
+{%- comment -%}
+  Two helpers for the product page's buy row (2026-12-05, owner: "do all of the 2", the selling list).
+
+  1. Ring size not chosen in advance. Rings cannot be resized after they are made (owner, 2026-11-16), and Shopify
+     always has some variant selected, so size 53 looked chosen. While no size has been touched on this page, the
+     size row (an option named „Размер“ / „size“) is drawn with nothing chosen and no value after its label, and
+     „Добави в количката“ does not add: it scrolls to the sizes and says „Моля, изберете размер.“ Any tap on a size,
+     53 included, counts as a choice. The state lives on <product-info>, so Dawn's re-render on a metal change keeps it.
+  2. A buy bar fixed to the bottom of a phone screen (under 750px): name, price and a black „Добави в
+     количката“, shown while the page's own button is off screen. It mirrors that button (its words and whether it is
+     disabled) and presses it, so the size check, the natural-stone mode and the cart drawer all work as before. Hidden
+     wherever the page's own buy row is hidden.
+
+  Look: assets/crown.css „Buy helpers“.
+
+  Accepts:
+  - product: {Object}
+  - section_id: {String}
+
+  Usage:
+  {% render 'cj-buy-helpers', product: product, section_id: section.id %}
+{%- endcomment -%}
+<cj-buy-helpers data-section="{{ section_id }}">
+  <div class="cj-sticky-buy" hidden>
+    <div class="cj-sticky-buy__copy">
+      <p class="cj-sticky-buy__title">{{ product.title | escape }}</p>
+      <p class="cj-sticky-buy__price"></p>
+    </div>
+    <button type="button" class="cj-sticky-buy__button button button--primary">
+      {{- 'products.product.add_to_cart' | t -}}
+    </button>
+  </div>
+</cj-buy-helpers>
+<script>
+  if (!customElements.get('cj-buy-helpers')) {
+    customElements.define(
+      'cj-buy-helpers',
+      class extends HTMLElement {
+        connectedCallback() {
+          const sid = this.dataset.section;
+          this.root = document.getElementById('MainProduct-' + sid);
+          if (!this.root) return;
+          this.sid = sid;
+          this.bar = this.querySelector('.cj-sticky-buy');
+          this.barButton = this.querySelector('.cj-sticky-buy__button');
+          this.barPrice = this.querySelector('.cj-sticky-buy__price');
+
+          this.applySize();
+          new MutationObserver(() => {
+            this.applySize();
+            this.syncBar();
+          }).observe(this.root, { childList: true, subtree: true });
+
+          // A tap on any size counts as the choice, the one already checked included.
+          this.root.addEventListener('click', (event) => {
+            const label = event.target.closest('.cj-size-row label, .cj-size-row input');
+            if (!label) return;
+            this.root.dataset.cjSizePicked = 'true';
+            this.applySize();
+          });
+
+          // Add to cart without a size: scroll to the sizes instead (capture phase, before Dawn's product-form).
+          document.addEventListener(
+            'submit',
+            (event) => {
+              const form = event.target;
+              if (!this.root.contains(form) || !this.needsSize()) return;
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              this.askForSize();
+            },
+            true
+          );
+
+          this.barButton.addEventListener('click', () => {
+            const main = this.mainButton();
+            if (main && !main.disabled) main.click();
+          });
+          this.watchMainButton();
+        }
+
+        sizeRow() {
+          return Array.from(this.root.querySelectorAll('variant-selects fieldset')).find((fieldset) => {
+            const legend = fieldset.querySelector('legend');
+            const words = legend ? legend.textContent.toLowerCase() : '';
+            return words.includes('размер') && fieldset.querySelectorAll('input[type="radio"]').length > 1;
+          });
+        }
+
+        needsSize() {
+          return this.root.dataset.cjSizePicked !== 'true' && Boolean(this.sizeRow());
+        }
+
+        applySize() {
+          const row = this.sizeRow();
+          if (!row) return;
+          row.classList.add('cj-size-row');
+          row.classList.toggle('cj-size-row--pending', this.root.dataset.cjSizePicked !== 'true');
+          if (this.root.dataset.cjSizePicked === 'true') {
+            const note = row.querySelector('.cj-size-row__note');
+            if (note) note.remove();
+          }
+        }
+
+        askForSize() {
+          const row = this.sizeRow();
+          if (!row) return;
+          let note = row.querySelector('.cj-size-row__note');
+          if (!note) {
+            note = document.createElement('p');
+            note.className = 'cj-size-row__note';
+            note.setAttribute('role', 'alert');
+            note.textContent = 'Моля, изберете размер.';
+            const legend = row.querySelector('legend');
+            if (legend) legend.after(note);
+            else row.prepend(note);
+          }
+          const top = row.getBoundingClientRect().top + window.scrollY - 120;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          const first = row.querySelector('input[type="radio"]');
+          if (first) first.focus({ preventScroll: true });
+        }
+
+        mainButton() {
+          return document.getElementById('ProductSubmitButton-' + this.sid);
+        }
+
+        watchMainButton() {
+          if (!('IntersectionObserver' in window)) return;
+          this.mainVisible = true;
+          this.observed = null;
+          this.io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              this.mainVisible = entry.isIntersecting;
+            });
+            this.syncBar();
+          });
+          this.observeMain();
+          window.addEventListener('scroll', () => this.syncBar(), { passive: true });
+        }
+
+        observeMain() {
+          const main = this.mainButton();
+          if (!this.io || !main || main === this.observed) return;
+          if (this.observed) this.io.unobserve(this.observed);
+          this.observed = main;
+          this.io.observe(main);
+        }
+
+        syncBar() {
+          if (!this.bar) return;
+          this.observeMain();
+          const main = this.mainButton();
+          const usable = main && main.offsetParent !== null;
+          const show = usable && !this.mainVisible && window.scrollY > 300;
+          this.bar.hidden = !show;
+          if (!show) return;
+          const words = main.querySelector('span');
+          if (words) this.barButton.textContent = words.textContent.trim();
+          this.barButton.disabled = main.disabled;
+          const price = this.root.querySelector('#price-' + this.sid + ' .price');
+          if (price) {
+            const onSale = price.classList.contains('price--on-sale');
+            const item = onSale
+              ? price.querySelector('.price__sale .price-item--last')
+              : price.querySelector('.price__regular .price-item--regular');
+            if (item) this.barPrice.textContent = item.textContent.trim();
+          }
+        }
+      }
+    );
+  }
+</script>

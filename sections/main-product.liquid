@@ -1658,6 +1658,9 @@
     </div>
   </product-component>
 </product-info>
+{%- if template.name == 'product' -%}
+  {%- render 'cj-buy-helpers', product: product, section_id: section.id -%}
+{%- endif -%}
 
 {% schema %}
 {
