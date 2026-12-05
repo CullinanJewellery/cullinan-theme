@@ -59,7 +59,7 @@
         "specs": {
           "type": "product_specs",
           "settings": {
-            "heading": "Качество и детайли",
+            "heading": "Характеристики на бижуто",
             "icon": "none",
             "open_by_default": false,
             "content": "",
@@ -251,6 +251,13 @@
         "padding_bottom": 0
       }
     },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
     "promise_band": {
       "type": "cj-promise-band",
       "blocks": {
@@ -299,7 +306,8 @@
     "social_band",
     "17908484248f2d50d1",
     "may_like",
-    "recently_viewed"
+    "recently_viewed",
+    "trust_strip"
   ]
 }
 

@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Product page: „Характеристики на бижуто“ and the trust strip; Сребро collections; gift descriptions **(owner)**
+
+Owner: rename „Качество и детайли“ to „Характеристики на бижуто“; put the homepage's three (free delivery over €500,
+handmade since 1991, certificate) on the product page; Silver in the menu with rings and the other kinds, with
+collections; remove „рамкира лицето ви“ from Обеци; Подаръци had no description.
+- **Tab name**: templates/product.json block heading and the schema default in sections/main-product.liquid.
+- **Trust strip**: the homepage's `cj-trust-strip` section added as the last section of templates/product.json (after
+  „Наскоро разгледани“), touching the footer like on the homepage and collections (top 40, bottom 0).
+- **Silver collections (admin/API)**: Сребърни пръстени (3), обеци (2), висулки (5), кръстове (3), гривни (4); rule:
+  product type = kind AND variant title contains „сребро“, so new silver pieces join on their own. Spoons use the
+  existing „Лъжички и вилици“ (7). Each with a short factual description (сребро 925, ръчна изработка, проба, кутия).
+- **Descriptions**: Обеци now „малкият детайл, който се забелязва първи“; descriptions written for Подаръци за нея / за
+  него / до €100 / от €100 до €200 / над €200 and Лъжички и вилици (all were empty).
+Way back: remove `trust_strip` from product.json; set the heading back; delete the five Сребърни collections and the
+Сребро menu item in admin; descriptions can be cleared in admin.
+
 ## 2026-12-04 — Product page sale price redesigned; „Лъжичка с халка“ → „Ажурна лъжичка“ **(owner)**
 
 Owner: the spoon "there is no халка remove that"; "the product page prices they look ugly made them look good in every
