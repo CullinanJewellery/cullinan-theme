@@ -3,9 +3,17 @@
     "size_guide": {
       "type": "cj-size-guide",
       "settings": {}
+    },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
-    "size_guide"
+    "size_guide",
+    "trust_strip"
   ]
 }

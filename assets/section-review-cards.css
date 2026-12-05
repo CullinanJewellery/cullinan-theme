@@ -30,7 +30,7 @@ review-cards {
 }
 
 .review-cards {
-  --review-star: #B76E79; /* rose gold since 2026-10-04, direction C; moonmagic's #E6BAB9 before */
+  --review-star: #F5B301; /* yellow since 2026-12-05 (owner); rose gold from 2026-10-04 */
 }
 
 /* --- Heading row ----------------------------------------------------------- */
@@ -81,7 +81,7 @@ review-cards {
 .review-stars {
   display: inline-block;
   line-height: 0;
-  color: var(--review-star, #B76E79);
+  color: var(--review-star, #F5B301);
 }
 
 .review-stars svg {

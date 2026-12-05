@@ -8,6 +8,29 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-05 — Yellow review stars, new carousel arrows; strip of three bigger and on more pages **(owner)**
+
+- Owner: "for the reviews the colors should be different so they can be seen better i want for the stars to be yellow
+  for the others you choose". Every review star is now yellow #F5B301: the product widget and its cards, the rating
+  under the product title, Judge.me's icon stars (homepage carousel, badges, cart; their `::before` takes the block's
+  own colour, so it is overridden), the „5.00 ★“ summary, the write-a-review form, the histogram, the hero line (it
+  was #F2C46D that morning) and the hand-made review cards (`section-review-cards.css`). My choice for the rest: the
+  carousel's quote marks espresso #2A1E1A (Judge.me's picture used as a mask), so yellow is the one colour on the
+  card; text stays black and #595959. Judge.me's block setting `stars_and_quote_marks_color` (#b76e79) left as it is.
+- Owner: "the arrows in the home page for the review change them": black 4.8rem squares with a white chevron like
+  the site's buttons; hover white with a black frame and a small lift (was: outlined 4.4rem squares).
+- Owner: "add this three in every page ... Нека ви помогнем Поръчки и условия Всичко за нас the collections and
+  pages that are there don't add them there and make the three thing bigger don't over do it". Read as: the strip
+  of three (free delivery over €500, handmade since 1991, certificate) on every page except the pages those three
+  footer columns open (Контакти, За нас, the policies, Отказ от договора) and the collections (they already have it).
+  Added (`cj-trust-strip`, as on the homepage) to cart, search, 404, list-collections, blog, article, page (default),
+  page.links, page.size-guide and „Любими“ (collection.wishlist). About a fifth bigger everywhere (crown.css
+  „Strip of three, bigger“).
+- Checked on the real preview: homepage carousel (computer and phone), product page stars, search page strip
+  (computer), homepage strip (phone); no sideways scroll.
+- Way back: the old colours are in the comments beside each value; delete the two new crown.css blocks; remove
+  `trust_strip` from those ten templates.
+
 ## 2026-12-05 — Hero rating stars in gold; free-delivery bar in the cart **(owner)**
 
 - Owner: „Блясък без усилие“'s review stars "change it for the eye to be seen". The rose gold #B76E79 was lost on the

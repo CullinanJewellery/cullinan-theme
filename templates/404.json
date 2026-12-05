@@ -2,9 +2,17 @@
   "sections": {
     "main": {
       "type": "main-404"
+    },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "trust_strip"
   ]
 }
