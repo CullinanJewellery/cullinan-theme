@@ -273,7 +273,7 @@
                 {%- when 'description' -%}
                   {%- comment -%}
                     2026-11-22 (owner): the „Детайли“ list of the description is not shown here; it is
-                    printed in „Качество и детайли“ (product_specs below). The text above it shows its
+                    printed in „Характеристики на бижуто“ (product_specs below). The text above it shows its
                     first sentence, then „Прочетете повече“ opens the whole text (owner, 2026-11-23;
                     three lines with „Покажи повече“ from 2026-11-22); the button only appears when
                     there is more (assets/cj-description-more.js). Without the script the whole text shows.
@@ -322,7 +322,7 @@
                   {%- endcomment -%}
                   {%- if block.settings.content != blank or block.settings.page != blank -%}
                     {%- comment -%}
-                      2026-11-19 (owner): opens from the right like Качество и детайли
+                      2026-11-19 (owner): opens from the right like Характеристики на бижуто
                       (see product_specs below for the why of <dialog>).
                     {%- endcomment -%}
                     {%- assign cj_drawer_id = 'CjPanel-' | append: block.id | append: '-' | append: section.id -%}
@@ -512,7 +512,7 @@
                     endfor
                     assign spec_keys = 'metal,proba,weight_g,stone,stone_count,stone_size,stone_weight_ct,cut,dimensions' | split: ','
                     comment
-                      2026-11-22 (owner: „Детайли“ belongs in „Качество и детайли“, not in the
+                      2026-11-22 (owner: „Детайли“ belongs in „Характеристики на бижуто“, not in the
                       description). The description's list after <p><strong>Детайли</strong></p>
                       is read here: "Label: value" lines become rows, the rest a short list. The
                       gold line is left out (Метал and Проба say it, per variant), except a
@@ -2445,7 +2445,7 @@
         {
           "type": "text",
           "id": "heading",
-          "default": "Качество и детайли",
+          "default": "Характеристики на бижуто",
           "label": "Heading"
         },
         {
