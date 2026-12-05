@@ -4346,6 +4346,147 @@ card-swatches {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Published reviews, in a jeweller's look (2026-12-05, owner: the first real
+   review, on Щипка за вратовръзка, "make it look like in the big brands")
+
+   Seen on the real page: every review card (`.jm-review-item`) repeats Judge.me's
+   own colours in an inline style, so the widget-level override above never
+   reached it and its stars stayed teal. The same `!important` variables are
+   set on the card here.
+
+   Spec: one centred column, at most 76rem. Header stacked and centred: title,
+   then the average, then the black button. Sort and filter only from three
+   reviews up (with one or two they offer nothing). Each review between hairline
+   rules: small rose stars, the words in body size with air, then the name in
+   small capitals and the date, lighter. No initial-letter circle: the big
+   houses show a name, not an avatar. The date's format (12/05/2026) and the
+   point in 5.0 come from Judge.me's settings, not from here.
+   --------------------------------------------------------------------------- */
+.jm-review-widget .jm-review-item {
+  --jm-review-widget-star-and-histogram-color: #B76E79 !important;
+  --jm-review-widget-button-color: #000000 !important;
+  --jm-review-widget-text-color: #000000 !important;
+  --jm-review-widget-lighter-text-color: #595959 !important;
+  --jm-widget-primary-color: #000000 !important;
+  --jm-widget-border-radius: 0 !important;
+}
+
+.jm-review-widget:has(.jm-review-item) {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+/* Header: centred stack instead of Judge.me's title-left, button-right row. */
+.jm-review-widget:has(.jm-review-item) .jm-review-widget-minimal-header > .jm-cluster {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2.4rem;
+}
+
+.jm-review-widget:has(.jm-review-item) .jm-review-widget-minimal-header > .jm-cluster > .jm-stack {
+  align-items: center;
+}
+
+.jm-review-widget:has(.jm-review-item) .jm-review-widget-minimal-header .jm-cluster {
+  justify-content: center;
+}
+
+.jm-review-widget:has(.jm-review-item) .jm-review-widget__header {
+  padding-bottom: 2.4rem;
+}
+
+.jm-review-widget .jm-average-rating-display--minimal-header .jm-text {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #595959;
+}
+
+.jm-review-widget .jm-average-rating-display--minimal-header .jm-text:first-of-type {
+  color: #000000;
+  font-weight: 500;
+}
+
+.jm-review-widget:not(:has(.jm-review-item ~ .jm-review-item ~ .jm-review-item)) .jm-review-widget-minimal-header__filters {
+  display: none;
+}
+
+/* The list: hairline rules round every review. */
+.jm-review-widget .jdgm-review-list {
+  gap: 0;
+  border-top: 1px solid #E8E2DC;
+}
+
+.jm-review-widget .jm-review-item {
+  padding-block: 3.2rem;
+  border-bottom: 1px solid #E8E2DC;
+}
+
+.jm-review-widget .jm-review-item__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.6rem;
+  width: 100%;
+}
+
+.jm-review-widget .jm-review-item__body {
+  justify-content: center;
+}
+
+/* Stars first, then the words, then who wrote them. */
+.jm-review-widget .jm-review-item__content > :first-child {
+  order: 1;
+  justify-content: center;
+}
+
+.jm-review-widget .jm-review-item__content .jm-review-content {
+  order: 2;
+  max-width: 60ch;
+}
+
+.jm-review-widget .jm-review-item__content .jm-reviewer-info {
+  order: 3;
+  justify-content: center;
+}
+
+.jm-review-widget .jm-review-item .jm-star-rating__font-icon {
+  font-size: 1.1em !important;
+}
+
+.jm-review-widget .jm-review-content__body {
+  font-size: 1.8rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.jm-review-widget .jm-reviewer-avatar {
+  display: none;
+}
+
+.jm-review-widget .jm-reviewer-info__details {
+  align-items: center;
+}
+
+.jm-review-widget .jm-reviewer-info__details .jm-cluster {
+  justify-content: center;
+}
+
+.jm-review-widget .jm-reviewer-info__name {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jm-review-widget .jm-reviewer-info__details .jm-cluster + .jm-cluster .jm-text {
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
 /* Stars, histogram bars and the verified badge: hard-coded #108474 in Judge.me's
    injected styles. Our pink for the stars -- #E6BAB9, which is moonmagic's own,
    measured as rgb(230, 186, 185) on their stars -- and black for the badge. */
