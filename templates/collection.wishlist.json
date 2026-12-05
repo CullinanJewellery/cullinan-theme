@@ -54,11 +54,19 @@
         "padding_top": 40,
         "padding_bottom": 40
       }
+    },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
     "main",
     "may_like",
-    "recently_viewed"
+    "recently_viewed",
+    "trust_strip"
   ]
 }
