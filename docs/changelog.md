@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Зора – пръстен and Лазур – обеци priced **(owner)**
+
+- Owner: Зора – пръстен 4 g; Лазур – обеци the same as Зора – обеци (2,95 g), 14K gold. Added to
+  `tools/prices/weights.csv`, applied with `update-prices.mjs --apply` (were €0): Зора – пръстен €572, on sale €515 (all 24
+  variants); Лазур – обеци €422, on sale €380. Still without weight: Корона, Лазур – пръстен, Дълга лъжичка, Вилица.
+  Way back: empty the weights in the CSV and in the variants' custom.weight_g, then set the prices by hand.
+
 ## 2026-12-06 — Листопад – обеци priced **(owner)**
 
 - Owner: Листопад – обеци (2591) weigh 2,30 g (14K gold). Added to `tools/prices/weights.csv`, applied with
