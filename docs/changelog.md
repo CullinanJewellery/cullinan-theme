@@ -8,6 +8,34 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Patina card picture back; Зора – обеци priced **(owner)**
+
+- Owner: "for the beans for silver with patina keep the ones we made not the new one". `assets/cj-material-patina.jpg`
+  is the earlier picture again (as in a10210a6); the patina circle and the white gold circle of 72e381a4 stay. Way
+  back: `git checkout 72e381a4 -- assets/cj-material-patina.jpg`.
+- Owner: Зора – обеци weigh 2,95 g (14K gold). Added to `tools/prices/weights.csv` and applied with
+  `update-prices.mjs --apply`: €422, on sale €380, all three golds (were €0). Still without weight: Корона, Листопад – обеци,
+  Лазур – обеци, Лазур – пръстен, Зора – пръстен, Дълга лъжичка, Вилица.
+
+## 2026-12-06 — Patina only in the recesses; white gold circle neutral **(owner)** (card picture superseded: see above)
+
+Owner: patina sits only "where you can't polish it, the other parts are polished as the normal silver"; white gold
+"looks a little yellow". Patina circle remade in Higgsfield from the silver circle (dark only in the deepest folds;
+the folds then deepened locally so it reads apart from plain silver at circle size) and the patina card remade from the
+silver grain picture (two tries, 4 credits; polished tops, dark only in pits and gaps). White gold circle: the Files
+picture (red 174 / blue 155) made neutral and a little brighter locally, `assets/cj-swatch-white.jpg`, used by
+`cj-metal-swatch.liquid` for plain white gold (two-tone keeps its own). Silver circle 10% darker so white gold, silver
+and patina read apart. Way back: git history of those assets and the snippet.
+
+## 2026-12-06 — Metal circles for plain silver and silver with patina **(owner)**
+
+Owner: "for the other two silver we don't have, make for them like the others have". The gold circles are pictures of
+flowing polished metal (Shopify Files „ChatGPT_Image_…“); the silvers were flat colours. New `assets/cj-swatch-silver.jpg`
+and `cj-swatch-patina.jpg` (Higgsfield, from the white gold circle's picture, 2 credits each; originals in
+„00 Карти за материали/кръгчета сребро 2026-12-06“), used by `snippets/cj-metal-swatch.liquid` everywhere a metal
+circle is drawn (cards, metal list, sets). Silver with rhodium keeps its light circle. Way back: the rgb values in that
+snippet's history.
+
 ## 2026-12-06 — Material cards: gold casting grain instead of a polished disc **(owner)**
 
 Owner: "something that looks more like gold rather than this", silver had no picture of its own; chose option A (a

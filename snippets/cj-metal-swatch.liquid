@@ -17,6 +17,7 @@
   assign cj_metal_down = name | append: '' | downcase
   assign cj_metal_file = ''
   assign cj_metal_rgb = ''
+  assign cj_metal_asset = ''
   comment
     Two-tone gold (2026-11-22, owner on Орбита: "why is this ring only with this colors"): „жълто и бяло злато“ and
     „розово и бяло злато“ contain „бяло злато“ and were drawn as plain white. They take the same circle as the
@@ -28,7 +29,11 @@
   elsif cj_metal_down contains 'розово и бяло' or cj_metal_down contains 'rose and white'
     assign cj_metal_file = 'ChatGPT_Image_Sep_26_2026_05_00_24_PM.png'
   elsif cj_metal_down contains 'бяло злато' or cj_metal_down contains 'white gold'
-    assign cj_metal_file = 'ChatGPT_Image_Sep_27_2026_06_12_59_PM.png'
+    comment
+      2026-12-06 (owner: white gold "looks a little yellow"): the same picture (Files „ChatGPT_Image_Sep_27_2026_06_12_59_PM.png“)
+      made neutral white locally, assets/cj-swatch-white.jpg. Way back: cj_metal_file = that file name.
+    endcomment
+    assign cj_metal_asset = 'cj-swatch-white.jpg'
   elsif cj_metal_down contains 'розово злато' or cj_metal_down contains 'rose gold'
     assign cj_metal_file = 'ChatGPT_Image_Sep_26_2026_05_00_24_PM.png'
   elsif cj_metal_down contains 'жълто злато' or cj_metal_down contains 'yellow gold'
@@ -38,12 +43,18 @@
       2026-11-25 (owner): three kinds of silver. Plain keeps the grey; white rhodium is brighter and cooler;
       patina is a darkened silver, light at the top and dark below, so the three circles read apart.
     endcomment
+    comment
+      2026-12-06 (owner: "for the other two silver we don't have, make for them like the others have"): plain silver
+      and patina get a picture of metal like the gold circles (assets/cj-swatch-silver|patina.jpg, made in Higgsfield
+      from the white gold circle's picture). Silver with rhodium keeps its light circle. Way back: the two rgb values
+      in git history.
+    endcomment
     if cj_metal_down contains 'патина' or cj_metal_down contains 'patina'
-      assign cj_metal_rgb = 'linear-gradient(160deg, rgb(178 178 180) 0%, rgb(112 112 116) 100%)'
+      assign cj_metal_asset = 'cj-swatch-patina.jpg'
     elsif cj_metal_down contains 'родий' or cj_metal_down contains 'rhodium'
       assign cj_metal_rgb = 'rgb(232 234 238)'
     else
-      assign cj_metal_rgb = 'rgb(201 203 207)'
+      assign cj_metal_asset = 'cj-swatch-silver.jpg'
     endif
   endif
   assign cj_metal_width = width | default: 160
@@ -52,6 +63,8 @@
     if cj_metal_image != blank
       echo cj_metal_image | image_url: width: cj_metal_width, height: cj_metal_width, crop: 'center' | prepend: 'url(' | append: ')'
     endif
+  elsif cj_metal_asset != blank
+    echo cj_metal_asset | asset_url | prepend: 'url(' | append: ')'
   elsif cj_metal_rgb != ''
     echo cj_metal_rgb
   endif
