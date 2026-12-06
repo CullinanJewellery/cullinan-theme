@@ -8,7 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
-## 2026-12-06 — Patina only in the recesses; white gold circle neutral **(owner)**
+## 2026-12-06 — Patina card picture back; Зора – обеци priced **(owner)**
+
+- Owner: "for the beans for silver with patina keep the ones we made not the new one". `assets/cj-material-patina.jpg`
+  is the earlier picture again (as in a10210a6); the patina circle and the white gold circle of 72e381a4 stay. Way
+  back: `git checkout 72e381a4 -- assets/cj-material-patina.jpg`.
+- Owner: Зора – обеци weigh 2,95 g (14K gold). Added to `tools/prices/weights.csv` and applied with
+  `update-prices.mjs --apply`: €422, on sale €380, all three golds (were €0). Still without weight: Корона, Листопад – обеци,
+  Лазур – обеци, Лазур – пръстен, Зора – пръстен, Дълга лъжичка, Вилица.
+
+## 2026-12-06 — Patina only in the recesses; white gold circle neutral **(owner)** (card picture superseded: see above)
 
 Owner: patina sits only "where you can't polish it, the other parts are polished as the normal silver"; white gold
 "looks a little yellow". Patina circle remade in Higgsfield from the silver circle (dark only in the deepest folds;
