@@ -8728,7 +8728,8 @@ html body .collection-hero.cj-hero--image .collection-hero__inner {
 
 .cj-material__bg {
   position: absolute;
-  top: -14%;
+  /* -4% since 2026-12-06 (-14% before): the casting-grain pictures' two loose grains sit lower, under the points */
+  top: -4%;
   left: -16%;
   width: 120%;
   max-width: none;
@@ -8770,10 +8771,10 @@ html body .collection-hero.cj-hero--image .collection-hero__inner {
    the last point (white gold has four). */
 .cj-material__col {
   position: absolute;
-  top: 31%;
-  right: 5%;
+  top: 27%; /* 31% before 2026-12-06 */
+  right: 4%; /* 5% before 2026-12-06 */
   bottom: 6%;
-  left: 60%;
+  left: 57%; /* 60% before 2026-12-06: „блясъка си“ left „си“ alone on a line */
   display: flex;
   flex-direction: column;
   gap: 4cqw;
@@ -8792,6 +8793,7 @@ html body .collection-hero.cj-hero--image .collection-hero__inner {
   position: relative;
   padding-left: 3.4cqw;
   font-family: var(--font-body-family);
+  font-weight: 500; /* 2026-12-06, owner: "make it more visible" */
   font-size: 3.3cqw;
   line-height: 1.35;
 }
@@ -8809,6 +8811,11 @@ html body .collection-hero.cj-hero--image .collection-hero__inner {
 
 .cj-material--white {
   --cj-material-dot: #a9afb5;
+}
+
+/* Plain silver (2026-12-06): its own picture, a softer grey dot than white gold's. */
+.cj-material--silver {
+  --cj-material-dot: #b3b5b7;
 }
 
 .cj-material--rose {
