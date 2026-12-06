@@ -8,6 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Phone: bigger description text and ring sizes **(owner)**
+
+Owner: "yes do the two size changes", after the phone sizes audit. Under 750px only (`assets/crown.css` „Phone sizes for
+reading and tapping“):
+- The description over the price 13 → 15px, its „Прочетете повече“ 13 → 14px. Our customers are mostly 30–55 and 13px
+  was the smallest running text on the page. **Reverses on phones** the owner's 2026-11-23 "make the text for the
+  description smaller" (14 → 13px); computers keep 13px. Way back: delete rule 1.
+- Ring size buttons 37 → 44px tall (the usual smallest comfortable tap), since a size must now be chosen. The metal
+  buttons stay 40px. Way back: delete rule 2.
+
 ## 2026-12-05 — Selling list, part one: menu, ring size, phone buy bar, „Избрани бижута“ **(owner)**
 
 Owner: "1.do it ; 2.okay do all of the 2", after the selling review.
