@@ -29,7 +29,11 @@
   elsif cj_metal_down contains 'розово и бяло' or cj_metal_down contains 'rose and white'
     assign cj_metal_file = 'ChatGPT_Image_Sep_26_2026_05_00_24_PM.png'
   elsif cj_metal_down contains 'бяло злато' or cj_metal_down contains 'white gold'
-    assign cj_metal_file = 'ChatGPT_Image_Sep_27_2026_06_12_59_PM.png'
+    comment
+      2026-12-06 (owner: white gold "looks a little yellow"): the same picture (Files „ChatGPT_Image_Sep_27_2026_06_12_59_PM.png“)
+      made neutral white locally, assets/cj-swatch-white.jpg. Way back: cj_metal_file = that file name.
+    endcomment
+    assign cj_metal_asset = 'cj-swatch-white.jpg'
   elsif cj_metal_down contains 'розово злато' or cj_metal_down contains 'rose gold'
     assign cj_metal_file = 'ChatGPT_Image_Sep_26_2026_05_00_24_PM.png'
   elsif cj_metal_down contains 'жълто злато' or cj_metal_down contains 'yellow gold'

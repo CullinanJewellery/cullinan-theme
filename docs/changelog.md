@@ -8,6 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Patina only in the recesses; white gold circle neutral **(owner)**
+
+Owner: patina sits only "where you can't polish it, the other parts are polished as the normal silver"; white gold
+"looks a little yellow". Patina circle remade in Higgsfield from the silver circle (dark only in the deepest folds;
+the folds then deepened locally so it reads apart from plain silver at circle size) and the patina card remade from the
+silver grain picture (two tries, 4 credits; polished tops, dark only in pits and gaps). White gold circle: the Files
+picture (red 174 / blue 155) made neutral and a little brighter locally, `assets/cj-swatch-white.jpg`, used by
+`cj-metal-swatch.liquid` for plain white gold (two-tone keeps its own). Silver circle 10% darker so white gold, silver
+and patina read apart. Way back: git history of those assets and the snippet.
+
 ## 2026-12-06 — Metal circles for plain silver and silver with patina **(owner)**
 
 Owner: "for the other two silver we don't have, make for them like the others have". The gold circles are pictures of
