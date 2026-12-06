@@ -63,7 +63,19 @@
     elsif collection.handle contains 'сребърни-'
       assign cj_silver_coll = true
     endif
+    comment
+      2026-12-06 (owner: the spoons and the fork lead with silver): a product whose first variant is silver starts
+      on silver everywhere, so its silver photo never shows beside the gold price.
+    endcomment
+    assign cj_silver_go = false
     if template.name == 'collection' and cj_silver_coll
+      assign cj_silver_go = true
+    endif
+    assign cj_first_down = card_product.variants.first.title | downcase
+    if cj_first_down contains 'сребро'
+      assign cj_silver_go = true
+    endif
+    if cj_silver_go
       for v in card_product.variants
         assign cj_v_down = v.title | downcase
         if cj_v_down contains 'сребро'
