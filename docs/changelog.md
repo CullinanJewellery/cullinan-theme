@@ -17,7 +17,7 @@ lower-left placement), then white, rose, silver and patina from the yellow so th
 silver came out champagne (blue 47 below red); their metal was evened locally to a neutral white (white gold like the
 red ring's, red about 5 above blue; silver a little warmer and softer); the paper untouched. `assets/cj-material-
 yellow|white|rose|patina.jpg` replaced, new `cj-material-silver.jpg` for plain silver (silver with rhodium keeps the
-white gold picture); grey dot `.cj-material--silver`. Originals: „00 Карти за материали/зърна 2026-12-06“. Way back:
+white gold picture); grey dot `.cj-material--silver`. The two loose grains sat under „Прецизна изработка“ on the card, so they were removed in Higgsfield from all five (2 credits each; 22 credits in all). Originals: „00 Карти за материали/зърна 2026-12-06“ (files starting „2 “ are the ones used). Way back:
 the previous pictures are in git (`git show 1e16e9ce:assets/cj-material-yellow.jpg` etc.) and revert the snippet line.
 
 ## 2026-12-06 — Phone: bigger description text and ring sizes **(owner)**
