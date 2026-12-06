@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Bug: stone section arrows had a missing translation
+
+- `sections/stone-meanings.liquid` asked for `sections.slider.previous_slide` / `next_slide`, which do not exist, so
+  screen readers heard „Translation missing…“ (the `default` never applies to a missing key). Now
+  `general.slider.*` like cj-set and cj-may-like. Found with `shopify theme check`. Way back: revert this commit.
+
 ## 2026-12-06 — „Приблизително тегло“ for gold only; spoons and fork open on silver **(owner)**
 
 - „Характеристики на бижуто“: the weight row is now „Приблизително тегло“ and shows only for a gold variant. It comes
