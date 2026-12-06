@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Листопад – обеци priced **(owner)**
+
+- Owner: Листопад – обеци (2591) weigh 2,30 g (14K gold). Added to `tools/prices/weights.csv`, applied with
+  `update-prices.mjs --apply`: €329, on sale €296, all three golds (were €0). Way back: empty the weight in the CSV and
+  in the variants' custom.weight_g, then set the prices by hand.
+
 ## 2026-12-06 — Patina card picture back; Зора – обеци priced **(owner)**
 
 - Owner: "for the beans for silver with patina keep the ones we made not the new one". `assets/cj-material-patina.jpg`
