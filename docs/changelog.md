@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Bug: spoon and fork cards showed the silver photo with the gold price
+
+- After the silver-first order, collection cards of the spoons and the fork showed the silver photo but the yellow
+  gold price (€1.416 under a silver spoon). `snippets/card-product.liquid`: a product whose first variant is silver now
+  starts on silver everywhere (photo, price, pressed silver circle), as cards in „Сребро“ already did. Way back: revert
+  this commit.
+
 ## 2026-12-06 — Bug: stone section arrows had a missing translation
 
 - `sections/stone-meanings.liquid` asked for `sections.slider.previous_slide` / `next_slide`, which do not exist, so
