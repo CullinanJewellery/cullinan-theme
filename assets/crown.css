@@ -12552,3 +12552,29 @@ html body .cj-size-row__note {
     font-size: 1.4rem;
   }
 }
+
+/* ===== Phone sizes for reading and tapping (2026-12-06, owner: "yes do the two size changes") =====
+   Under 750px only; computers keep their sizes.
+   1) The description over the price 13 -> 15px (and its „Прочетете повече“ 13 -> 14px): our customers are mostly
+      30-55, and 13px was the smallest running text on the page. Reverses on phones the owner's 2026-11-23
+      "make the text for the description smaller" (14 -> 13px). Way back: delete rule 1.
+   2) Ring sizes 37 -> 44px tall, the usual smallest comfortable tap, now that a size must be chosen (Buy helpers).
+      Only the size row (.cj-size-row, set by snippets/cj-buy-helpers.liquid); the metal buttons stay 40px.
+      Way back: delete rule 2. */
+@media screen and (max-width: 749px) {
+  .product .product__description,
+  .product .product__description .cj-desc-more__text,
+  .product .product__description .cj-desc-more__lead {
+    font-size: 1.5rem;
+    line-height: 1.55;
+  }
+
+  .product .product__description .cj-desc-more__toggle {
+    font-size: 1.4rem;
+  }
+
+  .product .cj-size-row.product-form__input--pill input[type='radio'] + label {
+    padding-top: 1.45rem;
+    padding-bottom: 1.45rem;
+  }
+}
