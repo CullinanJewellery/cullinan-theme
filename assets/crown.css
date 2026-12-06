@@ -8772,9 +8772,9 @@ html body .collection-hero.cj-hero--image .collection-hero__inner {
 .cj-material__col {
   position: absolute;
   top: 27%; /* 31% before 2026-12-06 */
-  right: 5%;
+  right: 4%; /* 5% before 2026-12-06 */
   bottom: 6%;
-  left: 60%;
+  left: 57%; /* 60% before 2026-12-06: „блясъка си“ left „си“ alone on a line */
   display: flex;
   flex-direction: column;
   gap: 4cqw;
