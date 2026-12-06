@@ -81,13 +81,18 @@ const rates = readCsv(join(HERE, 'rates.csv')).map((r) => ({
 }));
 // sale.csv: one row, column „намаление (%)“ (0 = no sale); „до“ is a note for people, the script does not read it.
 const SALE = (num(readCsv(join(HERE, 'sale.csv'))[0]?.['намаление (%)']) ?? 0) / 100;
-// Whole euros when the rounded price still shows the sale's percent; else the exact price with cents (cheap silver:
-// €34 → €31 would show „-9%“, so €30,60), so the „(-10%)“ next to every price is true.
+// Sale price (owner, 2026-12-06): the full price less the percent, rounded UP to the whole euro (180,18 -> 181);
+// when that whole euro ends in 8 or 9, it becomes ...9,99 (188,23 -> 189 -> 189,99; 188 -> 189,99). Never at or above
+// the full price (then the whole euro, else the exact price with cents). The badge shows the real percent.
 const saleOf = (full) => {
   if (!(SALE > 0 && full > 0)) return full;
-  const whole = Math.round(full * (1 - SALE));
-  if (Math.round(((full - whole) / full) * 100) === Math.round(SALE * 100)) return whole;
-  return Math.round(full * (1 - SALE) * 100) / 100;
+  const exact = Math.round(full * (1 - SALE) * 100) / 100;
+  const whole = Math.ceil(exact);
+  const last = whole % 10;
+  const charm = last === 8 || last === 9 ? Math.round((whole - last + 9.99) * 100) / 100 : whole;
+  if (charm < full) return charm;
+  if (whole < full) return whole;
+  return exact;
 };
 // The variant's full price now: „compare at“ while a sale runs, else the price.
 const fullNow = (v) => {
@@ -152,6 +157,16 @@ do {
   products.push(...d.products.nodes);
   cursor = d.products.pageInfo.hasNextPage ? d.products.pageInfo.endCursor : null;
 } while (cursor);
+
+// Before writing, keep every variant's price as it is now (way back: tools/prices/prices-before-<date>.csv).
+if (APPLY) {
+  const day = new Date().toISOString().slice(0, 10);
+  const back = [['бижу', 'вариант', 'артикул', 'цена', 'зачеркната цена', 'variant id']];
+  for (const p of products) for (const v of p.variants.nodes) {
+    back.push([p.title, v.selectedOptions.map((o) => o.value).join(' / '), v.sku || '', v.price, v.compareAtPrice || '', v.id]);
+  }
+  writeFileSync(join(HERE, `prices-before-${day}.csv`), '﻿' + back.map((r) => r.join(';')).join('\r\n') + '\r\n', 'utf8');
+}
 
 const goldMin = new Map(); // product id -> its lowest gold price after this run
 const rows = [['бижу', 'вариант', 'метал', 'тегло (г)', 'откъде е теглото', 'цена сега', 'нова цена', 'промяна', 'зачеркната цена']];
