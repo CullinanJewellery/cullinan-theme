@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Вилица and Дълга лъжичка priced **(owner)**
+
+- Owner: fork 9,20 g, spoon 11 g, taken as 14K gold weights (the rule of 2026-11-26; silver is priced on the gold weight).
+  Applied with `update-prices.mjs --apply` (were €0): Вилица gold €1316 / sale €1184, silver €122 / €110, with rhodium
+  €142 / €128; Дълга лъжичка gold €1573 / €1416, silver and patina €146 / €131, with rhodium €170 / €153. Still without
+  weight: Корона, Лазур – пръстен. Way back: empty the weights in the CSV and in the variants' custom.weight_g, set prices by hand.
+
 ## 2026-12-06 — Зора – пръстен and Лазур – обеци priced **(owner)**
 
 - Owner: Зора – пръстен 4 g; Лазур – обеци the same as Зора – обеци (2,95 g), 14K gold. Added to
