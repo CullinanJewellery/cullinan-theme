@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — New price rates and sale rounding **(owner)**
+
+- Owner's rates, kept with the +10% of 2026-12-02: 14K gold 140 €/g up to 1,20 g, 130 over (with +10%: 154 / 143,
+  unchanged); silver 15 €/g up to 2,5 g, 11 over (with +10%: 16,5 / 12,1; were 24,2 / 16,5 / 13,2 in three bands, so
+  silver is cheaper); rhodium +2 €/g (2,2 with +10%). `tools/prices/rates.csv`; the old file is
+  `tools/prices/rates-before-2026-12-06.csv`.
+- Sale −10% stays. Full (crossed-out) price rounded up to the whole euro, as before. Sale price (owner's rule, chosen
+  from three): rounded UP to the whole euro (180,18 → 181), and when that euro ends in 8 or 9 it becomes …9,99 (188,23 →
+  189,99; 188 → 189,99). Replaces the "whole euro or exact cents so the badge shows −10%" rule: the badge now shows the
+  real percent, so some pieces show −9% (e.g. €186 → €169,99). `saleOf` in `update-prices.mjs`.
+- Applied with `--apply`: 416 variants changed. `update-prices.mjs --apply` now saves every variant's price first to
+  `tools/prices/prices-before-<date>.csv`; this run's is `prices-before-2026-12-06.csv`. Way back: put the old rates file
+  back and restore the prices from that CSV (variant ids included).
+
 ## 2026-12-06 — Вилица and Дълга лъжичка priced **(owner)**
 
 - Owner: fork 9,20 g, spoon 11 g, taken as 14K gold weights (the rule of 2026-11-26; silver is priced on the gold weight).
