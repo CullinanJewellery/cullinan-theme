@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — Material cards: gold casting grain instead of a polished disc **(owner)**
+
+Owner: "something that looks more like gold rather than this", silver had no picture of its own; chose option A (a
+heap of casting grain, the beads the atelier melts) over a small ingot (B) and a coil of wire (C). Made in Higgsfield
+(Nano Banana 2 at 2k, 2 credits each, 12 in all): yellow from the old card as layout reference (same paper, light,
+lower-left placement), then white, rose, silver and patina from the yellow so the heap is identical. White gold and
+silver came out champagne (blue 47 below red); their metal was evened locally to a neutral white (white gold like the
+red ring's, red about 5 above blue; silver a little warmer and softer); the paper untouched. `assets/cj-material-
+yellow|white|rose|patina.jpg` replaced, new `cj-material-silver.jpg` for plain silver (silver with rhodium keeps the
+white gold picture); grey dot `.cj-material--silver`. Originals: „00 Карти за материали/зърна 2026-12-06“. Way back:
+the previous pictures are in git (`git show 1e16e9ce:assets/cj-material-yellow.jpg` etc.) and revert the snippet line.
+
 ## 2026-12-06 — Phone: bigger description text and ring sizes **(owner)**
 
 Owner: "yes do the two size changes", after the phone sizes audit. Under 750px only (`assets/crown.css` „Phone sizes for

@@ -23,6 +23,8 @@
   Usage:
   {% render 'cj-material-card', product: product, section_id: section.id %}
   {% render 'cj-material-card', product: product, section_id: section.id, modal: true %}
+  Pictures since 2026-12-06 (owner: "something that looks more like gold"): casting grain, the beads the atelier
+  melts, one heap in every metal (Higgsfield; white, silver and patina evened locally to a neutral white).
 {%- endcomment -%}
 {%- liquid
   assign cj_variant = product.selected_or_first_available_variant
@@ -74,7 +76,9 @@
 -%}
 {%- if cj_key != blank -%}
   {%- assign cj_look = cj_key -%}
-  {%- if cj_key == 'silver-rhodium' or cj_key == 'silver' -%}{%- assign cj_look = 'white' -%}{%- endif -%}
+  {%- comment -%} Silver with rhodium keeps the white gold picture (the same white finish); plain silver has its own since 2026-12-06. {%- endcomment -%}
+  {%- if cj_key == 'silver-rhodium' -%}{%- assign cj_look = 'white' -%}{%- endif -%}
+  {%- if cj_key == 'silver' -%}{%- assign cj_look = 'silver' -%}{%- endif -%}
   {%- if cj_key == 'silver-patina' -%}{%- assign cj_look = 'patina' -%}{%- endif -%}
   {%- assign cj_image = 'cj-material-' | append: cj_look | append: '.jpg' -%}
   {%- capture cj_card -%}

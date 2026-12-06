@@ -8811,6 +8811,11 @@ html body .collection-hero.cj-hero--image .collection-hero__inner {
   --cj-material-dot: #a9afb5;
 }
 
+/* Plain silver (2026-12-06): its own picture, a softer grey dot than white gold's. */
+.cj-material--silver {
+  --cj-material-dot: #b3b5b7;
+}
+
 .cj-material--rose {
   --cj-material-dot: #c88e7d;
 }
