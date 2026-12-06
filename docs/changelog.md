@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — The 11 g was Ажурна лъжичка's, not Дълга лъжичка's **(owner)**
+
+- Owner: the spoon's 11 g is for Ажурна лъжичка (was 12,16 g, worked out from the old site's silver weight). Its gold
+  variants' custom.weight_g set to 11 and repriced: gold €1573 / sale €1416, silver and patina €134 / €121, with rhodium
+  €158 / €143. Дълга лъжичка: weights deleted, all six variants back to €0, no compare-at (as before 2026-12-06), until the
+  owner sends its weight. Backup before this run: `tools/prices/prices-before-2026-12-06T1856.csv`
+  (`update-prices.mjs` no longer overwrites a backup of the same day).
+
 ## 2026-12-06 — New price rates and sale rounding **(owner)**
 
 - Owner's rates, kept with the +10% of 2026-12-02: 14K gold 140 €/g up to 1,20 g, 130 over (with +10%: 154 / 143,

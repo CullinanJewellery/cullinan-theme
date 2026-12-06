@@ -31,7 +31,7 @@
 //   shopify store auth --store 2fp38p-az.myshopify.com --scopes read_products,write_products
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -160,7 +160,8 @@ do {
 
 // Before writing, keep every variant's price as it is now (way back: tools/prices/prices-before-<date>.csv).
 if (APPLY) {
-  const day = new Date().toISOString().slice(0, 10);
+  let day = new Date().toISOString().slice(0, 10);
+  if (existsSync(join(HERE, `prices-before-${day}.csv`))) day = new Date().toISOString().slice(0, 16).replace(':', '');
   const back = [['бижу', 'вариант', 'артикул', 'цена', 'зачеркната цена', 'variant id']];
   for (const p of products) for (const v of p.variants.nodes) {
     back.push([p.title, v.selectedOptions.map((o) => o.value).join(' / '), v.sku || '', v.price, v.compareAtPrice || '', v.id]);
