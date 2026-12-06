@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-06 — „Приблизително тегло“ for gold only; spoons and fork open on silver **(owner)**
+
+- „Характеристики на бижуто“: the weight row is now „Приблизително тегло“ and shows only for a gold variant. It comes
+  from the variant's custom.weight_g (the weight the price is made from), else the product's when it is one figure,
+  else the description's „Тегло“ line (which is no longer printed as its own row). Before: „Тегло“ from the description
+  only, so 20 products showed none. `sections/main-product.liquid`. Way back: revert this commit.
+- Shopify data (not in git): the six spoons (Лъжичка с релеф, с камък, талисман, с роза, Дълга, Ажурна) and Вилица have
+  their material values in the order 925 сребро, с родий, с патина, then 14К жълто, бяло, розово (variants follow), and
+  the silver photo first, so cards and the product page open on silver. Way back: reorder in admin (Variants: drag the
+  values; Media: drag the gold photo first).
+- Products the price script cannot price (no weight): Корона, Лазур – пръстен, Дълга лъжичка (102 variants, €0).
+
 ## 2026-12-06 — The 11 g was Ажурна лъжичка's, not Дълга лъжичка's **(owner)**
 
 - Owner: the spoon's 11 g is for Ажурна лъжичка (was 12,16 g, worked out from the old site's silver weight). Its gold

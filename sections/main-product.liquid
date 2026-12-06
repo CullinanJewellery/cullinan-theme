@@ -510,7 +510,7 @@
                         break
                       endif
                     endfor
-                    assign spec_keys = 'metal,proba,weight_g,stone,stone_count,stone_size,stone_weight_ct,cut,dimensions' | split: ','
+                    assign spec_keys = 'metal,proba,stone,stone_count,stone_size,stone_weight_ct,cut,dimensions' | split: ','
                     comment
                       2026-11-22 (owner: „Детайли“ belongs in „Характеристики на бижуто“, not in the
                       description). The description's list after <p><strong>Детайли</strong></p>
@@ -521,6 +521,7 @@
                     endcomment
                     assign cj_detail_rows = ''
                     assign cj_detail_notes = ''
+                    assign cj_desc_weight = ''
                     assign cj_desc_parts = product.description | split: '<p><strong>Детайли</strong></p>'
                     if cj_desc_parts.size > 1
                       assign cj_items = cj_desc_parts.last | split: '<li>'
@@ -586,6 +587,15 @@
                               break
                             endfor
                           endif
+                          comment
+                            2026-12-06 (owner): the weight is shown only for gold, as „Приблизително тегло“,
+                            from the weight the price is made from (below); the description's figure is only
+                            the fallback.
+                          endcomment
+                          if cj_label == 'Тегло'
+                            assign cj_desc_weight = cj_value
+                            continue
+                          endif
                           capture cj_row
                             echo '<div class="product-specs__row"><dt class="product-specs__label">'
                             echo cj_label | escape
@@ -599,6 +609,30 @@
                           assign cj_detail_notes = cj_detail_notes | append: '<li>' | append: cj_note | append: '</li>'
                         endif
                       endfor
+                    endif
+                    comment
+                      2026-12-06 (owner: „Приблизително тегло“, only for gold): the selected gold variant's
+                      custom.weight_g (what tools/prices/update-prices.mjs prices from), else the product's
+                      when it is one figure, else the description's „Тегло“ line. Never for silver.
+                    endcomment
+                    assign cj_weight = ''
+                    if cj_colour != blank and cj_colour != 'silver'
+                      assign cj_weight = spec_variant.metafields.custom.weight_g.value | append: ''
+                      if cj_weight == blank
+                        assign cj_pw = product.metafields.custom.weight_g.value | append: ''
+                        unless cj_pw contains '/'
+                          assign cj_weight = cj_pw
+                        endunless
+                      endif
+                      if cj_weight == blank
+                        assign cj_weight = cj_desc_weight
+                      endif
+                      assign cj_weight = cj_weight | strip
+                      if cj_weight != blank
+                        unless cj_weight contains 'г'
+                          assign cj_weight = cj_weight | append: ' г'
+                        endunless
+                      endif
                     endif
                     assign cj_has_detail_list = false
                     if cj_detail_rows != blank or cj_detail_notes != blank
@@ -753,6 +787,12 @@
                                     </div>
                                   {%- endif -%}
                                 {%- endfor -%}
+                                {%- if cj_weight != blank -%}
+                                  <div class="product-specs__row">
+                                    <dt class="product-specs__label">Приблизително тегло</dt>
+                                    <dd class="product-specs__value">{{ cj_weight | escape }}</dd>
+                                  </div>
+                                {%- endif -%}
                               {%- endcapture -%}
                               {%- comment -%}
                                 2026-11-23 (owner: the item numbers from the old site, „if shopify has something
