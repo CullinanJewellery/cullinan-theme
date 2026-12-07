@@ -69,3 +69,7 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   694af2f8 chosen (3 stones per bar in neat claws, the wave as the raw); ffeedb4a too saturated, softer stones.
   --keep-sat finish; white and rose made locally as for 38. Saved as `03 изправена и легнала - …` in all three
   metal folders. 6 credits.
+- 2026-12-07: 36, owner's raw photo 20850fa5 (one earring standing, one lying, on bubble wrap): same way as 38.
+  Edit of the raw crop with ring A as light/gold only; job 0e9b5e0c chosen (one stone per white four-claw setting,
+  almond openings as the raw, neat claws); 411c1792 rejected (a setting drew two stones). --keep-sat finish; white
+  and rose made locally as for 38. Saved as `03 изправена и легнала - …` in all three metal folders. 6 credits.
