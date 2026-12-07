@@ -90,3 +90,10 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   of the owner's picture, "change only the claws and rims to yellow gold" (job 47315859, 3 credits): the same model,
   all yellow. --keep-sat finish, bg-soft, frame c; white and rose made locally. Saved as `02 изправени - …` in all
   three metal folders; the owner's picture in чернови. 5 credits.
+- 2026-12-07: 41, owner's new raw photos (06 83398197 used, 07 cc68b782; one standing, one lying, on foam): same way
+  as 38. Job 4e384662 chosen (rhodium strip, 5 small stones, yellow V notches, as the raw); 8c65d784 rejected (no
+  rhodium, big stones, standing earring mirrored). The AI drew some claw beads yellow (the real claws are in the
+  rhodium): one edit "claw beads white rhodium, keep the V notches" (job a433fad7) fixed the standing earring; the
+  four yellow beads left on the lying one made white locally (round gold spots enclosed by the white strip; the
+  pointed notches kept). --keep-sat finish; white and rose made locally. Saved as `03 изправена и легнала - …` in all
+  three metal folders. 9 credits.
