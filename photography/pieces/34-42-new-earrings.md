@@ -43,3 +43,10 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   Rose: gold-standard.cjs --metal rose on the yellow final (metals-from-yellow's rose was too orange, blue about 110),
   then the floor and shadow put back from the yellow (saturation under 40, feathered; the rose run had tinted the
   shadow). check-photo white/rose pass on all eight. Saved in `бяло злато/` and `розово злато/` of 35 and 39.
+- 2026-12-07 (evening): 41 standing photo. The owner's own upright picture (big stones, raised round claws, a flat side)
+  was not the real piece: as a reference it leaked into both results (jobs dd655a42, 5c0b7259, rejected). Redone with
+  the approved lying photo b85e4905 + a crop of raw 05 (the real earring standing in the box slot), pose in words: job
+  b9faaa04 chosen (5 small stones deep in the textured rhodium strip, flat claws, yellow V notches, round hoop);
+  cbd05047 came out square, rejected. gold-standard painted the warm contact shadow gold: fixed by taking
+  gold-standard only where the AI original's hue is metal ((G-B)/(R-B) > 0.40, sat > 45) near the floor. Saved as
+  `жълто злато/02 изправени - жълто злато.png`. 12 credits. 38 standing: in progress.
