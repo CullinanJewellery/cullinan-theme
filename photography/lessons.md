@@ -443,3 +443,10 @@ the product photos as detail references. The AI still makes the whole picture (n
 - Do not give an earlier picture as "scene reference" when the layout changes: the model copies the earlier sizes
   and ignores the new layout (round 4, 6 credits lost). Describe the scene in words and give only the layout and
   the product photos. Owner, 2026-11-19: do not retouch the gold colour of ad pictures afterwards unless asked.
+
+86. **Earring pairs from a phone photo: the angle must be ordered, and a stone reference can leak (2026-12-07, pieces
+    34–42).** With three references (raw crop, ring G, ring A) one result drew ring G next to the earrings, and three
+    turned low-angle hoops into tall upright hoops with big stones. The redo that worked first time: only the raw crop
+    and ring A, "keep only the pair of earrings of image 1 (image 2 is only a reference for light; never draw its
+    ring)", and "same camera angle and orientation as image 1; do not stand them upright, do not enlarge the stones".
+    Stones still came out crisp from the words alone.

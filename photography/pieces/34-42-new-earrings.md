@@ -1,0 +1,32 @@
+# Pieces 34–42 — nine pairs of earrings (names and catalogue numbers to come)
+
+Folders: `pictures for the website/NN … - номер предстои/{сурови снимки, жълто злато, чернови}`.
+Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); examined zoomed in on 2026-12-07.
+
+## The pieces (from the raw photos)
+
+| No. | Folder name | What it is |
+|---|---|---|
+| 34 | Обеци безкрайност | Figure-eight (infinity) earrings, lever-back clasp; one half a white rhodium strip with a row of small stones, the other half plain polished yellow. |
+| 35 | Обеци сърце с камък | Open heart, one round stone in claws inside, on a plain lever-back band; no rhodium. |
+| 36 | Обеци халки с камъчета | Small huggie hoops, openwork front, small stones in rhodium settings between the openings; click hinge. |
+| 37 | Обеци вълна с три камъка | Hoops whose front sweeps in an S-wave into a smooth leaf; a rhodium bar with 3 stones; hinged clasp. |
+| 38 | Обеци двоен ред с камъчета | Huggies of two bands with a gap: a rhodium pavé row of stones above, a plain yellow band below. |
+| 39 | Обеци гладки халки | Plain polished yellow huggies, flat even band, click hinge; hallmark inside. |
+| 40 | Обеци халки с пет камъка | Huggies, 5 stones in yellow claws in a row; no rhodium. |
+| 41 | Обеци халки с пет камъка в родий | Huggies, 5 small stones deep in a textured rhodium setting; rest yellow. (If 40 and 41 are one design in two finishes, merge.) |
+| 42 | Обеци халки с три камъка | Slim huggies, 3 stones in yellow claws on the front; hallmark inside. |
+
+- Stones: written as clear white zircons (цирконий) by the 2026-11-30 rule; not asked separately (owner 2026-11-30: no questions).
+- Metals: yellow gold seen on all; white, rose and silver are made locally from the approved yellow (CLAUDE.md), once the owner approves.
+
+## Status
+
+- 2026-12-07: yellow main 01 for all nine (Nano Banana 2.1 4k, edit of a crop of the owner's pair photo, ring A as look).
+  First round with ring G as stone reference: 34 drew ring G into the picture, 35 became a hanging lever-back, 37 and 41
+  were redrawn as tall hoops with big stones, 42 stood upright and thick: redone without ring G and with "same camera
+  angle and orientation as image 1, do not stand them upright" (lesson 86). Final jobs: 34 8c147943, 35 6091a89b,
+  36 8fdbd7f4, 37 ab7083e9, 38 c49e7409, 39 e7ad523c, 40 bdffd826, 41 b85e4905, 42 27eaed06. Then gold-standard.cjs
+  (F), bg-soft.cjs, frame-photo.cjs c (34, 35, 41 with --extend; 34/35 background then evened locally round the piece
+  and shadow); check-photo yellow pass on all. 42 credits (14 calls). Sheet:
+  `_за качване/обеци 34-42 - основни снимки 2026-12-07.jpg`. Waiting for the owner's OK.
