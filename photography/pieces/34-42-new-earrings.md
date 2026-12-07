@@ -55,3 +55,8 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   + crop of raw 02, pose in words; job c1136fb5 chosen (two bands with a gap, pavé row in white claws, plain yellow
   band, round hoops); 65d0b8c1 rejected (read as three bands). --keep-sat finish, bg-soft, frame c, floor made neutral,
   jagged shadow edge softened (shadow only). 6 credits. Saved as `жълто злато/02 изправени - жълто злато.png`.
+- 2026-12-07: 38, owner's new raw photo (raw 04 7b318a33: one earring standing, one lying) with "the model the same;
+  remove scratches; claws in perfect position, the model staying the same". Edit of the raw crop as image 1 with
+  ring A as light/gold only (lesson 54): job 200170e5 chosen (stone size as the raw); cf385e23 had bigger stones.
+  --keep-sat finish, bg-soft, frame c, two specks on the plain band removed. Saved as
+  `жълто злато/03 изправена и легнала - жълто злато.png`. 6 credits.
