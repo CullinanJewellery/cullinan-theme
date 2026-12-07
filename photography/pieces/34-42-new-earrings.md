@@ -84,3 +84,9 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   90324a97 rejected (lying earring drawn smaller). --keep-sat finish, frame c with --extend (tall pair; the shadow
   reaches the edge); white and rose made locally as for 38. Saved as `03 изправена и легнала - …` in all three metal
   folders. 6 credits.
+- 2026-12-07: 40 standing pair: the owner sent a finished front picture of the pair ("remove the rhodium and the
+  model is ready"; white claws, 856 px). rhodium-off.cjs on a 4k upscale (2 credits) did not work here: the stone
+  ellipses showed as grey patches, claws half grey, gold spilled on the background; dropped. One Nano Banana 2.1 4k edit
+  of the owner's picture, "change only the claws and rims to yellow gold" (job 47315859, 3 credits): the same model,
+  all yellow. --keep-sat finish, bg-soft, frame c; white and rose made locally. Saved as `02 изправени - …` in all
+  three metal folders; the owner's picture in чернови. 5 credits.

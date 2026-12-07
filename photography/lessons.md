@@ -455,3 +455,7 @@ the product photos as detail references. The AI still makes the whole picture (n
     warm floor, contact shadow and gaps gold (41 standing: gold puddles under the feet), and hand-made masks after it
     leave grey smudges on the metal. With --keep-sat the metal alone becomes gold F; then bg-soft, frame c, check, and
     if the shadow is warm, make only low-saturation pixels (under about 38) neutral grey. No masks, no composites.
+
+- 2026-12-07 (40): rhodium-off.cjs needs a real photo with clear stone outlines in cups; on a small AI picture where
+  the claws are separate balls between stones, the hand-drawn ellipses left grey patches and gold spill. There one
+  Nano Banana edit "change only the claws and rims to yellow gold" kept the model exactly (3 credits).
