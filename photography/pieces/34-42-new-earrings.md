@@ -78,3 +78,9 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   claws, the V ends of the stone row, both hoops the same size as the raw); 96d4969d rejected (lying hoop and its
   stones drawn bigger). --keep-sat finish; white and rose made locally as for 38. Saved as `03 изправена и легнала - …`
   in all three metal folders. 6 credits.
+- 2026-12-07: 34, owner's new raw photos (04 30478c04, 05 e4bd87ae used; one earring upright in the box slot, one
+  lying): same way as 38, the box replaced by paper with the upright earring standing on its own. Job a8a168fb chosen
+  (infinity front, rhodium strand with its row of stones in neat claws, lever-back, both earrings the size of the raw);
+  90324a97 rejected (lying earring drawn smaller). --keep-sat finish, frame c with --extend (tall pair; the shadow
+  reaches the edge); white and rose made locally as for 38. Saved as `03 изправена и легнала - …` in all three metal
+  folders. 6 credits.
