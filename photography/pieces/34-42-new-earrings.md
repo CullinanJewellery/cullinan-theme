@@ -60,3 +60,7 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   ring A as light/gold only (lesson 54): job 200170e5 chosen (stone size as the raw); cf385e23 had bigger stones.
   --keep-sat finish, bg-soft, frame c, two specks on the plain band removed. Saved as
   `жълто злато/03 изправена и легнала - жълто злато.png`. 6 credits.
+  White and rose of it (owner asked): white metals-from-yellow -w, rose gold-standard --metal rose --keep-sat on the
+  yellow final; stones/floor taken back from the yellow only where bright (L > 130; the dark polish core would turn
+  ragged black otherwise); the rose's darkest reflection rebuilt from the yellow with the local rose/yellow ratio.
+  Saved in `бяло злато/` and `розово злато/` as `03 изправена и легнала - …`. 0 credits.
