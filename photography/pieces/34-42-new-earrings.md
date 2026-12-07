@@ -36,3 +36,10 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   turned dark gold and the gold reflections on the floor made grey. 42: the owner liked the first, rejected upright
   version (f7c97ad1), so it is the standing photo. Saved as `жълто злато/02 изправени - жълто злато.png` in 35, 39, 42.
   48 credits on 34–42 in all.
+- 2026-12-07 (later still): owner rejected 42's standing photo ("the model is not the same"); moved to
+  `42 …/чернови/02 изправени - отхвърлена от собственика (моделът не е същият).png`, nothing more on it. For 35 and 39
+  the owner asked for the other colours, gold only (no silver): white and rose for 01 and 02, made locally (0 credits).
+  White: metals-from-yellow.cjs -w, then the stones and paper put back from the yellow (pixels with saturation under 28).
+  Rose: gold-standard.cjs --metal rose on the yellow final (metals-from-yellow's rose was too orange, blue about 110),
+  then the floor and shadow put back from the yellow (saturation under 40, feathered; the rose run had tinted the
+  shadow). check-photo white/rose pass on all eight. Saved in `бяло злато/` and `розово злато/` of 35 and 39.
