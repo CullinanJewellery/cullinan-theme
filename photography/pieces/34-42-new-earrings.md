@@ -64,3 +64,8 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   yellow final; stones/floor taken back from the yellow only where bright (L > 130; the dark polish core would turn
   ragged black otherwise); the rose's darkest reflection rebuilt from the yellow with the local rose/yellow ratio.
   Saved in `бяло злато/` and `розово злато/` as `03 изправена и легнала - …`. 0 credits.
+- 2026-12-07: 37, owner's new raw photos (1094df71 sharper, a2fe0116; one earring standing, one lying, on foam):
+  same way as 38. Edit of the raw crop with ring A as light/gold only, sponge replaced by the off-white paper; job
+  694af2f8 chosen (3 stones per bar in neat claws, the wave as the raw); ffeedb4a too saturated, softer stones.
+  --keep-sat finish; white and rose made locally as for 38. Saved as `03 изправена и легнала - …` in all three
+  metal folders. 6 credits.
