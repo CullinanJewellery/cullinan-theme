@@ -127,3 +127,6 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
 - 2026-12-07: 40 with rhodium: the owner's own picture (white claws), the 4k upscale d1abe8b3, finished the same way
   (keep-sat, bg-soft, frame c); yellow and rose saved as `02 изправени с родий - …` (white gold with rhodium looks the
   same as the plain white). 0 credits.
+- 2026-12-07: 43, butterfly huggies (item 3097, 1.50 g): from the owner's picture (media 2adb4322) with ring A as style;
+  job fbe4c413 chosen (6950c66c rejected: turned sideways, wrong shape). Finished keep-sat, bg-soft, frame c; white and
+  rose locally. Saved as `01 основна снимка - …` in folder 43. 6 credits.
