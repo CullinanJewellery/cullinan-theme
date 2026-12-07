@@ -450,3 +450,8 @@ the product photos as detail references. The AI still makes the whole picture (n
     and ring A, "keep only the pair of earrings of image 1 (image 2 is only a reference for light; never draw its
     ring)", and "same camera angle and orientation as image 1; do not stand them upright, do not enlarge the stones".
     Stones still came out crisp from the words alone.
+87. **Every new photo: gold-standard.cjs --keep-sat on the AI original (owner, 2026-12-07: "do your work how you did it on
+    the zodiac signs that are ажурни so every product can look perfect").** Without --keep-sat the script paints the
+    warm floor, contact shadow and gaps gold (41 standing: gold puddles under the feet), and hand-made masks after it
+    leave grey smudges on the metal. With --keep-sat the metal alone becomes gold F; then bg-soft, frame c, check, and
+    if the shadow is warm, make only low-saturation pixels (under about 38) neutral grey. No masks, no composites.

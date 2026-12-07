@@ -49,4 +49,5 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   b9faaa04 chosen (5 small stones deep in the textured rhodium strip, flat claws, yellow V notches, round hoop);
   cbd05047 came out square, rejected. gold-standard painted the warm contact shadow gold: fixed by taking
   gold-standard only where the AI original's hue is metal ((G-B)/(R-B) > 0.40, sat > 45) near the floor. Saved as
-  `жълто злато/02 изправени - жълто злато.png`. 12 credits. 38 standing: in progress.
+  `жълто злато/02 изправени - жълто злато.png`. 12 credits. Then remade the owner's way (zodiac openwork method):
+  gold-standard --keep-sat on the AI original, bg-soft, frame c, shadow made neutral; old version in чернови. 38 standing: in progress.
