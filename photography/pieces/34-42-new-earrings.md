@@ -73,3 +73,8 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   Edit of the raw crop with ring A as light/gold only; job 0e9b5e0c chosen (one stone per white four-claw setting,
   almond openings as the raw, neat claws); 411c1792 rejected (a setting drew two stones). --keep-sat finish; white
   and rose made locally as for 38. Saved as `03 изправена и легнала - …` in all three metal folders. 6 credits.
+- 2026-12-07: 42, owner's new raw photos (06 559ac7cd used, 07 b5f65d32; one earring standing, one lying, on foam):
+  same way as 38. Edit of the raw crop with ring A as light/gold only; job 7b2d6b75 chosen (3 small stones in yellow
+  claws, the V ends of the stone row, both hoops the same size as the raw); 96d4969d rejected (lying hoop and its
+  stones drawn bigger). --keep-sat finish; white and rose made locally as for 38. Saved as `03 изправена и легнала - …`
+  in all three metal folders. 6 credits.
