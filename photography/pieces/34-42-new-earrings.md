@@ -30,3 +30,9 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   (F), bg-soft.cjs, frame-photo.cjs c (34, 35, 41 with --extend; 34/35 background then evened locally round the piece
   and shadow); check-photo yellow pass on all. 42 credits (14 calls). Sheet:
   `_за качване/обеци 34-42 - основни снимки 2026-12-07.jpg`. Waiting for the owner's OK.
+- 2026-12-07 (later): owner approved 35 (hearts) and 39 (plain hoops) and asked for a standing photo of each: made from
+  the approved photo (35 also with raw 01 for the pose; jobs 697e9ccc, 784846d6; 6 credits); the AI's pink paper made
+  neutral before gold-standard (else it turned the floor gold), then bg-soft, frame c; on 35 the black rim at one foot
+  turned dark gold and the gold reflections on the floor made grey. 42: the owner liked the first, rejected upright
+  version (f7c97ad1), so it is the standing photo. Saved as `жълто злато/02 изправени - жълто злато.png` in 35, 39, 42.
+  48 credits on 34–42 in all.
