@@ -130,3 +130,6 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
 - 2026-12-07: 43, butterfly huggies (item 3097, 1.50 g): from the owner's picture (media 2adb4322) with ring A as style;
   job fbe4c413 chosen (6950c66c rejected: turned sideways, wrong shape). Finished keep-sat, bg-soft, frame c; white and
   rose locally. Saved as `01 основна снимка - …` in folder 43. 6 credits.
+- 2026-12-07: 43 stones fixed (owner: "the stones ... have some problem"): they were milky with a doubled rim. One
+  stones-only Nano Banana edit (job b334a7d9, ring G as stone reference), stones put back into the approved yellow
+  (only colourless pixels inside the two stone boxes), white and rose remade from it. Old yellow in чернови. 3 credits.
