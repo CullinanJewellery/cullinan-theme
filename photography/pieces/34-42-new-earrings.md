@@ -97,3 +97,33 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   four yellow beads left on the lying one made white locally (round gold spots enclosed by the white strip; the
   pointed notches kept). --keep-sat finish; white and rose made locally. Saved as `03 изправена и легнала - …` in all
   three metal folders. 9 credits.
+
+## Weights and item numbers (owner, 2026-12-07)
+
+The owner sent the nine finished pictures with weights in the same order, then ten item numbers; matched by order
+(the tenth number and the 1,50 g weight are the butterfly hoops, still without a photo). 14K gold weight, grams.
+Price by `tools/prices/rates.csv` today (14K over 1,20 g: 143 €/g, rounded up; before the Christmas −10%): for
+reference only; prices are written by `tools/prices/update-prices.mjs` once the products exist (add the rows to
+`weights.csv` under the products' final titles).
+
+| No. | Item number (SKU) | 14K weight (g) | Price by weight (€) |
+|---|---|---|---|
+| 38 | 3192 | 1,95 | 279 |
+| 40 | 2116 | 1,60 | 229 |
+| 34 | 2162 | 1,70 | 244 |
+| 35 | 2050 | 1,50 | 215 |
+| 39 | 3148 | 1,33 | 191 |
+| 37 | 2123 | 1,63 | 234 |
+| 36 | 2840 | 1,65 | 236 |
+| 41 | 2375 | 1,25 | 179 |
+| 42 | 3099 | 1,55 | 222 |
+| 43 (butterfly hoops, new) | 3097 | 1,50 | 215 |
+
+- 40 is made both without and with rhodium, and with green and red stones as well as white (owner, 2026-12-07):
+  variants „Без родий / С родий“ and stones „Бял / Зелен / Червен цирконий“ (CLAUDE.md stone rule).
+- 2026-12-07: 37's lying earring had a pale grey-white patch on the band's right end (owner: "a white spot ... on all
+  of the colors"): the patch given this photo's own gold per brightness (box round the band only, the floor kept),
+  white and rose remade from it. Old yellow in чернови. 0 credits.
+- 2026-12-07: 40 with rhodium: the owner's own picture (white claws), the 4k upscale d1abe8b3, finished the same way
+  (keep-sat, bg-soft, frame c); yellow and rose saved as `02 изправени с родий - …` (white gold with rhodium looks the
+  same as the plain white). 0 credits.
