@@ -50,4 +50,8 @@ Raw photos from the owner, 2026-12-06/07 (in each `сурови снимки`); 
   cbd05047 came out square, rejected. gold-standard painted the warm contact shadow gold: fixed by taking
   gold-standard only where the AI original's hue is metal ((G-B)/(R-B) > 0.40, sat > 45) near the floor. Saved as
   `жълто злато/02 изправени - жълто злато.png`. 12 credits. Then remade the owner's way (zodiac openwork method):
-  gold-standard --keep-sat on the AI original, bg-soft, frame c, shadow made neutral; old version in чернови. 38 standing: in progress.
+  gold-standard --keep-sat on the AI original, bg-soft, frame c, shadow made neutral; old version in чернови.
+- 2026-12-07: 38 standing (owner: "we need a stand one too", from raw 02, the earring standing): approved lying c49e7409
+  + crop of raw 02, pose in words; job c1136fb5 chosen (two bands with a gap, pavé row in white claws, plain yellow
+  band, round hoops); 65d0b8c1 rejected (read as three bands). --keep-sat finish, bg-soft, frame c, floor made neutral,
+  jagged shadow edge softened (shadow only). 6 credits. Saved as `жълто злато/02 изправени - жълто злато.png`.
