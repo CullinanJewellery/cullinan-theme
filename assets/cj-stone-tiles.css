@@ -151,3 +151,13 @@ product-info.cj-natural-on product-form,
 product-info.cj-natural-on [id^='DeliveryNote-'] {
   display: none !important;
 }
+
+/* Pink and black zirconia (2026-12-08, Дъга, Пеперуда): the zircon picture tinted until real pictures exist
+   (snippets/cj-stone-picture.liquid). */
+.cj-stone-pic--pink {
+  filter: sepia(1) saturate(3.2) hue-rotate(295deg) brightness(1.02);
+}
+
+.cj-stone-pic--black {
+  filter: grayscale(1) brightness(0.32) contrast(1.6);
+}

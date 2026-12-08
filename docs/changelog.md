@@ -8,6 +8,23 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-08 — Children's earrings 34–43 in the shop; collection „Детски обеци“ **(owner)**
+
+- Owner: "there is new product add them they don't have names so make one they are earrings for kids so make a
+  collection for kids earrings". Ten products made with `tools/new-products-34-43.mjs` from the `_за качване` copies:
+  Безкрай, Сърчице, Венче, Листенце, Пътечка, Лъч, Дъга, Скреж, Искрици, Пеперуда (names: `docs/product-names.md`).
+  14K yellow, white, rose; Дъга and Пеперуда with „Камък“ (бял, зелен, червен, син, розов, черен цирконий); Дъга also
+  „Обков“ (Златен / С бял родий, yellow and rose only; Shopify's three-option limit, so no hidden Color, like Корона).
+  Item numbers as SKU; weights in `tools/prices/weights.csv`, priced by `update-prices.mjs` (e.g. Лъч €191 → €172 on
+  sale, Пътечка €279 → €252). Tag „Детски“; Online Store channel; also in Обеци, Цирконий, Камъни, Обеци с цирконий
+  (Лъч: Обеци only); Безкрай and Сърчице tagged „Английско закопчаване“.
+- New smart collection „Детски обеци“ (`/collections/детски-обеци`, tag Детски and type Обеци), published, and a menu
+  item „Детски обеци“ under Обеци in the main menu (admin; linked by its encoded address because the link picker did
+  not list the new collection yet).
+- Theme: pink and black zirconia tiles show the zircon picture tinted (`snippets/cj-stone-picture.liquid`,
+  `assets/cj-stone-tiles.css`) until real stone pictures exist.
+- Way back: delete the ten products (tag Детски), the collection and the menu item in admin; revert this commit.
+
 ## 2026-12-06 — Bug: spoon and fork cards showed the silver photo with the gold price
 
 - After the silver-first order, collection cards of the spoons and the fork showed the silver photo but the yellow
