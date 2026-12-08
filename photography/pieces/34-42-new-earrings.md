@@ -150,3 +150,9 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
 - 2026-12-08: 40 also in blue, pink and black zirconia (owner: "the same colours for pair 40 too"), made the same way
   as green and red (jobs debc6be7 blue, f7d235b9 pink, f54a8234 black). 15 photos: plain yellow/white/rose and with
   rhodium yellow/rose per colour. 9 credits.
+- 2026-12-08: all earring photos 34-43 (87 files, every metal and stone colour; none worn) reframed from 76% to 65%
+  of the larger side (owner: "i don't want them very big ... they are for kids"; my advice: 65%, not lower, so the
+  stones still show on a phone). Scaled about the centre (all were already centred at 50/50); the added border fades
+  the edge pixels into the paper (251,251,253) over about 55 px, so shadows that reached the edge die out softly
+  (frame-photo.cjs --extend copied them into straight bands). The 76% files are in each pair's `чернови/рамка 76%`.
+  Free.
