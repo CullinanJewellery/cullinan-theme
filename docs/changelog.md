@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-08 — Rings stand in their main photo; men's rings on a man's hand **(owner)**
+
+- Owner: "Don't make them lay i want them standing that is why i send you pictures of them stand up" and "The lion
+  one is a man jewelry". The 2026-10-14 rule (stone rings' main photo lies flat) is replaced: every ring's main photo
+  stands, in the pose of the owner's box photos. Rings 45, 47, 48, 49, 50 were made lying and are redone standing;
+  46 (lion) is worn on a man's hand. Way back: none needed, the owner's instruction.
+
 ## 2026-12-08 — Children's earrings 34–43 in the shop; collection „Детски обеци“ **(owner)**
 
 - Owner: "there is new product add them they don't have names so make one they are earrings for kids so make a
