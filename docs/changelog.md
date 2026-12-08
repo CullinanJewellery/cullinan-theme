@@ -22,9 +22,8 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   shadows (e.g. under 43's butterflies), the same in every metal, were neutralised in all 74 PNGs (floor only,
   masked from metal and stones of every version together; pixel diff: coloured stones and metal unchanged). Originals:
   „преди неутрален под 2026-12-08“ in each `чернови`.
-- `_за качване` JPGs were NOT refreshed here (the other session does the upload): re-export them from the PNGs with
-  `photography/export-earrings-34-43.py go` (maps every upload JPG to its PNG; 74 files), then replace the photos on
-  the ten products. Way back: the „преди …“ copies.
+- `_за качване`: all 74 JPGs replaced with the fixed photos (owner's request; `photography/export-earrings-34-43.py go`,
+  same names, 2048 px, quality 92). The other session replaces the photos on the ten products. Way back: the „преди …“ copies.
 
 ## 2026-12-08 — Rings stand in their main photo; men's rings on a man's hand **(owner)**
 
