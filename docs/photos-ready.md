@@ -22,6 +22,27 @@ Photo folders: `Pictures/PicturesForWebFaceInstagram/pictures for the website/<N
 folder: `01 основна снимка` (main), then `02 …` (another angle) and `03 на ръка / на шията / на китката / носена`
 (worn), when they exist. Silver uses its own `сребро` folder (a copy of white gold).
 
+**2026-12-08: earrings 34–43 added to `_за качване` (owner: "i want to upload them ... the other session will upload
+them").** Children's earrings, 14K gold, in yellow, white and rose. Copies made like `tools/upload-copies.cjs` (Latin
+names, JPEG q92 4:4:4, at most 2048 px), renumbered so that in every folder `01` is the main photo. Stone colours and
+pair 40's rhodium version are subfolders, like piece 22 (`<piece>/<цвят> цирконий/<metal>/`,
+`<piece>/с родий/[<цвят> цирконий/]<metal>/`). Each piece folder has `Размери и тегло.txt` (item number, weight).
+No silver, no worn photos. Product titles not chosen yet (`docs/product-names.md`): the folder names are working titles.
+Prices: 14K price list (`tools/prices/rates.csv`), before the Christmas −10%.
+
+| Folder | Item no. | Weight 14K | Price € | Stones / variants | Photos per metal |
+|---|---|---|---|---|---|
+| 34 Обеци безкрайност | 2162 | 1.70 g | 244 | бял цирконий | 01 |
+| 35 Обеци сърце с камък | 2050 | 1.50 g | 215 | бял цирконий | 01 |
+| 36 Обеци халки с камъчета | 2840 | 1.65 g | 236 | бял цирконий | 01 |
+| 37 Обеци вълна с три камъка | 2123 | 1.63 g | 234 | бял цирконий | 01 |
+| 38 Обеци двоен ред с камъчета | 3192 | 1.95 g | 279 | бял цирконий | 01 (yellow also 02) |
+| 39 Обеци гладки халки | 3148 | 1.33 g | 191 | no stones | 01 |
+| 40 Обеци халки с пет камъка | 2116 | 1.60 g | 229 | бял, зелен, червен, син, розов, черен цирконий; also „с родий“ (white claws; yellow and rose only, white gold with rhodium looks like plain white) | 01 |
+| 41 Обеци халки с пет камъка в родий | 2375 | 1.25 g | 179 | бял цирконий (rhodium claws) | 01 (yellow also 02) |
+| 42 Обеци халки с три камъка | 3099 | 1.55 g | 222 | бял цирконий | 01 |
+| 43 Обеци халки с пеперуда | 3097 | 1.50 g | 215 | бял, зелен, червен, син, розов, черен цирконий | 01 |
+
 ## Replace in Shopify: Роза brooch, new main photo (2026-11-25)
 
 The owner sent a new photo of the Роза brooch to replace the old main photo. Replace `01` in every metal on the Роза

@@ -1,0 +1,49 @@
+# Pieces 44–48 (owner's raw photos, 2026-12-08, sent without text)
+
+Folders: `pictures for the website/44 Обеци цвете`, `45 Пръстен с кръгове`, `46 Пръстен лъв`,
+`47 Пръстен с овален камък`, `48 Пръстен морска звезда` (all „номер предстои“; working names, not product names).
+Raw photos copied to each folder's `сурови снимки`. Item numbers, weights, sizes, prices: to come.
+
+## What the raw photos show (examined zoomed in)
+
+- **44 flower earrings** (raws 1–5): four loop petals in yellow gold, each a wide polished outer loop with a brushed
+  satin inner loop; in the centre a small four-petal flower of white rhodium-plated gold with a tiny ball, and four
+  rhodium stamens between the petals. No stones. English-lock (omega) backs.
+- **45 ring with three circles** (raws 6–8, worn): three concentric circles whose left halves are rhodium with a single
+  row of white zircons each; the right side is ONE thick, domed, polished yellow half-ring; two brushed satin teardrop
+  ends meet in the middle over the circles.
+- **46 lion ring** (raws 9–12, worn): sculpted lion's head with an engraved mane; two red zircon eyes, one white zircon
+  at the mouth (three stones). A heavy, men's-style ring.
+- **47 ring with an oval stone** (raws 13–14, worn): slim bypass ring, one oval white zircon in four prongs, below it
+  one open teardrop loop.
+- **48 starfish ring** (raws 15–16, worn): matte sandblasted starfish with tiny gold granules and pavé white zircons,
+  framed by about nine curling polished wave petals.
+
+## Decisions (no questions, owner 2026-11-30)
+
+- Main photo: earrings lying side by side (pair 34–43's children's 65% does not apply: adult pieces, frame `c`, 76%);
+  rings lying, seen from the front a little above (stone-ring standard). No standing photo.
+- Worn photos copy the owner's hand photo (pose, crop, finger, turn); every hand a different woman's hand and nail
+  colour: 45 warm mauve rose, 46 deep cherry red, 47 milky nude pink, 48 deep navy. **46 is worn on a woman's hand**
+  (rule: worn photos on women's hands) although the ring looks like a men's piece; a man's hand can be made if the
+  owner prefers. No worn photo for the earrings (none of the earring sets has one).
+- Worn photos are yellow only for now; white and rose worn photos can be made locally later (as for ring 33).
+
+## Steps, 2026-12-08
+
+- Main yellow, Nano Banana 2.1 4k, raws cropped + ring A d3489c52 as look reference (15 credits): 44 19f6f987,
+  45 57d2ae6c (rejected: right side drawn as seven thin wires), 46 ab6def25, 47 e3ce1002, 48 3797e3f0.
+- 45 edits: 8a0c99c7 (rejected: still five wires, 3 credits); 8d239596 with a close crop of raw 598b84d1 as the design
+  reference: one thick domed polished half-ring, used (3 credits).
+- Worn, Nano Banana 2.1 4k (12 credits): 45 93bbfb07, 46 e76b9b9f, 47 8e50810b, 48 61e0b462. Fingers checked against
+  the raws (45 third finger from the top; 46 ring finger; 47 little finger, leftmost; 48 ring finger).
+- Finish: the AI floor was warm/pink and `bg-soft` left blocky patches round the shadow, so first the floor was made
+  neutral (light, low-saturation pixels to grey at their own brightness), then `gold-standard.cjs --keep-sat`
+  (46 `--keep-red`), `bg-even.cjs`, `frame-photo.cjs c`. check-photo: 45–48 pass; 44 "gold too deep" (207,175,122):
+  the large brushed satin areas pull the mean down, by eye it matches the others; kept.
+- White: `metals-from-yellow.cjs` (46 `--red-stone`); rose: `gold-standard --metal rose --keep-sat` on the neutral AI
+  original, bg-even, frame c. All ten pass check-photo.
+- Zoom check: 48 has one tiny irregular stone fragment beside the centre stone (about 10 px at 2048); left, a fix would
+  cost 3 credits.
+- Credits: 33 (15 + 3 + 3 + 12). Balance before: 67, after: about 34.
+- Review sheet: `pictures for the website/нови бижута 44-48 - 2026-12-08.jpg`.
