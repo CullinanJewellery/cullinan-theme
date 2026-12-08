@@ -147,3 +147,6 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
   8903f22f blue, 1d0e33e7 pink, b816d89a black); only stone pixels put back (inside the two stone boxes, measured: no
   pixel changed outside them), the same stones put into the white and rose photos. Saved as
   `01 основна снимка - {зелен,червен,син,розов,черен} цирконий - …` (15 photos). 15 credits.
+- 2026-12-08: 40 also in blue, pink and black zirconia (owner: "the same colours for pair 40 too"), made the same way
+  as green and red (jobs debc6be7 blue, f7d235b9 pink, f54a8234 black). 15 photos: plain yellow/white/rose and with
+  rhodium yellow/rose per colour. 9 credits.
