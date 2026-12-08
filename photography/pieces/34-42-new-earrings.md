@@ -142,3 +142,8 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
   Saved as `02 изправени - {зелен,червен} цирконий - …` and `02 изправени с родий - {…} цирконий - …` (10 photos).
   check-photo fails the red ones only because it counts the red stones as metal; gold outside the stones measured
   unchanged (219,184,126 = approved). 6 credits.
+- 2026-12-08: 43 in five stone colours (owner: "stones like that and blue pink and black"): green, red, blue, pink,
+  black zirconia. One Nano Banana 2.1 edit per colour of the fixed yellow photo (jobs 41033be4 green, 3619fdc8 red,
+  8903f22f blue, 1d0e33e7 pink, b816d89a black); only stone pixels put back (inside the two stone boxes, measured: no
+  pixel changed outside them), the same stones put into the white and rose photos. Saved as
+  `01 основна снимка - {зелен,червен,син,розов,черен} цирконий - …` (15 photos). 15 credits.
