@@ -7,6 +7,8 @@
 //
 //   node tools/new-products-34-43.mjs            shows what would be made
 //   node tools/new-products-34-43.mjs --apply    uploads the photos and creates the products (existing handle skipped)
+//   node tools/new-products-34-43.mjs --replace [34 …]   uploads the photos again and swaps them on the existing
+//        products (owner, 2026-12-08: the upload copies were fixed); variants keep their photo, old photos are removed
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,10 +17,11 @@ import { fileURLToPath } from 'node:url';
 
 const STORE = '2fp38p-az.myshopify.com';
 const HERE = dirname(fileURLToPath(import.meta.url));
-const APPLY = process.argv.includes('--apply');
+const REPLACE = process.argv.includes('--replace');
+const APPLY = REPLACE || process.argv.includes('--apply');
 const TMP = mkdtempSync(join(tmpdir(), 'cj-np-'));
 const UP = 'C:/Users/Nitro V/Pictures/PicturesForWebFaceInstagram/pictures for the website/_за качване';
-const CACHE = join(HERE, 'out', 'np-uploads-34-43.json');
+const CACHE = join(HERE, 'out', REPLACE ? 'np-uploads-34-43-fixed.json' : 'np-uploads-34-43.json');
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 
 function gql(query, variables = {}) {
@@ -142,6 +145,39 @@ async function upload(path) {
 }
 
 
+// Swap the photos of an existing product: add the new ones in plan order, point every variant at its new photo,
+// then remove the old photos (so the new ones keep the plan order).
+async function replace(id, files, variants) {
+  const cur = gql(`query($id:ID!){product(id:$id){media(first:100){nodes{id}} variants(first:100){nodes{id selectedOptions{name value}}}}}`, { id }).product;
+  const oldIds = cur.media.nodes.map((n) => n.id);
+  const src = {};
+  for (const f of files) src[f.path] ??= await upload(f.path);
+  const d = gql(`mutation($p:ID!,$m:[CreateMediaInput!]!){productCreateMedia(productId:$p,media:$m){media{id} mediaUserErrors{message}}}`,
+    { p: id, m: files.map((f) => ({ originalSource: src[f.path], alt: f.alt, mediaContentType: 'IMAGE' })) }).productCreateMedia;
+  if (d.mediaUserErrors.length) throw new Error(JSON.stringify(d.mediaUserErrors));
+  const byPath = Object.fromEntries(files.map((f, i) => [f.path, d.media[i].id]));
+  for (let t = 0; t < 40; t++) {
+    const st = gql(`query($id:ID!){product(id:$id){media(first:100){nodes{id status}}}}`, { id }).product.media.nodes;
+    const mine = st.filter((n) => Object.values(byPath).includes(n.id));
+    if (mine.some((n) => n.status === 'FAILED')) throw new Error('media FAILED ' + id);
+    if (mine.every((n) => n.status === 'READY')) break;
+    const end = Date.now() + 3000; while (Date.now() < end);
+  }
+  const key = (stone, set, mat) => [stone || '', set || '', mat].join('|');
+  const want = Object.fromEntries(variants.map((v) => [key(v.stone, v.set, MAT[v.m][0]), byPath[v.file]]));
+  const upd = cur.variants.nodes.map((v) => {
+    const o = Object.fromEntries(v.selectedOptions.map((x) => [x.name, x.value]));
+    const m = want[key(o['Камък'], o['Обков'], o['Jewelry material'])];
+    if (!m) throw new Error('no photo for variant ' + v.id + ' ' + JSON.stringify(o));
+    return { id: v.id, mediaId: m };
+  });
+  const u = gql(`mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{field message}}}`, { p: id, v: upd }).productVariantsBulkUpdate;
+  if (u.userErrors.length) throw new Error(JSON.stringify(u.userErrors));
+  const del = gql(`mutation($p:ID!,$m:[ID!]!){productDeleteMedia(productId:$p,mediaIds:$m){deletedMediaIds mediaUserErrors{message}}}`, { p: id, m: oldIds }).productDeleteMedia;
+  if (del.mediaUserErrors.length) throw new Error(JSON.stringify(del.mediaUserErrors));
+  console.log(`  replaced: ${files.length} new photos, ${upd.length} variants, ${del.deletedMediaIds.length} old removed`);
+}
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = (p) => `<p>${esc(p.text)}</p>\n<p><strong>Детайли</strong></p>\n<ul>\n${p.details.map((d) => `<li>${esc(d)}</li>`).join('\n')}\n</ul>`;
 
@@ -151,6 +187,7 @@ for (const p of P.filter((x) => !ONLY.length || ONLY.includes(x.no))) {
   console.log(`${p.no} ${p.title} (${p.handle}): ${files.length} photos, ${variants.length} variants`);
   if (!APPLY) continue;
   const exists = gql(`query($q:String!){products(first:1,query:$q){nodes{id}}}`, { q: `handle:${p.handle}` }).products.nodes[0];
+  if (REPLACE) { if (exists) await replace(exists.id, files, variants); else console.log('  not found'); continue; }
   if (exists) { console.log('  exists, skipped'); continue; }
   const src = {};
   for (const f of files) src[f.path] ??= await upload(f.path);

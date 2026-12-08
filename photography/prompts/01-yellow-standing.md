@@ -23,7 +23,9 @@ No gold reflection on the floor, no props, no text, no logo, no other jewellery.
 
 Check: counts against the sheet; gold ≈ 209, 167, 111; background even; ring at about half height.
 
-Stone rings have no standing photo: their main photo is the lying one (`02-yellow-lying.md`, owner 2026-10-14).
+Every ring's main photo stands, stone rings too (owner, 2026-12-08: "Don't make them lay i want them standing";
+replaces the lying stone-ring main photo of 2026-10-14). The owner's box photos (ring upright in a ring box) give the
+pose: add a crop of one as the pose reference, with the finished or approved photo of the ring as the design reference.
 
 **Yellow gold off, or dull: do not repaint it with GPT Image 2.5** (lesson 16: two repaints took the polish off ring
 C's redo and the owner rejected it). Make the photo again with a corrected prompt (3 credits). The GPT edit below is

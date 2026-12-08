@@ -47,3 +47,15 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   cost 3 credits.
 - Credits: 33 (15 + 3 + 3 + 12). Balance before: 67, after: about 34.
 - Review sheet: `pictures for the website/нови бижута 44-48 - 2026-12-08.jpg`.
+
+## Owner, 2026-12-08 (later): rings stand; lion on a man's hand
+
+- "Don't make them lay i want them standing ... The lion one is a man jewelry." The lying main photos of 45, 47, 48
+  (and 49, 50 of the next set) are replaced by standing ones in the pose of the owner's box photos.
+- 45 standing: Nano Banana 2.1 4k, refs: approved 8d239596 (design), crop of box raw 55a475bb (media a5cf1603, pose),
+  ring A d3489c52 (look): job 20f157ab, used. Same finish (floor neutral, keep-sat, bg-even, frame c; rose, white).
+  All three pass check-photo. Lying photos moved to `чернови` as „заменена - лежаща“.
+- 46 worn: man's hand, refs raw 74c1a084 (media 6e3356e4) + main ab6def25: job ce2c298c, used (hand hangs down
+  instead of lying sideways as in the raw; ring, eyes and mouth stone checked zoomed in). Old woman's-hand photo in
+  `чернови`.
+- Credits 6; balance 1. Still to redo standing: 47, 48, 49, 50 (12 credits) when credits refill.

@@ -8,6 +8,39 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-08 — Earrings 34–43: the fixed photos swapped in on the store **(owner)**
+
+Owner: "the picture we upload for the products were with some defects now they are fixed so change them with the new
+ones". `node tools/new-products-34-43.mjs --replace` uploads every photo from `_за качване` again (new cache
+`tools/out/np-uploads-34-43-fixed.json`), adds them to the product in the same order and with the same alt text, points
+every variant at its new photo, then removes the old photos. Prices, options, text and collections untouched.
+Way back: the old photos were removed with the product media; to go back, put the older copies in `_за качване` and
+run the same command.
+
+## 2026-12-08 — Earrings 34–43: background, shadows, size **(owner)**
+
+- Owner, on the photos ready for upload: "spots that are not in the right color the shadows looks terrible on some
+  ... some of them are way to outzoomed ... the second picture ... should the same %". All 74 studio PNGs of 34–43:
+  the faint panel/rectangle round each pair removed (paper exactly 251, 251, 253), long hard-edged shadows softened
+  and faded before the frame edge; metal and stones untouched (pixels masked). The smallest pairs enlarged so every
+  pair is about 52% of the height (width at most about 85%): 37 ×1.27, 38 (03 ×1.21, 04 ×1.13), 39 ×1.31, 41 (03) ×1.30;
+  shadows that then reached the edge faded out. Originals in each `чернови` („преди поправка“, „преди увеличение“).
+- Then the owner: "check for color spots ... the same model with different colors for the stones ... rhodium". Every
+  version checked zoomed in and at 4× saturation: all 30 of 40 (six stone colours × three metals, plain and with
+  rhodium) and the 18 of 43, plus the rest. No spots on metal or stones. Faint peach/gold tints on the floor and in the
+  shadows (e.g. under 43's butterflies), the same in every metal, were neutralised in all 74 PNGs (floor only,
+  masked from metal and stones of every version together; pixel diff: coloured stones and metal unchanged). Originals:
+  „преди неутрален под 2026-12-08“ in each `чернови`.
+- `_за качване`: all 74 JPGs replaced with the fixed photos (owner's request; `photography/export-earrings-34-43.py go`,
+  same names, 2048 px, quality 92). The other session replaces the photos on the ten products. Way back: the „преди …“ copies.
+
+## 2026-12-08 — Rings stand in their main photo; men's rings on a man's hand **(owner)**
+
+- Owner: "Don't make them lay i want them standing that is why i send you pictures of them stand up" and "The lion
+  one is a man jewelry". The 2026-10-14 rule (stone rings' main photo lies flat) is replaced: every ring's main photo
+  stands, in the pose of the owner's box photos. Rings 45, 47, 48, 49, 50 were made lying and are redone standing;
+  46 (lion) is worn on a man's hand. Way back: none needed, the owner's instruction.
+
 ## 2026-12-08 — Children's earrings 34–43 in the shop; collection „Детски обеци“ **(owner)**
 
 - Owner: "there is new product add them they don't have names so make one they are earrings for kids so make a

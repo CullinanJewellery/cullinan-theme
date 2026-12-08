@@ -172,9 +172,10 @@ Full recipe with the exact Higgsfield prompts: `photography/README.md` „Produc
 - **Five photos per piece (owner, 2026-10-14)**: yellow gold 01 standing (three-quarter view), 02 lying flat seen
   from above at 45°, 03 worn on a hand on ivory linen; white gold and rose gold 01 standing only. Silver uses the
   white gold photo. (Rings A, B, C were made with all three photos in every metal, before this.)
-  **Rings with stones (owner, 2026-10-14 „A“): four photos, no standing one.** The main photo lies flat like
-  moonmagic's stone rings (seen from the front a little above, stones on the front edge facing the camera); then the
-  hand; white and rose are made from the lying photo with `metal-swap.cjs` (free). **The look is Nano Banana 2.1's** (owner, 2026-10-14: ring C's
+  **Every ring's main photo STANDS (owner, 2026-12-08: "Don't make them lay i want them standing", the pose of his
+  box photos: upright, decorated top to the camera, seen from the front a little above); this replaces the lying
+  stone-ring main photo of 2026-10-14 „A“.** Men's rings are worn on a man's hand (owner, 2026-12-08, lion ring).
+  White and rose are made from the yellow main photo locally (free). **The look is Nano Banana 2.1's** (owner, 2026-10-14: ring C's
   job 1716a697 has the right gold, shadows and quality; the GPT Image 2.5 + `gold-match.cjs` photo did not). Ask for a
   raw phone photo of the piece lying flat (raw-photo guide) so the model copies the real layout
   (`photography/prompts/02-yellow-lying.md`, lesson 29). Name the stone type in prompts (ring C: clear,
