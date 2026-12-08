@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-08 — Earrings 34–43: background, shadows, size **(owner)**
+
+- Owner, on the photos ready for upload: "spots that are not in the right color the shadows looks terrible on some
+  ... some of them are way to outzoomed ... the second picture ... should the same %". All 74 studio PNGs of 34–43:
+  the faint panel/rectangle round each pair removed (paper exactly 251, 251, 253), long hard-edged shadows softened
+  and faded before the frame edge; metal and stones untouched (pixels masked). The smallest pairs enlarged so every
+  pair is about 52% of the height (width at most about 85%): 37 ×1.27, 38 (03 ×1.21, 04 ×1.13), 39 ×1.31, 41 (03) ×1.30;
+  shadows that then reached the edge faded out. Originals in each `чернови` („преди поправка“, „преди увеличение“).
+- `_за качване` JPGs were NOT refreshed here (the other session does the upload): re-export them from the PNGs with
+  `photography/export-earrings-34-43.py go` (maps every upload JPG to its PNG; 74 files), then replace the photos on
+  the ten products. Way back: the „преди …“ copies.
+
 ## 2026-12-08 — Rings stand in their main photo; men's rings on a man's hand **(owner)**
 
 - Owner: "Don't make them lay i want them standing that is why i send you pictures of them stand up" and "The lion
