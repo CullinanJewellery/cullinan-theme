@@ -156,3 +156,10 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
   the edge pixels into the paper (251,251,253) over about 55 px, so shadows that reached the edge die out softly
   (frame-photo.cjs --extend copied them into straight bands). The 76% files are in each pair's `чернови/рамка 76%`.
   Free.
+- 2026-12-08 (owner: "the main photos ... should be the one that stands and the stones should be the white zircons
+  for all of them, you can [remove] the ones that they lay on the ground too"): the flat lying `01 основна снимка`
+  photos of 34-42 moved to each pair's `чернови/махнати - легнали 01` (13 files). Main photo now: `03 изправена и
+  легнала` (one standing, one lying) for 34, 36, 37, 38, 41, 42; `02 изправени` for 35, 39, 40 (they have no
+  standing-and-lying photo). 38 and 41: the old yellow-only `02 изправени` renamed `04 изправени` so it comes after
+  the main photo. Stones: white zircon („Бял цирконий“) for every pair; only 40 and 43 also have the colours the
+  owner asked for.
