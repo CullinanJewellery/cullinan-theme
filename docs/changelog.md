@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-08 — Earrings 34–43: the fixed photos swapped in on the store **(owner)**
+
+Owner: "the picture we upload for the products were with some defects now they are fixed so change them with the new
+ones". `node tools/new-products-34-43.mjs --replace` uploads every photo from `_за качване` again (new cache
+`tools/out/np-uploads-34-43-fixed.json`), adds them to the product in the same order and with the same alt text, points
+every variant at its new photo, then removes the old photos. Prices, options, text and collections untouched.
+Way back: the old photos were removed with the product media; to go back, put the older copies in `_за качване` and
+run the same command.
+
 ## 2026-12-08 — Earrings 34–43: background, shadows, size **(owner)**
 
 - Owner, on the photos ready for upload: "spots that are not in the right color the shadows looks terrible on some
