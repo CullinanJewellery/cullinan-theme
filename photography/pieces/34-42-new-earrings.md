@@ -133,3 +133,12 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
 - 2026-12-07: 43 stones fixed (owner: "the stones ... have some problem"): they were milky with a doubled rim. One
   stones-only Nano Banana edit (job b334a7d9, ring G as stone reference), stones put back into the approved yellow
   (only colourless pixels inside the two stone boxes), white and rose remade from it. Old yellow in чернови. 3 credits.
+- 2026-12-08: 40 with green and red stones (owner: the model also comes with green and red stones; „Зелен цирконий“,
+  „Червен цирконий“). One Nano Banana 2.1 edit per colour of the approved standing yellow (jobs 9d1b978e green,
+  df7bf85d red), only the stone pixels put back (the old stones' colourless pixels inside the piece plus the edit's
+  stone colour; nothing outside the stones changed). The AI's white glare blotches in the red stones toned to light red.
+  White and rose: the same stones put into the approved white and rose photos. With rhodium: the coloured yellow/rose
+  plus the rhodium photo's white claws and stone rims (its colourless pixels round the stones, dark reflections kept).
+  Saved as `02 изправени - {зелен,червен} цирконий - …` and `02 изправени с родий - {…} цирконий - …` (10 photos).
+  check-photo fails the red ones only because it counts the red stones as metal; gold outside the stones measured
+  unchanged (219,184,126 = approved). 6 credits.
