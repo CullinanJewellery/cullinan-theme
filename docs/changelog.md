@@ -16,6 +16,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   and faded before the frame edge; metal and stones untouched (pixels masked). The smallest pairs enlarged so every
   pair is about 52% of the height (width at most about 85%): 37 ×1.27, 38 (03 ×1.21, 04 ×1.13), 39 ×1.31, 41 (03) ×1.30;
   shadows that then reached the edge faded out. Originals in each `чернови` („преди поправка“, „преди увеличение“).
+- Then the owner: "check for color spots ... the same model with different colors for the stones ... rhodium". Every
+  version checked zoomed in and at 4× saturation: all 30 of 40 (six stone colours × three metals, plain and with
+  rhodium) and the 18 of 43, plus the rest. No spots on metal or stones. Faint peach/gold tints on the floor and in the
+  shadows (e.g. under 43's butterflies), the same in every metal, were neutralised in all 74 PNGs (floor only,
+  masked from metal and stones of every version together; pixel diff: coloured stones and metal unchanged). Originals:
+  „преди неутрален под 2026-12-08“ in each `чернови`.
 - `_за качване` JPGs were NOT refreshed here (the other session does the upload): re-export them from the PNGs with
   `photography/export-earrings-34-43.py go` (maps every upload JPG to its PNG; 74 files), then replace the photos on
   the ten products. Way back: the „преди …“ copies.
