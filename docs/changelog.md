@@ -8,6 +8,19 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Price check; weights for Корона, Дълга лъжичка, the wide-arm cross, Дантела малка **(owner)**
+
+Owner: "check the prices for any problems". All 965 variants were checked against the rules of 2026-12-06 (gold
+140/130, silver 15/11, rhodium +2, all +10%, sale −10% rounded up, …9,99 near a 9); all were right except:
+- „Червен конец – кръст с широки рамена“: both sizes cost the same (the product's 0,74 g beat the size rows). Owner:
+  Малък 0,58 g, Голям 0,74 g, silver only in Голям. Variant weights set; three silver variants added in Голям only
+  („925 сребро“, „… с родий“, „… с патина“, colour „сребро“, SKU 3284, white gold photo, as on 2026-11-25).
+  Малък €90 → €81; silver €13 → €12, with rhodium €14 → €13.
+- Дантела малка: Shopify had 11,9 g; owner: 12 is right. €1716 → €1545.
+- Дълга лъжичка 11,10 g, Корона 2,15 g (owner), in weights.csv and written to the variants. Корона €308 → €279,99
+  (all 72 variants); Дълга лъжичка gold €1588 → €1430, silver €135 → €122, with rhodium €159 → €144.
+Only Лазур – пръстен has no weight now. Way back: `tools/prices/prices-before-2026-12-09.csv`.
+
 ## 2026-12-09 — Collection cards on a computer: the worn photo fills the frame **(owner)**
 
 Owner sent a screenshot of Лазур – пръстен on hover: the worn photo (3:4) sat in the square frame with bands at its
