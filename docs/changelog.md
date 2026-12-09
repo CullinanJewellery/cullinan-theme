@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Christmas gift band on phones: boxes whole, words below **(owner)**
+
+Owner: on the phone the words were not readable over the boxes and the boxes sat too low; "the right crop of the one
+you already made". In a 4:5 phone band the boxes fill most of the picture, so no crop keeps the words off them. New
+band setting „Phones: words“ (`phone_words`, default „Over the photograph“, so every other band is unchanged): „Below“
+shows the phone photograph whole at its own shape and puts the words on the band's dark colour under it, no shade
+(`sections/cj-gift-guide.liquid`, `assets/section-gift-guide.css`, block „Phones: words below“). The Christmas band
+(`fluid-sizes` only) uses „Below“ with `xmas-gift-band-boxes-phone-square.jpg`: a 1200 × 1200 crop of the wide picture
+(x 1215–2415, y 144–1344), all six boxes whole and centred, no new AI. Checked at 390px with the real page's markup and
+styles, and at 1905px (computers unchanged). Way back: set the band's „Phones: words“ back to „Over“ and image_mobile
+to `xmas-gift-band-boxes-phone.jpg`.
+
 ## 2026-12-09 — Christmas theme: „Подарък, който остава“ band shows the gift boxes **(owner)**
 
 Owner: in the Christmas theme's homepage band „Коледа / Подарък, който остава“ add "the picture that is for Christmas
