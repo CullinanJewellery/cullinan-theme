@@ -459,3 +459,10 @@ the product photos as detail references. The AI still makes the whole picture (n
 - 2026-12-07 (40): rhodium-off.cjs needs a real photo with clear stone outlines in cups; on a small AI picture where
   the claws are separate balls between stones, the hand-drawn ellipses left grey patches and gold spill. There one
   Nano Banana edit "change only the claws and rims to yellow gold" kept the model exactly (3 credits).
+
+88. **Worn photos: size from the raw, fit from real life, a new scene each time (owner, 2026-12-09).** The 49–52 worn
+    photos copied his raw literally: one grey backdrop on all four, rings halfway up the finger as on his hand. Owner:
+    the ring goes "how a normal person who knows their size would wear" it, the background differs on every photo, the
+    pose may differ, and the size on the hand stays as in his photo; the same for every kind of jewellery. Prompt:
+    "pushed all the way down to the base of the finger, snug ... keep the ring's size compared with the finger exactly
+    as in the first photo", a scene chosen per piece.
