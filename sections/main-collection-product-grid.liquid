@@ -59,6 +59,7 @@
   data-collection-id="{{ collection.id }}"
 >
   <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+    {%- render 'cj-collection-pills' -%}
     {%- paginate collection.products by cj_per_page -%}
       {%- comment -%}
         Cullinan, tablets and computers (2026-10-06; rebuilt 2026-10-07 to moonmagic.com's desktop
