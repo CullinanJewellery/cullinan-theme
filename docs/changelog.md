@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Descriptions for 22 collections; less space round the pills **(owner)**
+
+Owner: the collections the pills open "don't have any descriptions", and the pills had too much white space round
+them. Admin API (`collectionUpdate`), in the style of the existing ones (a sentence with a bold phrase, a second
+sentence; the stone sub-collections repeat their stone's three words): Пръстени с камъни / без камъни / от комплекти,
+Мъжки пръстени, Висулки с камъни / от комплекти, Вдъхновени от природата, Червен конец, Твърди гривни, Зодии – монети /
+ажур, Брошки, Щипки за вратовръзка, and the ruby, emerald and diamond sub-collections, which say that the pieces there
+are shown with the natural stone, made to order, price on request (as the cards there show). Texts:
+`tools/out/collection-descriptions-2026-12-09.json`. Pills: 1.2 / 1.4rem above and below (was 2.4 / 2.8), phones
+0.8 / 1.2rem (was 1.6 / 2). Way back: empty those descriptions in admin; old margins in the commit before.
+
 ## 2026-12-09 — Collection pills: oval, soft, centred **(owner)**
 
 Owner: "the design for this things is bad not position well … i don't like the square forms for them maybe oval like
