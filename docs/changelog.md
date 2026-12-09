@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-10 — Item numbers and weights of pieces 44–53 **(owner)**
+
+- Owner sent a box photo of each piece with its item number, plus the 14K weights: 44 flower earrings 1835, 6,30 g;
+  45 ring with circles 2266, 6,90 g; 46 lion 1363, 9 g; 47 ring with an oval stone 2426, 2,70 g; 48 starfish 2880,
+  5,50 g; 49 flower ring 2530, 2,35 g; 50 two bands 2791, 3,18 g; 51 wide openwork 2837, 5,45 g; 52 men's square stone
+  2498, 4,90 g; 53 oval-stone earrings 2428, 3,82 g. Added to `tools/prices/weights.csv` under working names
+  („работно име“, no products yet); rename each row to the product's name when the product is made, then run
+  `update-prices.mjs --apply`. By rates.csv, 14K gold: 46 €1287, 45 €987, 44 €901, 48 €787, 51 €780, 52 €701,
+  53 €547, 50 €455, 47 €387, 49 €337 (before the 10% Christmas sale).
+- Way back: delete the ten rows dated 2026-12-10.
+
 ## 2026-12-09 — Christmas gift band on phones: boxes whole, words below **(owner)**
 
 Owner: on the phone the words were not readable over the boxes and the boxes sat too low; "the right crop of the one

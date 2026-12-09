@@ -90,3 +90,7 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   has the skin's hue (14–18°), so no local colour rule tells them apart. Moved to each `чернови` as „за поправка - 03
   на ръка - …“ so they are not uploaded; the yellow worn photos stay.
 - Option 2 (owner): fixing by hand outline, ring by ring (outline in photography/log/worn-hand-outlines-2026-12-09.json; low-hue metal-swap 9,14 inside it). 52 done and saved; 46, 49, 50, 51 done and saved 2026-12-10 (0 credits). 49 and 51 are openwork: the holes are drawn as `exc`; 51 uses the standard-hue swap scaled by how far it moved each pixel, plus `inc` strips for the solid rim and `skin` areas kept as they are. On a hand, rose is made with `metal-swap.cjs --relative` (without it the shaded metal turns orange-brown). The old „за поправка“ drafts stay in `чернови`.
+
+## Item numbers and weights (owner, 2026-12-10)
+
+44 Обеци цвете 1835, 6,30 g · 45 Пръстен с кръгове 2266, 6,90 g · 46 Пръстен лъв 1363, 9 g · 47 Пръстен с овален камък 2426, 2,70 g · 48 Пръстен морска звезда 2880, 5,50 g · 49 Пръстен цвете с два камъка 2530, 2,35 g · 50 Пръстен две халки 2791, 3,18 g · 51 Пръстен ажурен широк 2837, 5,45 g · 52 Мъжки пръстен с квадратен камък 2498, 4,90 g · 53 Обеци с овален камък 2428, 3,82 g (14K; item number goes in the SKU field).
