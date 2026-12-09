@@ -298,7 +298,8 @@
       "settings": {
         "content_side": "left",
         "image": "shopify://shop_images/xmas-gift-band-boxes.jpg",
-        "image_mobile": "shopify://shop_images/xmas-gift-band-boxes-phone.jpg",
+        "image_mobile": "shopify://shop_images/xmas-gift-band-boxes-phone-square.jpg",
+        "phone_words": "below",
         "eyebrow": "Коледа",
         "heading": "Подарък, който остава",
         "text": "<p>По желание гравираме име, дата или кратко послание.</p>",
