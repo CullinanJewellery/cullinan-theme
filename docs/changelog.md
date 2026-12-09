@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Collection descriptions rewritten: when to wear, why to buy **(owner)**
+
+Owner on „Пръстени от комплекти“: say when to wear them and why to buy them, not what we have. All 22 descriptions
+written earlier today now say the occasion and the reason (everyday wear, anniversaries, birthdays, gifts, a set that
+can be completed later), calm, no superlatives; the ruby / emerald / diamond ones keep the natural-stone, made-to-order,
+price-on-request sentence and the stone's three words. Texts: `tools/out/collection-descriptions-2026-12-09.json`.
+Way back: the earlier texts are in that file's previous commit.
+
 ## 2026-12-09 — Collection pills: smaller text, shorter, sharper photos **(owner)**
 
 Owner: text "a little bit smaller", pills "not that long but don't over do that", photos look low quality. Text 1.3rem
