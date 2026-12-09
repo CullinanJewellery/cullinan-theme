@@ -62,7 +62,16 @@
           >
             <span class="cj-pills__pic">
               {%- if pic -%}
-                {{ pic | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', alt: '', width: 44, height: 44 }}
+                {%- comment -%} 2026-12-09 (owner: "the pictures … with bad quality"): a plain <img>: image_tag's width: 40 shrank the file itself to 40px. 120 / 240px square files, sizes 80px so even a 1× screen takes 120, zoomed in on the piece by CSS. {%- endcomment -%}
+                <img
+                  src="{{ pic | image_url: width: 240, height: 240, crop: 'center' }}"
+                  srcset="{{ pic | image_url: width: 120, height: 120, crop: 'center' }} 120w, {{ pic | image_url: width: 240, height: 240, crop: 'center' }} 240w"
+                  sizes="80px"
+                  alt=""
+                  width="240"
+                  height="240"
+                  loading="lazy"
+                >
               {%- endif -%}
             </span>
             <span class="cj-pills__name">{{ c.title | escape }}</span>
@@ -75,13 +84,13 @@
     /* Oval, soft and centred (owner, 2026-12-09: "not hard looking … oval like in moonmagic"; square before). */
     .cj-pills { margin-block: 1.2rem 1.4rem; }
     .cj-pills__list {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem 1.4rem; margin: 0; padding: 0; list-style: none;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 1.2rem; margin: 0; padding: 0; list-style: none;
     }
     .cj-pills__list > li { flex: 0 0 auto; }
     .cj-pills__pill {
-      display: flex; align-items: center; gap: 1.2rem; min-height: 4.8rem; padding: 0.5rem 2.2rem 0.5rem 0.5rem;
+      display: flex; align-items: center; gap: 1rem; min-height: 4.6rem; padding: 0.4rem 1.7rem 0.4rem 0.4rem;
       border-radius: 99rem; background: #f4f1ef; color: rgba(var(--color-foreground), 0.88); text-decoration: none;
-      font-size: 1.4rem; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap;
+      font-size: 1.3rem; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap;
       box-shadow: inset 0 0 0 1px transparent; transition: background-color 0.3s, box-shadow 0.3s, color 0.3s;
     }
     .cj-pills__pill:hover { background: #ece6e3; color: rgb(var(--color-foreground)); }
@@ -92,7 +101,7 @@
     .cj-pills__pic {
       flex: 0 0 3.8rem; width: 3.8rem; height: 3.8rem; border-radius: 50%; background: #fff; overflow: hidden;
     }
-    .cj-pills__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cj-pills__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
     @media screen and (max-width: 749px) {
       .cj-pills { margin-block: 0.8rem 1.2rem; }
       .cj-pills__list {
@@ -100,7 +109,7 @@
         overscroll-behavior-x: contain; padding-inline: 0.2rem; scroll-padding-inline: 1.5rem;
       }
       .cj-pills__list::-webkit-scrollbar { display: none; }
-      .cj-pills__pill { min-height: 4.2rem; gap: 0.9rem; padding-right: 1.6rem; font-size: 1.3rem; }
+      .cj-pills__pill { min-height: 4rem; gap: 0.8rem; padding-right: 1.3rem; font-size: 1.2rem; }
       .cj-pills__pic { flex-basis: 3.2rem; width: 3.2rem; height: 3.2rem; }
     }
     @media (prefers-reduced-motion: reduce) { .cj-pills__pill { transition: none; } }
