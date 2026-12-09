@@ -1,0 +1,129 @@
+{%- comment -%}
+  Christmas sale popup (2026-12-09, owner: like moonmagic's full-screen sale window; chose "Christmas −10% only": no
+  e-mail field, no prize draw). The real offer only (tools/prices/sale.csv: −10% on all jewellery until 6 January,
+  owner 2026-12-02); no countdown, no "last chance".
+  Once per visitor (localStorage), 3 s after the page opens; never on the cart, the password page, account pages or in
+  the theme editor. It stops by itself after 6 January 2027 (Liquid and the visitor's clock both check).
+  The window lives in a <template>, so its photos load only for the visitor who sees it.
+  Photos: Капка pendant and ring, worn (yellow gold). Way back: remove the render in layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign cj_today = 'now' | date: '%Y%m%d' | plus: 0
+  assign cj_skip = false
+  if cj_today > 20270106 or request.design_mode
+    assign cj_skip = true
+  endif
+  if template.name == 'cart' or template.name == 'password' or template.name contains 'customers'
+    assign cj_skip = true
+  endif
+  assign cj_pic_left = null
+  assign cj_pic_right = null
+  for m in all_products['kapka-visulka'].media
+    if m.preview_image.src contains 'zhalto-03-noseno'
+      assign cj_pic_left = m.preview_image
+      break
+    endif
+  endfor
+  for m in all_products['kapka-prasten'].media
+    if m.preview_image.src contains 'zhalto-03-noseno'
+      assign cj_pic_right = m.preview_image
+      break
+    endif
+  endfor
+-%}
+{%- unless cj_skip -%}
+  <template id="cj-sale-popup">
+    <div class="cj-sale" role="dialog" aria-modal="true" aria-labelledby="cj-sale-title" data-cj-sale>
+      <div class="cj-sale__photos" aria-hidden="true">
+        {%- if cj_pic_left -%}
+          {{ cj_pic_left | image_url: width: 1400 | image_tag: alt: '', class: 'cj-sale__photo', sizes: '(min-width: 750px) 50vw, 100vw' }}
+        {%- endif -%}
+        {%- if cj_pic_right -%}
+          {{ cj_pic_right | image_url: width: 1400 | image_tag: alt: '', class: 'cj-sale__photo cj-sale__photo--right', sizes: '50vw' }}
+        {%- endif -%}
+      </div>
+      <button type="button" class="cj-sale__close" aria-label="Затвори" data-cj-sale-close>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+      <div class="cj-sale__card">
+        <p class="cj-sale__brand">{{ shop.name | escape }}</p>
+        <p class="cj-sale__eyebrow">Коледна отстъпка</p>
+        <h2 class="cj-sale__title" id="cj-sale-title"><span class="cj-sale__big">−10%</span> на всички бижута</h2>
+        <p class="cj-sale__text">Отстъпката вече е в цените, до 6&nbsp;януари.</p>
+        <a class="cj-sale__button" href="{{ routes.all_products_collection_url }}" data-cj-sale-go>Разгледайте бижутата</a>
+        <button type="button" class="cj-sale__no" data-cj-sale-close>Не, благодаря</button>
+      </div>
+      <style>
+        .cj-sale { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+          padding: 2rem; background: #3a2c27; opacity: 0; transition: opacity 0.4s ease; }
+        .cj-sale.is-open { opacity: 1; }
+        .cj-sale__photos { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+        .cj-sale__photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .cj-sale__photos::after { content: ''; position: absolute; inset: 0; background: rgba(42, 30, 26, 0.18); }
+        .cj-sale__close { position: absolute; top: 1.6rem; left: 1.6rem; z-index: 2; width: 4.4rem; height: 4.4rem;
+          display: grid; place-items: center; background: none; border: 0; color: #fff; cursor: pointer; }
+        .cj-sale__close:focus-visible, .cj-sale__no:focus-visible, .cj-sale__button:focus-visible {
+          outline: 2px solid currentColor; outline-offset: 3px; }
+        .cj-sale__card { position: relative; z-index: 1; width: min(40rem, 100%); padding: 4.4rem 3.6rem 3.2rem;
+          background: #E3CAC2; color: #2a1e1a; text-align: center; }
+        .cj-sale__brand { margin: 0 0 2rem; font-family: 'Bodoni Moda', serif; font-size: 1.5rem; letter-spacing: 0.24em; text-transform: uppercase; }
+        .cj-sale__eyebrow { margin: 0 0 1.4rem; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; }
+        .cj-sale__title { margin: 0 0 1.6rem; font-family: var(--font-heading-family); font-weight: 500; font-size: 2.2rem;
+          line-height: 1.2; letter-spacing: 0.06em; text-transform: uppercase; color: inherit; }
+        .cj-sale__big { display: block; font-size: 6.4rem; line-height: 1; letter-spacing: 0.01em; margin-bottom: 0.6rem; }
+        .cj-sale__text { margin: 0 0 2.8rem; font-size: 1.5rem; line-height: 1.5; }
+        .cj-sale__button { display: flex; align-items: center; justify-content: center; min-height: 5.2rem; padding: 0 2.4rem;
+          background: #000; color: #fff; text-decoration: none; font-size: 1.3rem; font-weight: 500; letter-spacing: 0.14em;
+          text-transform: uppercase; transition: background-color 0.35s, color 0.35s, box-shadow 0.35s; }
+        .cj-sale__button:hover { background: transparent; color: #000; box-shadow: inset 0 0 0 1px #000; }
+        .cj-sale__no { margin-top: 1.6rem; padding: 0.8rem; background: none; border: 0; color: inherit; font: inherit;
+          font-size: 1.3rem; text-decoration: underline; text-underline-offset: 0.3rem; cursor: pointer; }
+        @media screen and (max-width: 749px) {
+          .cj-sale__photos { grid-template-columns: 1fr; }
+          .cj-sale__photo--right { display: none; }
+          .cj-sale__card { padding: 3.6rem 2.4rem 2.4rem; }
+          .cj-sale__big { font-size: 5.2rem; }
+          .cj-sale__title { font-size: 1.9rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .cj-sale, .cj-sale__button { transition: none; } }
+      </style>
+    </div>
+  </template>
+  <script>
+    (function () {
+      var KEY = 'cj-sale-popup-2026';
+      try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+      if (new Date() > new Date(2027, 0, 6, 23, 59, 59)) return;
+      var tpl = document.getElementById('cj-sale-popup');
+      if (!tpl) return;
+      setTimeout(function () {
+        if (document.querySelector('.drawer.active, details[open] > .menu-drawer, .cj-sale')) return;
+        var box = tpl.content.firstElementChild.cloneNode(true);
+        var before = document.activeElement;
+        document.body.appendChild(box);
+        document.body.style.overflow = 'hidden';
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        requestAnimationFrame(function () { box.classList.add('is-open'); });
+        var focusables = function () { return box.querySelectorAll('button, a[href]'); };
+        box.querySelector('.cj-sale__button').focus({ preventScroll: true });
+        function close() {
+          box.classList.remove('is-open');
+          document.body.style.overflow = '';
+          document.removeEventListener('keydown', onKey);
+          setTimeout(function () { box.remove(); }, 400);
+          if (before && before.focus) before.focus({ preventScroll: true });
+        }
+        function onKey(e) {
+          if (e.key === 'Escape') { close(); return; }
+          if (e.key !== 'Tab') return;
+          var f = focusables(); var first = f[0]; var last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+        document.addEventListener('keydown', onKey);
+        box.querySelectorAll('[data-cj-sale-close]').forEach(function (b) { b.addEventListener('click', close); });
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+      }, 3000);
+    })();
+  </script>
+{%- endunless -%}

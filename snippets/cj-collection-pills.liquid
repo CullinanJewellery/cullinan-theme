@@ -1,0 +1,101 @@
+{%- comment -%}
+  Collection pills (2026-12-09, owner: "moonmagic have things like that can we add that things for us to"): a row of
+  links above the filter bar, each with a small photo, to the collection's own sub-collections (on a main collection)
+  or to its main collection and sister collections (on a sub-collection, the current one marked). Square, like every
+  button here (design system §5), where moonmagic's are round.
+  Only published collections with at least one piece are shown (never a link to an empty page); the row appears
+  only with two pills or more. Photo: the collection's own image, else its first piece's main photo.
+  Groups: "main:sub,sub,…" — a sub-collection in two groups takes the first.
+{%- endcomment -%}
+{%- liquid
+  assign cj_groups = 'пръстени:пръстени-с-камъни,пръстени-без-камъни,пръстени-от-комплекти,мъжки-пръстени|обеци:детски-обеци,обеци-с-циркони,обеци-с-рубини,обеци-с-изумруди,обеци-с-перли|висулки:висулки-с-камъни,висулки-от-комплекти,вдъхновени-от-природата,кръстове,богородици,зодии|гривни:червен-конец,гривни-с-червен-конец,твърди-гривни,гривни-с-циркони|комплекти:комплекти-с-циркони,комплекти-с-рубини,комплекти-с-перли,комплекти-с-изумруди|камъни:циркони,рубини,изумруди,перли,диаманти,червени-камъни,зелени-камъни|циркони:пръстени-с-циркони,обеци-с-циркони,висулки-с-циркони,гривни-с-циркони,комплекти-с-циркони|рубини:пръстени-с-рубини,обеци-с-рубини,висулки-с-рубини,комплекти-с-рубини|изумруди:пръстени-с-изумруди,обеци-с-изумруди,висулки-с-изумруди,комплекти-с-изумруди|перли:пръстени-с-перли,обеци-с-перли,висулки-с-перли,комплекти-с-перли|диаманти:пръстени-с-диаманти|зодии:зодии-монети,зодии-ажур|аксесоари:брошки,щипки-за-вратовръзка' | split: '|'
+  assign cj_here = collection.handle
+  assign cj_list = ''
+  assign cj_main = ''
+  for g in cj_groups
+    assign g_main = g | split: ':' | first
+    if g_main == cj_here
+      assign cj_main = g_main
+      assign cj_list = g | split: ':' | last
+      break
+    endif
+  endfor
+  if cj_list == ''
+    for g in cj_groups
+      assign g_subs = g | split: ':' | last | split: ','
+      if g_subs contains cj_here
+        assign cj_main = g | split: ':' | first
+        assign g_tail = g | split: ':' | last
+        assign cj_list = cj_main | append: ',' | append: g_tail
+        break
+      endif
+    endfor
+  endif
+  assign cj_handles = cj_list | split: ','
+  assign cj_shown = 0
+  for h in cj_handles
+    assign c = collections[h]
+    if c.id != blank and c.products_count > 0
+      assign cj_shown = cj_shown | plus: 1
+    endif
+  endfor
+-%}
+{%- if cj_shown > 1 -%}
+  <nav class="cj-pills page-width" aria-label="Още колекции">
+    <ul class="cj-pills__list" role="list">
+      {%- for h in cj_handles -%}
+        {%- assign c = collections[h] -%}
+        {%- if c.id == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign pic = c.image
+          if pic == blank
+            assign pic = c.products.first.featured_media.preview_image
+          endif
+        -%}
+        <li>
+          <a
+            class="cj-pills__pill"
+            href="{{ c.url }}"
+            {% if h == cj_here %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span class="cj-pills__pic">
+              {%- if pic -%}
+                {{ pic | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', alt: '', width: 44, height: 44 }}
+              {%- endif -%}
+            </span>
+            <span class="cj-pills__name">{{ c.title | escape }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+  <style>
+    .cj-pills { margin-block: 0.4rem 1.6rem; }
+    .cj-pills__list {
+      display: flex; gap: 1rem; margin: 0; padding: 0.2rem 0 0.6rem; list-style: none;
+      overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    }
+    .cj-pills__list::-webkit-scrollbar { display: none; }
+    .cj-pills__list > li { flex: 0 0 auto; }
+    .cj-pills__pill {
+      display: flex; align-items: center; gap: 1.2rem; min-height: 5.2rem; padding: 0.4rem 1.8rem 0.4rem 0.4rem;
+      background: #f6f1ee; color: rgb(var(--color-foreground)); text-decoration: none;
+      font-size: 1.4rem; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap;
+      outline: 1px solid transparent; outline-offset: -1px; transition: outline-color 0.25s, background-color 0.25s;
+    }
+    .cj-pills__pill:hover { outline-color: rgba(var(--color-foreground), 0.35); }
+    .cj-pills__pill:focus-visible { outline: 2px solid rgb(var(--color-foreground)); outline-offset: 2px; }
+    .cj-pills__pill[aria-current='page'] { background: #fff; outline-color: rgb(var(--color-foreground)); }
+    .cj-pills__pic { flex: 0 0 4.4rem; width: 4.4rem; height: 4.4rem; background: #fff; overflow: hidden; }
+    .cj-pills__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media screen and (max-width: 749px) {
+      .cj-pills { margin-block: 0 1.2rem; }
+      .cj-pills__list { gap: 0.8rem; }
+      .cj-pills__pill { min-height: 4.4rem; gap: 0.9rem; padding-right: 1.4rem; font-size: 1.3rem; }
+      .cj-pills__pic { flex-basis: 3.6rem; width: 3.6rem; height: 3.6rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cj-pills__pill { transition: none; } }
+  </style>
+{%- endif -%}

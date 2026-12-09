@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Collection pills with photos; Christmas sale popup **(owner)**
+
+Owner sent moonmagic's collection pills and its full-screen sale window: "can we add that things for us to". For the
+popup the owner chose "Christmas −10% only" (no e-mail field, no prize draw: those need consent text / rules first).
+- `snippets/cj-collection-pills.liquid`, rendered at the top of `sections/main-collection-product-grid.liquid`: a row of
+  square pills (design system §5; moonmagic's are round), each with a 44px photo (collection image, else its first
+  piece) and the collection's name. Main collection → its sub-collections; sub-collection → its main collection and
+  sisters, the current one marked (aria-current). Groups are a list at the top of the snippet. Only published
+  collections with pieces; the row needs two pills. Phones: scrolls sideways.
+- `snippets/cj-sale-popup.liquid`, rendered before `</body>` in `layout/theme.liquid`: Капка pendant and ring worn photos
+  at the sides (one on phones), a blush card: shop name, „Коледна отстъпка“, „−10% на всички бижута“, „Отстъпката вече е
+  в цените, до 6 януари.“, black button „Разгледайте бижутата“ (all products), „Не, благодаря“. Once per visitor,
+  3 s after the page opens; not on cart, password, account pages or in the editor; ends after 6 January 2027. Escape,
+  the ×, „Не, благодаря“ or a click outside close it; focus stays inside while open.
+Way back: delete the two render lines (and the snippets).
+
 ## 2026-12-09 — Collection trust tile: „Поръчайте с увереност“ **(owner)**
 
 Owner did not like „Купувайте спокойно“ and chose „Поръчайте с увереност“ from six ideas. `snippets/cj-collection-extras.liquid`,
