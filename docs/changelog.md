@@ -8,6 +8,11 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Collection trust tile: „Поръчайте с увереност“ **(owner)**
+
+Owner did not like „Купувайте спокойно“ and chose „Поръчайте с увереност“ from six ideas. `snippets/cj-collection-extras.liquid`,
+on two lines (Поръчайте / с увереност) like before. Way back: put „Купувайте<br>спокойно“ back in that line.
+
 ## 2026-12-09 — Price check; weights for Корона, Дълга лъжичка, the wide-arm cross, Дантела малка **(owner)**
 
 Owner: "check the prices for any problems". All 965 variants were checked against the rules of 2026-12-06 (gold
