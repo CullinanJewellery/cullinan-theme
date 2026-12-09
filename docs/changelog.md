@@ -12,7 +12,7 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 Owner: text "a little bit smaller", pills "not that long but don't over do that", photos look low quality. Text 1.3rem
 (was 1.4; phones 1.2, was 1.3), right padding 1.7rem (was 2.2; phones 1.3, was 1.6), gap photo–text 1rem (was 1.2).
-Photos: 160/240px square sources with `sizes: 40px` (was one 120px file) and zoomed 1.3× on the piece, so the piece
+Photos: the real cause was `image_tag`'s `width: 44`, which shrank the file itself to 44px (blurry on any sharp screen); now a plain `<img>` with 120 / 240px square files (`sizes="80px"`), zoomed 1.3× on the piece, so the piece
 fills the small circle instead of sitting small in the middle of its white background. Way back: the commit before.
 
 ## 2026-12-09 — Descriptions for 22 collections; less space round the pills **(owner)**

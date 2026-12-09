@@ -62,8 +62,16 @@
           >
             <span class="cj-pills__pic">
               {%- if pic -%}
-                {%- comment -%} 2026-12-09 (owner: "the pictures … with bad quality"): sharper source (160 / 240px, square), zoomed in on the piece by CSS. {%- endcomment -%}
-                {{ pic | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', alt: '', width: 40, height: 40, widths: '160, 240', sizes: '40px' }}
+                {%- comment -%} 2026-12-09 (owner: "the pictures … with bad quality"): a plain <img>: image_tag's width: 40 shrank the file itself to 40px. 120 / 240px square files, sizes 80px so even a 1× screen takes 120, zoomed in on the piece by CSS. {%- endcomment -%}
+                <img
+                  src="{{ pic | image_url: width: 240, height: 240, crop: 'center' }}"
+                  srcset="{{ pic | image_url: width: 120, height: 120, crop: 'center' }} 120w, {{ pic | image_url: width: 240, height: 240, crop: 'center' }} 240w"
+                  sizes="80px"
+                  alt=""
+                  width="240"
+                  height="240"
+                  loading="lazy"
+                >
               {%- endif -%}
             </span>
             <span class="cj-pills__name">{{ c.title | escape }}</span>
