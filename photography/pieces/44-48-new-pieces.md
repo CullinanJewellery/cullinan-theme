@@ -59,3 +59,21 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   instead of lying sideways as in the raw; ring, eyes and mouth stone checked zoomed in). Old woman's-hand photo in
   `чернови`.
 - Credits 6; balance 1. Still to redo standing: 47, 48, 49, 50 (12 credits) when credits refill.
+
+## Owner, 2026-12-09: standing photos from close-up box photos
+
+- Owner bought credits; asked again for rings standing as in his box photos, and later: "make them at the beginning
+  with the raw photo don't use the made ones". Tries with my finished photos as design reference came out as the old
+  front view or changed the design (49 petals, 50 as three bands); a pose reference of ring A standing on its band made
+  the rings stand but still changed 47 and 50 (39 credits for these tries, none used).
+- The owner then sent six close-ups from the box (saved in each `сурови снимки` as „изправен отблизо <id>.jpg“).
+  Prompt: "turn the first image into a studio photo, keep the ring and the angle exactly, remove the box, the ring
+  stands on the bottom of its band", ring A d3489c52 only for standing-on-band and look (18 credits). Owner: 45, 46,
+  51 good; 47 wrong (round stone, curls; not redone, owner), 48 not redone (owner).
+- 52 came out side-on; redone with the close-up as the only reference and "keep the camera angle exactly as in this
+  photo" (job 9f658937, 3 credits): matches.
+- Finish as usual (neutral, gold-standard --keep-sat, 46 --keep-red, bg-even, frame c; rose gold-standard --metal rose;
+  white metals-from-yellow, 46 --red-stone). All pass check-photo. Saved as 01 in all three metals for 45, 46, 51, 52;
+  old 45/46 mains in `чернови` („заменена 2026-12-09“). Jobs: 45 f413bdb5, 46 8c8059c9, 51 7f662ded, 52 9f658937.
+- Lesson: for standing photos give the owner's close-up as the photo to edit (the model keeps the ring and the angle);
+  a pose reference or a finished photo as design source makes it redraw the ring.
