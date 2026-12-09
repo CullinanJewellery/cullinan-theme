@@ -17,7 +17,7 @@
   button and the shade on the right (computers; phones as before).
 {%- endcomment -%}
 
-<div class="gift-guide{% if section.settings.content_side == 'right' %} gift-guide--right{% endif %}{% if section.settings.text_tone == 'dark' and section.settings.image != blank %} gift-guide--dark{% endif %}{% if section.settings.image == blank %} gift-guide--empty{% endif %}">
+<div class="gift-guide{% if section.settings.content_side == 'right' %} gift-guide--right{% endif %}{% if section.settings.text_tone == 'dark' and section.settings.image != blank %} gift-guide--dark{% endif %}{% if section.settings.image == blank %} gift-guide--empty{% endif %}{% if section.settings.phone_words == 'below' and section.settings.image != blank %} gift-guide--phone-below{% endif %}">
   <div class="gift-guide__media">
     {%- if section.settings.image != blank -%}
       {%- if section.settings.image_mobile != blank -%}
@@ -154,6 +154,17 @@
         { "value": "dark", "label": "Dark, no shade (light photograph)" }
       ],
       "default": "light"
+    },
+    {
+      "type": "select",
+      "id": "phone_words",
+      "label": "Phones: words",
+      "options": [
+        { "value": "over", "label": "Over the photograph" },
+        { "value": "below", "label": "Below the photograph" }
+      ],
+      "default": "over",
+      "info": "Below: the phone photograph is shown whole (any shape) and the words sit on a dark strip under it. Use it when the piece fills the photograph."
     },
     {
       "type": "image_picker",
