@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Christmas theme: „Подарък, който остава“ band shows the gift boxes **(owner)**
+
+Owner: in the Christmas theme's homepage band „Коледа / Подарък, който остава“ add "the picture that is for Christmas
+with the boxes". Source: `Кутии/Коледа 2026 Instagram и Facebook/01-vsichki-bez-tekst-2160.jpg` (4:5). The band is
+about 2.5:1 on computers with the words on the left, so the picture was widened with Higgsfield outpaint twice (2 + 2
+credits; the second after cutting the right fifth, so the boxes sit right of centre and the words have the fir and
+the dark wall on the left). The outpaint redrew the boxes smaller and garbled „www.studio-cullinan.com“, so the boxes
+were put back from the original picture locally (aligned with SIFT, feathered). Files: `xmas-gift-band-boxes.jpg`
+(3168 × 1344, computers) and `xmas-gift-band-boxes-phone.jpg` (the original 4:5, phones), uploaded to Files in admin;
+`templates/index.json` on `fluid-sizes` only (`xmas_band` image, image_mobile). Sources: `Коледа - начална снимка/
+Подарък който остава - кутии - компютър.png`, `xmas-outpaint*.png`. Way back: remove the two image lines.
+
 ## 2026-12-09 — Луна – пръстен: worn photos from the About page picture **(owner)**
 
 Owner: the „Нашата история“ picture on За нас has the Луна ring on the right hand; "cut it in half zoom it … used
