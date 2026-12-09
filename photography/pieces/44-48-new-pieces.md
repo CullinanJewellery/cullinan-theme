@@ -85,3 +85,7 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   on the finished yellow, kept only inside a hand-drawn ring outline (49, 51) or GrabCut inside that outline (46, 50,
   52; their gold is the skin's hue 14–18°, so hue alone turned the skin grey). Saved as „03 на ръка“ in the three
   metals; 46's old yellow 03 in `чернови`. Thin gold lines may remain at a few band edges in rose/white of 46 and 50.
+- Re-check (owner: "check again if anything needs fixing"): the rose and white worn photos of 46, 49, 50, 51, 52 are
+  not good enough. Band ends in shadow stay gold, and widening the area turns skin grey: in these AI pictures the gold
+  has the skin's hue (14–18°), so no local colour rule tells them apart. Moved to each `чернови` as „за поправка - 03
+  на ръка - …“ so they are not uploaded; the yellow worn photos stay.

@@ -466,3 +466,8 @@ the product photos as detail references. The AI still makes the whole picture (n
     pose may differ, and the size on the hand stays as in his photo; the same for every kind of jewellery. Prompt:
     "pushed all the way down to the base of the finger, snug ... keep the ring's size compared with the finger exactly
     as in the first photo", a scene chosen per piece.
+
+89. **Rose and white of a worn photo fail locally when the AI's gold has the skin's hue (2026-12-09, rings 46, 49–52).**
+    Gold at 14–18° against skin at 10–22°: metal-swap --hand, GrabCut and hand-drawn outlines each left gold band ends
+    or grey patches on the skin. Check the hue of the gold against the skin in the yellow worn photo before promising
+    three metals; when they overlap, ask the owner how to proceed rather than spend hours on outlines.
