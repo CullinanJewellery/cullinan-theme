@@ -89,3 +89,4 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   not good enough. Band ends in shadow stay gold, and widening the area turns skin grey: in these AI pictures the gold
   has the skin's hue (14–18°), so no local colour rule tells them apart. Moved to each `чернови` as „за поправка - 03
   на ръка - …“ so they are not uploaded; the yellow worn photos stay.
+- Option 2 (owner): fixing by hand outline, ring by ring (outline in photography/log/worn-hand-outlines-2026-12-09.json; low-hue metal-swap 9,14 inside it). 52 done and saved; 46, 49, 50, 51 still in `чернови` „за поправка“.
