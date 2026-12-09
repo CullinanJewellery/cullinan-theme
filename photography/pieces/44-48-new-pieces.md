@@ -59,3 +59,38 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   instead of lying sideways as in the raw; ring, eyes and mouth stone checked zoomed in). Old woman's-hand photo in
   `чернови`.
 - Credits 6; balance 1. Still to redo standing: 47, 48, 49, 50 (12 credits) when credits refill.
+
+## Owner, 2026-12-09: standing photos from close-up box photos
+
+- Owner bought credits; asked again for rings standing as in his box photos, and later: "make them at the beginning
+  with the raw photo don't use the made ones". Tries with my finished photos as design reference came out as the old
+  front view or changed the design (49 petals, 50 as three bands); a pose reference of ring A standing on its band made
+  the rings stand but still changed 47 and 50 (39 credits for these tries, none used).
+- The owner then sent six close-ups from the box (saved in each `сурови снимки` as „изправен отблизо <id>.jpg“).
+  Prompt: "turn the first image into a studio photo, keep the ring and the angle exactly, remove the box, the ring
+  stands on the bottom of its band", ring A d3489c52 only for standing-on-band and look (18 credits). Owner: 45, 46,
+  51 good; 47 wrong (round stone, curls; not redone, owner), 48 not redone (owner).
+- 52 came out side-on; redone with the close-up as the only reference and "keep the camera angle exactly as in this
+  photo" (job 9f658937, 3 credits): matches.
+- Finish as usual (neutral, gold-standard --keep-sat, 46 --keep-red, bg-even, frame c; rose gold-standard --metal rose;
+  white metals-from-yellow, 46 --red-stone). All pass check-photo. Saved as 01 in all three metals for 45, 46, 51, 52;
+  old 45/46 mains in `чернови` („заменена 2026-12-09“). Jobs: 45 f413bdb5, 46 8c8059c9, 51 7f662ded, 52 9f658937.
+- Lesson: for standing photos give the owner's close-up as the photo to edit (the model keeps the ring and the angle);
+  a pose reference or a finished photo as design source makes it redraw the ring.
+- 47: owner chose the box-pose round's photo (c47, standing, oval stone, one teardrop loop): "make the edit for him
+  too". Finished the same way, all checks pass; saved as 01 in the three metals (old mains in `чернови`). No new credits.
+- 2026-12-09, worn photos 46, 49, 50, 51, 52 (owner's new rule, lesson 88; owner: "good, finish all five"): Nano Banana
+  4k from his raw hand photo + raw box photo (jobs 49 b9ae1398, 50 d6bd0417, 51 9ce1c70e, 52 10d5cac7, 46 b3d584a4;
+  15 credits). Yellow: gold-standard --box --hue 24,29 --turn -6 (46 --keep-red). Rose and white: metal-swap --hand
+  on the finished yellow, kept only inside a hand-drawn ring outline (49, 51) or GrabCut inside that outline (46, 50,
+  52; their gold is the skin's hue 14–18°, so hue alone turned the skin grey). Saved as „03 на ръка“ in the three
+  metals; 46's old yellow 03 in `чернови`. Thin gold lines may remain at a few band edges in rose/white of 46 and 50.
+- Re-check (owner: "check again if anything needs fixing"): the rose and white worn photos of 46, 49, 50, 51, 52 are
+  not good enough. Band ends in shadow stay gold, and widening the area turns skin grey: in these AI pictures the gold
+  has the skin's hue (14–18°), so no local colour rule tells them apart. Moved to each `чернови` as „за поправка - 03
+  на ръка - …“ so they are not uploaded; the yellow worn photos stay.
+- Option 2 (owner): fixing by hand outline, ring by ring (outline in photography/log/worn-hand-outlines-2026-12-09.json; low-hue metal-swap 9,14 inside it). 52 done and saved; 46, 49, 50, 51 done and saved 2026-12-10 (0 credits). 49 and 51 are openwork: the holes are drawn as `exc`; 51 uses the standard-hue swap scaled by how far it moved each pixel, plus `inc` strips for the solid rim and `skin` areas kept as they are. On a hand, rose is made with `metal-swap.cjs --relative` (without it the shaded metal turns orange-brown). The old „за поправка“ drafts stay in `чернови`.
+
+## Item numbers and weights (owner, 2026-12-10)
+
+44 Обеци цвете 1835, 6,30 g · 45 Пръстен с кръгове 2266, 6,90 g · 46 Пръстен лъв 1363, 9 g · 47 Пръстен с овален камък 2426, 2,70 g · 48 Пръстен морска звезда 2880, 5,50 g · 49 Пръстен цвете с два камъка 2530, 2,35 g · 50 Пръстен две халки 2791, 3,18 g · 51 Пръстен ажурен широк 2837, 5,45 g · 52 Мъжки пръстен с квадратен камък 2498, 4,90 g · 53 Обеци с овален камък 2428, 3,82 g (14K; item number goes in the SKU field).

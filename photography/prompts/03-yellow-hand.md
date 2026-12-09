@@ -1,5 +1,11 @@
 # Yellow 03 on the hand
 
+**Worn photos of every kind of jewellery (owner, 2026-12-09; replaces 2026-11-30's "copy his photo"):** the owner's
+raw worn photo gives only the piece's size compared with the finger or body, and which way it is turned. The piece is
+worn properly, as by someone who bought their size: a ring sits snug at the base of the finger, never halfway up
+(his raw photos show rings halfway because they don't fit his fingers). Every worn photo has its own background and
+setting (never the same plain grey on all), and the hand's pose may differ too. Men's pieces on a man's hand.
+
 **Every worn photo its own hand (owner, 2026-11-27):** from set 32 on, each worn photo uses a different woman's hand
 with a different nail colour, chosen so the piece stands out; the focus stays on the jewellery. The nude-pink manicure
 below is one choice among several, not the rule. Never the owner's own hand from the raw photos.

@@ -8,6 +8,35 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-10 — Pieces 44–48, 51, 52 in the shop **(owner)**
+
+- Owner: "check and add the ready ones". Seven products from the finished photos (upload copies made with
+  `tools/upload-copies.cjs`, checked on a sheet: rings standing, 46 and 52 worn on a man's hand, 48 lying as the owner
+  chose), made with `tools/new-products-44-52.mjs` (a copy of the 28–33 script that also adds the manual collections):
+  44 **Магнолия** (обеци, English lock), 45 **Ехо**, 46 **Лъвско сърце** (two red and one white zircon, men's),
+  47 **Грация**, 48 **Морска звезда**, 51 **Арабеска**, 52 **Граф** (men's). Names are my choice (`docs/product-names.md`).
+  14K yellow, white, rose; rings in sizes 53–60 (the owner gave no sizes; men's rings may need bigger ones); item
+  numbers as SKU; photo alt = material. Collections: Обеци; Цирконий, Камъни, Пръстени с цирконий; Дамски Пръстени
+  (45, 47, 48, 51) or Мъжки пръстени and Подаръци за него (46, 52). Online Store channel added in admin (bulk).
+- Prices from the owner's weights (`weights.csv` rows renamed, `update-prices.mjs --apply`), Christmas −10% shown:
+  e.g. Лъвско сърце €1,287 → €1,159.99, Магнолия €901 → €811, Грация €387 → €349.99.
+- Checked on the main preview on a computer and at 390px (real page HTML in a 390px frame): photos, price, sale,
+  sizes, breadcrumb.
+- Not yet: 49 and 50 (no standing main photo), 53 (no photos).
+- Way back: delete the seven products (handles magnoliya-obetsi, eho, lavsko-sartse, gratsiya, morska-zvezda,
+  arabeska, graf) and rename their weights.csv rows back to the working names.
+
+## 2026-12-10 — Item numbers and weights of pieces 44–53 **(owner)**
+
+- Owner sent a box photo of each piece with its item number, plus the 14K weights: 44 flower earrings 1835, 6,30 g;
+  45 ring with circles 2266, 6,90 g; 46 lion 1363, 9 g; 47 ring with an oval stone 2426, 2,70 g; 48 starfish 2880,
+  5,50 g; 49 flower ring 2530, 2,35 g; 50 two bands 2791, 3,18 g; 51 wide openwork 2837, 5,45 g; 52 men's square stone
+  2498, 4,90 g; 53 oval-stone earrings 2428, 3,82 g. Added to `tools/prices/weights.csv` under working names
+  („работно име“, no products yet); rename each row to the product's name when the product is made, then run
+  `update-prices.mjs --apply`. By rates.csv, 14K gold: 46 €1287, 45 €987, 44 €901, 48 €787, 51 €780, 52 €701,
+  53 €547, 50 €455, 47 €387, 49 €337 (before the 10% Christmas sale).
+- Way back: delete the ten rows dated 2026-12-10.
+
 ## 2026-12-09 — Christmas gift band on phones: boxes whole, words below **(owner)**
 
 Owner: on the phone the words were not readable over the boxes and the boxes sat too low; "the right crop of the one

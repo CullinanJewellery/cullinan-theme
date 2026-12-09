@@ -39,6 +39,7 @@ Handles (web addresses) keep their old words. Replaces the 2026-10-28 virtue nam
 | 28 | multicolour set, blue pear | Лазур – пръстен / обеци (2026-12-02) |
 | 29 | multicolour set, pink pear | Зора – пръстен / обеци |
 | 34–43 | children's earrings (2026-12-08, collection „Детски обеци“) | 34 Безкрай (infinity), 35 Сърчице (open heart), 36 Венче (openwork hoops), 37 Листенце (wave ending in a leaf), 38 Пътечка (row of stones over a plain band), 39 Лъч (plain hoops), 40 Дъга (five stones, colours to choose), 41 Скреж (stones in textured rhodium), 42 Искрици (three small stones), 43 Пеперуда (butterfly) |
+| 44–52 | single pieces (2026-12-10) | 44 Магнолия (earrings, four petals, rhodium flower), 45 Ехо (three circles of stones), 46 Лъвско сърце (lion, men's), 47 Грация (oval stone, open loop), 48 Морска звезда (starfish), 51 Арабеска (wide openwork, line of stones), 52 Граф (men's, stone in a square); 49, 50, 53 not yet made |
 | 30 | spoons and fork | Лъжичка с релеф / с камък / с роза, Ажурна лъжичка (Лъжичка с халка until 2026-12-04), Дълга лъжичка, Лъжичка талисман, Вилица |
 | 31 | openwork silver bangle | Акант |
 | 32 | fan set | Ветрило – висулка / обеци / пръстен |
