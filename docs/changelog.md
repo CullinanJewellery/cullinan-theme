@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Collection cards on a computer: the worn photo fills the frame **(owner)**
+
+Owner sent a screenshot of Лазур – пръстен on hover: the worn photo (3:4) sat in the square frame with bands at its
+sides, and the main photo's shadow showed through them. `assets/crown.css` (from 750px): the second slide has a white
+back and `object-fit: cover`, so the worn photo fills the square (a little cut at the top and bottom). Phones already
+used cover. Way back: delete the rule dated 2026-12-09 in crown.css.
+
 ## 2026-12-08 — Earrings 34–43: the fixed photos swapped in on the store **(owner)**
 
 Owner: "the picture we upload for the products were with some defects now they are fixed so change them with the new
