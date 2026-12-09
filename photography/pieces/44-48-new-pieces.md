@@ -77,3 +77,5 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   old 45/46 mains in `чернови` („заменена 2026-12-09“). Jobs: 45 f413bdb5, 46 8c8059c9, 51 7f662ded, 52 9f658937.
 - Lesson: for standing photos give the owner's close-up as the photo to edit (the model keeps the ring and the angle);
   a pose reference or a finished photo as design source makes it redraw the ring.
+- 47: owner chose the box-pose round's photo (c47, standing, oval stone, one teardrop loop): "make the edit for him
+  too". Finished the same way, all checks pass; saved as 01 in the three metals (old mains in `чернови`). No new credits.
