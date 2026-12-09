@@ -129,7 +129,8 @@ rules in `crown.css`. Way back: the values in the "Now" column. Known side effec
 ## 5. Corners, borders, shadows
 
 - **All corners square**: buttons, inputs, cards, media, badges, variant pills, popups (`*_radius: 0`).
-  Exceptions: the round ring around trust-band icons, colour swatch circles, the About page jump-link pills.
+  Exceptions: the round ring around trust-band icons, colour swatch circles, the About page jump-link pills, the
+  collection pills above the filter bar (oval, round photo; owner 2026-12-09: "not hard looking … oval like in moonmagic").
 - Hairlines: `rgba(var(--color-button), 0.16–0.22)` (black at low opacity since 2026-10-06; rosewood before) for dividers and card borders.
 - Shadows: none, except the filter dropdown panel (`0 1.6rem 4rem rgba(42,30,26,.1)`).
 
