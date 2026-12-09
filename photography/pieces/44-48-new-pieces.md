@@ -79,3 +79,9 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   a pose reference or a finished photo as design source makes it redraw the ring.
 - 47: owner chose the box-pose round's photo (c47, standing, oval stone, one teardrop loop): "make the edit for him
   too". Finished the same way, all checks pass; saved as 01 in the three metals (old mains in `чернови`). No new credits.
+- 2026-12-09, worn photos 46, 49, 50, 51, 52 (owner's new rule, lesson 88; owner: "good, finish all five"): Nano Banana
+  4k from his raw hand photo + raw box photo (jobs 49 b9ae1398, 50 d6bd0417, 51 9ce1c70e, 52 10d5cac7, 46 b3d584a4;
+  15 credits). Yellow: gold-standard --box --hue 24,29 --turn -6 (46 --keep-red). Rose and white: metal-swap --hand
+  on the finished yellow, kept only inside a hand-drawn ring outline (49, 51) or GrabCut inside that outline (46, 50,
+  52; their gold is the skin's hue 14–18°, so hue alone turned the skin grey). Saved as „03 на ръка“ in the three
+  metals; 46's old yellow 03 in `чернови`. Thin gold lines may remain at a few band edges in rose/white of 46 and 50.
