@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Collection pills: oval, soft, centred **(owner)**
+
+Owner: "the design for this things is bad not position well … i don't like the square forms for them maybe oval like
+in moonmagic". `snippets/cj-collection-pills.liquid`: fully rounded pills with a round 38px photo, soft warm grey
+(#f4f1ef), no border (the current one white with a thin ring), centred and wrapping on a computer with more space
+above and below; phones scroll sideways. Recorded as an exception in design-system §5. Way back: the square CSS is in
+the commit before this one.
+
 ## 2026-12-09 — Collection pills with photos; Christmas sale popup **(owner)**
 
 Owner sent moonmagic's collection pills and its full-screen sale window: "can we add that things for us to". For the
