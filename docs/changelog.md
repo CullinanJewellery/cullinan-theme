@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Collection pills: smaller text, shorter, sharper photos **(owner)**
+
+Owner: text "a little bit smaller", pills "not that long but don't over do that", photos look low quality. Text 1.3rem
+(was 1.4; phones 1.2, was 1.3), right padding 1.7rem (was 2.2; phones 1.3, was 1.6), gap photo–text 1rem (was 1.2).
+Photos: 160/240px square sources with `sizes: 40px` (was one 120px file) and zoomed 1.3× on the piece, so the piece
+fills the small circle instead of sitting small in the middle of its white background. Way back: the commit before.
+
 ## 2026-12-09 — Descriptions for 22 collections; less space round the pills **(owner)**
 
 Owner: the collections the pills open "don't have any descriptions", and the pills had too much white space round
