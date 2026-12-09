@@ -7538,6 +7538,17 @@ html body [id^='shopify-section-'][id$='__related-products'] .product-card-wrapp
   html body #product-grid .product-card-wrapper .card__track > .card__slide > img {
     object-fit: contain;
   }
+
+  /* 2026-12-09 (owner, screenshot of Лазур – пръстен: "fix this problem"): the second photo is a worn photo in 3:4,
+     so shown whole it left bands at its sides through which the first photo's shadow showed. It fills the square
+     frame now (cut a little at the top and bottom), with white behind it. Way back: delete this rule. */
+  html body #product-grid .product-card-wrapper .card__track > .card__slide + .card__slide {
+    background-color: #fff;
+  }
+
+  html body #product-grid .product-card-wrapper .card__track > .card__slide + .card__slide > img {
+    object-fit: cover;
+  }
 }
 
 /* ---------------------------------------------------------------------------
