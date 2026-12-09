@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-09 — Луна – пръстен: worn photos from the About page picture **(owner)**
+
+Owner: the „Нашата история“ picture on За нас has the Луна ring on the right hand; "cut it in half zoom it … used
+for a worn photo". The ring there matches the product (pearl in four prongs, thin plain band). Crop of the original
+(`За нас/about-story-hands.png`, 4800 × 3584): x 2428–4428, y 760–2760 (the right hand only, the other hand's fingertip
+left out), 2048 × 2048, no AI. White and rose made locally (no credits): metal-swap.cjs, kept only inside a mask of
+the ring's own gold pixels (Lab b* and b*/a*, darker-than-skin gold next to it, the top-right prong and the band's
+end), the pearl left out (a first try with the BiRefNet outline greyed the pearl's rim and the skin round the cup).
+Saved as „03 на ръка - <метал>.png“ in the ring's folders; the worn photo of 2026-12-06 (from the owner's raw photo,
+never uploaded) moved to `чернови`. Uploaded to the product with alt „14К … злато“, so each metal's card and page show
+their own hand. Way back: delete the three media in admin.
+
 ## 2026-12-09 — Collection descriptions rewritten: when to wear, why to buy **(owner)**
 
 Owner on „Пръстени от комплекти“: say when to wear them and why to buy them, not what we have. All 22 descriptions
