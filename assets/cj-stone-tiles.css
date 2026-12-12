@@ -406,3 +406,15 @@ product-info.cj-natural-on [id^='DeliveryNote-'] {
     transition: none;
   }
 }
+
+/* A fieldset grows to its widest content by default; the tab bar would push the page wider than a phone. */
+.product-form__input--stone {
+  min-width: 0;
+  min-inline-size: 0;
+}
+
+.cj-stones,
+.cj-stones__panel,
+.cj-stones__bar {
+  min-width: 0;
+}
