@@ -12,36 +12,37 @@
   {% render 'cj-stone-picture', name: value.name %}
 {%- endcomment -%}
 {%- liquid
-  assign cj_stone_down = name | append: '' | downcase
-  assign cj_stone_file = ''
-  assign cj_stone_tint = ''
   comment
-    2026-12-08 (Дъга, Пеперуда): pink and black zirconia have no picture of their own yet; they use the zircon
-    picture tinted in assets/cj-stone-tiles.css (.cj-stone-pic--pink / --black) until real pictures are uploaded.
+    2026-12-12 (owner: the stones "like glamira"): one matching set, every stone the same round brilliant seen from
+    above, same size and light (Higgsfield sheet, Claude outputs/stones-sheet-2026-12-12.png, cropped to
+    assets/cj-stone-<colour>.jpg). The same picture for a colour's zircon, natural and lab-grown stone, as Glamira does.
+    „Синтетичен“ contains „син“, so it is removed before the colour words are read. Pearls keep the old picture.
   endcomment
-  if cj_stone_down contains 'розов' or cj_stone_down contains 'pink'
-    assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_43_02_PM.png'
-    assign cj_stone_tint = 'cj-stone-pic--pink'
-  elsif cj_stone_down contains 'черен' or cj_stone_down contains 'black'
-    assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_43_02_PM.png'
-    assign cj_stone_tint = 'cj-stone-pic--black'
-  elsif cj_stone_down contains 'зелен' or cj_stone_down contains 'изумруд' or cj_stone_down contains 'green' or cj_stone_down contains 'emerald'
-    assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_18_PM.png'
-  elsif cj_stone_down contains 'рубин' or cj_stone_down contains 'червен' or cj_stone_down contains 'ruby'
-    assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_14_PM.png'
-  elsif cj_stone_down contains 'сапфир' or cj_stone_down contains 'син' or cj_stone_down contains 'sapphire'
-    assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_09_PM.png'
-  elsif cj_stone_down contains 'перл' or cj_stone_down contains 'pearl'
+  assign cj_stone_down = name | append: '' | downcase | remove: 'синтетичен'
+  assign cj_stone_asset = ''
+  assign cj_stone_file = ''
+  if cj_stone_down contains 'перл' or cj_stone_down contains 'pearl'
     assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_05_PM.png'
-  elsif cj_stone_down contains 'диамант' or cj_stone_down contains 'diamond'
-    assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_01_PM.png'
-  elsif cj_stone_down contains 'циркон' or cj_stone_down contains 'zircon'
-    assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_43_02_PM.png'
+  elsif cj_stone_down contains 'розов' or cj_stone_down contains 'pink'
+    assign cj_stone_asset = 'cj-stone-pink.jpg'
+  elsif cj_stone_down contains 'черен' or cj_stone_down contains 'black'
+    assign cj_stone_asset = 'cj-stone-black.jpg'
+  elsif cj_stone_down contains 'червен' or cj_stone_down contains 'рубин' or cj_stone_down contains 'ruby'
+    assign cj_stone_asset = 'cj-stone-red.jpg'
+  elsif cj_stone_down contains 'зелен' or cj_stone_down contains 'изумруд' or cj_stone_down contains 'green' or cj_stone_down contains 'emerald'
+    assign cj_stone_asset = 'cj-stone-green.jpg'
+  elsif cj_stone_down contains 'сапфир' or cj_stone_down contains 'син' or cj_stone_down contains 'sapphire'
+    assign cj_stone_asset = 'cj-stone-blue.jpg'
+  elsif cj_stone_down contains 'диамант' or cj_stone_down contains 'diamond' or cj_stone_down contains 'циркон' or cj_stone_down contains 'zircon'
+    assign cj_stone_asset = 'cj-stone-white.jpg'
   endif
-  if cj_stone_file != ''
+  if cj_stone_asset != ''
+    assign cj_stone_url = cj_stone_asset | asset_url
+    echo '<img src="' | append: cj_stone_url | append: '" width="60" height="60" loading="lazy" alt="">'
+  elsif cj_stone_file != ''
     assign cj_stone_image = images[cj_stone_file]
     if cj_stone_image != blank
-      echo cj_stone_image | image_url: width: 180 | image_tag: width: 60, height: 60, widths: '60, 120, 180', sizes: '60px', loading: 'lazy', alt: '', class: cj_stone_tint
+      echo cj_stone_image | image_url: width: 180 | image_tag: width: 60, height: 60, widths: '60, 120, 180', sizes: '60px', loading: 'lazy', alt: ''
     endif
   endif
 -%}

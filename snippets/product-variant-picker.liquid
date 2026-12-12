@@ -176,17 +176,27 @@
               {{- option.selected_value -}}
             </span>
           </legend>
-          <div class="cj-stone-tiles">
-            {% render 'product-variant-options',
-              product: product,
-              option: option,
-              block: block,
-              picker_type: 'stone',
-              twin: twin
-            %}
-            {%- comment -%} Natural stones on request (2026-11-30, owner): snippets/cj-natural-stones.liquid. {%- endcomment -%}
-            {%- render 'cj-natural-stones', product: product, part: 'tiles' -%}
+          {%- comment -%}
+            2026-12-12 (owner: "like theirs естествени лабораторно направени … the ones that we made to be first"):
+            our stones as the first group, then natural and lab-grown on request (snippets/cj-natural-stones.liquid).
+          {%- endcomment -%}
+          <div class="cj-stone-group">
+            <p class="cj-stone-group__head">
+              <span class="cj-stone-group__title">Цирконий</span>
+              <span class="cj-stone-group__count">{{ option.values.size }}</span>
+            </p>
+            <div class="cj-stone-tiles">
+              {% render 'product-variant-options',
+                product: product,
+                option: option,
+                block: block,
+                picker_type: 'stone',
+                twin: twin
+              %}
+            </div>
           </div>
+          {%- assign cj_own_stones = option.values | join: '|' -%}
+          {%- render 'cj-natural-stones', product: product, part: 'groups', own: cj_own_stones -%}
         </fieldset>
       {%- elsif picker_type == 'swatch' -%}
         <fieldset class="js product-form__input product-form__input--swatch">
