@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-13 — Menu: „Рубини“ and „Изумруди“ again **(owner, reverses 2026-11-30)**
+
+Owner: "i want the name to be изумруд and рубини if anyone wants them they will get that why would you change the
+name". Main menu → Камъни: „Червени камъни“ → „Рубини“ (/collections/рубини), „Зелени камъни“ → „Изумруди“
+(/collections/изумруди), the menu as before 2026-11-30. This reverses the 2026-11-30 rule that zirconia pieces are
+found only under the colour groups: the owner's reason is that real rubies and emeralds can be ordered (on request).
+Рубини has 6 pieces and Изумруди 3 (Червени / Зелени камъни have 9 and 5: Дъга, Пеперуда, Лъвско сърце are not in
+Рубини); the colour-group collections still exist. Way back: the two menu items → Червени камъни, Зелени камъни.
+
 ## 2026-12-13 — Menu Камъни: each stone once **(owner)**
 
 Owner (screenshot of the phone menu): "why are there two rubins and other stones appear two times i said bring back
