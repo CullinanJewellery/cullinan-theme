@@ -163,3 +163,13 @@ reference only; prices are written by `tools/prices/update-prices.mjs` once the 
   standing-and-lying photo). 38 and 41: the old yellow-only `02 изправени` renamed `04 изправени` so it comes after
   the main photo. Stones: white zircon („Бял цирконий“) for every pair; only 40 and 43 also have the colours the
   owner asked for.
+
+## 2026-12-12 — floor colour spots removed (36, 37, 38, 41, 42, 43; waiting for approval)
+
+Owner: "earrings пеперуда, искрици, скреж, пътечка, листенце, венче they have spot on the backround that are seen ... the
+color is seen and it looks bad". With the colour boosted 5×, the spots were warm gold/orange reflections lying on the white floor under
+each hoop (strongest on Скреж and Пеперуда). Fix, free and local: BiRefNet (rembg `birefnet-general`) cut-out of the piece
+from each yellow photo (it leaves the floor reflections outside); outside the cut-out every pixel keeps its brightness
+(the shadow stays exactly as it was) and takes the paper's neutral tint (251, 251, 253); the piece's pixels are copied back
+unchanged. The same mask is used for that photo's white and rose copies and for 43's stone-colour variants. 40 files saved in each
+piece's `чернови` as „… - фон изчистен (чака одобрение).png“. Sheet: `Claude outputs/children-earrings-background-before-after.jpg`.

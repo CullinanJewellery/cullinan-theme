@@ -8,6 +8,26 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — Stone choice opens like Glamira's, with the Произход tabs **(owner)**
+
+Owner, after the grouped tiles: first "i want it to open like theirs … theirs is like ours for the metal" (tried: a
+closed box like the metal's that dropped a panel over the page, commit 4e6b5a4e), then "you know what i want to open
+like their not like our and to have произход всички естествени отгледани в лаборатория to open like thiers".
+Glamira looked at again (ring Lorenz): a row „Камъни“ (bold) with the chosen stone in grey under it, the stone's
+picture and a caret at the right; it opens in place a grey bar „ПРОИЗХОД · ВСИЧКИ · Естествен · Отгледан в
+лаборатория“ and a scrolling box of groups by stone kind (Диамант, Скъпоценни камъни, …, Синтетичен цирконий) with
+counts and carets; „Естествен“ shows only natural stones, „Отгледан в лаборатория“ the lab-grown ones and the zircons.
+- Ours (`snippets/cj-natural-stones.liquid` part 'panel', `snippets/product-variant-picker.liquid`,
+  `assets/cj-natural-stones.js`, `assets/cj-stone-tiles.css`): row „Камък“; panel in place; tabs „Всички /
+  Естествени / Отгледани в лаборатория“; groups „Цирконий“ (our stones, the variants, first), „Диамант“, „Скъпоценни
+  камъни“ (рубин, изумруд, сапфир, розов сапфир), natural first then „Синтетичен …“, „по запитване“ on the last two;
+  counts follow the tab; each group folds with its caret. Open/closed, the tab and folded groups stay after a stone or
+  size is picked (kept on <product-info>). A `?natural=` link opens the panel with that stone chosen.
+- Not copied: Glamira's list/grid switch and its „Качество“ (quality) box under a chosen stone.
+- Checked on the preview: Корона (computer: tabs, counts, zircon pick keeps panel and tab), Граф (natural diamond →
+  inquiry), Дъга on a phone (390: no sideways scroll, the tab bar slides).
+- Way back: revert 324f3098 and a9036217 (grouped tiles of earlier today return).
+
 ## 2026-12-12 — Stone choice like Glamira: our zircons first, natural and lab-grown on request **(owner)**
 
 Owner: "you see how the stones are in glamira in their product page … our design is bad it just stones that are just
@@ -4036,3 +4056,16 @@ Found, not changed (owner's data or decision):
 - Cart says „С включени данъци“ (Shopify text) although the company is not VAT-registered: accountant's call.
 - „Наложен платеж“ is stated on the product page and FAQ; checkout payment set-up is still unverified (tasks A2).
 - Console: only the preview domain's own errors (Shop login, cookie banner), none from the theme.
+
+## 2026-12-12 — Лазур – пръстен: gold colours redone (waiting for the owner's OK)
+- Owner: "лазур i don't like how the colors are this is for the ring" → asked: the gold colours. The old main photos
+  had a lemony yellow, a dull lilac-grey white (band ~202) and a peachy rose; on the hand the yellow band looked pink
+  and the rose copper (the AI's gold had the skin's hue).
+- Main: gold-standard (yellow/white/rose) on the AI original e19daf1c; every pixel inside a circle round the five warm
+  stones that is not gold (hue 22–38°, sat 0.08–0.6) put back from the original, so stones and their rims keep their
+  colour and the prongs change; the clear oval de-tinted (was lilac); bg-soft; frame c. check-photo: yellow 217,181,125,
+  white 158,153,161 (band ~206), rose 219,161,127 — the same as ring 47.
+- Worn (AI 21632c10): BiRefNet outline of the ring (holes filled, right band end added), minus ellipses over the six
+  stones; gold-standard --only it (no --turn: the AI gold had skin's hue); white and rose by metal-swap inside it.
+- In `Пръстен/чернови` „… - нов цвят 2026-12-12 (чака одобрение)“; the current photos stay until the owner's OK.
+- Owner approved („okay they are for upoloading“): moved into the metal folders; old ones in _стари снимки as „28 Лазур пръстен - заменена 2026-12-12 - …“.

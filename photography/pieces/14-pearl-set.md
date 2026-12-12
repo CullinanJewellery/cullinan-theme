@@ -49,3 +49,13 @@ Raw: 4622b475 (three-quarter), 4a5700e2 (front).
 - 2026-11-05: owner: colours for ring and studs. White, rose with metal-swap.cjs and pearl boxes, silver = white; free.
 - 2026-11-05: pendant main photo 1910a69d (3 credits), right at the first try; gold-match, bg-even, frame 1, one panel evened; sent for the OK. Credits so far: 9.
 - 2026-11-05: owner rejected 1910a69d (turned to face the camera). Main 3769a24f and front view 2f4a465f (6 credits); neck photo by paste on nkbase (free); both sent for the OK. Credits so far: 15.
+
+## 2026-12-12 — pendant main photo made smaller (waiting for approval)
+
+Owner: "капка висулка i want it to be out zoomed because it is a small jewelry on the main it looks very big, жар-висулка
+... the size as the earrings part with the stone ..., луна-висулка is for out zooming to the main and the second photo ...
+they should be the same size". The finished photos (every metal) are scaled down around the centre onto the paper colour (253, 251, 251 BGR),
+with a 40 px soft edge. Жар: 0.583 (pendant stone 810 px tall → the earring stone's 472 px), 01 and 02 (02 at the same zoom so the
+gallery matches; the owner named only 01 — say so). Капка: 0.66 (bezel ≈ the Капка earring's bezel; piece about 51% of the height). Луна:
+01 0.72, 02 0.662 (pearl measured by circle fit, 700 px vs 761 px, so both pearls end the same size). Saved in `Висулка/чернови` as
+„… - по-малка (чака одобрение).png“. Sheet: `Claude outputs/pendants-zoomed-out.jpg`.

@@ -174,3 +174,13 @@ White, rose and silver for every photo: free (`recolour-piece.cjs`). Check the H
 - 2026-11-08: yellow main photos of ring, pendant and studs made (9 credits) and approved by the owner; rose, white and
   silver made free; all saved in the piece folders. The ring's stone is paler than the others (darkest facets 137);
   the owner saw this and accepted it. Neck, ear and hand photos not made.
+
+## 2026-12-12 — pendant main photo made smaller (waiting for approval)
+
+Owner: "капка висулка i want it to be out zoomed because it is a small jewelry on the main it looks very big, жар-висулка
+... the size as the earrings part with the stone ..., луна-висулка is for out zooming to the main and the second photo ...
+they should be the same size". The finished photos (every metal) are scaled down around the centre onto the paper colour (253, 251, 251 BGR),
+with a 40 px soft edge. Жар: 0.583 (pendant stone 810 px tall → the earring stone's 472 px), 01 and 02 (02 at the same zoom so the
+gallery matches; the owner named only 01 — say so). Капка: 0.66 (bezel ≈ the Капка earring's bezel; piece about 51% of the height). Луна:
+01 0.72, 02 0.662 (pearl measured by circle fit, 700 px vs 761 px, so both pearls end the same size). Saved in `Висулка/чернови` as
+„… - по-малка (чака одобрение).png“. Sheet: `Claude outputs/pendants-zoomed-out.jpg`.

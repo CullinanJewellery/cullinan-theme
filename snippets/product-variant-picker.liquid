@@ -117,7 +117,7 @@
         if is_material
           assign option_label = 'Изберете вашия метал'
         elsif is_stone
-          assign option_label = 'Изберете камък'
+          assign option_label = 'Изберете вашия камък'
         elsif option_name_lower contains 'размер' or option_name_lower contains 'size'
           assign option_label = 'Изберете вашия размер'
         elsif option_name_lower contains 'големина'
@@ -169,34 +169,31 @@
           metal does.
         {%- endcomment -%}
         {{ 'cj-stone-tiles.css' | asset_url | stylesheet_tag }}
+        {%- comment -%}
+          2026-12-12 (owner: "i want to open like their … произход всички естествени отгледани в лаборатория"): the
+          row „Камък“ opens Glamira's panel in place: origin tabs, then the groups (our zircons first, diamonds and
+          precious stones on request). All in snippets/cj-natural-stones.liquid, part 'panel'.
+        {%- endcomment -%}
+        {%- capture cj_own_tiles -%}
+          {% render 'product-variant-options',
+            product: product,
+            option: option,
+            block: block,
+            picker_type: 'stone',
+            twin: twin
+          %}
+        {%- endcapture -%}
+        {%- assign cj_own_stones = option.values | join: '|' -%}
         <fieldset class="js product-form__input product-form__input--stone">
-          <legend class="form__label">
-            {{ option_label }}:
-            <span data-selected-value>
-              {{- option.selected_value -}}
-            </span>
-          </legend>
-          {%- comment -%}
-            2026-12-12 (owner: "like theirs естествени лабораторно направени … the ones that we made to be first"):
-            our stones as the first group, then natural and lab-grown on request (snippets/cj-natural-stones.liquid).
-          {%- endcomment -%}
-          <div class="cj-stone-group">
-            <p class="cj-stone-group__head">
-              <span class="cj-stone-group__title">Цирконий</span>
-              <span class="cj-stone-group__count">{{ option.values.size }}</span>
-            </p>
-            <div class="cj-stone-tiles">
-              {% render 'product-variant-options',
-                product: product,
-                option: option,
-                block: block,
-                picker_type: 'stone',
-                twin: twin
-              %}
-            </div>
-          </div>
-          {%- assign cj_own_stones = option.values | join: '|' -%}
-          {%- render 'cj-natural-stones', product: product, part: 'groups', own: cj_own_stones -%}
+          <legend class="visually-hidden">{{ option_label }}</legend>
+          {%- render 'cj-natural-stones',
+            product: product,
+            part: 'panel',
+            own: cj_own_stones,
+            own_tiles: cj_own_tiles,
+            own_count: option.values.size,
+            selected: option.selected_value.name
+          -%}
         </fieldset>
       {%- elsif picker_type == 'swatch' -%}
         <fieldset class="js product-form__input product-form__input--swatch">
