@@ -8,6 +8,26 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — 18K gold on request on every piece; metal panel open on load; stronger lines **(owner)**
+
+Owner: "add 18k gold everywhere this запиване this will be ask for and the customer will pay капаро, also can that be
+opened when you open a product … and should it be bold the arrow the lines and the text … you decide".
+- „750 злато – 18K · по запитване“ in the metal list, right after 14K, on every piece without an 18K variant
+  (`snippets/product-variant-picker.liquid`). Not a variant: it puts <product-info> in inquiry mode like a stone on
+  request (`assets/cj-natural-stones.js`, data-cj-gold18): „Цена по запитване“, buy row hidden, text „В 18K жълто
+  злато бижуто се изработва по поръчка срещу капаро. Цената даваме при запитване.“ (with a stone on request the two
+  are joined), the question form gets „contact[Метал]“ and the message „… в 18K розово злато“. The colour circles
+  still change the photo while 18K is chosen; choosing 14K or silver ends it. Amount of the капаро not given, so
+  none is stated. Price/inquiry parts of `snippets/cj-natural-stones.liquid` now print on every piece; the class
+  `cj-natural-stone` marks a stone on request alone (the own stone's frame).
+- My call on opening: the metal panel is open when the page opens (every buyer chooses a metal and the circles were
+  always visible before); the stone stays closed (most keep our zircon). Way back: in drawMetal `=== 'true'` and the
+  row/panel markup aria-expanded false + hidden.
+- My call on weight, gently: hairlines 0.14 → 0.28, carets thicker and larger, row titles 700, chosen value and tabs
+  darker (`assets/cj-stone-tiles.css`, last block; delete it to go back).
+- Checked on the preview: Корона (18K → Розово keeps 18K, photo rose; 18K + естествен диамант text; back to 14K and
+  to the zircon: buy row returns), Вълна on a phone (390, no sideways scroll; order 14K, 18K, silvers).
+
 ## 2026-12-12 — Metal choice like Glamira's „Сплав/Цвят“: colour circles, then the metal **(owner)**
 
 Owner: "i want like glamira choosing color then metal we need to make it the same as the one we made before … with the
