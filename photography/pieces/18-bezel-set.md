@@ -198,3 +198,18 @@ stones of that colour (43, 2026-12-08). The brightest 2.5% stay nearly white (sp
 Капка – висулка 01: 5 colours × 4 metals = 20; Искрици (42) 03: 5 × 3 = 15. Saved in the pieces' `чернови` as
 „… - {colour} цирконий - {metal} - безплатно (чака одобрение).png“. Sheet: `Claude outputs/stone-colours-free-test.jpg`.
 Shopify variants are not changed yet.
+
+Second free round, same day (owner: "try 1"): colours now set in Lab. Lightness follows our stone's brightness order, mapped to Пеперуда's
+lightness percentiles. Hue and strength come from the strongest-coloured 40% of the AI stone's pixels at each lightness, which removes the grey cast.
+Per colour a darkening curve (green and blue 1.1, red 1.35, black 1.8, pink 1.0). The first round's drafts were replaced. Scripts: `photography/stone-mask.py`,
+`photography/stone-colours.py`. Sheet: `Claude outputs/stone-colours-free-test-2.jpg`.
+
+AI method chosen (owner, same day: "the ones you made with the ai were good and they did't change anything on the model is going to be the same for
+the others"). Капка – висулка 01 and Искрици 03: one Nano Banana 2.1 edit per colour of the approved yellow, at **2k** (2 credits, output 2048 px =
+our photos, so no rescale): jobs Капка 951e06a1 green, f411b736 red, a6d74b71 blue, 6856cbe4 pink, 30a9a081 black; Искрици 4d81d155,
+6d2827ea, 82524209, 530a2e65, 73b109a3. Prompt: "Change ONLY the colour of the stone(s): … becomes vivid {emerald-green / ruby-red /
+sapphire-blue / bright pink / glossy jet-black} zirconia, crisp sharp facets … Keep EVERYTHING else pixel-identical …". Paste-back
+(`scratchpad paste.py`): phase-correlation align (shifts ≤ 0.3 px), AI pixels taken only inside the stone mask (`stone-mask.py`), grown 2 px
+but only where the AI pixel is not gold, so our settings stay. The same stones go into every metal. 35 photos in `чернови` „… (чака одобрение)“.
+The free drafts were moved to `чернови/безплатен опит цветове 2026-12-12`. Sheet: `Claude outputs/stone-colours-ai-kapka-iskritsi.jpg`.
+20 credits (balance 2910 → 2890).

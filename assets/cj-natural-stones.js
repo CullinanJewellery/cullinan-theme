@@ -109,7 +109,29 @@
     });
   }
 
+  // The same colour shows the same photo (2026-12-12, owner: "red zircon, рубин and red stone laboratory … to change
+  // to the same photo"): a stone on request first selects the piece's own zircon of that colour (its variant photo).
+  var COLOURS = [
+    [/розов/, 'розов'], [/черен/, 'черен'], [/рубин|червен/, 'червен'], [/изумруд|зелен/, 'зелен'],
+    [/сапфир|син(?!тет)/, 'син'], [/диамант|бял/, 'бял']
+  ];
+
+  function matchOwn(root, value) {
+    var lower = value.toLowerCase().replace('синтетичен', '');
+    var colour = null;
+    for (var i = 0; i < COLOURS.length; i++) {
+      if (COLOURS[i][0].test(lower)) { colour = COLOURS[i][1]; break; }
+    }
+    if (!colour) return;
+    var radio = Array.prototype.find.call(
+      root.querySelectorAll('.product-form__input--stone input[type="radio"]'),
+      function (input) { return input.value.toLowerCase().indexOf(colour) !== -1; }
+    );
+    if (radio && !radio.checked) radio.click();
+  }
+
   function set(root, value) {
+    if (value) matchOwn(root, value);
     root.dataset.cjNatural = value;
     sync(root);
   }

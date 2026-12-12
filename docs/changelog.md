@@ -8,6 +8,29 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — Same stone colour, same photo; stone collections and the filter keep the stone **(owner)**
+
+Owner: "for every type of stone the same colors … red zircon, рубин and red stone laboratory for earrings butterflies
+when you choose it to change to the same photo … when you pick the stone from the collection with the stones … the
+piece be with the same stone and just to change the colors for the metal … the same for the filter … add there the
+stone colors".
+- Product page (`assets/cj-natural-stones.js` matchOwn): a stone on request first selects the piece's own zircon of
+  the same colour (рубин → червен, изумруд → зелен, сапфир → син, розов сапфир → розов, черен диамант → черен,
+  диамант → бял), so Естествен/Синтетичен рубин show the red zircon's photo. Pieces with a stone option: Корона,
+  Коледна звезда ×2, Пеперуда, Дъга (the others have one stone).
+- Cards (`snippets/card-product.liquid`, cj_stone_start): on Червени / Зелени / Сини камъни, Рубини, Изумруди,
+  Диаманти, Сапфири and their „… с …“ pages a piece with a stone option starts on that colour's stone (photo,
+  ?variant= link) and every metal circle keeps it; the pressed circle now compares with the card's own main photo.
+- Filter: new product metafield custom.stone_colours (list, „Цвят на камъка“), filled for the 53 pieces with stones
+  from the stone option, custom.stone („Цирконий“ = бял) and the tags Червени / Зелени / Сини камъни (Лазур: цветен
+  + син). Values: Бял, Червен, Зелен, Син, Розов, Черен, Цветен цирконий, Перла. In Search & Discovery the filter
+  „Цвят на камъка“ replaced „Камък“ (custom.stone, values „Цирконий“, „Червен и бял цирконий“…) and sits under
+  „Метал“. With one stone colour chosen, the cards start on that stone too. New pieces need the metafield filled.
+- Checked on the preview: Червени камъни (Дъга, Пеперуда red; white gold circle keeps red), Пеперуда „Синтетичен
+  рубин“ → red photo, Обеци filtered „Зелен цирконий“ (computer and 390 phone).
+- Way back: revert e95b28e1 and 976d0e4e; in Search & Discovery remove „Цвят на камъка“ and add back the filter on
+  product metafield „Камък“.
+
 ## 2026-12-12 — 18K gold on request on every piece; metal panel open on load; stronger lines **(owner)**
 
 Owner: "add 18k gold everywhere this запиване this will be ask for and the customer will pay капаро, also can that be

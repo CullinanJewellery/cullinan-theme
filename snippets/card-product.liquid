@@ -89,9 +89,79 @@
         endif
       endfor
     endif
+    comment
+      2026-12-12 (owner: "when you pick the stone from the collection with the stones … the piece be with the same stone
+      and just to change the colors for the metal"): on a stone collection (Червени / Зелени / Сини камъни, Рубини,
+      Изумруди, Диаманти, Сапфири and their „… с рубини“ pages) a piece with a stone option starts on that colour's
+      stone: its photo, the link (?variant=) and every metal circle keep that stone.
+    endcomment
+    assign cj_stone_colour = ''
+    if template.name == 'collection' and collection
+      assign cj_ch = collection.handle
+      if cj_ch contains 'червени-камъни' or cj_ch contains 'рубин'
+        assign cj_stone_colour = 'червен'
+      elsif cj_ch contains 'зелени-камъни' or cj_ch contains 'изумруд'
+        assign cj_stone_colour = 'зелен'
+      elsif cj_ch contains 'сини-камъни' or cj_ch contains 'сапфир'
+        assign cj_stone_colour = 'син'
+      elsif cj_ch contains 'розови-камъни'
+        assign cj_stone_colour = 'розов'
+      elsif cj_ch contains 'черни-камъни'
+        assign cj_stone_colour = 'черен'
+      elsif cj_ch contains 'бели-камъни' or cj_ch contains 'диамант'
+        assign cj_stone_colour = 'бял'
+      endif
+    endif
+    comment
+      The filter „Цвят на камъка“ (Search & Discovery, product metafield custom.stone_colours, 2026-12-12): with one
+      stone colour chosen, the cards start on that stone too (owner: "this the same for the filter").
+    endcomment
+    if cj_stone_colour == '' and collection.filters
+      for cj_f in collection.filters
+        if cj_f.param_name == 'filter.p.m.custom.stone_colours' and cj_f.active_values.size == 1
+          assign cj_fv = cj_f.active_values.first.value | downcase
+          assign cj_colour_words = 'розов,черен,червен,зелен,син,бял' | split: ','
+          for cj_c in cj_colour_words
+            if cj_fv contains cj_c
+              assign cj_stone_colour = cj_c
+              break
+            endif
+          endfor
+        endif
+      endfor
+    endif
+    assign cj_stone_slot = -1
+    assign cj_stone_value = ''
+    assign cj_stone_start = null
+    if cj_stone_colour != ''
+      for o in card_product.options_with_values
+        assign o_down = o.name | downcase
+        if o_down contains 'камък' or o_down contains 'stone'
+          for ov in o.values
+            assign ov_down = ov.name | downcase
+            if ov_down contains cj_stone_colour
+              assign cj_stone_slot = o.position | minus: 1
+              assign cj_stone_value = ov.name
+              break
+            endif
+          endfor
+        endif
+      endfor
+    endif
+    if cj_stone_slot >= 0 and cj_silver_start == null
+      for v in card_product.variants
+        if v.options[cj_stone_slot] == cj_stone_value and v.featured_media
+          assign cj_stone_start = v
+          break
+        endif
+      endfor
+    endif
     assign card_main_media = card_product.featured_media
     if cj_silver_start and cj_silver_start.featured_media
       assign card_main_media = cj_silver_start.featured_media
+    endif
+    if cj_stone_start
+      assign card_main_media = cj_stone_start.featured_media
     endif
 
     assign card_photo_mode = ''
@@ -195,6 +265,13 @@
         assign cj_card_natural = cj_card_want
         assign cj_card_natural_q = cj_card_natural | url_encode
         assign card_url = card_url | append: '?natural=' | append: cj_card_natural_q
+      endif
+    endif
+    if cj_stone_start
+      if card_url contains '?'
+        assign card_url = card_url | append: '&variant=' | append: cj_stone_start.id
+      else
+        assign card_url = card_url | append: '?variant=' | append: cj_stone_start.id
       endif
     endif
     assign ratio = 1
@@ -617,6 +694,16 @@
                             endif
                           endif
 
+                          if cj_stone_start
+                            for candidate in card_product.variants
+                              if candidate.options[colour_slot] == value.name and candidate.options[cj_stone_slot] == cj_stone_value and candidate.featured_media
+                                assign swatch_variant = candidate
+                                assign swatch_media = candidate.featured_media
+                                break
+                              endif
+                            endfor
+                          endif
+
                           if swatch_variant
                             assign swatch_money_price = swatch_variant.price | money_without_trailing_zeros
                             if settings.currency_code_enabled
@@ -657,7 +744,7 @@
                               endif
                             endfor
                           endif
-                          if swatch_media and card_product.featured_media and swatch_media.id == card_product.featured_media.id and card_pressed_taken == false
+                          if swatch_media and card_main_media and swatch_media.id == card_main_media.id and card_pressed_taken == false
                             assign swatch_pressed = true
                             assign card_pressed_taken = true
                           endif
