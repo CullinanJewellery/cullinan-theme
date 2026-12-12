@@ -41,5 +41,11 @@ Every piece checked zoomed in, in yellow, white, rose and silver.
   gold next to the eyes goes back to the metal's own colour. 15 photos (3 metals) in 46/чернови „(чака одобрение)“;
   sheet `Claude outputs/stone-colours-46-lion.jpg`.
 
+- Lion, owner: the mouth stone in different colours too, so the customer chooses both; both eyes always the same colour.
+  Every combination, free edit: eyes (червен, бял, зелен, син, розов, черен) × mouth stone (бял, зелен, червен, син,
+  розов, черен) = 36 per metal, 105 new photos, „01 основна снимка - очи {цвят}, камък {цвят} - {метал} (чака
+  одобрение).png“ in 46/чернови; the eyes-only drafts went to чернови/очи само (заменени 2026-12-13). Mouth mask = the
+  neutral stone pixels, opened and hole-filled. In Shopify this is two options: „Цвят на очите“ and „Камък в устата“.
+
 ## Still to do
 Lion: move after the OK. Then the „Камък“ option with six colours on each product in Shopify (ask about prices).
