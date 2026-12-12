@@ -3980,3 +3980,4 @@ Found, not changed (owner's data or decision):
 - Worn (AI 21632c10): BiRefNet outline of the ring (holes filled, right band end added), minus ellipses over the six
   stones; gold-standard --only it (no --turn: the AI gold had skin's hue); white and rose by metal-swap inside it.
 - In `Пръстен/чернови` „… - нов цвят 2026-12-12 (чака одобрение)“; the current photos stay until the owner's OK.
+- Owner approved („okay they are for upoloading“): moved into the metal folders; old ones in _стари снимки as „28 Лазур пръстен - заменена 2026-12-12 - …“.
