@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — „Моля, изберете камък / размер.“ easier to see **(owner)**
+
+Owner: "make моля изберете … in red more seeable people have to see it". Both notes (stone, `assets/cj-natural-stones.js`;
+size, `snippets/cj-buy-helpers.liquid`) are now a pale red box (#fdecef) with a 4px red bar at the left, 15px bold
+dark red text and one short shake when they appear (none with reduced motion); `assets/cj-stone-tiles.css`, last
+block (loaded on every product page by the metal panel). The stone is asked for before the size (its submit check
+moved to window, before the size check on document). Checked on the preview: Корона, computer and phone (390).
+Way back: delete that CSS block (the old 13px red text in crown.css returns).
+
 ## 2026-12-12 — Stone not chosen in advance; cards show the zircon's price **(owner)**
 
 Owner: "let the prices show the ones that are the zircons color and if someone is choosing a stone i want you to make
