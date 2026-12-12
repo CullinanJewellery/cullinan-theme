@@ -18,6 +18,15 @@
       if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
     });
 
+    // The closed box's picture follows the stone on request (2026-12-12); the piece's own picture comes back after.
+    var pic = root.querySelector('.cj-stone-menu__pic img');
+    if (pic) {
+      if (pic.dataset.cjOwn === undefined) pic.dataset.cjOwn = pic.getAttribute('src');
+      var pressedImg = value ? root.querySelector('button[data-cj-natural="' + CSS.escape(value) + '"] img') : null;
+      var src = pressedImg ? pressedImg.getAttribute('src') : pic.dataset.cjOwn;
+      if (pic.getAttribute('src') !== src) pic.setAttribute('src', src);
+    }
+
     var legend = root.querySelector('.product-form__input--stone [data-selected-value]');
     if (legend) {
       if (legend.dataset.cjOwn === undefined) legend.dataset.cjOwn = legend.textContent;
@@ -76,6 +85,8 @@
       if (!root) return;
       event.preventDefault();
       set(root, button.dataset.cjNatural);
+      var menu = button.closest('details.cj-stone-menu');
+      if (menu) menu.open = false;
       return;
     }
     // One of the piece's own stones (a real option value): back to the normal price and buy row.

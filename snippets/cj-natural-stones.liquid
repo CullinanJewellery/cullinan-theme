@@ -121,23 +121,32 @@
       </div>
     {%- when 'fieldset' -%}
       {{ 'cj-stone-tiles.css' | asset_url | stylesheet_tag }}
-      <fieldset class="product-form__input product-form__input--stone cj-natural-fieldset">
-        <legend class="form__label">
-          Изберете камък: <span data-selected-value>{{ cj_own_name | escape }}</span>
-        </legend>
-        <div class="cj-stone-group">
-          <p class="cj-stone-group__head">
-            <span class="cj-stone-group__title">Цирконий</span>
-            <span class="cj-stone-group__count">1</span>
-          </p>
-          <div class="cj-stone-tiles">
-            <button type="button" class="cj-stone-tile" data-cj-natural="" aria-pressed="true">
-              <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_own_name -%}</span>
-              <span class="cj-stone-tile__name">{{ cj_own_name | escape }}</span>
-            </button>
-          </div>
-        </div>
-        {%- render 'cj-natural-stones', product: product, part: 'groups', own: cj_own_name -%}
+      <fieldset class="product-form__input product-form__input--menu product-form__input--stone cj-natural-fieldset">
+        <legend class="form__label">Изберете вашия камък</legend>
+        <option-menu data-key="stone-{{ product.id }}">
+          <details class="option-menu cj-stone-menu">
+            <summary class="option-menu__summary">
+              <span class="cj-stone-menu__pic" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_own_name -%}</span>
+              <span class="option-menu__current" data-selected-value>{{ cj_own_name | escape }}</span>
+              {% render 'icon-accordion-caret' %}
+            </summary>
+            <div class="option-menu__list cj-stone-menu__panel">
+              <div class="cj-stone-group">
+                <p class="cj-stone-group__head">
+                  <span class="cj-stone-group__title">Цирконий</span>
+                  <span class="cj-stone-group__count">1</span>
+                </p>
+                <div class="cj-stone-tiles">
+                  <button type="button" class="cj-stone-tile" data-cj-natural="" aria-pressed="true">
+                    <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_own_name -%}</span>
+                    <span class="cj-stone-tile__name">{{ cj_own_name | escape }}</span>
+                  </button>
+                </div>
+              </div>
+              {%- render 'cj-natural-stones', product: product, part: 'groups', own: cj_own_name -%}
+            </div>
+          </details>
+        </option-menu>
       </fieldset>
     {%- when 'price' -%}
       <p class="cj-natural-price">Цена по запитване</p>

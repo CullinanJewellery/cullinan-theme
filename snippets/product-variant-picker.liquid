@@ -117,7 +117,7 @@
         if is_material
           assign option_label = 'Изберете вашия метал'
         elsif is_stone
-          assign option_label = 'Изберете камък'
+          assign option_label = 'Изберете вашия камък'
         elsif option_name_lower contains 'размер' or option_name_lower contains 'size'
           assign option_label = 'Изберете вашия размер'
         elsif option_name_lower contains 'големина'
@@ -169,34 +169,46 @@
           metal does.
         {%- endcomment -%}
         {{ 'cj-stone-tiles.css' | asset_url | stylesheet_tag }}
-        <fieldset class="js product-form__input product-form__input--stone">
-          <legend class="form__label">
-            {{ option_label }}:
-            <span data-selected-value>
-              {{- option.selected_value -}}
-            </span>
-          </legend>
-          {%- comment -%}
-            2026-12-12 (owner: "like theirs естествени лабораторно направени … the ones that we made to be first"):
-            our stones as the first group, then natural and lab-grown on request (snippets/cj-natural-stones.liquid).
-          {%- endcomment -%}
-          <div class="cj-stone-group">
-            <p class="cj-stone-group__head">
-              <span class="cj-stone-group__title">Цирконий</span>
-              <span class="cj-stone-group__count">{{ option.values.size }}</span>
-            </p>
-            <div class="cj-stone-tiles">
-              {% render 'product-variant-options',
-                product: product,
-                option: option,
-                block: block,
-                picker_type: 'stone',
-                twin: twin
-              %}
-            </div>
-          </div>
-          {%- assign cj_own_stones = option.values | join: '|' -%}
-          {%- render 'cj-natural-stones', product: product, part: 'groups', own: cj_own_stones -%}
+        {%- comment -%}
+          2026-12-12 (owner: "i want it to open like theirs … theirs is like ours for the metal"): the stones sit in a
+          closed box like the metal's (the chosen stone's picture and name, a caret); it opens the panel with the
+          groups (<option-menu>, assets/option-menu.js: closes on a pick, Escape or a click outside). Our stones first,
+          then natural and lab-grown on request (snippets/cj-natural-stones.liquid).
+        {%- endcomment -%}
+        <fieldset class="js product-form__input product-form__input--menu product-form__input--stone">
+          <legend class="form__label">{{ option_label }}</legend>
+          <option-menu data-key="{{ section.id }}-{{ option.position }}">
+            <details class="option-menu cj-stone-menu">
+              <summary class="option-menu__summary">
+                <span class="cj-stone-menu__pic" aria-hidden="true">
+                  {%- render 'cj-stone-picture', name: option.selected_value.name -%}
+                </span>
+                <span class="option-menu__current" data-selected-value>
+                  {{- option.selected_value -}}
+                </span>
+                {% render 'icon-accordion-caret' %}
+              </summary>
+              <div class="option-menu__list cj-stone-menu__panel">
+                <div class="cj-stone-group">
+                  <p class="cj-stone-group__head">
+                    <span class="cj-stone-group__title">Цирконий</span>
+                    <span class="cj-stone-group__count">{{ option.values.size }}</span>
+                  </p>
+                  <div class="cj-stone-tiles">
+                    {% render 'product-variant-options',
+                      product: product,
+                      option: option,
+                      block: block,
+                      picker_type: 'stone',
+                      twin: twin
+                    %}
+                  </div>
+                </div>
+                {%- assign cj_own_stones = option.values | join: '|' -%}
+                {%- render 'cj-natural-stones', product: product, part: 'groups', own: cj_own_stones -%}
+              </div>
+            </details>
+          </option-menu>
         </fieldset>
       {%- elsif picker_type == 'swatch' -%}
         <fieldset class="js product-form__input product-form__input--swatch">

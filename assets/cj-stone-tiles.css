@@ -211,3 +211,48 @@ product-info.cj-natural-on [id^='DeliveryNote-'] {
 .cj-stone-pic--black {
   filter: grayscale(1) brightness(0.32) contrast(1.6);
 }
+
+/*
+  The closed box (2026-12-12, owner: "i want it to open like theirs … theirs is like ours for the metal"): the stone row
+  is the metal's box (crown.css „option-menu“) with the chosen stone's picture in place of the dot; it opens a panel
+  under it with the groups. The panel scrolls when it is taller than the space (Glamira's does too).
+*/
+.product .cj-stone-menu__pic {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.product .cj-stone-menu__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.product .option-menu__list.cj-stone-menu__panel {
+  display: block;
+  max-height: min(48rem, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.4rem 1.4rem 1.6rem;
+}
+
+.product .cj-stone-menu__panel .cj-stone-group,
+.product .cj-stone-menu__panel .cj-stone-tiles {
+  max-width: none;
+}
+
+.product .cj-stone-menu__panel .cj-stone-group:first-child {
+  margin-top: 0;
+}
+
+.product .cj-stone-menu__panel .cj-stone-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+
+@media screen and (max-width: 749px) {
+  .product .cj-stone-menu__panel .cj-stone-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
