@@ -113,3 +113,11 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   the contact shadow, 30 px further out), neutral grey; the ring keeps its bytes. One gold speck inside the white band
   neutralised. check-photo passes (background 250–252). Lesson: check the shadow for grain at 8× contrast before showing.
 - Owner approved 2026-12-12 ("yes they are ready add them for uploading"): moved to the metal folders as „01 основна снимка - … злато.png“. Близост now has main + worn in all three metals. The product (made 2026-12-12 with worn photos only) still needs the main photos added.
+
+## 49 Лотос: main photo (2026-12-12)
+- Owner chose Higgsfield job 7d2eb239 (standing, in a bowl) as the main photo. No credits: gold-standard --keep-sat
+  for yellow/rose/white on the AI original; the bowl's rim and the grainy paper replaced by flat 251,251,253 with the
+  AI shadow smoothed (piece mask from edges + saturation; the white leaf beside the small stone added to the mask by
+  hand after the first pass flattened it); frame c (76%, 50/50). check-photo passes: yellow 216,181,126, white
+  167,163,164, rose 219,162,130, background 252. The small stone's rhodium leaf stays white in every metal.
+  Saved in чернови „(чака одобрение)“, waiting for the owner's OK.
