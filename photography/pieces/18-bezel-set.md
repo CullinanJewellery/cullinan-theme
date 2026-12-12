@@ -186,3 +186,15 @@ gallery matches; the owner named only 01 — say so). Капка: 0.66 (bezel �
 „… - по-малка (чака одобрение).png“. Sheet: `Claude outputs/pendants-zoomed-out.jpg`.
 
 Approved by the owner on 2026-12-12 ("yes they are ready add them for uploading"). The smaller photos are now in `Висулка/{metal}`. The old ones are in `_стари снимки (не за качване)` as „NN Name висулка - заменена 2026-12-12 - …“.
+
+## 2026-12-12 — stone colours, free local test (Капка – висулка and Искрици; waiting for the owner's decision)
+
+Owner: "i want to have the same amount of colors for every product that is with stone". Answers: all 6 colours (бял, зелен,
+червен, син, розов, черен цирконий), on every zircon piece (not pearls, not the multicoloured Лазур and Зора); photos: "try to do c do two
+products and i will decide" (c = the free local method). Method: the stones are found as the neutral pixels inside BiRefNet's
+piece cut-out (compact blobs, holes filled; the gold settings stay out). Each stone pixel keeps its place in our stone's own
+brightness order (so our facets and sparkle stay) and takes the tone and hue at that percentile of Пеперуда's approved AI
+stones of that colour (43, 2026-12-08). The brightest 2.5% stay nearly white (sparkle). The same mask is used for every metal.
+Капка – висулка 01: 5 colours × 4 metals = 20; Искрици (42) 03: 5 × 3 = 15. Saved in the pieces' `чернови` as
+„… - {colour} цирконий - {metal} - безплатно (чака одобрение).png“. Sheet: `Claude outputs/stone-colours-free-test.jpg`.
+Shopify variants are not changed yet.

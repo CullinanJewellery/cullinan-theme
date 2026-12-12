@@ -116,7 +116,7 @@
   color: rgb(42 30 26 / 0.7);
 }
 
-product-info.cj-natural-on .product-form__input--stone input[type='radio']:checked + .cj-stone-tile {
+product-info.cj-natural-stone .product-form__input--stone input[type='radio']:checked + .cj-stone-tile {
   border-color: rgba(42, 30, 26, 0.16);
   box-shadow: none;
 }
@@ -563,4 +563,61 @@ product-info.cj-natural-on [id^='DeliveryNote-'] {
 /* The metal and stone rows share one line between them. */
 .product-form__input--metal + .product-form__input--stone .cj-stones {
   border-top: 0;
+}
+
+.cj-metal__note {
+  margin-left: auto;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: rgb(42 30 26 / 0.65);
+}
+
+/*
+  Easier to see (2026-12-12, owner: "should it be bold the arrow the lines and the text … you decide"): a little
+  stronger, not heavy (feedback: start gentle). Lines 0.14 → 0.28, carets 0.15 → 0.2rem and larger, the chosen value
+  and the tabs darker, titles 600 → 700 on the rows.
+*/
+.cj-stones {
+  border-top-color: rgba(42, 30, 26, 0.28);
+  border-bottom-color: rgba(42, 30, 26, 0.28);
+}
+
+.cj-stones__title {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.cj-stones__value {
+  color: rgb(42 30 26 / 0.88);
+  font-weight: 500;
+}
+
+.cj-stones__chev,
+.cj-stone-group__chev {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-right-width: 0.2rem;
+  border-bottom-width: 0.2rem;
+  color: rgb(0 0 0);
+}
+
+.cj-stones__tab {
+  color: rgb(42 30 26 / 0.9);
+}
+
+.cj-stones__bar-label,
+.cj-metal__label {
+  color: rgb(42 30 26 / 0.85);
+}
+
+.cj-metal__item {
+  border-top-color: rgba(42, 30, 26, 0.18);
+}
+
+.cj-metal__radio {
+  border-color: rgba(42, 30, 26, 0.6);
+}
+
+.cj-stones .cj-stone-group + .cj-stone-group {
+  border-top-color: rgba(42, 30, 26, 0.18);
 }
