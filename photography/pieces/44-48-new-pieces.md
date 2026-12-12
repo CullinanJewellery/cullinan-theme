@@ -94,3 +94,16 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
 ## Item numbers and weights (owner, 2026-12-10)
 
 44 Обеци цвете 1835, 6,30 g · 45 Пръстен с кръгове 2266, 6,90 g · 46 Пръстен лъв 1363, 9 g · 47 Пръстен с овален камък 2426, 2,70 g · 48 Пръстен морска звезда 2880, 5,50 g · 49 Пръстен цвете с два камъка 2530, 2,35 g · 50 Пръстен две халки 2791, 3,18 g · 51 Пръстен ажурен широк 2837, 5,45 g · 52 Мъжки пръстен с квадратен камък 2498, 4,90 g · 53 Обеци с овален камък 2428, 3,82 g (14K; item number goes in the SKU field).
+
+## 50 Близост main photo (owner, 2026-12-12)
+
+- Owner chose the lying photo 68f2a59a (first set) with one change: "the band at center becomes one", shown on a crop:
+  the back of the ring, drawn as a yellow and a white hoop side by side, is one white band (as in his box photos).
+- Edit d989f66b (3 credits) joined the white band at the V instead: not used (owner: "not that band the ring band").
+- Edit 7ffcb0eb (3 credits, refs 68f2a59a + raw e25dd9be): back of the ring one white band; the model warmed every
+  colour, so only the shank and the hole (hand polygon) were taken from it, gain-matched, into 68f2a59a.
+- Finish: gold-standard --keep-sat (yellow, rose, white from the same composite), bg-soft, frame c (rose and white
+  --like the yellow), low-saturation warm specks made neutral (not within 6 px of gold). check-photo: all pass
+  (yellow 217,183,128; white 173,173,174; rose 219,162,131). The white band stays white in the rose and yellow versions.
+- Saved in `чернови` as „01 основна снимка - … (чака одобрение)“, waiting for the owner's OK before the metal folders.
+  The photo lies (owner's choice), although ring main photos normally stand.
