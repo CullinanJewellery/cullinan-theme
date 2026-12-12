@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — Launch checklist answers: Econt only, 3–5 / 3–20 days, Лотос, Близост, men's sizes, Сини камъни **(owner)**
+
+Owner's answers to `docs/launch-checklist-2026-12-12.md`.
+- **Delivery wording**: the product page delivery line says „Доставка: 3–5 работни дни“ for every piece (in stock and
+  made to order); the „Доставка и връщане“ tab, the product FAQ and the About FAQ say made-to-order pieces arrive in
+  3–20 working days (was 3–15). Way back: `templates/product.json` delivery_note label/text, shipping_tab, faq; `page.about.json` q_madetoorder.
+- **Policies (admin, Settings → Policies)**: Спиди removed from shipping, returns, terms and privacy (Econt only);
+  10–15 → 3–20 in shipping and terms; „Последна актуализация“ 12.12.2026. Shopify keeps past versions for 2 years.
+- **Лазур – пръстен** 3,20 g (owner) → €458, €413 in the sale.
+- **49 Лотос (2530) and 50 Близост (2791)** created from the three worn photos (no standing main photo yet; the
+  worn photo is the first photo), in Online Store, collections Цирконий, Камъни, Пръстени с цирконий, Дамски Пръстени.
+- **Men's ring sizes** (owner: "70 they can start with 55"): Лъвско сърце and Граф 55–70 (53, 54 removed), Вълна
+  (unisex) 53–70; `tools/ring-sizes.mjs`. Way back: same tool with 53 60.
+- **Сини камъни**: new smart collection (tag „Сини камъни“: Лазур – пръстен, Лазур – обеци, Дъга, Пеперуда, all blue
+  zircons). The homepage tile and the main-menu entry „Сапфири“ (empty) now open it; real sapphires would go back
+  under „Сапфири“. Way back: tile `sapphire` in `templates/index.json`, menu item in admin.
+- Not changed: checkout rate transit 3–15 days; store address (owner changed it); За нея / За него photos (owner will send).
+
 ## 2026-12-10 — Pieces 44–48, 51, 52 in the shop **(owner)**
 
 - Owner: "check and add the ready ones". Seven products from the finished photos (upload copies made with

@@ -90,6 +90,16 @@ const P = [
     text: 'Мъжки пръстен с кръгъл бял камък в квадратна рамка и релефни диагонални линии отстрани.',
     details: [GOLD_LINE, 'Камък: бял цирконий', 'Мъжки модел', HAND_M, BOX],
     cols: ['Цирконий', 'Камъни', 'Пръстени с цирконий', 'Мъжки пръстени', 'Подаръци за него'] },
+  { handle: 'lotos', title: 'Лотос', type: 'Пръстен', mats: GOLD, sizes: true, sku: '2530',
+    dir: '49 Пръстен цвете с два камъка - номер предстои', stem: '49-prasten-tsvete-s-dva-kamaka', tags: ['С камъни', 'Цирконий'], stone: 'Бял цирконий',
+    text: 'Цвете от отворени златни листа с два бели камъка в бял родий в средата.',
+    details: [GOLD_LINE, 'Камъни: два бели циркония', HAND_M, BOX],
+    cols: ['Цирконий', 'Камъни', 'Пръстени с цирконий', 'Дамски Пръстени'] },
+  { handle: 'blizost', title: 'Близост', type: 'Пръстен', mats: GOLD, sizes: true, sku: '2791',
+    dir: '50 Пръстен две халки - номер предстои', stem: '50-prasten-dve-halki', tags: ['С камъни', 'Цирконий'], stone: 'Бял цирконий',
+    text: 'Две тънки халки, които се преплитат: едната гладко полирана, другата в бял родий с редица бели камъчета.',
+    details: [GOLD_LINE, 'Камъни: бели циркони', HAND_M, BOX],
+    cols: ['Цирконий', 'Камъни', 'Пръстени с цирконий', 'Дамски Пръстени'] },
 ];
 
 const metalDir = { y: 'жълто злато', w: 'бяло злато', r: 'розово злато', s: 'сребро', sp: 'сребро с патина' };
@@ -111,7 +121,7 @@ function plan(p) {
   }
   const img = (m) => {
     const order = m === 'sr' ? ['w', 's'] : m === 'sp' ? ['sp', 's', 'w'] : m === 's' ? ['s', 'w'] : [m];
-    for (const o of order) { const f = photo(p, o, n); if (f) return f; }
+    for (const o of order) { const f = photo(p, o, n) || photo(p, o, '03-noseno'); if (f) return f; }
     throw new Error(`no photo for ${p.title} ${m}`);
   };
   const variants = [];

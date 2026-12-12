@@ -38,26 +38,27 @@ Worth asking the bank: a business debit card, and online banking for the transfe
 
 ## 3. Legal texts (for the accountant; not changed without your OK)
 
-1. **„Еконт и Спиди“** is still written in the shipping policy, the returns policy and the terms. You said Econt only
-   (5 December).
-2. **„10–15 работни дни“** for made-to-order pieces is still in the shipping policy and the terms. Since 1 December
-   it is 3–15 (3–5 for pieces marked „Бърза доставка“).
-3. All six policies are our drafts of 16 November, **not yet checked by the accountant**.
+1. ~~„Еконт и Спиди“~~ **done 12 December**: Econt only in the shipping, returns, terms and privacy policies.
+2. ~~10–15 days~~ **done 12 December** (owner): in stock 3–5, made to order 3–20 working days in the shipping policy,
+   the terms, the product page tab and FAQ; the delivery line on every product says 3–5. The checkout rate still says
+   3–15 days in transit (Settings → Shipping; change only with your word).
+3. All six policies are our drafts of 16 November (updated 12 December); owner: "not checked but they are okay".
 4. The document that goes in each parcel (Н-18 sales document for cash on delivery): accountant to confirm.
-5. Precious-metals registration number (Валутен закон чл. 13): still waiting for the certificate.
+5. Precious metals: the owner buys through their other firm, which has the certificates; the new firm's come later.
 6. The −10% Christmas sale: accountant to confirm the „lowest price in the last 30 days“ rule.
-7. **Store address in Settings → General** reads „улица „Баба Мота“ 16, **5006**“, without вх. А, ет. 3, ап. 9; the
+7. ~~Store address~~ owner: left as it is (they changed it). Settings → General reads „улица „Баба Мота“ 16, **5006**“, without вх. А, ет. 3, ап. 9; the
    registry has 5000. It is printed on invoices and packing slips.
 8. Checkout has no company-name or VAT field. Firms that want an invoice in the company's name cannot enter it.
    Optional.
 
 ## 4. Products (120, all active, all with photos and descriptions)
 
-1. **Лазур – пръстен has no price (€0)**: no weight yet.
+1. ~~Лазур – пръстен €0~~ **done**: 3,20 g, €458 (€413 in the sale).
 2. **8 products without an item number (SKU)**: Лазур – пръстен, Лазур – обеци, Зора – пръстен, Зора – обеци,
    Лъжичка с релеф, Дълга лъжичка, Лъжичка с роза, Вилица.
-3. **Pieces 49, 50, 53 not in the shop yet**: 49 and 50 need their standing main photo, 53 has no photos.
-4. **Men's rings (Лъвско сърце, Граф, Вълна) have sizes 53–60 only**: men usually need bigger sizes.
+3. **49 and 50 added 12 December** as Лотос and Близост (worn photos only; a standing main photo would be better).
+   **53 still has only raw photos**: no finished photo yet.
+4. ~~Men's ring sizes~~ **done**: Лъвско сърце and Граф 55–70, Вълна (unisex) 53–70.
 5. **„Бърза доставка (3–5 дни)“ is ticked on only 4 products** (Червен конец – безкрайност, Ветрило – висулка, Вълна,
    Лъжичка с релеф). Every other piece shows 3–15 working days. Tick the ones the atelier always makes.
 6. Stone details empty on 6 products tagged „С камъни“: Корона, Коледна звезда – висулка, Коледна звезда – обеци,
@@ -66,11 +67,10 @@ Worth asking the bank: a business debit card, and online banking for the transfe
 
 ## 5. Website
 
-1. **The homepage stone row links to „Сапфири“, an empty collection** (20 stone collections are empty; only this
-   one is linked). It should be removed until there is a sapphire piece.
-2. **„За нея и за него“ on the homepage has no photos**: two coloured boxes.
-3. **Reviews**: the homepage shows 4 Judge.me reviews (MARIA ×2, MICHAEL ×2). Make sure every one is from a real
-   customer; reviews that are not are against the law.
+1. ~~Сапфири~~ **done**: the homepage tile and the menu entry now open „Сини камъни“ (Лазур – пръстен, Лазур – обеци,
+   Дъга, Пеперуда; blue zircons, tag „Сини камъни“).
+2. **„За нея и за него“ on the homepage has no photos**: owner will send pictures.
+3. Reviews: the 4 Judge.me reviews are from real customers (owner, 12 December).
 4. No visitor statistics (Google Analytics) and no Meta pixel; Google & YouTube and Facebook & Instagram not
    connected. Planned after the domain.
 5. Christmas: on 27.12 set the delivery time to 3–5 (your instruction of 1.12); on 7.1 end the −10% sale.
