@@ -1,27 +1,33 @@
 {%- comment -%}
-  The stone choice in groups, like Glamira’s (2026-12-12, owner: "you see how the stones are in glamira in their
-  product page … i want to be like theirs естествени лабораторно направени, i want the ones that we made to be first").
+  The stone choice, built like Glamira's (2026-12-12, owner: "i want to open like their … and to have произход всички
+  естествени отгледани в лаборатория"; looked at live on glamira.bg, ring Lorenz).
 
-  1. „Цирконий“: the piece's own stones (our synthetic zircons), first; they are the variants and have the price.
-  2. „Естествени камъни“ and 3. „Създадени в лаборатория“, both „по запитване“: the real stone of each colour the piece
-     has (бял → диамант, червен → рубин, зелен → изумруд, син → сапфир, розов → розов сапфир, черен → черен диамант).
-     Lab-grown stones are named „Синтетичен …“, as prominent as the stone's name (CLAUDE.md, 2026-11-30). Tags
-     „Естествен …“ (2026-11-30) still add a natural stone. Pieces whose stones are „Цветен цирконий“ (Лазур, Зора) or
-     pearls get no alternatives.
-
-  The natural and lab tiles are buttons, not variants (Shopify allows three options). Choosing one puts <product-info>
-  in natural mode (assets/cj-natural-stones.js): the price reads „Цена по запитване“, the buy row, free-delivery bar
-  and delivery line are hidden, and „Изпратете запитване“ opens the question form (sections/custom-request.liquid)
-  with the stone filled in. Nothing on request can reach the cart. Styles: assets/cj-stone-tiles.css.
+  A row „Камък“ with the chosen stone under it and its picture at the right; it opens in place (the page moves down,
+  nothing floats) a panel: a grey bar „Произход: Всички · Естествени · Отгледани в лаборатория“ and, in a box that
+  scrolls, the groups with their counts:
+  1. „Цирконий“: the piece's own stones (our synthetic zircons, the variants, with the price), first (owner: "the ones
+     that we made to be first"). Lab-made, so shown under „Всички“ and „Отгледани в лаборатория“ (as Glamira's
+     „Синтетичен цирконий“).
+  2. „Диамант“ and 3. „Скъпоценни камъни“, „по запитване“: for every colour the piece has, the real stone (бял →
+     диамант, червен → рубин, зелен → изумруд, син → сапфир, розов → розов сапфир, черен → черен диамант), natural
+     first, then lab-grown („Синтетичен …“, CLAUDE.md 2026-11-30). Tags „Естествен …“ (2026-11-30) still add a stone.
+     „Цветен цирконий“ (Лазур, Зора), pearls: no alternatives, no panel.
+  The natural and lab tiles are buttons, not variants (three options at most). Choosing one puts <product-info> in
+  natural mode (assets/cj-natural-stones.js): „Цена по запитване“, the buy row hidden, „Изпратете запитване“ opens the
+  question form with the stone filled in. Opening, the tab and the closed groups live on <product-info> and survive
+  Dawn's re-render of the picker. Styles: assets/cj-stone-tiles.css.
 
   Accepts:
   - product: {Object}
-  - part: {String} 'groups' (groups 2 and 3, inside an existing stone fieldset), 'fieldset' (a whole stone choice for a
-    piece with no stone option), 'price', 'inquiry', 'script'
-  - own: {String} for 'groups': the piece's own stone names, joined by „|“
+  - part: {String} 'panel' (the row and panel; own_tiles inside), 'fieldset' (the whole choice for a piece with no
+    stone option), 'price', 'inquiry', 'script'
+  - own: {String} the piece's own stone names, joined by „|“ ('panel')
+  - own_tiles: {String} the HTML of the piece's own stone tiles ('panel')
+  - own_count: {Number} how many own stones ('panel')
+  - selected: {String} the chosen own stone ('panel')
 
   Usage:
-  {% render 'cj-natural-stones', product: product, part: 'groups', own: own_names %}
+  {% render 'cj-natural-stones', product: product, part: 'panel', own: names, own_tiles: tiles, own_count: 3, selected: name %}
 {%- endcomment -%}
 {%- liquid
   assign cj_own_name = product.selected_or_first_available_variant.metafields.custom.stone.value | default: product.metafields.custom.stone.value | default: ''
@@ -84,69 +90,99 @@
   endfor
   assign cj_real_list = cj_real | split: '|'
 -%}
+{%- liquid
+  assign cj_dia = ''
+  assign cj_gem = ''
+  for r in cj_real_list
+    if r contains 'диамант'
+      assign cj_dia = cj_dia | append: r | append: '|'
+    else
+      assign cj_gem = cj_gem | append: r | append: '|'
+    endif
+  endfor
+  assign cj_dia_list = cj_dia | split: '|'
+  assign cj_gem_list = cj_gem | split: '|'
+-%}
 {%- if cj_real_list.size > 0 -%}
   {%- case part -%}
-    {%- when 'groups' -%}
-      <div class="cj-stone-group cj-stone-group--ask">
-        <p class="cj-stone-group__head">
-          <span class="cj-stone-group__title">Естествени камъни</span>
-          <span class="cj-stone-group__count">{{ cj_real_list.size }}</span>
-          <span class="cj-stone-group__note">по запитване</span>
-        </p>
-        <div class="cj-stone-tiles">
-          {%- for s in cj_real_list -%}
-            {%- assign n = 'Естествен ' | append: s -%}
-            <button type="button" class="cj-stone-tile cj-stone-tile--natural" data-cj-natural="{{ n | escape }}" aria-pressed="false">
-              <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: n -%}</span>
-              <span class="cj-stone-tile__name">{{ n | escape }}</span>
-            </button>
-          {%- endfor -%}
-        </div>
-      </div>
-      <div class="cj-stone-group cj-stone-group--ask">
-        <p class="cj-stone-group__head">
-          <span class="cj-stone-group__title">Създадени в лаборатория</span>
-          <span class="cj-stone-group__count">{{ cj_real_list.size }}</span>
-          <span class="cj-stone-group__note">по запитване</span>
-        </p>
-        <div class="cj-stone-tiles">
-          {%- for s in cj_real_list -%}
-            {%- assign n = 'Синтетичен ' | append: s -%}
-            <button type="button" class="cj-stone-tile cj-stone-tile--natural" data-cj-natural="{{ n | escape }}" aria-pressed="false">
-              <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: n -%}</span>
-              <span class="cj-stone-tile__name">{{ n | escape }}</span>
-            </button>
-          {%- endfor -%}
-        </div>
-      </div>
-    {%- when 'fieldset' -%}
-      {{ 'cj-stone-tiles.css' | asset_url | stylesheet_tag }}
-      <fieldset class="product-form__input product-form__input--menu product-form__input--stone cj-natural-fieldset">
-        <legend class="form__label">Изберете вашия камък</legend>
-        <option-menu data-key="stone-{{ product.id }}">
-          <details class="option-menu cj-stone-menu">
-            <summary class="option-menu__summary">
-              <span class="cj-stone-menu__pic" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_own_name -%}</span>
-              <span class="option-menu__current" data-selected-value>{{ cj_own_name | escape }}</span>
-              {% render 'icon-accordion-caret' %}
-            </summary>
-            <div class="option-menu__list cj-stone-menu__panel">
-              <div class="cj-stone-group">
-                <p class="cj-stone-group__head">
-                  <span class="cj-stone-group__title">Цирконий</span>
-                  <span class="cj-stone-group__count">1</span>
-                </p>
+    {%- when 'panel' -%}
+      <div class="cj-stones" data-cj-stones>
+        <button type="button" class="cj-stones__row" aria-expanded="false" aria-controls="CjStones-{{ product.id }}">
+          <span class="cj-stones__text">
+            <span class="cj-stones__title">Камък</span>
+            <span class="cj-stones__value" data-selected-value>{{ selected | escape }}</span>
+          </span>
+          <span class="cj-stones__pic" aria-hidden="true">{%- render 'cj-stone-picture', name: selected -%}</span>
+          <span class="cj-stones__chev" aria-hidden="true"></span>
+        </button>
+        <div class="cj-stones__panel" id="CjStones-{{ product.id }}" hidden>
+          <div class="cj-stones__bar">
+            <span class="cj-stones__bar-label">Произход</span>
+            <div class="cj-stones__tabs">
+              <button type="button" class="cj-stones__tab" data-cj-origin="all" aria-pressed="true">Всички</button>
+              <button type="button" class="cj-stones__tab" data-cj-origin="natural" aria-pressed="false">Естествени</button>
+              <button type="button" class="cj-stones__tab" data-cj-origin="lab" aria-pressed="false">Отгледани в лаборатория</button>
+            </div>
+          </div>
+          <div class="cj-stones__scroll">
+            <div class="cj-stone-group" data-cj-group="zircon" data-origin="lab">
+              <button type="button" class="cj-stone-group__head" aria-expanded="true">
+                <span class="cj-stone-group__title">Цирконий</span>
+                <span class="cj-stone-group__count" data-cj-count>{{ own_count }}</span>
+                <span class="cj-stone-group__chev" aria-hidden="true"></span>
+              </button>
+              <div class="cj-stone-tiles">{{ own_tiles }}</div>
+            </div>
+            {%- if cj_dia_list.size > 0 -%}
+              <div class="cj-stone-group" data-cj-group="diamond">
+                <button type="button" class="cj-stone-group__head" aria-expanded="true">
+                  <span class="cj-stone-group__title">Диамант</span>
+                  <span class="cj-stone-group__count" data-cj-count>{{ cj_dia_list.size | times: 2 }}</span>
+                  <span class="cj-stone-group__note">по запитване</span>
+                  <span class="cj-stone-group__chev" aria-hidden="true"></span>
+                </button>
                 <div class="cj-stone-tiles">
-                  <button type="button" class="cj-stone-tile" data-cj-natural="" aria-pressed="true">
-                    <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_own_name -%}</span>
-                    <span class="cj-stone-tile__name">{{ cj_own_name | escape }}</span>
-                  </button>
+                  {%- render 'cj-natural-stones', product: product, part: 'ask-tiles', list: cj_dia_list, prefix: 'Естествен ', origin: 'natural' -%}
+                  {%- render 'cj-natural-stones', product: product, part: 'ask-tiles', list: cj_dia_list, prefix: 'Синтетичен ', origin: 'lab' -%}
                 </div>
               </div>
-              {%- render 'cj-natural-stones', product: product, part: 'groups', own: cj_own_name -%}
-            </div>
-          </details>
-        </option-menu>
+            {%- endif -%}
+            {%- if cj_gem_list.size > 0 -%}
+              <div class="cj-stone-group" data-cj-group="gem">
+                <button type="button" class="cj-stone-group__head" aria-expanded="true">
+                  <span class="cj-stone-group__title">Скъпоценни камъни</span>
+                  <span class="cj-stone-group__count" data-cj-count>{{ cj_gem_list.size | times: 2 }}</span>
+                  <span class="cj-stone-group__note">по запитване</span>
+                  <span class="cj-stone-group__chev" aria-hidden="true"></span>
+                </button>
+                <div class="cj-stone-tiles">
+                  {%- render 'cj-natural-stones', product: product, part: 'ask-tiles', list: cj_gem_list, prefix: 'Естествен ', origin: 'natural' -%}
+                  {%- render 'cj-natural-stones', product: product, part: 'ask-tiles', list: cj_gem_list, prefix: 'Синтетичен ', origin: 'lab' -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- when 'ask-tiles' -%}
+      {%- for s in list -%}
+        {%- assign n = prefix | append: s -%}
+        <button type="button" class="cj-stone-tile cj-stone-tile--natural" data-cj-natural="{{ n | escape }}" data-origin="{{ origin }}" aria-pressed="false">
+          <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: n -%}</span>
+          <span class="cj-stone-tile__name">{{ n | escape }}</span>
+        </button>
+      {%- endfor -%}
+    {%- when 'fieldset' -%}
+      {{ 'cj-stone-tiles.css' | asset_url | stylesheet_tag }}
+      {%- capture cj_own_tile -%}
+        <button type="button" class="cj-stone-tile" data-cj-natural="" aria-pressed="true">
+          <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_own_name -%}</span>
+          <span class="cj-stone-tile__name">{{ cj_own_name | escape }}</span>
+        </button>
+      {%- endcapture -%}
+      <fieldset class="product-form__input product-form__input--stone cj-natural-fieldset">
+        <legend class="visually-hidden">Изберете вашия камък</legend>
+        {%- render 'cj-natural-stones', product: product, part: 'panel', own: cj_own_name, own_tiles: cj_own_tile, own_count: 1, selected: cj_own_name -%}
       </fieldset>
     {%- when 'price' -%}
       <p class="cj-natural-price">Цена по запитване</p>

@@ -19,7 +19,7 @@
     });
 
     // The closed box's picture follows the stone on request (2026-12-12); the piece's own picture comes back after.
-    var pic = root.querySelector('.cj-stone-menu__pic img');
+    var pic = root.querySelector('.cj-stones__pic img');
     if (pic) {
       if (pic.dataset.cjOwn === undefined) pic.dataset.cjOwn = pic.getAttribute('src');
       var pressedImg = value ? root.querySelector('button[data-cj-natural="' + CSS.escape(value) + '"] img') : null;
@@ -85,8 +85,6 @@
       if (!root) return;
       event.preventDefault();
       set(root, button.dataset.cjNatural);
-      var menu = button.closest('details.cj-stone-menu');
-      if (menu) menu.open = false;
       return;
     }
     // One of the piece's own stones (a real option value): back to the normal price and buy row.
@@ -98,10 +96,74 @@
     // Capture phase: the stone tiles' own scripts stop the click before it reaches the document.
   }, true);
 
+
+  // The panel like Glamira's (2026-12-12): open or closed, the origin tab and the closed groups are kept on
+  // <product-info> (data-cj-stones-open, data-cj-origin, data-cj-closed) and drawn again after Dawn's re-render.
+  function drawStones(root) {
+    var box = root.querySelector('[data-cj-stones]');
+    if (!box) return;
+    var open = root.dataset.cjStonesOpen === 'true';
+    var origin = root.dataset.cjOrigin || 'all';
+    var closed = (root.dataset.cjClosed || '').split(' ');
+
+    var row = box.querySelector('.cj-stones__row');
+    var panel = box.querySelector('.cj-stones__panel');
+    if (row && row.getAttribute('aria-expanded') !== String(open)) row.setAttribute('aria-expanded', String(open));
+    if (panel && panel.hidden === open) panel.hidden = !open;
+
+    if (box.dataset.cjOrigin !== origin) box.dataset.cjOrigin = origin;
+    box.querySelectorAll('.cj-stones__tab').forEach(function (tab) {
+      var on = String(tab.dataset.cjOrigin === origin);
+      if (tab.getAttribute('aria-pressed') !== on) tab.setAttribute('aria-pressed', on);
+    });
+
+    box.querySelectorAll('.cj-stone-group').forEach(function (group) {
+      var count = 0;
+      if (group.dataset.origin) {
+        count = origin === 'natural' ? 0 : group.querySelectorAll('.cj-stone-tile').length;
+      } else {
+        group.querySelectorAll('.cj-stone-tile').forEach(function (tile) {
+          if (origin === 'all' || tile.dataset.origin === origin) count += 1;
+        });
+      }
+      var hide = count === 0;
+      if (group.hidden !== hide) group.hidden = hide;
+      var counter = group.querySelector('[data-cj-count]');
+      if (counter && counter.textContent !== String(count)) counter.textContent = String(count);
+      var head = group.querySelector('.cj-stone-group__head');
+      var expanded = String(closed.indexOf(group.dataset.cjGroup) === -1);
+      if (head && head.getAttribute('aria-expanded') !== expanded) head.setAttribute('aria-expanded', expanded);
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    var root = event.target.closest('product-info');
+    if (!root) return;
+    var row = event.target.closest('.cj-stones__row');
+    var tab = event.target.closest('.cj-stones__tab');
+    var head = event.target.closest('.cj-stone-group__head');
+    if (row) {
+      root.dataset.cjStonesOpen = row.getAttribute('aria-expanded') === 'true' ? 'false' : 'true';
+    } else if (tab) {
+      root.dataset.cjOrigin = tab.dataset.cjOrigin;
+    } else if (head) {
+      var name = head.closest('.cj-stone-group').dataset.cjGroup;
+      var list = (root.dataset.cjClosed || '').split(' ').filter(Boolean);
+      var at = list.indexOf(name);
+      if (at === -1) list.push(name); else list.splice(at, 1);
+      root.dataset.cjClosed = list.join(' ');
+    } else {
+      return;
+    }
+    event.preventDefault();
+    drawStones(root);
+  });
+
   function start() {
     var observer = new MutationObserver(function () {
-      document.querySelectorAll('product-info[data-cj-natural]').forEach(function (root) {
+      document.querySelectorAll('product-info').forEach(function (root) {
         if (root.dataset.cjNatural) sync(root);
+        drawStones(root);
       });
     });
     document.querySelectorAll('product-info').forEach(function (root) {
@@ -114,7 +176,12 @@
     var tile = Array.prototype.find.call(document.querySelectorAll('button[data-cj-natural]'), function (button) {
       return button.dataset.cjNatural && button.dataset.cjNatural.toLowerCase() === wanted;
     });
-    if (tile) set(tile.closest('product-info'), tile.dataset.cjNatural);
+    if (tile) {
+      var tileRoot = tile.closest('product-info');
+      tileRoot.dataset.cjStonesOpen = 'true';
+      set(tileRoot, tile.dataset.cjNatural);
+      drawStones(tileRoot);
+    }
   }
 
   if (document.readyState === 'loading') {
