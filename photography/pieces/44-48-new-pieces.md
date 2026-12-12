@@ -122,3 +122,10 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   167,163,164, rose 219,162,130, background 252. The small stone's rhodium leaf stays white in every metal.
   Saved in чернови „(чака одобрение)“, waiting for the owner's OK.
 - Owner approved 2026-12-12 ("yes they are ready add them for uploading"): moved to the metal folders as „01 основна снимка - … злато.png“. Лотос now has main + worn in all three metals; the product still needs the main photos added (first).
+
+## 47: new main photo (2026-12-12)
+- Owner chose Higgsfield job dbb2f344 (standing, side view, oval stone, one teardrop loop, open round band) to replace
+  the 2026-12-09 main photo. Same finish as Лотос, 0 credits: gold-standard --keep-sat ×3 metals, bg-soft, shadow
+  smoothed (the left white panel of the AI backdrop gone), stone's bright facets added to the piece mask, frame c.
+  check-photo passes: yellow 217,182,125, white 166,162,163, rose 220,163,131, background 252. In чернови
+  „изправен 2026-12-12 (чака одобрение)“; the current 01 photos stay until the owner's OK.
