@@ -203,7 +203,7 @@
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
-  // On window, so it runs before the size check (on document): the stone row sits above the sizes.
+  // On window, so it runs before the size check (on document): the stone row sits above the sizes (2026-12-12).
   window.addEventListener('submit', function (event) {
     var root = event.target.closest('product-info');
     if (!root || !stonePending(root)) return;
