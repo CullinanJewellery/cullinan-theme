@@ -198,3 +198,8 @@ stones of that colour (43, 2026-12-08). The brightest 2.5% stay nearly white (sp
 Капка – висулка 01: 5 colours × 4 metals = 20; Искрици (42) 03: 5 × 3 = 15. Saved in the pieces' `чернови` as
 „… - {colour} цирконий - {metal} - безплатно (чака одобрение).png“. Sheet: `Claude outputs/stone-colours-free-test.jpg`.
 Shopify variants are not changed yet.
+
+Second free round, same day (owner: "try 1"): colours now set in Lab. Lightness follows our stone's brightness order, mapped to Пеперуда's
+lightness percentiles. Hue and strength come from the strongest-coloured 40% of the AI stone's pixels at each lightness, which removes the grey cast.
+Per colour a darkening curve (green and blue 1.1, red 1.35, black 1.8, pink 1.0). The first round's drafts were replaced. Scripts: `photography/stone-mask.py`,
+`photography/stone-colours.py`. Sheet: `Claude outputs/stone-colours-free-test-2.jpg`.
