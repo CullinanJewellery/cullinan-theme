@@ -121,3 +121,4 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   hand after the first pass flattened it); frame c (76%, 50/50). check-photo passes: yellow 216,181,126, white
   167,163,164, rose 219,162,130, background 252. The small stone's rhodium leaf stays white in every metal.
   Saved in чернови „(чака одобрение)“, waiting for the owner's OK.
+- Owner approved 2026-12-12 ("yes they are ready add them for uploading"): moved to the metal folders as „01 основна снимка - … злато.png“. Лотос now has main + worn in all three metals; the product still needs the main photos added (first).
