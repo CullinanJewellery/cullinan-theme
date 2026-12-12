@@ -643,3 +643,34 @@ product-info.cj-natural-on [id^='DeliveryNote-'] {
   line-height: 1.4;
   color: #c41d3f;
 }
+
+/*
+  „Моля, изберете камък / размер.“ easier to see (2026-12-12, owner: "more seeable people have to see it"): a pale red
+  box with a red bar at the left, larger and bold, and one short shake when it appears. The size note
+  (snippets/cj-buy-helpers.liquid) gets the same look.
+*/
+html body .cj-stones__note,
+html body .cj-size-row__note {
+  margin: 0.4rem 0 1.2rem;
+  padding: 1rem 1.4rem;
+  border-left: 0.4rem solid #c41d3f;
+  background: #fdecef;
+  color: #a3112e;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  animation: cj-note-shake 0.5s ease 1;
+}
+
+@keyframes cj-note-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-0.6rem); }
+  40%, 80% { transform: translateX(0.6rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .cj-stones__note,
+  html body .cj-size-row__note {
+    animation: none;
+  }
+}
