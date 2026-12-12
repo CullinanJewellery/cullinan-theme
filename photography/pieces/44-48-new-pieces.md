@@ -107,3 +107,8 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   (yellow 217,183,128; white 173,173,174; rose 219,162,131). The white band stays white in the rose and yellow versions.
 - Saved in `чернови` as „01 основна снимка - … (чака одобрение)“, waiting for the owner's OK before the metal folders.
   The photo lies (owner's choice), although ring main photos normally stand.
+- Owner: the background "looks not clean or flat". The AI paper had a grainy, mottled texture, strongest inside the
+  shadow (bg-soft keeps the AI shadow as it is). Fixed locally: piece outline from edges + saturation (closed, filled);
+  outside it the paper is exactly 251,251,253 and the shadow depth is smoothed (normalised blur, 6 px near the ring for
+  the contact shadow, 30 px further out), neutral grey; the ring keeps its bytes. One gold speck inside the white band
+  neutralised. check-photo passes (background 250–252). Lesson: check the shadow for grain at 8× contrast before showing.
