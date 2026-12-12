@@ -8,6 +8,30 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — Stone choice like Glamira: our zircons first, natural and lab-grown on request **(owner)**
+
+Owner: "you see how the stones are in glamira in their product page … our design is bad it just stones that are just
+put there … i want to be like theirs естествени лабораторно направени i want the ones that we made to be first".
+Glamira (looked at live, glamira.bg ring Lorenz): one panel, stones in groups with a capital heading and a count
+(Диамант, Скъпоценни камъни, …, Синтетичен цирконий), every stone the same round brilliant from above, same size and
+light, the chosen one framed; origin tabs (Всички / Естествен / Отгледан в лаборатория) not copied: with three short
+groups they would only repeat the headings.
+- **Pictures**: one Higgsfield sheet (Nano Banana 4k, 3 credits; `Claude outputs/stones-sheet-2026-12-12.png`) of six
+  identical round brilliants (white, red, green, blue, pink, black), cropped to `assets/cj-stone-<colour>.jpg`
+  (6–13 KB). `snippets/cj-stone-picture.liquid` uses them for every stone tile (a colour's zircon, natural and lab stone
+  share the picture, as on Glamira); pearls keep the old picture; the menu and homepage stone pictures are unchanged.
+- **Groups** (`snippets/product-variant-picker.liquid`, `snippets/cj-natural-stones.liquid`, `assets/cj-stone-tiles.css`):
+  1. „Цирконий“ — the piece's own stones (the variants, with the price), first;
+  2. „Естествени камъни“ and 3. „Създадени в лаборатория“, „по запитване“: for every colour the piece has, the real
+     stone (бял → диамант, червен → рубин, зелен → изумруд, син → сапфир, розов → розов сапфир, черен → черен диамант),
+     lab-grown named „Синтетичен …“ (rule of 2026-11-30). Every piece with zircons gets them now, not only the 13 tagged
+     on 2026-11-30 (tags still add stones; ?natural= links from Рубини/Изумруди/Диаманти still work). No alternatives
+     for „Цветен цирконий“ (Лазур, Зора), pearls, Роза (no stone data).
+- Choosing one: „Цена по запитване“, buy row hidden, „Изпратете запитване“ (as before); text now „Със синтетичен рубин
+  бижуто се изработва по поръчка. Цената зависи от камъка, затова я даваме при запитване.“ (с / със by the word).
+- Checked on the preview: Корона (computer: groups, inquiry, back to zircon), Граф, Жар, Лъвско сърце, Дъга (phone 390).
+- Way back: revert this commit (the old pictures are still in Shopify Files).
+
 ## 2026-12-12 — Launch checklist answers: Econt only, 3–5 / 3–20 days, Лотос, Близост, men's sizes, Сини камъни **(owner)**
 
 Owner's answers to `docs/launch-checklist-2026-12-12.md`.
