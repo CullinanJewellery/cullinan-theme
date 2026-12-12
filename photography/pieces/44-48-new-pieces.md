@@ -131,3 +131,13 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   „изправен 2026-12-12 (чака одобрение)“; the current 01 photos stay until the owner's OK.
 - Owner approved 2026-12-12 ("yes they are ready ... the older one remove it"): new photos are now 01 in the three metals; the replaced 01s (and the older 2026-12-09 replacements) moved to _стари снимки (не за качване) as „47 - заменена …“. Still missing for 47: white and rose worn photos. The product (Грация) needs its main photos replaced.
 - 2026-12-12 worn white and rose (owner: "yes make the white and rose on hand"), 0 credits: metal-swap --hand (box 0.16,0.51,0.32,0.645, --hue 0,1, stone box; rose --relative) kept only inside a ring mask from hue 23–60° & saturation >0.12 (on this photo gold and skin separate by hue; the low-hue rule alone greyed the whole finger), largest component, holes filled, grown 4 px into non-skin pixels and 1 px elsewhere. In чернови „(чака одобрение)“.
+- 47 worn white and rose approved 2026-12-12 („they are ready for uploading“) and moved to the metal folders: 47 complete.
+
+## 45: new worn photo (2026-12-12)
+- Owner: the existing worn photo (93bbfb07) "is not the model we have": use the website's main photo for the design and
+  his raw worn photo for how it sits. Nano Banana 2.1 4k (3 credits, job eb0e9b6a): refs the approved yellow 01 (design)
+  + raw 02 598b84d1 (size only). Woman's hand, middle finger at the base, deep burgundy nails, sage green linen.
+  Yellow: gold-standard --only ring mask (hue 22–60°, sat >0.10, grown into non-skin) --turn -6, 0 px changed outside.
+  White/rose: metal-swap --hand (box 0.37,0.40,0.60,0.565, --hue 0,1; rose --relative) inside the mask plus a drawn
+  strip for the shaded band behind the right curl; leftover orange rim specks on white neutralised by hand. In чернови
+  „03 на ръка - … - 2026-12-12 (чака одобрение)“; the old yellow 03 stays until the owner's OK.
