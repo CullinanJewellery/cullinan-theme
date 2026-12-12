@@ -418,3 +418,149 @@ product-info.cj-natural-on [id^='DeliveryNote-'] {
 .cj-stones__bar {
   min-width: 0;
 }
+
+/*
+  The metal like Glamira's „Сплав/Цвят“ (2026-12-12, owner: "choosing color then metal … with the circles not squares
+  for the colors"): the same row as „Камък“ with the metal's circle, opening in place two grey boxes, „Цвят“ (circles
+  with their names, the chosen one ringed in espresso) and „Метал“ (a list with round marks).
+*/
+.product-form__input--metal {
+  min-width: 0;
+  min-inline-size: 0;
+}
+
+.cj-metal + * {
+  margin-top: 0;
+}
+
+.cj-metal__dot,
+.cj-metal__circle {
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--cj-dot, rgb(232 234 238)) center / cover no-repeat;
+  box-shadow: inset 0 0 0 0.1rem rgba(42, 30, 26, 0.15);
+}
+
+.cj-metal__dot {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.cj-metal__box {
+  padding: 1.2rem 1.4rem 1.4rem;
+  background: rgb(244 241 238);
+}
+
+.cj-metal__box + .cj-metal__box {
+  margin-top: 0.8rem;
+}
+
+.cj-metal__label {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(42 30 26 / 0.7);
+}
+
+.cj-metal__colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.cj-metal__colour {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: 6.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(42 30 26);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cj-metal__circle {
+  width: 4rem;
+  height: 4rem;
+  outline: 0.1rem solid transparent;
+  outline-offset: 0.3rem;
+  transition: outline-color 0.2s ease;
+}
+
+.cj-metal__colour:hover .cj-metal__circle {
+  outline-color: rgba(42, 30, 26, 0.35);
+}
+
+.cj-metal__colour[aria-pressed='true'] .cj-metal__circle {
+  outline: 0.15rem solid rgb(42 30 26);
+}
+
+.cj-metal__colour[aria-pressed='true'] .cj-metal__colour-name {
+  font-weight: 600;
+}
+
+.cj-metal__list {
+  display: grid;
+}
+
+.cj-metal__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 0.4rem;
+  border: 0;
+  border-top: 0.1rem solid rgba(42, 30, 26, 0.1);
+  background: none;
+  color: rgb(42 30 26);
+  font: inherit;
+  font-size: 1.3rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cj-metal__item:first-child {
+  border-top: 0;
+}
+
+.cj-metal__radio {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.1rem solid rgba(42, 30, 26, 0.45);
+  border-radius: 50%;
+  background: rgb(255 255 255);
+}
+
+.cj-metal__item[aria-pressed='true'] {
+  font-weight: 600;
+}
+
+.cj-metal__item[aria-pressed='true'] .cj-metal__radio {
+  border-color: rgb(42 30 26);
+  box-shadow: inset 0 0 0 0.3rem rgb(255 255 255), inset 0 0 0 1rem rgb(42 30 26);
+}
+
+.cj-metal__colour:focus-visible,
+.cj-metal__item:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.2rem;
+}
+
+.cj-metal .cj-stones__panel {
+  padding-bottom: 1.4rem;
+}
+
+/* The metal and stone rows share one line between them. */
+.product-form__input--metal + .product-form__input--stone .cj-stones {
+  border-top: 0;
+}
