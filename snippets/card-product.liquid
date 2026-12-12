@@ -112,6 +112,24 @@
         assign cj_stone_colour = 'бял'
       endif
     endif
+    comment
+      The filter „Цвят на камъка“ (Search & Discovery, product metafield custom.stone_colours, 2026-12-12): with one
+      stone colour chosen, the cards start on that stone too (owner: "this the same for the filter").
+    endcomment
+    if cj_stone_colour == '' and collection.filters
+      for cj_f in collection.filters
+        if cj_f.param_name == 'filter.p.m.custom.stone_colours' and cj_f.active_values.size == 1
+          assign cj_fv = cj_f.active_values.first.value | downcase
+          assign cj_colour_words = 'розов,черен,червен,зелен,син,бял' | split: ','
+          for cj_c in cj_colour_words
+            if cj_fv contains cj_c
+              assign cj_stone_colour = cj_c
+              break
+            endif
+          endfor
+        endif
+      endfor
+    endif
     assign cj_stone_slot = -1
     assign cj_stone_value = ''
     assign cj_stone_start = null
