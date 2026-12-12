@@ -48,4 +48,4 @@ Every piece checked zoomed in, in yellow, white, rose and silver.
   neutral stone pixels, opened and hole-filled. In Shopify this is two options: „Цвят на очите“ and „Камък в устата“.
 
 ## Still to do
-Lion: move after the OK. Then the „Камък“ option with six colours on each product in Shopify (ask about prices).
+Lion: approved and moved into the metal folders (105, 2026-12-13). Shopify work handed to another session: `Claude outputs/handoff-stone-colours-shopify.md`. Then the „Камък“ option with six colours on each product in Shopify (ask about prices).
