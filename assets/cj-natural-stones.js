@@ -157,10 +157,74 @@
 
   // The panel like Glamira's (2026-12-12): open or closed, the origin tab and the closed groups are kept on
   // <product-info> (data-cj-stones-open, data-cj-origin, data-cj-closed) and drawn again after Dawn's re-render.
+  // The stone is not chosen in advance (2026-12-12, owner: "make it like he didn't choose anything so he needs to
+  // click on it … the same for the sizes for the rings", snippets/cj-buy-helpers.liquid): on a piece with more than
+  // one zircon, until a stone is tapped the row reads „Изберете камък“, no tile is framed, the panel is open, and
+  // „Добави в количката“ opens the panel with „Моля, изберете камък.“ instead of adding.
+  function stoneChoices(root) {
+    return root.querySelectorAll('.product-form__input--stone .cj-stones__panel input[type="radio"]');
+  }
+
+  function stonePending(root) {
+    return root.dataset.cjStonePicked !== 'true' && !root.dataset.cjNatural && stoneChoices(root).length > 1;
+  }
+
+  function drawPending(root) {
+    var box = root.querySelector('.product-form__input--stone [data-cj-stones]');
+    if (!box) return;
+    var pending = stonePending(root);
+    box.classList.toggle('cj-stones--pending', pending);
+    var value = box.querySelector('.cj-stones__value');
+    if (value) {
+      if (value.dataset.cjChosen === undefined) value.dataset.cjChosen = value.textContent.trim();
+      var shown = pending ? 'Изберете камък' : (root.dataset.cjNatural || value.dataset.cjChosen);
+      if (value.textContent !== shown) value.textContent = shown;
+    }
+    if (!pending) {
+      var note = box.querySelector('.cj-stones__note');
+      if (note) note.remove();
+    }
+  }
+
+  function askForStone(root) {
+    var box = root.querySelector('.product-form__input--stone [data-cj-stones]');
+    if (!box) return;
+    root.dataset.cjStonesOpen = 'true';
+    drawStones(root);
+    var note = box.querySelector('.cj-stones__note');
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'cj-stones__note';
+      note.setAttribute('role', 'alert');
+      note.textContent = 'Моля, изберете камък.';
+      box.querySelector('.cj-stones__row').after(note);
+    }
+    var top = box.getBoundingClientRect().top + window.scrollY - 120;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  document.addEventListener('submit', function (event) {
+    var root = event.target.closest('product-info');
+    if (!root || !stonePending(root)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    askForStone(root);
+  }, true);
+
+  document.addEventListener('click', function (event) {
+    var pick = event.target.closest('.product-form__input--stone .cj-stones__panel label, .product-form__input--stone .cj-stones__panel input, button[data-cj-natural]');
+    if (!pick) return;
+    var root = pick.closest('product-info');
+    if (!root) return;
+    root.dataset.cjStonePicked = 'true';
+    drawPending(root);
+  }, true);
+
   function drawStones(root) {
     var box = root.querySelector('[data-cj-stones]');
     if (!box) return;
-    var open = root.dataset.cjStonesOpen === 'true';
+    drawPending(root);
+    var open = root.dataset.cjStonesOpen === 'true' || (root.dataset.cjStonesOpen === undefined && stonePending(root));
     var origin = root.dataset.cjOrigin || 'all';
     var closed = (root.dataset.cjClosed || '').split(' ');
 

@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — Stone not chosen in advance; cards show the zircon's price **(owner)**
+
+Owner: "let the prices show the ones that are the zircons color and if someone is choosing a stone i want you to make
+him go back and choose again make it like he didn't choose anything so he needs to click on it i think you made the
+same for the sizes for the rings".
+- Product page (`assets/cj-natural-stones.js` stonePending/drawPending/askForStone, `assets/cj-stone-tiles.css`): on a
+  piece with more than one zircon (Корона, Коледна звезда ×2, Пеперуда, Дъга) the row reads „Изберете камък“, no
+  tile is framed, the row's picture is hidden and the panel is open; „Добави в количката“ does not add, it opens the
+  panel and shows „Моля, изберете камък.“ (as the ring sizes, snippets/cj-buy-helpers.liquid). Any tap on a stone,
+  the one already checked included, or on a stone on request, counts. Pieces with one zircon are unchanged.
+- Cards (`snippets/card-product.liquid`): „Цена по запитване“ and ?natural= on Рубини / Изумруди / Диаманти are off;
+  the cards show the zircon's own price (with the colour's photo, 2026-12-12 cj_stone_start). Way back: remove
+  „and false“ in the cj_card_want condition.
+- Checked on the preview: Пеперуда (pending; cart button did not add, cart count unchanged; a tap clears it), Рубини
+  (prices €169,99 … €477, red photos), Корона on a phone (390, no sideways scroll).
+
 ## 2026-12-12 — Same stone colour, same photo; stone collections and the filter keep the stone **(owner)**
 
 Owner: "for every type of stone the same colors … red zircon, рубин and red stone laboratory for earrings butterflies

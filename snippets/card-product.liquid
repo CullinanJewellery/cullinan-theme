@@ -261,7 +261,12 @@
       elsif collection.handle contains 'диамант'
         assign cj_card_want = 'Естествен диамант'
       endif
-      if cj_card_want != blank and card_product.tags contains cj_card_want
+      comment
+        2026-12-12 (owner: "let the prices show the ones that are the zircons color … make it like he didn't choose
+        anything so he needs to click on it"): the cards show the zircon's own price and open with no stone chosen;
+        „Цена по запитване“ and ?natural= are off. Way back: drop „and false“ below.
+      endcomment
+      if cj_card_want != blank and card_product.tags contains cj_card_want and false
         assign cj_card_natural = cj_card_want
         assign cj_card_natural_q = cj_card_natural | url_encode
         assign card_url = card_url | append: '?natural=' | append: cj_card_natural_q

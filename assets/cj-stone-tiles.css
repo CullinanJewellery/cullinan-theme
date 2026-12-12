@@ -621,3 +621,25 @@ product-info.cj-natural-on [id^='DeliveryNote-'] {
 .cj-stones .cj-stone-group + .cj-stone-group {
   border-top-color: rgba(42, 30, 26, 0.18);
 }
+
+/* Stone not chosen yet (2026-12-12, like the ring sizes): no tile framed, no picture in the row, the value in grey. */
+.cj-stones--pending input[type='radio']:checked + .cj-stone-tile {
+  border-color: rgba(42, 30, 26, 0.16);
+  box-shadow: none;
+}
+
+.cj-stones--pending .cj-stones__pic {
+  visibility: hidden;
+}
+
+.cj-stones--pending .cj-stones__value {
+  color: rgb(42 30 26 / 0.6);
+  font-weight: 400;
+}
+
+.cj-stones__note {
+  margin: -0.4rem 0 1rem;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: #c41d3f;
+}
