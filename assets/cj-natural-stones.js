@@ -7,7 +7,7 @@
   if (window.cjNaturalStones) return;
   window.cjNaturalStones = true;
 
-  var ASK = 'Моля, изпратете ми цена за това бижу с ';
+  var ASK = 'Моля, изпратете ми цена за това бижу ';
 
   function sync(root) {
     var value = root.dataset.cjNatural || '';
@@ -26,8 +26,14 @@
     }
 
     var lower = value.toLowerCase();
+    // „със“ before с / з (със синтетичен рубин), „с“ otherwise (2026-12-12).
+    var prep = /^[сз]/.test(lower) ? 'със' : 'с';
     root.querySelectorAll('[data-cj-natural-name]').forEach(function (span) {
       if (span.textContent !== lower) span.textContent = lower;
+    });
+    root.querySelectorAll('[data-cj-natural-prep]').forEach(function (span) {
+      var cap = prep.charAt(0).toUpperCase() + prep.slice(1);
+      if (span.textContent !== cap) span.textContent = cap;
     });
 
     document.querySelectorAll('form.custom-request__form').forEach(function (form) {
@@ -48,7 +54,7 @@
       var auto = body.dataset.cjAuto;
       if (value) {
         if (!body.value || body.value === auto) {
-          body.value = ASK + lower + '.';
+          body.value = ASK + (/^[сз]/.test(lower) ? 'със ' : 'с ') + lower + '.';
           body.dataset.cjAuto = body.value;
         }
       } else if (auto && body.value === auto) {

@@ -6,10 +6,56 @@
 */
 .product-form__input--stone .cj-stone-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr));
+  gap: 0.6rem;
+  max-width: 44rem;
+}
+
+/*
+  Groups (2026-12-12, owner: "like glamira … естествени лабораторно направени … the ones that we made to be first").
+  Glamira: a heading in capitals with the count, the group's tiles under it. Ours: „Цирконий“ (the piece's own stones,
+  with the price) first, then „Естествени камъни“ and „Създадени в лаборатория“ with „по запитване“ at the right.
+  Every stone picture is from one matching set (assets/cj-stone-<colour>.jpg).
+*/
+.product-form__input--stone .cj-stone-group {
+  display: grid;
   gap: 0.8rem;
   max-width: 44rem;
   margin-top: 0.4rem;
+}
+
+.product-form__input--stone .cj-stone-group + .cj-stone-group {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 0.1rem solid rgba(42, 30, 26, 0.1);
+}
+
+.cj-stone-group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(42 30 26);
+}
+
+.cj-stone-group__title {
+  font-weight: 500;
+}
+
+.cj-stone-group__count {
+  color: rgb(42 30 26 / 0.55);
+}
+
+.cj-stone-group__note {
+  margin-left: auto;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 1.2rem;
+  color: rgb(42 30 26 / 0.65);
 }
 
 .product-form__input--stone input[type='radio'] {
@@ -25,10 +71,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.8rem;
-  min-height: 11.6rem;
+  gap: 0.6rem;
+  min-height: 9.6rem;
   margin: 0;
-  padding: 1.2rem 0.6rem 1rem;
+  padding: 1rem 0.4rem 0.8rem;
   border: 0.1rem solid rgba(42, 30, 26, 0.16);
   background: rgb(255 255 255);
   color: rgb(42 30 26);
@@ -41,8 +87,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 6rem;
-  height: 6rem;
+  width: 4.8rem;
+  height: 4.8rem;
 }
 
 .product-form__input--stone .cj-stone-tile__picture img {
@@ -53,8 +99,8 @@
 }
 
 .product-form__input--stone .cj-stone-tile__name {
-  font-size: 1.3rem;
-  line-height: 1.3;
+  font-size: 1.2rem;
+  line-height: 1.25;
   letter-spacing: 0.02em;
 }
 
@@ -79,6 +125,10 @@
 @media screen and (max-width: 749px) {
   .product-form__input--stone .cj-stone-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .product-form__input--stone .cj-stone-group {
     max-width: none;
   }
 }
