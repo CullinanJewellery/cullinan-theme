@@ -141,3 +141,4 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   White/rose: metal-swap --hand (box 0.37,0.40,0.60,0.565, --hue 0,1; rose --relative) inside the mask plus a drawn
   strip for the shaded band behind the right curl; leftover orange rim specks on white neutralised by hand. In чернови
   „03 на ръка - … - 2026-12-12 (чака одобрение)“; the old yellow 03 stays until the owner's OK.
+- Owner approved 2026-12-12 ("yes they are ready add them for uploading"): new 03 in the three metals; old yellow 03 (93bbfb07) moved to _стари снимки. 45 complete; the product (Ехо) needs the worn photos updated.
