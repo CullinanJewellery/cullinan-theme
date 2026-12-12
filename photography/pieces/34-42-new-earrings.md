@@ -173,3 +173,5 @@ from each yellow photo (it leaves the floor reflections outside); outside the cu
 (the shadow stays exactly as it was) and takes the paper's neutral tint (251, 251, 253); the piece's pixels are copied back
 unchanged. The same mask is used for that photo's white and rose copies and for 43's stone-colour variants. 40 files saved in each
 piece's `чернови` as „… - фон изчистен (чака одобрение).png“. Sheet: `Claude outputs/children-earrings-background-before-after.jpg`.
+
+Approved by the owner on 2026-12-12 ("yes they are ready add them for uploading"). The 35 clean-floor photos are now in the metal folders. The old ones are in `_стари снимки (не за качване)` as „NN Name - заменена 2026-12-12 - …“.
