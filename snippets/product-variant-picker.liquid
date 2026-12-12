@@ -325,7 +325,7 @@
         <fieldset class="js product-form__input product-form__input--metal">
           <legend class="visually-hidden">{{ option_label }}</legend>
           <div class="cj-stones cj-metal" data-cj-panel="metal" data-cj-map="{{ cj_map | escape }}">
-            <button type="button" class="cj-stones__row" aria-expanded="false" aria-controls="CjMetal-{{ section.id }}">
+            <button type="button" class="cj-stones__row" aria-expanded="true" aria-controls="CjMetal-{{ section.id }}">
               <span class="cj-stones__text">
                 <span class="cj-stones__title">Метал</span>
                 <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
@@ -333,7 +333,7 @@
               <span class="cj-metal__dot" aria-hidden="true"{% if cj_sel_dot != blank %} style="--cj-dot: {{ cj_sel_dot }};"{% endif %}></span>
               <span class="cj-stones__chev" aria-hidden="true"></span>
             </button>
-            <div class="cj-stones__panel" id="CjMetal-{{ section.id }}" hidden>
+            <div class="cj-stones__panel" id="CjMetal-{{ section.id }}">
               {%- if cj_colour_list.size > 1 -%}
                 <div class="cj-metal__box">
                   <p class="cj-metal__label">Цвят</p>
@@ -384,6 +384,18 @@
                       <span>{{ m | escape }}</span>
                     </button>
                   {%- endfor -%}
+                  {%- comment -%}
+                    18K gold on request (2026-12-12, owner: "add 18k gold everywhere this запитване … the customer will
+                    pay капаро"): on every piece that has no 18K variant. Not a variant (three options at most): it puts
+                    <product-info> in inquiry mode like a stone on request (assets/cj-natural-stones.js, gold18).
+                  {%- endcomment -%}
+                  {%- unless cj_metal_list contains '750 злато – 18K' -%}
+                    <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false">
+                      <span class="cj-metal__radio" aria-hidden="true"></span>
+                      <span>750 злато – 18K</span>
+                      <span class="cj-metal__note">по запитване</span>
+                    </button>
+                  {%- endunless -%}
                 </div>
               </div>
               <div class="cj-metal__inputs" hidden>

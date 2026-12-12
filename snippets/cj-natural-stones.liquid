@@ -103,6 +103,21 @@
   assign cj_dia_list = cj_dia | split: '|'
   assign cj_gem_list = cj_gem | split: '|'
 -%}
+{%- comment -%}
+  Price and inquiry (2026-12-12): also used by 18K gold on request (owner: "add 18k gold everywhere … запитване …
+  the customer will pay капаро"), so printed on every piece, not only on pieces with stones on request.
+{%- endcomment -%}
+{%- case part -%}
+  {%- when 'price' -%}
+    <p class="cj-natural-price">Цена по запитване</p>
+  {%- when 'inquiry' -%}
+    <div class="cj-natural-inquiry">
+      <p class="cj-natural-inquiry__text" data-cj-ask-text></p>
+      <button type="button" class="button button--full-width button--primary cj-natural-inquiry__button" data-enquiry-open aria-haspopup="dialog">
+        Изпратете запитване
+      </button>
+    </div>
+{%- endcase -%}
 {%- if cj_real_list.size > 0 -%}
   {%- case part -%}
     {%- when 'panel' -%}
@@ -184,18 +199,6 @@
         <legend class="visually-hidden">Изберете вашия камък</legend>
         {%- render 'cj-natural-stones', product: product, part: 'panel', own: cj_own_name, own_tiles: cj_own_tile, own_count: 1, selected: cj_own_name -%}
       </fieldset>
-    {%- when 'price' -%}
-      <p class="cj-natural-price">Цена по запитване</p>
-    {%- when 'inquiry' -%}
-      <div class="cj-natural-inquiry">
-        <p class="cj-natural-inquiry__text">
-          <span data-cj-natural-prep>С</span> <span data-cj-natural-name></span> бижуто се изработва по поръчка. Цената
-          зависи от камъка, затова я даваме при запитване.
-        </p>
-        <button type="button" class="button button--full-width button--primary cj-natural-inquiry__button" data-enquiry-open aria-haspopup="dialog">
-          Изпратете запитване
-        </button>
-      </div>
     {%- when 'script' -%}
       <script src="{{ 'cj-natural-stones.js' | asset_url }}" defer="defer"></script>
   {%- endcase -%}

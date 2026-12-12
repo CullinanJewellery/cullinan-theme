@@ -11,7 +11,6 @@
 
   function sync(root) {
     var value = root.dataset.cjNatural || '';
-    root.classList.toggle('cj-natural-on', value !== '');
 
     root.querySelectorAll('button[data-cj-natural]').forEach(function (button) {
       var pressed = button.dataset.cjNatural === value ? 'true' : 'false';
@@ -35,14 +34,39 @@
     }
 
     var lower = value.toLowerCase();
+    // 18K gold on request (2026-12-12): „в 18K жълто злато“ from the chosen colour.
+    var gold = root.dataset.cjGold18 === 'true';
+    var metalName = '';
+    var metalBox = root.querySelector('.cj-metal');
+    if (metalBox) {
+      var colourOn = metalBox.querySelector('.cj-metal__colour[aria-pressed="true"]');
+      var colour = colourOn ? colourOn.dataset.cjColour.toLowerCase() : 'жълто';
+      if (gold) metalName = '18K ' + colour + ' злато';
+      metalBox.querySelectorAll('.cj-metal__item').forEach(function (item) {
+        if (gold) item.setAttribute('aria-pressed', String(item.hasAttribute('data-cj-gold18')));
+      });
+      var metalValue = metalBox.querySelector('.cj-stones__value');
+      if (metalValue) {
+        if (metalValue.dataset.cjOwn === undefined) metalValue.dataset.cjOwn = metalValue.textContent.trim();
+        var metalShown = gold ? metalName : metalValue.dataset.cjOwn;
+        if (metalValue.textContent !== metalShown) metalValue.textContent = metalShown;
+      }
+    }
+    root.classList.toggle('cj-natural-on', value !== '' || gold);
+    root.classList.toggle('cj-natural-stone', value !== '');
+
     // „със“ before с / з (със синтетичен рубин), „с“ otherwise (2026-12-12).
-    var prep = /^[сз]/.test(lower) ? 'със' : 'с';
-    root.querySelectorAll('[data-cj-natural-name]').forEach(function (span) {
-      if (span.textContent !== lower) span.textContent = lower;
-    });
-    root.querySelectorAll('[data-cj-natural-prep]').forEach(function (span) {
-      var cap = prep.charAt(0).toUpperCase() + prep.slice(1);
-      if (span.textContent !== cap) span.textContent = cap;
+    var stonePhrase = value ? (/^[сз]/.test(lower) ? 'със ' : 'с ') + lower : '';
+    var metalPhrase = gold ? 'в ' + metalName : '';
+    var phrase = [metalPhrase, stonePhrase].filter(Boolean).join(' ');
+    var text = '';
+    if (phrase) {
+      text = phrase.charAt(0).toUpperCase() + phrase.slice(1) + ' бижуто се изработва по поръчка' +
+        (gold ? ' срещу капаро' : '') + '. ' +
+        (value ? 'Цената зависи от камъка, затова я даваме при запитване.' : 'Цената даваме при запитване.');
+    }
+    root.querySelectorAll('[data-cj-ask-text]').forEach(function (p) {
+      if (p.textContent !== text) p.textContent = text;
     });
 
     document.querySelectorAll('form.custom-request__form').forEach(function (form) {
@@ -58,12 +82,24 @@
       } else if (field) {
         field.remove();
       }
+      var metalField = form.querySelector('input[name="contact[Метал]"]');
+      if (gold) {
+        if (!metalField) {
+          metalField = document.createElement('input');
+          metalField.type = 'hidden';
+          metalField.name = 'contact[Метал]';
+          form.prepend(metalField);
+        }
+        metalField.value = metalName;
+      } else if (metalField) {
+        metalField.remove();
+      }
       var body = form.querySelector('textarea[name="contact[body]"]');
       if (!body) return;
       var auto = body.dataset.cjAuto;
-      if (value) {
+      if (phrase) {
         if (!body.value || body.value === auto) {
-          body.value = ASK + (/^[сз]/.test(lower) ? 'със ' : 'с ') + lower + '.';
+          body.value = ASK + phrase + '.';
           body.dataset.cjAuto = body.value;
         }
       } else if (auto && body.value === auto) {
@@ -147,9 +183,16 @@
     if (row) {
       var key = row.closest('.cj-stones').dataset.cjPanel === 'metal' ? 'cjMetalOpen' : 'cjStonesOpen';
       root.dataset[key] = row.getAttribute('aria-expanded') === 'true' ? 'false' : 'true';
+    } else if (metal && metal.hasAttribute('data-cj-gold18')) {
+      event.preventDefault();
+      root.dataset.cjGold18 = 'true';
+      sync(root);
+      return;
     } else if (colour || metal) {
       event.preventDefault();
+      if (metal) root.dataset.cjGold18 = '';
       pickMetal(root, colour ? colour.dataset.cjColour : null, metal ? metal.dataset.cjMetal : null);
+      sync(root);
       return;
     } else if (tab) {
       root.dataset.cjOrigin = tab.dataset.cjOrigin;
@@ -208,7 +251,7 @@
   function drawMetal(root) {
     var box = root.querySelector('.cj-metal');
     if (!box) return;
-    var open = root.dataset.cjMetalOpen === 'true';
+    var open = root.dataset.cjMetalOpen !== 'false';
     var row = box.querySelector('.cj-stones__row');
     var panel = box.querySelector('.cj-stones__panel');
     if (row && row.getAttribute('aria-expanded') !== String(open)) row.setAttribute('aria-expanded', String(open));
@@ -218,7 +261,7 @@
   function start() {
     var observer = new MutationObserver(function () {
       document.querySelectorAll('product-info').forEach(function (root) {
-        if (root.dataset.cjNatural) sync(root);
+        if (root.dataset.cjNatural || root.dataset.cjGold18) sync(root);
         drawStones(root);
         drawMetal(root);
       });
