@@ -112,3 +112,4 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   outside it the paper is exactly 251,251,253 and the shadow depth is smoothed (normalised blur, 6 px near the ring for
   the contact shadow, 30 px further out), neutral grey; the ring keeps its bytes. One gold speck inside the white band
   neutralised. check-photo passes (background 250–252). Lesson: check the shadow for grain at 8× contrast before showing.
+- Owner approved 2026-12-12 ("yes they are ready add them for uploading"): moved to the metal folders as „01 основна снимка - … злато.png“. Близост now has main + worn in all three metals. The product (made 2026-12-12 with worn photos only) still needs the main photos added.
