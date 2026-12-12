@@ -129,3 +129,4 @@ Raw photos copied to each folder's `сурови снимки`. Item numbers, we
   smoothed (the left white panel of the AI backdrop gone), stone's bright facets added to the piece mask, frame c.
   check-photo passes: yellow 217,182,125, white 166,162,163, rose 220,163,131, background 252. In чернови
   „изправен 2026-12-12 (чака одобрение)“; the current 01 photos stay until the owner's OK.
+- Owner approved 2026-12-12 ("yes they are ready ... the older one remove it"): new photos are now 01 in the three metals; the replaced 01s (and the older 2026-12-09 replacements) moved to _стари снимки (не за качване) as „47 - заменена …“. Still missing for 47: white and rose worn photos. The product (Грация) needs its main photos replaced.
