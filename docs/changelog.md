@@ -8,6 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-13 — Menu Камъни: each stone once **(owner)**
+
+Owner (screenshot of the phone menu): "why are there two rubins and other stones appear two times i said bring back
+the old one". The doubles were „Рубини“ and „Изумруди“ at the end of Main menu → Камъни (added 2026-11-30 for the
+natural stones on request), beside „Червени камъни“ / „Зелени камъни“ with the same pictures. Both removed (admin,
+Content → Menus). Камъни now: Всички камъни, Диаманти, Сапфири, Червени камъни, Зелени камъни, Перли, Цирконий — the
+old six in the old order. Червени / Зелени камъни kept rather than Рубини / Изумруди because our red and green stones
+are zirconia (2026-11-30 naming rule); the Рубини / Изумруди collections still exist. Way back: add the two menu items
+again (Рубин, Изумруд collections).
+
 ## 2026-12-13 — Menu: „Сапфири“ back under Камъни **(owner)**
 
 Owner: "the collection in the menu for the stones why is it changed i want the old one fix that". The main-menu item
