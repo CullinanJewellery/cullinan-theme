@@ -32,5 +32,14 @@ to be the same for the others" and "yes they are good do the others the same way
    which has no hue of its own) takes the new stone's colour.
 Every piece checked zoomed in, in yellow, white, rose and silver.
 
-## Still to do after the OK
-Move into the metal folders; then the „Камък“ option with six colours on each product in Shopify (ask about prices).
+## 2026-12-13
+- Owner: "everything else is good": the 706 photos moved from чернови into the metal folders (checked, 0 problems).
+- Лъвско сърце (46), owner: "make the colors with the free edit i want to have different options". Free local edit (no
+  credits): the two red eyes in бял, зелен, син, розов, черен; the white stone in the mouth stays white. Lightness-rank
+  recolour as in recol2 (references: Пеперуда's AI stones; white from the lion's own mouth stone); eye mask = red
+  pixels, opened to drop the gold crevices, plus the pink rim round the highlight; the old ruby's red glint in the
+  gold next to the eyes goes back to the metal's own colour. 15 photos (3 metals) in 46/чернови „(чака одобрение)“;
+  sheet `Claude outputs/stone-colours-46-lion.jpg`.
+
+## Still to do
+Lion: move after the OK. Then the „Камък“ option with six colours on each product in Shopify (ask about prices).
