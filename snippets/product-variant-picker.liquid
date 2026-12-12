@@ -383,19 +383,23 @@
                       <span class="cj-metal__radio" aria-hidden="true"></span>
                       <span>{{ m | escape }}</span>
                     </button>
+                    {%- comment -%} 18K on request comes right after 14K. {%- endcomment -%}
+                    {%- if m == '585 злато – 14K' -%}
+                      {%- unless cj_metal_list contains '750 злато – 18K' -%}
+                        <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false">
+                      <span class="cj-metal__radio" aria-hidden="true"></span>
+                      <span>750 злато – 18K</span>
+                      <span class="cj-metal__note">по запитване</span>
+                    </button>
+                      {%- endunless -%}
+                    {%- endif -%}
                   {%- endfor -%}
                   {%- comment -%}
                     18K gold on request (2026-12-12, owner: "add 18k gold everywhere this запитване … the customer will
                     pay капаро"): on every piece that has no 18K variant. Not a variant (three options at most): it puts
                     <product-info> in inquiry mode like a stone on request (assets/cj-natural-stones.js, gold18).
                   {%- endcomment -%}
-                  {%- unless cj_metal_list contains '750 злато – 18K' -%}
-                    <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false">
-                      <span class="cj-metal__radio" aria-hidden="true"></span>
-                      <span>750 злато – 18K</span>
-                      <span class="cj-metal__note">по запитване</span>
-                    </button>
-                  {%- endunless -%}
+
                 </div>
               </div>
               <div class="cj-metal__inputs" hidden>
