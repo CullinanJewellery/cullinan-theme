@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-12 — Metal choice like Glamira's „Сплав/Цвят“: colour circles, then the metal **(owner)**
+
+Owner: "i want like glamira choosing color then metal we need to make it the same as the one we made before … with the
+circles not squares for the colors". Glamira (ring Lorenz): row „Сплав/Цвят“ with the chosen metal in grey, opening in
+place a grey box „Цвят“ (three colour swatches) and a grey box „Метал“ (a radio list: 375 Злато – 9K … 925 Сребро).
+- Ours (`snippets/product-variant-picker.liquid` material case, `assets/cj-natural-stones.js` pickMetal/drawMetal,
+  `assets/cj-stone-tiles.css`): row „Метал“ like „Камък“ with the metal's circle; box „Цвят“: the same metal circles
+  (cj-metal-swatch pictures), round, with names Жълто / Бяло / Розово (two-tone pieces: „Жълто и бяло“, „Розово и
+  бяло“); box „Метал“: „585 злато – 14K“, „750 злато – 18K“ where it exists, „925 сребро“, „925 сребро с родий“,
+  „925 сребро с патина“. Each value is split into colour + metal; a pick presses the option's own hidden radio, so
+  variant, photos, price, the hidden colour option and the URL work as before. Silver counts as „Бяло“; a gold colour
+  chosen while on silver goes to 14K of that colour. Closed when the page opens (like Glamira); its state survives
+  the re-render.
+- The old option-menu box stays in git history; the script now loads on every product page.
+- Checked on the preview: Вълна on a computer (patina → Розово → Бяло: photo, price, URL follow), Корона on a phone (390,
+  metal then stone row, no sideways scroll).
+- Way back: revert 142395c1.
+
 ## 2026-12-12 — Stone choice opens like Glamira's, with the Произход tabs **(owner)**
 
 Owner, after the grouped tiles: first "i want it to open like theirs … theirs is like ours for the metal" (tried: a

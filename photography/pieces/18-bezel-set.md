@@ -184,3 +184,5 @@ with a 40 px soft edge. Жар: 0.583 (pendant stone 810 px tall → the earring
 gallery matches; the owner named only 01 — say so). Капка: 0.66 (bezel ≈ the Капка earring's bezel; piece about 51% of the height). Луна:
 01 0.72, 02 0.662 (pearl measured by circle fit, 700 px vs 761 px, so both pearls end the same size). Saved in `Висулка/чернови` as
 „… - по-малка (чака одобрение).png“. Sheet: `Claude outputs/pendants-zoomed-out.jpg`.
+
+Approved by the owner on 2026-12-12 ("yes they are ready add them for uploading"). The smaller photos are now in `Висулка/{metal}`. The old ones are in `_стари снимки (не за качване)` as „NN Name висулка - заменена 2026-12-12 - …“.

@@ -259,25 +259,134 @@
             endif
           endif
         -%}
-        <fieldset class="js product-form__input product-form__input--menu">
-          <legend class="form__label">{{ option_label }}</legend>
-          <option-menu data-key="{{ section.id }}-{{ option.position }}">
-            <details class="option-menu">
-              <summary class="option-menu__summary">
-                <span
-                  class="option-menu__dot"
-                  {% if menu_dot %}
-                    style="--option-dot: {{ menu_dot }};"
-                  {% else %}
-                    hidden
-                  {% endif %}
-                ></span>
-                <span class="option-menu__current" data-selected-value>
-                  {{- option.selected_value -}}
-                </span>
-                {% render 'icon-accordion-caret' %}
-              </summary>
-              <div class="option-menu__list">
+        {%- comment -%}
+          2026-12-12 (owner: "i want like glamira choosing color then metal … the same as the one we made before …
+          with the circles not squares for the colors"). Glamira's „Сплав/Цвят“: a row with the chosen metal that
+          opens in place two grey boxes, „Цвят“ (swatches) and „Метал“ (a list: 585 Злато – 14K, 925 Сребро …). Ours:
+          the same row as „Камък“ (snippets/cj-natural-stones.liquid), the colours as circles (the metal pictures the
+          owner likes, snippets/cj-metal-swatch.liquid) with their names, then the metals as a list. A value is a
+          colour and a metal together („14К жълто злато“ = Жълто + 585 злато – 14K); the circles and the list press
+          the option's own radio inputs (kept, hidden, so Dawn and the hidden colour option work as before;
+          assets/cj-natural-stones.js). Silver is white: choosing a silver selects „Бяло“; a gold colour while on
+          silver goes back to 14K gold of that colour.
+        {%- endcomment -%}
+        {%- liquid
+          assign cj_colours = ''
+          assign cj_metals = ''
+          assign cj_map = ''
+          for v in option.values
+            assign vd = v.name | downcase
+            assign c = 'Бяло'
+            if vd contains 'жълто и бяло'
+              assign c = 'Жълто и бяло'
+            elsif vd contains 'розово и бяло'
+              assign c = 'Розово и бяло'
+            elsif vd contains 'жълто'
+              assign c = 'Жълто'
+            elsif vd contains 'розово'
+              assign c = 'Розово'
+            endif
+            assign m = v.name
+            if vd contains '14к' or vd contains '14k'
+              assign m = '585 злато – 14K'
+            elsif vd contains '18к' or vd contains '18k'
+              assign m = '750 злато – 18K'
+            elsif vd contains 'сребро с родий'
+              assign m = '925 сребро с родий'
+            elsif vd contains 'сребро с патина'
+              assign m = '925 сребро с патина'
+            elsif vd contains 'сребро'
+              assign m = '925 сребро'
+            endif
+            assign cj_map = cj_map | append: v.name | append: '::' | append: c | append: '::' | append: m | append: '||'
+            assign c_key = '|' | append: c | append: '|'
+            assign m_key = '|' | append: m | append: '|'
+            assign c_wrapped = '|' | append: cj_colours
+            assign m_wrapped = '|' | append: cj_metals
+            unless c_wrapped contains c_key
+              assign cj_colours = cj_colours | append: c | append: '|'
+            endunless
+            unless m_wrapped contains m_key
+              assign cj_metals = cj_metals | append: m | append: '|'
+            endunless
+            if v.selected
+              assign cj_sel_c = c
+              assign cj_sel_m = m
+            endif
+          endfor
+          assign cj_colour_list = cj_colours | split: '|'
+          assign cj_metal_list = cj_metals | split: '|'
+          capture cj_sel_dot
+            render 'cj-metal-swatch', name: option.selected_value.name, width: 80
+          endcapture
+          assign cj_sel_dot = cj_sel_dot | strip
+        -%}
+        {{ 'cj-stone-tiles.css' | asset_url | stylesheet_tag }}
+        <fieldset class="js product-form__input product-form__input--metal">
+          <legend class="visually-hidden">{{ option_label }}</legend>
+          <div class="cj-stones cj-metal" data-cj-panel="metal" data-cj-map="{{ cj_map | escape }}">
+            <button type="button" class="cj-stones__row" aria-expanded="false" aria-controls="CjMetal-{{ section.id }}">
+              <span class="cj-stones__text">
+                <span class="cj-stones__title">Метал</span>
+                <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
+              </span>
+              <span class="cj-metal__dot" aria-hidden="true"{% if cj_sel_dot != blank %} style="--cj-dot: {{ cj_sel_dot }};"{% endif %}></span>
+              <span class="cj-stones__chev" aria-hidden="true"></span>
+            </button>
+            <div class="cj-stones__panel" id="CjMetal-{{ section.id }}" hidden>
+              {%- if cj_colour_list.size > 1 -%}
+                <div class="cj-metal__box">
+                  <p class="cj-metal__label">Цвят</p>
+                  <div class="cj-metal__colours">
+                    {%- for c in cj_colour_list -%}
+                      {%- liquid
+                        assign c_value = ''
+                        for v in option.values
+                          if c_value == ''
+                            assign vd = v.name | downcase
+                            assign c_test = 'Бяло'
+                            if vd contains 'жълто и бяло'
+                              assign c_test = 'Жълто и бяло'
+                            elsif vd contains 'розово и бяло'
+                              assign c_test = 'Розово и бяло'
+                            elsif vd contains 'жълто'
+                              assign c_test = 'Жълто'
+                            elsif vd contains 'розово'
+                              assign c_test = 'Розово'
+                            endif
+                            if c_test == c and vd contains 'злато'
+                              assign c_value = v.name
+                            endif
+                          endif
+                        endfor
+                        if c_value == ''
+                          assign c_value = c
+                        endif
+                        capture c_dot
+                          render 'cj-metal-swatch', name: c_value, width: 120
+                        endcapture
+                        assign c_dot = c_dot | strip
+                      -%}
+                      <button type="button" class="cj-metal__colour" data-cj-colour="{{ c | escape }}" aria-pressed="{% if c == cj_sel_c %}true{% else %}false{% endif %}">
+                        <span class="cj-metal__circle" aria-hidden="true"{% if c_dot != blank %} style="--cj-dot: {{ c_dot }};"{% endif %}></span>
+                        <span class="cj-metal__colour-name">{{ c | escape }}</span>
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+              <div class="cj-metal__box">
+                <p class="cj-metal__label">Метал</p>
+                <div class="cj-metal__list">
+                  {%- for m in cj_metal_list -%}
+                    <button type="button" class="cj-metal__item" data-cj-metal="{{ m | escape }}" aria-pressed="{% if m == cj_sel_m %}true{% else %}false{% endif %}">
+                      <span class="cj-metal__radio" aria-hidden="true"></span>
+                      <span>{{ m | escape }}</span>
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+              <div class="cj-metal__inputs" hidden>
                 {% render 'product-variant-options',
                   product: product,
                   option: option,
@@ -286,8 +395,8 @@
                   twin: twin
                 %}
               </div>
-            </details>
-          </option-menu>
+            </div>
+          </div>
         </fieldset>
       {%- elsif picker_type == 'button' -%}
         <fieldset class="js product-form__input product-form__input--pill">
@@ -369,7 +478,8 @@
         {%- render 'cj-natural-stones', product: product, part: 'fieldset' -%}
       {%- endif -%}
     {%- endfor -%}
-    {%- render 'cj-natural-stones', product: product, part: 'script' -%}
+    {%- comment -%} The stone and metal panels (2026-12-12): every piece needs it for the metal row. {%- endcomment -%}
+    <script src="{{ 'cj-natural-stones.js' | asset_url }}" defer="defer"></script>
 
     <script type="application/json" data-selected-variant>
       {{ product.selected_or_first_available_variant | json }}

@@ -142,8 +142,15 @@
     var row = event.target.closest('.cj-stones__row');
     var tab = event.target.closest('.cj-stones__tab');
     var head = event.target.closest('.cj-stone-group__head');
+    var colour = event.target.closest('.cj-metal__colour');
+    var metal = event.target.closest('.cj-metal__item');
     if (row) {
-      root.dataset.cjStonesOpen = row.getAttribute('aria-expanded') === 'true' ? 'false' : 'true';
+      var key = row.closest('.cj-stones').dataset.cjPanel === 'metal' ? 'cjMetalOpen' : 'cjStonesOpen';
+      root.dataset[key] = row.getAttribute('aria-expanded') === 'true' ? 'false' : 'true';
+    } else if (colour || metal) {
+      event.preventDefault();
+      pickMetal(root, colour ? colour.dataset.cjColour : null, metal ? metal.dataset.cjMetal : null);
+      return;
     } else if (tab) {
       root.dataset.cjOrigin = tab.dataset.cjOrigin;
     } else if (head) {
@@ -157,13 +164,63 @@
     }
     event.preventDefault();
     drawStones(root);
+    drawMetal(root);
   });
+
+  // The metal like Glamira's „Сплав/Цвят“ (2026-12-12): colour circles, then the metal list. Each option value is a
+  // colour and a metal together (data-cj-map: „value::colour::metal||…“, snippets/product-variant-picker.liquid); a
+  // pick presses the option's own hidden radio, so Dawn changes the variant, photos and price as before.
+  function metalMap(box) {
+    return (box.dataset.cjMap || '').split('||').filter(Boolean).map(function (entry) {
+      var parts = entry.split('::');
+      return { value: parts[0], colour: parts[1], metal: parts[2] };
+    });
+  }
+
+  function pickMetal(root, colour, metal) {
+    var box = root.querySelector('.cj-metal');
+    if (!box) return;
+    var map = metalMap(box);
+    var checked = box.querySelector('.cj-metal__inputs input:checked');
+    var current = map.find(function (e) { return checked && e.value === checked.value; }) || map[0];
+    var target;
+    if (colour) {
+      target = map.find(function (e) { return e.colour === colour && e.metal === current.metal; }) ||
+        map.find(function (e) { return e.colour === colour && /злато/.test(e.metal); }) ||
+        map.find(function (e) { return e.colour === colour; });
+    } else {
+      target = map.find(function (e) { return e.metal === metal && e.colour === current.colour; }) ||
+        map.find(function (e) { return e.metal === metal; });
+    }
+    if (!target) return;
+    box.querySelectorAll('.cj-metal__colour').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.cjColour === target.colour));
+    });
+    box.querySelectorAll('.cj-metal__item').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.cjMetal === target.metal));
+    });
+    var input = Array.prototype.find.call(box.querySelectorAll('.cj-metal__inputs input[type="radio"]'), function (i) {
+      return i.value === target.value;
+    });
+    if (input && !input.checked) input.click();
+  }
+
+  function drawMetal(root) {
+    var box = root.querySelector('.cj-metal');
+    if (!box) return;
+    var open = root.dataset.cjMetalOpen === 'true';
+    var row = box.querySelector('.cj-stones__row');
+    var panel = box.querySelector('.cj-stones__panel');
+    if (row && row.getAttribute('aria-expanded') !== String(open)) row.setAttribute('aria-expanded', String(open));
+    if (panel && panel.hidden === open) panel.hidden = !open;
+  }
 
   function start() {
     var observer = new MutationObserver(function () {
       document.querySelectorAll('product-info').forEach(function (root) {
         if (root.dataset.cjNatural) sync(root);
         drawStones(root);
+        drawMetal(root);
       });
     });
     document.querySelectorAll('product-info').forEach(function (root) {
