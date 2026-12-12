@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-13 — Menu: „Сапфири“ back under Камъни **(owner)**
+
+Owner: "the collection in the menu for the stones why is it changed i want the old one fix that". The main-menu item
+renamed on 2026-12-12 to „Сини камъни“ (/collections/сини-камъни, no stone picture in the menu) is again „Сапфири“
+→ /collections/сапфири (admin, Content → Menus → Main menu), with its picture and „Мъдрост и вярност“. Сапфири has
+no products (owner's choice; the homepage tile still opens Сини камъни). Way back: the same menu item → Сини камъни.
+
 ## 2026-12-12 — „Моля, изберете камък / размер.“ easier to see **(owner)**
 
 Owner: "make моля изберете … in red more seeable people have to see it". Both notes (stone, `assets/cj-natural-stones.js`;
