@@ -97,3 +97,11 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
     Yellow and rose only: white gold is rhodium plated anyway, so it has no such choice.
 - 32 drafts in `чернови` „(чака одобрение)“: with rhodium 6 colours x 3 metals, without 7 (white zircon too) x 2. In Shopify:
   options „Камък“ and „Родий“ (с родий / без родий).
+
+## Set 57, earrings and pendant: the same colours and without rhodium (2026-12-14)
+- Ring's 32 colour photos approved ("i aprove them") and moved into the metal folders; silver copies of the six white gold colours.
+- Owner: "do the same for the earrings and pendant". Free and local again (AI would be about 24 to 28 credits and can change the piece):
+  `photography/stone-colours-infinity-set.py`, 20 stones on the earrings, 10 on the pendant, every prong outlined.
+  On the earrings the first version without rhodium was too brown (their gold has large dark reflections); the setting
+  now keeps more of its own brightness.
+- 32 drafts for each piece in `чернови` „(чака одобрение)“.
