@@ -4482,9 +4482,9 @@ card-swatches {
   text-transform: uppercase;
 }
 
-.jm-review-widget .jm-reviewer-info__details .jm-cluster + .jm-cluster .jm-text {
-  font-size: 1.2rem;
-  letter-spacing: 0.04em;
+/* The line under the name is the review's date: not shown (2026-12-13, owner). */
+.jm-review-widget .jm-reviewer-info__details > .jm-cluster + .jm-cluster {
+  display: none !important;
 }
 
 /* Three or more reviews on one piece: cards side by side (2026-12-13, owner), the same

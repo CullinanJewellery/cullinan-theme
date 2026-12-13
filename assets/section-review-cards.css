@@ -500,8 +500,7 @@ review-cards {
   }
 }
 
-/* How long ago, and Judge.me's „Проверено“ (2026-12-13, owner, after hestiahome.bg).
-   The date stands right of the stars, small and grey; „Проверено“ is a small white label
+/* Judge.me's „Проверено“ (2026-12-13, owner, after hestiahome.bg): a small white label
    after the name, only on reviews Judge.me marks as a buyer's. */
 .review-cards__top {
   display: flex;
@@ -509,13 +508,6 @@ review-cards {
   justify-content: space-between;
   gap: 1.2rem;
   min-height: 2rem;
-}
-
-.review-cards__date {
-  flex: none;
-  font-size: 1.4rem;
-  line-height: 1.4;
-  color: #595959;
 }
 
 .review-cards__who {

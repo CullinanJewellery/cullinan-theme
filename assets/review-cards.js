@@ -10,8 +10,7 @@
   The row has the same arrows as the other rows on the site, one card at a time, shown
   only when the cards do not all fit; „Вижте всички отзиви“ opens the row into a grid.
 
-  Beside the stars: how long ago it was written (cj-review-dates.js), from the same list
-  Judge.me has just loaded. Beside the name: „Проверено“, only when Judge.me itself marks
+  No date on the cards (owner, 2026-12-13). Beside the name: „Проверено“, only when Judge.me itself marks
   the review as written by a buyer (`verified_buyer`); never add it any other way.
 */
 (() => {
@@ -60,35 +59,7 @@
       this.setAttribute('data-ready', '');
       this.arrows();
       this.all();
-      this.dates();
       return true;
-    }
-
-    /* Judge.me's cards leave the date out, its list has it: read the list once more (the
-       same address, usually from the browser's cache). Without it the cards have no date. */
-    async dates() {
-      if (!window.cjReviewAgo) return;
-      try {
-        const list = performance
-          .getEntriesByType('resource')
-          .map((entry) => entry.name)
-          .filter((name) => name.includes('/reviews/reviews_for_carousel'));
-        for (const address of new Set(list)) {
-          const { reviews = [] } = await fetch(address).then((response) => response.json());
-          reviews.forEach((review) => {
-            const top = this.track.querySelector(`[data-review="${CSS.escape(review.uuid)}"] .review-cards__top`);
-            const date = new Date(review.created_at);
-            const ago = window.cjReviewAgo(date);
-            if (!top || !ago || top.querySelector('time')) return;
-            const time = make('time', 'review-cards__date', ago);
-            time.dateTime = review.created_at;
-            time.title = window.cjReviewDay(date);
-            top.append(time);
-          });
-        }
-      } catch (error) {
-        // the cards stay as they are
-      }
     }
 
     card(source) {
@@ -98,7 +69,6 @@
 
       const item = make('li', 'review-cards__item');
       const card = make('article', 'review-cards__card');
-      if (source.dataset.reviewId) card.dataset.review = source.dataset.reviewId;
       const inner = make('div', 'review-cards__body');
 
       const top = make('div', 'review-cards__top');
