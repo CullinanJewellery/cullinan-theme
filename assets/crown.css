@@ -12634,3 +12634,67 @@ html body .cj-size-row__note {
     padding-bottom: 1.45rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Footer, tidied (2026-12-13, owner: "okay do it"). Spec: the newsletter title
+   starts on the left like the other columns (computers; a phone keeps it
+   centred over its box); the contact e-mail takes the size of the links, on its
+   own line under its label (it was 0.9rem, squeezed on one line); the last row
+   (copyright, contact, cookies) is centred under the logo; on a phone the logo
+   keeps clear of the line above it and the last row has no loose dot.
+   Way back: delete this block; changelog 2026-12-13.
+   --------------------------------------------------------------------------- */
+.footer .footer-subscribe__email {
+  white-space: normal;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+.footer .footer-subscribe__email .footer-subscribe__email-link {
+  display: table;
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+
+.footer .footer__content-bottom .footer__content-bottom-wrapper {
+  justify-content: center;
+}
+
+.footer .footer__content-bottom .footer__content-bottom-wrapper .footer__copyright {
+  width: 100%;
+  text-align: center;
+}
+
+@media screen and (min-width: 750px) {
+  .footer .footer-block--subscribe .footer-subscribe__heading,
+  .footer .footer-block--subscribe .footer-subscribe__email {
+    text-align: left;
+  }
+}
+
+/* One line, as before: it also keeps the column as wide as the long e-mail line did. */
+@media screen and (min-width: 990px) {
+  .footer .footer-block--subscribe .footer-subscribe__heading {
+    white-space: nowrap;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .footer .footer-subscribe__email .footer-subscribe__email-link {
+    margin-inline: auto;
+  }
+
+  html body .footer .cj-footer-brand-row {
+    padding-top: 3.2rem;
+  }
+
+  .footer .footer__copyright .policies {
+    display: block;
+    margin-top: 0.4rem;
+  }
+
+  .footer .footer__copyright .policies li:first-child::before {
+    content: none;
+  }
+}
