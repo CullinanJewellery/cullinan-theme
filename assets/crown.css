@@ -12369,3 +12369,38 @@ html body .cj-size-row__note {
     content: none;
   }
 }
+
+/* ===== Menu, 2026-12-13 (owner's OK) =====
+   Computer: the menu's columns scroll with a thin, light bar instead of the browser's grey one. Phones: the picture
+   with „Всички …“ at the end of a category's page (snippets/cj-menu-promo.liquid), label as under the computer menu's
+   picture. Way back: delete this block. ===== */
+html body .cj-dmenu__main,
+html body .cj-dmenu__sub {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--color-foreground), 0.2) transparent;
+}
+
+html body .cj-drawer-promo {
+  display: block;
+  margin: 2rem 3rem 3rem;
+  padding-top: 2.4rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.12);
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+html body .cj-drawer-promo__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+html body .cj-drawer-promo__label {
+  display: block;
+  margin-top: 1.2rem;
+  font-family: var(--font-body-family);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
