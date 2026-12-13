@@ -499,3 +499,36 @@ review-cards {
     margin-top: 2.4rem;
   }
 }
+
+/* How long ago, and Judge.me's „Проверено“ (2026-12-13, owner, after hestiahome.bg).
+   The date stands right of the stars, small and grey; „Проверено“ is a small white label
+   after the name, only on reviews Judge.me marks as a buyer's. */
+.review-cards__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: 2rem;
+}
+
+.review-cards__date {
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: #595959;
+}
+
+.review-cards__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+.review-cards__verified {
+  padding: 0.2rem 0.8rem;
+  background: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #2a1e1a;
+}
