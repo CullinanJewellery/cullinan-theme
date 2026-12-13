@@ -9,6 +9,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Reviews: „Преди 4 дни“ instead of a date, and „Проверено“ **(owner)**
+
+- Owner: "can we just write not the date but how many weeks ... are gone or with days" (hestiahome.bg), "and everywhere is
+  written проверено can we do the same for ours or something similar".
+- New `assets/cj-review-dates.js`: „Днес / Вчера / Преди N дни / седмици / месеца / години“. Homepage cards (beside the
+  stars; they had no date) and Judge.me's reviews on product pages (was 12/09/2026, month first). Exact date on hover.
+- „Проверено“: hestiahome's comes from Judge.me (`verified_buyer`: the review is tied to an order). The homepage cards now
+  show it under the same condition; product pages get it from Judge.me itself. On this day all 10 reviews are
+  `verified_buyer: false`, so it shows on none. Never print it on a review Judge.me has not verified (a false claim that a
+  review is checked is a banned practice in the EU).
+- Way back: revert this commit.
+
 ## 2026-12-13 — Item numbers of the last eight pieces **(owner)**
 
 Written as SKU on every variant and in `tools/prices/weights.csv`: Лъжичка с релеф s515, Дълга лъжичка s1199, Лъжичка с

@@ -9,6 +9,10 @@
 
   The row has the same arrows as the other rows on the site, one card at a time, shown
   only when the cards do not all fit; „Вижте всички отзиви“ opens the row into a grid.
+
+  Beside the stars: how long ago it was written (cj-review-dates.js), from the same list
+  Judge.me has just loaded. Beside the name: „Проверено“, only when Judge.me itself marks
+  the review as written by a buyer (`verified_buyer`); never add it any other way.
 */
 (() => {
   const text = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
@@ -56,7 +60,35 @@
       this.setAttribute('data-ready', '');
       this.arrows();
       this.all();
+      this.dates();
       return true;
+    }
+
+    /* Judge.me's cards leave the date out, its list has it: read the list once more (the
+       same address, usually from the browser's cache). Without it the cards have no date. */
+    async dates() {
+      if (!window.cjReviewAgo) return;
+      try {
+        const list = performance
+          .getEntriesByType('resource')
+          .map((entry) => entry.name)
+          .filter((name) => name.includes('/reviews/reviews_for_carousel'));
+        for (const address of new Set(list)) {
+          const { reviews = [] } = await fetch(address).then((response) => response.json());
+          reviews.forEach((review) => {
+            const top = this.track.querySelector(`[data-review="${CSS.escape(review.uuid)}"] .review-cards__top`);
+            const date = new Date(review.created_at);
+            const ago = window.cjReviewAgo(date);
+            if (!top || !ago || top.querySelector('time')) return;
+            const time = make('time', 'review-cards__date', ago);
+            time.dateTime = review.created_at;
+            time.title = window.cjReviewDay(date);
+            top.append(time);
+          });
+        }
+      } catch (error) {
+        // the cards stay as they are
+      }
     }
 
     card(source) {
@@ -66,8 +98,10 @@
 
       const item = make('li', 'review-cards__item');
       const card = make('article', 'review-cards__card');
+      if (source.dataset.reviewId) card.dataset.review = source.dataset.reviewId;
       const inner = make('div', 'review-cards__body');
 
+      const top = make('div', 'review-cards__top');
       const on = source.querySelectorAll('.jdgm-star.jdgm--on').length;
       const template = this.querySelector('[data-review-stars]');
       if (on && template) {
@@ -76,8 +110,9 @@
         stars.querySelectorAll('.review-stars__star').forEach((star, i) => {
           star.classList.toggle('review-stars__star--on', i < on);
         });
-        inner.append(stars);
+        top.append(stars);
       }
+      inner.append(top);
 
       const quote = make('blockquote', 'review-cards__quote');
       quote.append(make('p', '', words));
@@ -86,7 +121,14 @@
       const foot = make('footer', 'review-cards__foot');
       const author = make('div', 'review-cards__author');
       const name = text(source.querySelector('.jdgm-reviewer-name'));
-      if (name) author.append(make('span', 'review-cards__name', name));
+      if (name) {
+        const who = make('div', 'review-cards__who');
+        who.append(make('span', 'review-cards__name', name));
+        if (source.querySelector('.jdgm-reviewer-verified-text, .jdgm-reviewer-verified-icon')) {
+          who.append(make('span', 'review-cards__verified', 'Проверено'));
+        }
+        author.append(who);
+      }
 
       // the piece, linked; a review of the shop itself carries the shop's name instead
       const product = source.querySelector('.jdgm-product-name');
