@@ -9,6 +9,36 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — The owner's list: silver first, missing photos, one pair of earrings, collection texts **(owner)**
+
+Tool: `tools/owner-list-2026-12-13.mjs` (steps photos, silver-first, listopad, merge, lion, descriptions). Way back for
+all product data: `tools/out/products-before-silver-first-2026-12-13.json`; removed photos: `tools/out/owner-list/old`;
+photos before cleaning: `_стари снимки (не за качване)/преди 2026-12-13 чист под` in the piece's folder.
+
+- **Silver first** (photo and price, option order): Акант and Дантела „925 сребро“; Вълна and Ветрило ×3 „925 сребро с
+  патина“; Лъвско сърце „925 сребро“. `card-product.liquid`: a product whose first variant is silver starts on that
+  very variant (before: the plain silver was preferred). Way back: put the gold values first in the option order.
+- **Близост**: had no main photo (the three white-stone photos were approved but never uploaded); now first. Grey
+  blotches on the floor cleaned on all 18 photos. **Орбита – обеци**: gold spots on the floor, black speckles in the
+  gold and a white bite at the edge of the red, green and black stones removed on all 18 photos (locally, no credits).
+- **Worn photos** white and rose: Ехо, Грация (existed, never uploaded), Морска звезда, Дантела (made locally from the
+  yellow, outline by hand). Alt = the metal, not tied to a variant, so they stay for every stone.
+- **Листопад – пръстен**: the standing photos are main for the white stone; the coloured stones still have only lying
+  photos (reminder for 2026-12-14).
+- **Лазур – обеци and Зора – обеци are one product** („Камък“: Синя капка / Розова капка). Зора's product was kept (it has
+  the review) and took Лазур's name, address (`lazur-obetsi`), photos and collections; Лазур's old one is a draft,
+  `lazur-obetsi-stara`. The set Зора takes it by the tag „Комплект Зора“ and shows the pink (cj-set-tile, cj-set-card,
+  cj-set-picker, cj-set.liquid, card-product). Way back: publish the draft, remove the tag.
+- **Лъвско сърце in silver**: €109, €99,99 with the sale (9 g × 12,1). Shopify holds 2048 variants in a product and the
+  gold has 1728, so silver has all 16 sizes in 20 of the 36 stone pairs.
+- **Куршум: silver on request**: product tag „Сребро по запитване“ (product-variant-picker, cj-natural-stones.js,
+  card-product). Way back: remove the tag, the price returns.
+- **Fixed**: choosing 18K (or any metal on request) before a stone froze the page: two functions wrote the same line.
+- **/collections/all**: heading „Всички бижута“ and a text (`all_title`, new `all_text` in main-collection-banner). All 25
+  collections without a description got one.
+- **Band „Изберете злато и камък“** after the 8th piece of a collection (phones: 7th), `cj-collection-extras` part
+  'choice'; not on stone-free, silver and pearl collections.
+
 ## 2026-12-13 — Reviews: no date at all **(owner)**
 
 - Owner, after seeing „Преди 4 дни“: "can we remove when they were made". The homepage cards show no time; on product
