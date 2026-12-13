@@ -53,8 +53,9 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
 - **Owner, 2026-11-11**: delivery is free on orders over €500; below that the price depends on the order (no figure
   given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones (owner, 2026-11-30): most are synthetic;
   the coloured ones are believed to be cubic zirconia, written „цирконий“ („Бял / Червен / Зелен цирконий“, „в цвят рубин“
-  only as a colour), never „рубин“ / „изумруд“, and found under „Червени камъни“ / „Зелени камъни“; Рубини, Изумруди are
-  only for real (natural or lab-grown) ones, always with „синтетичен“ as prominent as the name (changelog 2026-11-30). Every piece carries its
+  only as a colour), never „рубин“ / „изумруд“ in a piece's own name or details. **Owner, 2026-12-13:** the menu and collections are called
+  Рубини, Изумруди, Сапфири and hold the pieces with red, green and blue stones (real ones can be ordered); never rename
+  them to „Червени / Зелени / Сини камъни“. No Christmas or New Year order deadline anywhere (the owner calls the customer). Every piece carries its
   hallmark (проба). Allergies (owner, 2026-11-21): the gold's ligature has no nickel, but the
   site never mentions nickel and never invites allergy questions ("i am not a doctor"). The FAQ says only: noble
   metals, every skin reacts in its own way, we take no responsibility for a skin's reaction. The promise band keeps „нежни към кожата“ (owner). Never „хипоалергенно“.

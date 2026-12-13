@@ -9,6 +9,21 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Сапфири filled, no Christmas order date, menu tidied **(owner)**
+
+Owner: "blue stones stays in sapfier … like we made for rubin and emerald", "remove the date for the christmas … i want
+everyone to order i will call them if something is going to come after christmas", and OK to the menu suggestions.
+- Сапфири (and its Пръстени / Обеци / Висулки / Комплекти pages) was empty; now has the pieces made with blue stones:
+  Лазур – пръстен, Лазур – обеци, Корона, Коледна звезда – обеци and – висулка, Дъга, Пеперуда. Cards start on blue.
+  Homepage stones section: the tile „Сини камъни“ is „Сапфир“ again → /collections/сапфири.
+- Product page: the two lines „За доставка преди Коледа поръчайте до …“ removed (`templates/product.json`; the settings
+  stay, empty). Never show an order deadline for Christmas or New Year unless the owner asks.
+- Menu: „Подаръци“ first until 25 December included, then back by itself (`snippets/cj-menu-order.liquid`, date inside;
+  Navigation untouched). Phones: a category's page ends with the computer menu's picture and „Всички …“
+  (`snippets/cj-menu-promo.liquid`), so the Navigation's same link is left out there (kept in Зодии, a long list).
+  Computer: thin light scroll bar. Icons for За нас and Контакти (`snippets/cj-menu-link-icon.liquid`).
+- Way back: revert 2d4f754e; remove the seven pieces from the Сапфири collections.
+
 ## 2026-12-13 — Stone colours as choices with their own photos; new main photos **(owner)**
 
 Owner: "1 okay … just for the rings, 2 okay make it that way, 3okay" (to the plan for „_за Shopify 2026-12-13“).
