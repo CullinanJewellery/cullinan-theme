@@ -456,6 +456,16 @@ review-cards {
   box-shadow: none;
 }
 
+/* In the row a long review stops after five lines, so it does not stretch every other
+   card; the opened grid shows it whole. */
+.review-cards:not([data-open]) .review-cards__quote p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
 /* Opened: the row becomes a grid. */
 .review-cards[data-open] .review-cards__track {
   display: grid;
