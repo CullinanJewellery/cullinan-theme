@@ -61,6 +61,7 @@
       class="product__media-list contains-media grid grid--peek list-unstyled slider slider--mobile"
       role="list"
     >
+      {%- assign cj_photo_zoom = product.metafields.custom.photo_zoom.value -%}
       {%- if product.selected_or_first_available_variant.featured_media != null -%}
         {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
         <li
@@ -80,6 +81,7 @@
             xr_button: true,
             media_width: media_width,
             media_fit: section.settings.media_fit,
+            photo_zoom: cj_photo_zoom,
             constrain_to_viewport: section.settings.constrain_to_viewport,
             lazy_load: false
           %}
@@ -124,6 +126,7 @@
               xr_button: true,
               media_width: media_width,
               media_fit: section.settings.media_fit,
+              photo_zoom: cj_photo_zoom,
               constrain_to_viewport: section.settings.constrain_to_viewport,
               lazy_load: lazy_load
             %}
