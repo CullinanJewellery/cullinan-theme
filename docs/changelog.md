@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+
+## 2026-12-13: Home: „Вие избирате златото и камъка“
+
+Owner: "a section that is for the people to know that they can choose the color and the material of the jewelry they
+want … the three colors of our gold and … white red and green … you choose everything and make it". New section
+`sections/cj-your-choice.liquid` (with `section-your-choice.css`, `cj-your-choice.js`; specification at its top), after
+„Избрани бижута“. One large ring, Съзвездие, lines from its stone and band to three stone and three gold circles; a tap
+opens the new photo in a circle from that part and changes the words, price and link. The nine photos are the product's
+own variant photos (one photo recoloured, so the ring never moves): no new pictures, no credits. Another piece: theme
+editor → Home → Your choice → Piece (and the two line starts). Way back: hide or remove `your_choice` in
+`templates/index.json`.
+
 ## 2026-12-13 — Menu: „Рубини“ and „Изумруди“ again **(owner, reverses 2026-11-30)**
 
 Owner: "i want the name to be изумруд and рубини if anyone wants them they will get that why would you change the

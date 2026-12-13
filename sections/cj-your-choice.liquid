@@ -61,7 +61,7 @@
               data-gold="{{ g_index }}"
               data-stone="{{ s_index }}"
               data-url="{{ v.url }}"
-              data-price="{{ v.price | money | strip_html | escape }}"
+              data-price="{{ v.price | money_without_trailing_zeros | strip_html | escape }}"
               {% unless cj_first %}aria-hidden="true"{% endunless %}
             >
             {%- break -%}

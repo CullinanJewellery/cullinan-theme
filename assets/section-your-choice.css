@@ -299,6 +299,27 @@
   }
 }
 
+/* Phones: the ring and both choices together on one screen. */
+@media screen and (max-width: 749px) {
+  .your-choice__inner {
+    gap: 1.6rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .your-choice__photos {
+    margin: -1.6rem 0;
+  }
+
+  .your-choice__choices {
+    gap: 1.6rem;
+  }
+
+  .your-choice__legend {
+    margin-bottom: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .your-choice__photo.is-coming {
     animation-duration: 0.01s;
