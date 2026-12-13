@@ -325,3 +325,177 @@ review-cards {
     font-size: 1.6rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Three cards in a row, drawn from Judge.me's reviews (2026-12-13, owner: after
+   hestiahome.bg's "доволни клиенти"; "do what you think is best").
+   Spec: heading, then one line with five stars, the average and the count; the
+   arrows on the heading row (black 4.8rem squares, as the owner asked for on
+   2026-12-05). Cards square, blush #F3EBE6 as before, one height: stars, the
+   words, a hairline, the name in small capitals, the piece. 3 across from 990px,
+   2 from 750px, one and a peek of the next on a phone. Below, centred,
+   „Вижте всички отзиви“ opens the same row into a grid.
+   Judge.me's own carousel is hidden only once our cards are in place.
+   Way back: changelog 2026-12-13.
+   --------------------------------------------------------------------------- */
+.review-cards {
+  display: block;
+}
+
+.review-cards [hidden] {
+  display: none !important;
+}
+
+.review-cards[data-ready] .review-cards__app {
+  display: none;
+}
+
+.review-cards[data-ready] .review-cards__header {
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 3.2rem;
+}
+
+.review-cards__summary {
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.review-cards__score {
+  font-weight: 600;
+  color: rgb(var(--color-foreground));
+}
+
+.review-cards__card {
+  background-color: #f3ebe6;
+}
+
+.review-cards__quote {
+  margin-top: 1.8rem;
+  overflow-wrap: anywhere;
+}
+
+.review-cards__detail {
+  font-size: 1.4rem;
+}
+
+.review-cards__piece {
+  align-self: flex-start;
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.4rem;
+}
+
+.review-cards__piece:hover {
+  text-decoration-thickness: 0.2rem;
+}
+
+.review-cards .review-cards__buttons {
+  flex: none;
+  gap: 1rem;
+}
+
+.review-cards .slider-button {
+  width: 4.8rem;
+  height: 4.8rem;
+  border: 0.1rem solid #000000;
+  background: #000000;
+  color: #ffffff;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.review-cards .slider-button .icon,
+.review-cards .slider-button:not([disabled]):hover {
+  color: inherit;
+}
+
+.review-cards .slider-button:not([disabled]):hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.review-cards .slider-button[disabled] {
+  opacity: 0.3;
+}
+
+.review-cards .slider-button[disabled] .icon {
+  color: inherit;
+}
+
+.review-cards__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.2rem;
+}
+
+.review-cards__all {
+  min-height: 4.4rem;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.6rem;
+  cursor: pointer;
+}
+
+.review-cards__all:hover {
+  text-decoration-thickness: 0.2rem;
+}
+
+.review-cards .slider-button:focus-visible,
+.review-cards__all:focus-visible,
+.review-cards__piece:focus-visible {
+  outline: 0.2rem solid #000000;
+  outline-offset: 0.3rem;
+  box-shadow: none;
+}
+
+/* In the row a long review stops after five lines, so it does not stretch every other
+   card; the opened grid shows it whole. */
+.review-cards:not([data-open]) .review-cards__quote p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+/* Opened: the row becomes a grid. */
+.review-cards[data-open] .review-cards__track {
+  display: grid;
+  grid-template-columns: repeat(var(--review-cards-grid, 1), minmax(0, 1fr));
+  overflow: visible;
+}
+
+@media screen and (min-width: 750px) {
+  .review-cards {
+    --review-cards-grid: 2;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .review-cards {
+    --review-cards-grid: 3;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .review-cards[data-ready] .review-cards__header {
+    margin-bottom: 2.4rem;
+  }
+
+  .review-cards .slider-button {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  .review-cards__more {
+    margin-top: 2.4rem;
+  }
+}

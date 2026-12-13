@@ -1,37 +1,131 @@
 /*
-  The arrows of the homepage reviews row (sections/review-cards.liquid).
+  The homepage reviews (sections/review-cards.liquid), 2026-12-13: three in a row.
 
-  Nothing is fetched and nothing is drawn here: the cards are printed by the section.
-  This only gives the row its previous and next buttons, and only when the cards do
-  not all fit -- the same behaviour as the other rows on the site (see
-  assets/recently-viewed.js). The track is a plain scroll container, so a finger and
-  the keyboard (Tab into a product link) already move it; the buttons step by one card
-  and its gap, measured off the live elements, and honour prefers-reduced-motion.
+  Judge.me's free carousel shows one review at a time. It puts every review in the page,
+  though, so once it has drawn them this reads each one (stars, words, name, piece) and
+  prints it as our own card, then hides Judge.me's carousel (`data-ready`). Nothing is
+  fetched, changed or left out: same reviews, same order. When nothing can be read the
+  carousel simply stays.
+
+  The row has the same arrows as the other rows on the site, one card at a time, shown
+  only when the cards do not all fit; „Вижте всички отзиви“ opens the row into a grid.
 */
 (() => {
+  const text = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+
+  const make = (tag, className, content) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (content) el.textContent = content;
+    return el;
+  };
+
   class ReviewCards extends HTMLElement {
     connectedCallback() {
       this.track = this.querySelector('.review-cards__track');
       this.buttons = this.querySelector('.review-cards__buttons');
-      if (!this.track || !this.buttons) return;
+      this.app = this.querySelector('.review-cards__app');
+      if (!this.track || !this.app || this.hasAttribute('data-ready')) return;
 
-      const prev = this.buttons.querySelector('.slider-button--prev');
-      const next = this.buttons.querySelector('.slider-button--next');
-      const track = this.track;
+      if (this.draw()) return;
+      // Judge.me fills its block after the page has loaded
+      let timer;
+      this.observer = new MutationObserver(() => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (this.draw()) this.observer.disconnect();
+        }, 150);
+      });
+      this.observer.observe(this.app, { childList: true, subtree: true });
+    }
+
+    disconnectedCallback() {
+      if (this.observer) this.observer.disconnect();
+    }
+
+    draw() {
+      const cards = [...this.app.querySelectorAll('.jdgm-testimonials-carousel .jdgm-card')]
+        .map((source) => this.card(source))
+        .filter(Boolean);
+      if (!cards.length) return false;
+
+      this.track.replaceChildren(...cards);
+      this.track.hidden = false;
+      const summary = this.querySelector('.review-cards__summary');
+      if (summary) summary.hidden = false;
+      this.setAttribute('data-ready', '');
+      this.arrows();
+      this.all();
+      return true;
+    }
+
+    card(source) {
+      const body = source.querySelector('.jdgm-text');
+      const words = text(body);
+      if (!words) return null;
+
+      const item = make('li', 'review-cards__item');
+      const card = make('article', 'review-cards__card');
+      const inner = make('div', 'review-cards__body');
+
+      const on = source.querySelectorAll('.jdgm-star.jdgm--on').length;
+      const template = this.querySelector('[data-review-stars]');
+      if (on && template) {
+        const stars = template.content.firstElementChild.cloneNode(true);
+        stars.setAttribute('aria-label', `${on} от 5`);
+        stars.querySelectorAll('.review-stars__star').forEach((star, i) => {
+          star.classList.toggle('review-stars__star--on', i < on);
+        });
+        inner.append(stars);
+      }
+
+      const quote = make('blockquote', 'review-cards__quote');
+      quote.append(make('p', '', words));
+      inner.append(quote);
+
+      const foot = make('footer', 'review-cards__foot');
+      const author = make('div', 'review-cards__author');
+      const name = text(source.querySelector('.jdgm-reviewer-name'));
+      if (name) author.append(make('span', 'review-cards__name', name));
+
+      // the piece, linked; a review of the shop itself carries the shop's name instead
+      const product = source.querySelector('.jdgm-product-name');
+      const link = product && (product.closest('a') || product.querySelector('a'));
+      if (link && link.pathname.includes('/products/')) {
+        const piece = make('a', 'review-cards__detail review-cards__piece', text(product));
+        piece.href = link.pathname;
+        author.append(piece);
+      } else if (product) {
+        author.append(make('span', 'review-cards__detail', 'Отзив за магазина'));
+      }
+
+      foot.append(author);
+      inner.append(foot);
+      card.append(inner);
+      item.append(card);
+      return item;
+    }
+
+    arrows() {
+      const { track, buttons } = this;
+      if (!buttons) return;
+      const prev = buttons.querySelector('.slider-button--prev');
+      const next = buttons.querySelector('.slider-button--next');
       if (!prev || !next) return;
+      const more = this.querySelector('.review-cards__more');
 
-      const update = () => {
-        const overflows = track.scrollWidth > track.clientWidth + 1;
-        this.buttons.hidden = !overflows;
+      this.update = () => {
+        const open = this.hasAttribute('data-open');
+        const overflows = !open && track.scrollWidth > track.clientWidth + 1;
+        buttons.hidden = !overflows;
+        if (more) more.hidden = !overflows && !open;
         prev.disabled = track.scrollLeft <= 1;
         next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
       };
 
-      // one card and its gap at a time, measured off the live elements
       const step = () => {
         const items = track.querySelectorAll('.review-cards__item');
-        if (items.length < 2) return track.clientWidth;
-        return items[1].offsetLeft - items[0].offsetLeft;
+        return items.length < 2 ? track.clientWidth : items[1].offsetLeft - items[0].offsetLeft;
       };
 
       const go = (direction) => {
@@ -41,10 +135,23 @@
 
       prev.addEventListener('click', () => go(-1));
       next.addEventListener('click', () => go(1));
-      track.addEventListener('scroll', update, { passive: true });
-      if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
-      window.addEventListener('resize', update);
-      update();
+      track.addEventListener('scroll', this.update, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(this.update).observe(track);
+      this.update();
+    }
+
+    all() {
+      const button = this.querySelector('.review-cards__all');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const open = this.toggleAttribute('data-open');
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? button.dataset.close : button.dataset.open;
+        this.track.scrollLeft = 0;
+        if (this.update) this.update();
+        // closing a long list would leave the shopper far below it
+        if (!open) this.scrollIntoView({ block: 'start' });
+      });
     }
   }
 

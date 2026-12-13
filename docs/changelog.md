@@ -9,6 +9,33 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Reviews: three cards in a row, and side by side on product pages **(owner)**
+
+- Owner (four screenshots of hestiahome.bg's reviews): "look how my friends reviews looks like", then "okay do what
+  you think is best all of the reviews are real btw".
+- Homepage (`sections/review-cards.liquid`, `assets/review-cards.js`, `assets/section-review-cards.css`): three cards
+  across (two on a tablet, one and a peek on a phone), heading on the left with one line „★★★★★ 5,0 10 отзива“ (the
+  extra ★ in Judge.me's line is gone), black arrows on the right, „Вижте всички отзиви“ opens the row into a list.
+  Judge.me's free carousel shows one at a time, so the script reads its reviews from the page and prints our cards;
+  if it finds none, Judge.me's carousel stays. In the row a long review stops after five lines. A review of the shop
+  says „Отзив за магазина“ instead of "Cullinan Jewelry". Judge.me's own page with all reviews is a paid option.
+  The block reads at most 20 reviews (`max_reviews` in `templates/index.json`): raise it when there are more.
+- Product pages (`assets/crown.css`): with three or more reviews on a piece, blush cards side by side (3 / 2 / 1);
+  with one or two, the centred column as before.
+- Way back: revert the commits „Reviews: three cards in a row …“ and the two after it.
+
+## 2026-12-13 — Judge.me: widget and email colours set in the app **(owner)**
+
+- Owner (screenshot of Judge.me's Setup guide): "you didn't do this ones". Set in the app, not in the theme:
+  Review Widget: stars and bars #F5B301, button #000000, lighter text #595959 (were #108474, #108474, #7B7B7B);
+  Branding: primary colour #000000 (was #108474), so the buttons in its emails are black.
+- Checked: the app's email preview (photo reminder) has a black button; product page on the store preview (computer)
+  looks as before, since crown.css already drew these colours.
+- Not done: the store logo (the app's upload box cannot be reached by my tools; the owner adds
+  `Cullinan лого за имейли.png`) and Import reviews (only for real reviews the owner already has elsewhere).
+  Corner, font and logo size are paid-plan options; no trial started.
+- Way back: the old values above, or „Reset to default“ in Judge.me → Settings → Branding.
+
 ## 2026-12-13: Home: „Вие избирате златото и камъка“
 
 Owner: "a section that is for the people to know that they can choose the color and the material of the jewelry they
