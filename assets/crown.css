@@ -12409,6 +12409,7 @@ html body .cj-drawer-promo__label {
    snippets/cj-collection-extras.liquid, part 'choice': one low row in the site's greige with the tiles' hairline frame.
    Way back: delete this block, the 'choice' part and its two renders in sections/main-collection-product-grid.liquid. */
 html body .product-grid.product-grid .cj-choice.cj-choice {
+  grid-column: 1 / -1;
   flex: 0 0 100%;
   width: 100% !important;
   max-width: 100% !important;
