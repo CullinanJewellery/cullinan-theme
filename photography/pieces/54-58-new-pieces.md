@@ -28,6 +28,21 @@ Prices: to come. Weights from the owner's chat screenshots (each number sits abo
 - New raws (9) uploaded: pendant 54 145d86c1, pendant 57 88328c57, large plate 67563622 (hanging) and d35a3da7 (box),
   small plate bb8d1299, both plates 73131237. Two more 2.1 tests failed (1ef3a7c1, 09f25702): still their outage.
 
+- 4d9669cd (55 alone) also failed; at 20:13 UTC Higgsfield worked again. All on Nano Banana 2.1, 4k, 3 credits each:
+  - 55: 8edc3d47 rejected (middle gold band missing). Fix that worked: the raw photo turned until the ring stands upright
+    (55 by 32, 56 by 35, 57 by 55 degrees; uploads f91b2378, 527cf3d0, 26a7b136), the bands counted one by one in the
+    prompt. Used: 55 ded07cc4, 56 7ed44a38, 57 48823353, 54 bd6f7e88.
+  - 54 earrings 65e45c4c; 54 pendant 80575c83 (invented seam in the wing), corrected c2d511e7.
+  - 57 pendant aa45e3dd; 57 earrings 1a3da300 and 9a251a3a rejected (copied the rough phone photo), 6d17d33e used: the
+    arrangement from the finished 54 earrings, the sign from the finished 57 pendant (five stones per arc, as on the raw).
+  - Plates 775400f4 (wrong wire bail, satin) and d0c78716 (satin), corrected 3b2c8f3f and ac7f7ce8.
+- Credits: 16 jobs, 48 (2492 to 2444).
+- Finish: floor neutral, gold-standard --keep-sat (54 --keep-red), bg-soft, frame c, white metals-from-yellow
+  (54 --red-stone), then leftover tile squares in the paper removed (depth under about 14 levels). Plates: own smooth tone
+  map with F's colours at fixed brightness stops, because the percentile map broke the dark mirror band into blotches.
+- Ten main photos x 3 metals are in each `чернови` as „(чака одобрение)“; worn photos of the four rings after the OK.
+- To confirm with the owner: the small plate's tab and hanger (its only raw photo is through a plastic bag).
+
 ## Item numbers (old site studio-cullinan.com, compared by picture, 2026-12-13)
 
 | Piece | Number | Old weight | Ours |
@@ -38,4 +53,4 @@ Prices: to come. Weights from the owner's chat screenshots (each number sits abo
 | 57 ring / earrings / pendant | 2565 / 2567 / 2566v | 2.7 / 2.4 / 1 | 1.45 / 2.70 / 1.70 |
 | 58 plates | not on the old site (3374, 3.6 g, has a patterned border: another piece) | | 3.60 / 1.33 |
 
-Infinity ring: same design, but the old weight is almost twice ours; asked the owner to check 1,45.
+Infinity ring: same design, but the old weight is almost twice ours; the owner keeps his own weights (2026-12-13).
