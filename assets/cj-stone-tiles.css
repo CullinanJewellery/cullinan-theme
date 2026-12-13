@@ -674,3 +674,10 @@ html body .cj-size-row__note {
     animation: none;
   }
 }
+
+/* Two stones on one piece (Лъвско сърце): twelve tiles in two groups, shown whole, so the second group is never
+   hidden under a scroll of its own (2026-12-13). */
+.cj-stones[data-cj-pair] .cj-stones__scroll {
+  max-height: none;
+  overflow: visible;
+}
