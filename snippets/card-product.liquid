@@ -132,7 +132,7 @@
       for cj_f in collection.filters
         if cj_f.param_name == 'filter.p.m.custom.stone_colours' and cj_f.active_values.size == 1
           assign cj_fv = cj_f.active_values.first.value | downcase
-          assign cj_colour_words = 'розов,черен,червен,зелен,син,бял' | split: ','
+          assign cj_colour_words = 'жълт,розов,черен,червен,зелен,син,бял' | split: ','
           for cj_c in cj_colour_words
             if cj_fv contains cj_c
               assign cj_stone_colour = cj_c
@@ -234,6 +234,22 @@
         endif
         assign m_alt = m.alt | strip | downcase
         assign m_alt_key = '|' | append: m_alt | append: '|'
+        comment
+          A worn photo marked for a metal and a stone together, „14К жълто злато, червен цирконий“ (2026-12-14;
+          snippets/cj-metal-photo.liquid): only a variant with both has it as its second photo.
+        endcomment
+        assign m_pair = m_alt | split: ', '
+        if m_pair.size == 2
+          assign m_pair_1 = '|' | append: m_pair[0] | append: '|'
+          assign m_pair_2 = '|' | append: m_pair[1] | append: '|'
+          if card_metal_alts contains m_pair_1 and card_metal_alts contains m_pair_2
+            if card_owner_options contains m_pair_1 and card_owner_options contains m_pair_2
+              assign card_second_media = m
+              break
+            endif
+            continue
+          endif
+        endif
         if m_alt != blank and card_metal_alts contains m_alt_key
           if card_owner_options contains m_alt_key
             assign card_second_media = m
@@ -607,6 +623,8 @@
                     {%- for value in option.values limit: 8 -%}
                       {%- assign card_value_name = value.name | downcase -%}
                       {%- if card_value_name contains 'сребро' or card_value_name contains 'silver' -%}{%- continue -%}{%- endif -%}
+                      {%- comment -%} The same gold without rhodium (2026-12-14, Плитка, Прегръдка, Вечност): chosen on the product page, not a second circle of the same colour. {%- endcomment -%}
+                      {%- if card_value_name contains 'без родий' -%}{%- continue -%}{%- endif -%}
                       {%- if value.swatch != blank or option.position == card_metal_position -%}
                         {%- liquid
                           assign swatch_variant = value.variant
@@ -759,6 +777,15 @@
                               if m_alt != blank and swatch_options contains m_alt_key
                                 assign swatch_second = m
                                 break
+                              endif
+                              assign m_pair = m_alt | split: ', '
+                              if m_pair.size == 2
+                                assign m_pair_1 = '|' | append: m_pair[0] | append: '|'
+                                assign m_pair_2 = '|' | append: m_pair[1] | append: '|'
+                                if swatch_options contains m_pair_1 and swatch_options contains m_pair_2
+                                  assign swatch_second = m
+                                  break
+                                endif
                               endif
                             endfor
                           endif

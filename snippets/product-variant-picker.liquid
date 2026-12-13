@@ -293,6 +293,15 @@
           assign cj_colours = ''
           assign cj_metals = ''
           assign cj_map = ''
+          comment
+            With or without white rhodium (2026-12-14, owner: yellow and rose Плитка, Прегръдка, Вечност can be had
+            either way): „14К жълто злато“ and „14К жълто злато без родий“ are two metals under one circle.
+          endcomment
+          assign cj_rh_names = option.values | map: 'name' | join: '|' | downcase
+          assign cj_rh = false
+          if cj_rh_names contains 'без родий'
+            assign cj_rh = true
+          endif
           for v in option.values
             assign vd = v.name | downcase
             assign c = 'Бяло'
@@ -310,6 +319,11 @@
             assign m = v.name
             if vd contains '14к' or vd contains '14k'
               assign m = '585 злато – 14K'
+              if vd contains 'без родий'
+                assign m = '585 злато – 14K, без родий'
+              elsif cj_rh and c != 'Бяло'
+                assign m = '585 злато – 14K, с бял родий'
+              endif
             elsif vd contains '18к' or vd contains '18k'
               assign m = '750 злато – 18K'
             elsif vd contains 'сребро с родий'
@@ -422,7 +436,10 @@
                       {%- endif -%}
                     </button>
                     {%- comment -%} 18K on request comes right after 14K. {%- endcomment -%}
-                    {%- if m == '585 злато – 14K' -%}
+                    {%- assign cj_next_metal = cj_metal_list[forloop.index] | append: '' -%}
+                    {%- assign cj_after_14 = false -%}
+                    {%- if m contains '585 злато' -%}{%- unless cj_next_metal contains '585 злато' -%}{%- assign cj_after_14 = true -%}{%- endunless -%}{%- endif -%}
+                    {%- if cj_after_14 -%}
                       {%- unless cj_metal_list contains '750 злато – 18K' -%}
                         <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false"{% if cj_sel_c == 'Сребро' %} hidden{% endif %}>
                       <span class="cj-metal__radio" aria-hidden="true"></span>

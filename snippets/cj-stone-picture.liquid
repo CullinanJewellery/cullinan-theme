@@ -23,6 +23,8 @@
   assign cj_stone_file = ''
   if cj_stone_down contains 'перл' or cj_stone_down contains 'pearl'
     assign cj_stone_file = 'ChatGPT_Image_Sep_29_2026_07_44_05_PM.png'
+  elsif cj_stone_down contains 'жълт' or cj_stone_down contains 'yellow'
+    assign cj_stone_asset = 'cj-stone-yellow.jpg'
   elsif cj_stone_down contains 'розов' or cj_stone_down contains 'pink'
     assign cj_stone_asset = 'cj-stone-pink.jpg'
   elsif cj_stone_down contains 'черен' or cj_stone_down contains 'black'

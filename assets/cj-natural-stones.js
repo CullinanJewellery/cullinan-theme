@@ -155,7 +155,7 @@
   // The same colour shows the same photo (2026-12-12, owner: "red zircon, рубин and red stone laboratory … to change
   // to the same photo"): a stone on request first selects the piece's own zircon of that colour (its variant photo).
   var COLOURS = [
-    [/розов/, 'розов'], [/черен/, 'черен'], [/рубин|червен/, 'червен'], [/изумруд|зелен/, 'зелен'],
+    [/жълт/, 'жълт'], [/розов/, 'розов'], [/черен/, 'черен'], [/рубин|червен/, 'червен'], [/изумруд|зелен/, 'зелен'],
     [/сапфир|син(?!тет)/, 'син'], [/диамант|бял/, 'бял']
   ];
 

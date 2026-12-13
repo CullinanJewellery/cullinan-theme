@@ -156,6 +156,21 @@
       endif
       assign m_alt = m.alt | strip | downcase
       assign m_alt_key = '|' | append: m_alt | append: '|'
+      comment
+        A photo marked for a metal and a stone together (2026-12-14; snippets/cj-metal-photo.liquid).
+      endcomment
+      assign m_pair = m_alt | split: ', '
+      if m_pair.size == 2
+        assign m_pair_1 = '|' | append: m_pair[0] | append: '|'
+        assign m_pair_2 = '|' | append: m_pair[1] | append: '|'
+        if all_values contains m_pair_1 and all_values contains m_pair_2
+          if owner_values contains m_pair_1 and owner_values contains m_pair_2
+            assign tile_second = m
+            break
+          endif
+          continue
+        endif
+      endif
       if m_alt != blank and all_values contains m_alt_key
         if owner_values contains m_alt_key
           assign tile_second = m
