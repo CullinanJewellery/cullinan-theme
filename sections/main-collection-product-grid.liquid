@@ -322,6 +322,11 @@
                 {%- assign cj_n = 0 -%}
                 {%- assign cj_total = collection.products.size -%}
                 {%- assign cj_extras = false -%}
+                {%- comment -%} The band „Изберете злато и камък“: not where it would say the wrong thing. {%- endcomment -%}
+                {%- assign cj_choice = true -%}
+                {%- if collection.handle contains 'без-камъни' or collection.handle contains 'сребро' or collection.handle contains 'сребърни-' or collection.handle contains 'перли' -%}
+                  {%- assign cj_choice = false -%}
+                {%- endif -%}
                 {%- if paginate.current_page == 1 -%}
                   {%- assign cj_extras = true -%}
                 {%- endif -%}
@@ -426,6 +431,10 @@
                       {%- render 'cj-collection-extras', part: 'trust' -%}
                     {%- elsif cj_n == 12 and cj_total > 12 -%}
                       {%- render 'cj-collection-extras', part: 'quality' -%}
+                    {%- elsif cj_choice and cj_n == 7 and cj_total > 8 -%}
+                      {%- render 'cj-collection-extras', part: 'choice', where: 'phone' -%}
+                    {%- elsif cj_choice and cj_n == 8 and cj_total > 8 -%}
+                      {%- render 'cj-collection-extras', part: 'choice', where: 'wide' -%}
                     {%- endif -%}
                   {%- endif -%}
                 {%- endfor -%}

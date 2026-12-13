@@ -7,6 +7,10 @@
                (owner, 2026-11-02, homepage trust row).
   - 'quality': the dark espresso tile „Качество във всеки детайл“: gold 14K and 18K, silver 925; stones appraised by
                a specialist qualified at HRD Antwerp; handmade since 1991; every piece arrives in a box (CLAUDE.md facts).
+  - 'choice' : „Изберете злато и камък“ (2026-12-13, owner: "something for the choosing metal and stone like you did for
+               the section in the home page but smaller"): a low band across the whole row after the 8th piece (phones:
+               after the 7th, so the row of two above it is full). The three golds and the six stones as small pictures
+               with their names, and one line of text. Nothing to press: the choice is made on the piece's page.
   - 'end'    : after the last piece, „Видяхте всички бижута от тази колекция.“ and a button to all pieces.
   - 'strip'  : a greige band of three at the foot of the collection: free delivery over €500, handmade in our atelier
                since 1991, a certificate for every piece.
@@ -15,7 +19,7 @@
   Rendered by sections/main-collection-product-grid.liquid.
 
   Accepts:
-  - part: {String} 'trust' | 'quality' | 'end' | 'strip'
+  - part: {String} 'trust' | 'quality' | 'choice' | 'end' | 'strip'
 
   Usage:
   {% render 'cj-collection-extras', part: 'trust' %}
@@ -53,6 +57,30 @@
             <li class="cj-tile__item">{{ cj_i_box }}<span>Всяко бижу пристига в кутия</span></li>
           </ul>
         {%- endif -%}
+      </div>
+    </li>
+  {%- when 'choice' -%}
+    <li class="grid__item cj-choice cj-choice--{{ where }}">
+      <div class="cj-choice__inner">
+        <div class="cj-choice__words">
+          <p class="cj-choice__title">Изберете злато и камък</p>
+          <p class="cj-choice__text">Цвета на златото и камъка избирате на страницата на бижуто. Можем да го изработим и с друг камък, метал или размер.</p>
+        </div>
+        {%- assign cj_c_golds = 'Жълто,Бяло,Розово' | split: ',' -%}
+        <ul class="cj-choice__set" role="list" aria-label="Злато">
+          {%- for g in cj_c_golds -%}
+            {%- assign g_name = g | append: ' злато' | downcase -%}
+            {%- capture g_dot -%}{%- render 'cj-metal-swatch', name: g_name, width: 120 -%}{%- endcapture -%}
+            <li class="cj-choice__item"><span class="cj-choice__dot" aria-hidden="true" style="background: {{ g_dot | strip | escape }} center / cover no-repeat;"></span><span>{{ g }}</span></li>
+          {%- endfor -%}
+        </ul>
+        {%- assign cj_c_stones = 'Бял,Червен,Зелен,Син,Розов,Черен' | split: ',' -%}
+        <ul class="cj-choice__set cj-choice__set--stones" role="list" aria-label="Камък">
+          {%- for s in cj_c_stones -%}
+            {%- assign s_name = s | append: ' цирконий' -%}
+            <li class="cj-choice__item"><span class="cj-choice__dot" aria-hidden="true">{%- render 'cj-stone-picture', name: s_name -%}</span><span>{{ s }}</span></li>
+          {%- endfor -%}
+        </ul>
       </div>
     </li>
   {%- when 'end' -%}

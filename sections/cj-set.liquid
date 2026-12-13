@@ -131,6 +131,11 @@
                 if o contains 'метал' or o contains 'материал' or o contains 'metal' or o contains 'material'
                   assign idx = forloop.index0
                   for v in p.variants
+                    if set.handle == 'комплект-зора' and v.title contains 'цирконий'
+                      unless v.title contains 'Розов'
+                        continue
+                      endunless
+                    endif
                     if v.options[idx] == here_metal
                       if v.available or v_match == null
                         assign v_match = v

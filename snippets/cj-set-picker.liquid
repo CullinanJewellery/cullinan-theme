@@ -104,6 +104,11 @@
                   if twin_idx >= 0 and v.options[twin_idx] != twin_name
                     continue
                   endif
+                  if set.handle == 'комплект-зора' and v.title contains 'цирконий'
+                    unless v.title contains 'Розов'
+                      continue
+                    endunless
+                  endif
                   if v.options[idx] == here_metal
                     if v.available or v_match == null
                       assign v_match = v

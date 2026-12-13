@@ -6,6 +6,7 @@
   - p: {Object} the product
   - metal: {String} the metal value, or '' when the set has no metals
   - lead: {Boolean} the large tile on top
+  - set_stone: {String} the stone this set shows (Зора: „Розов“; its earrings are one product with Лазур's), optional
 
   Usage:
   {% render 'cj-set-tile', p: piece, metal: 'x', lead: true %}
@@ -50,6 +51,11 @@
         for v in p.variants
           if twin_idx >= 0 and v.options[twin_idx] != twin_name
             continue
+          endif
+          if set_stone != blank and v.title contains 'цирконий'
+            unless v.title contains set_stone
+              continue
+            endunless
           endif
           if v.options[idx] == metal
             if v_match == null or v.available and v_match.available == false

@@ -42,6 +42,9 @@
       var colourOn = metalBox.querySelector('.cj-metal__colour[aria-pressed="true"]');
       var colour = colourOn ? colourOn.dataset.cjColour.toLowerCase() : 'жълто';
       if (gold) metalName = '18K ' + colour + ' злато';
+      // A metal of the piece whose price is on request (2026-12-13, owner: Куршум in silver).
+      var asked = gold ? null : metalBox.querySelector('.cj-metal__item[data-cj-ask][aria-pressed="true"]');
+      if (asked) metalName = asked.dataset.cjMetal;
       metalBox.querySelectorAll('.cj-metal__item').forEach(function (item) {
         if (gold) item.setAttribute('aria-pressed', String(item.hasAttribute('data-cj-gold18')));
       });
@@ -52,12 +55,12 @@
         if (metalValue.textContent !== metalShown) metalValue.textContent = metalShown;
       }
     }
-    root.classList.toggle('cj-natural-on', value !== '' || gold);
+    root.classList.toggle('cj-natural-on', value !== '' || metalName !== '');
     root.classList.toggle('cj-natural-stone', value !== '');
 
     // „със“ before с / з (със синтетичен рубин), „с“ otherwise (2026-12-12).
     var stonePhrase = value ? (/^[сз]/.test(lower) ? 'със ' : 'с ') + lower : '';
-    var metalPhrase = gold ? 'в ' + metalName : '';
+    var metalPhrase = metalName ? 'в ' + metalName : '';
     var phrase = [metalPhrase, stonePhrase].filter(Boolean).join(' ');
     var text = '';
     if (phrase) {
@@ -83,7 +86,7 @@
         field.remove();
       }
       var metalField = form.querySelector('input[name="contact[Метал]"]');
-      if (gold) {
+      if (metalName) {
         if (!metalField) {
           metalField = document.createElement('input');
           metalField.type = 'hidden';
@@ -386,13 +389,14 @@
   function start() {
     var observer = new MutationObserver(function () {
       document.querySelectorAll('product-info').forEach(function (root) {
-        if (root.dataset.cjNatural || root.dataset.cjGold18) sync(root);
+        if (root.dataset.cjNatural || root.dataset.cjGold18 || root.querySelector('[data-cj-ask]')) sync(root);
         drawStones(root);
         drawMetal(root);
       });
     });
     document.querySelectorAll('product-info').forEach(function (root) {
       observer.observe(root, { childList: true, subtree: true });
+      if (root.querySelector('[data-cj-ask]')) sync(root);
     });
 
     var wanted = new URLSearchParams(window.location.search).get('natural');
