@@ -14,7 +14,8 @@
   - Under the words: the choice in words, the price of exactly that variant, and the button to that variant.
   - When the band comes into view it shows two combinations by itself and returns to the first (about 4.5s in all,
     once); any tap stops it, and it never runs with „reduce motion“.
-  - Phones: words, ring, stones, gold, then the choice, price and button. No lines.
+  - Phones (second version, 2026-12-13): heading, one short line, the ring across the whole screen, the piece, choice
+    and price right under it, stones, gold, the button. No lines.
   - Photos are the product's own variant photos (all made from one photo, so the ring never moves); nothing is uploaded
     for this band, and a combination without a photo or a variant is left out.
 {%- endcomment -%}
@@ -78,7 +79,12 @@
     <div class="your-choice__inner page-width">
       <div class="your-choice__words">
         <h2 class="your-choice__heading">{{ section.settings.heading | escape }}</h2>
-        <div class="your-choice__text">{%- render 'cj-metals', text: section.settings.text -%}</div>
+        <div class="your-choice__text{% if section.settings.text_phone != blank %} your-choice__text--wide{% endif %}">
+          {%- render 'cj-metals', text: section.settings.text -%}
+        </div>
+        {%- if section.settings.text_phone != blank -%}
+          <p class="your-choice__text your-choice__text--phone">{{ section.settings.text_phone | escape }}</p>
+        {%- endif -%}
       </div>
 
       <div class="your-choice__stage">
@@ -168,6 +174,13 @@
       "id": "text",
       "label": "Text",
       "default": "<p>Докоснете цвят и вижте как се променя бижуто. Ще го изработим така, както го изберете.</p>"
+    },
+    {
+      "type": "text",
+      "id": "text_phone",
+      "label": "Text on phones",
+      "default": "Докоснете цвят и вижте промяната.",
+      "info": "Empty: the text above."
     },
     {
       "type": "text",

@@ -19,6 +19,9 @@ opens the new photo in a circle from that part and changes the words, price and 
 own variant photos (one photo recoloured, so the ring never moves): no new pictures, no credits. Another piece: theme
 editor → Home → Your choice → Piece (and the two line starts). Way back: hide or remove `your_choice` in
 `templates/index.json`.
+Second phone version the same day (owner's OK, "if i don't like them we will get back the old one"): the ring across the
+whole screen, one short line of text, name and price right under the ring. Computers unchanged. Way back: revert the
+commit „Your choice band: second phone version“.
 
 ## 2026-12-13 — Menu: „Рубини“ and „Изумруди“ again **(owner, reverses 2026-11-30)**
 
