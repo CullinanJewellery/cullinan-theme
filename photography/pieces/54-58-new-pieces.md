@@ -54,3 +54,17 @@ Prices: to come. Weights from the owner's chat screenshots (each number sits abo
 | 58 plates | not on the old site (3374, 3.6 g, has a patterned border: another piece) | | 3.60 / 1.33 |
 
 Infinity ring: same design, but the old weight is almost twice ours; the owner keeps his own weights (2026-12-13).
+
+## Worn photos of rings 54–57 (2026-12-13, waiting for the owner's OK)
+- Nano Banana 2.1, 4k, 4 jobs × 3 = **12 credits**, all used at the first try: 54 `887db7e4`, 55 `db9b3320`, 56 `051099d0`,
+  57 `39c15a74`. References: the raw hand photo (size, how it sits) and the finished main photo (design).
+- Each on a different woman's hand, at the base of the ring finger: 54 pale pink nails on pearl-grey silk, 55 burgundy
+  nails on a cream jumper, 56 milky white nails on stone and sage linen, 57 dusty rose nails on a blue shirt.
+- Compared with the raw photos turned to the same angle: band order, crossings and stones match. 54 and 56 are worn turned
+  round by 180° compared with the owner's hand (same ring, not mirrored).
+- Yellow, rose and white made locally: BiRefNet outline of a close crop, then a tone ramp by brightness inside it
+  (`photography/worn-metals/worn-rings-54-57.py`); every pixel outside the outline is unchanged. This worked although the AI's gold
+  (18–30°) is close to the skin's hue (12–18°), because the outline, not the colour, separates them (compare lesson 89).
+- 57: an invented stone in the slit between the two gold wires turned into the metal bridge of the real ring; blue
+  glints removed; the stone arcs made white like rhodium.
+- Drafts `03 на ръка - … (чака одобрение).png` and `AI оригинал - на ръка.png` in each `чернови`. Silver = copy of white after the OK.
