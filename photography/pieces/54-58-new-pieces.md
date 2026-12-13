@@ -76,3 +76,8 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
   Old three photos in `_стари снимки (не за качване)`. Lesson: keep the pose of the owner's own photo; do not straighten it.
 - Owner first wrote "54" by mistake: ring 54 remade in its raw pose (93bbbe8e, 3 credits), not asked for, kept as a spare
   AI original in its `чернови`. Credits: 6 (3 + 3).
+
+## Approved (owner, 2026-12-13: "i aprove them")
+- All ten main photos (ring 55 in its new pose) and the four worn photos, in yellow, white and rose, moved from `чернови`
+  into each piece's metal folder; `сребро` is a copy of the white. Ready for upload; not yet in Shopify.
+- Still open: item numbers of the two plates (owner, promised for 2026-12-14); product names and prices.
