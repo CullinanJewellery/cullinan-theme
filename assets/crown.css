@@ -12344,6 +12344,13 @@ html body .cj-size-row__note {
   }
 }
 
+/* One line, as before: it also keeps the column as wide as the long e-mail line did. */
+@media screen and (min-width: 990px) {
+  .footer .footer-block--subscribe .footer-subscribe__heading {
+    white-space: nowrap;
+  }
+}
+
 @media screen and (max-width: 749px) {
   .footer .footer-subscribe__email .footer-subscribe__email-link {
     margin-inline: auto;
