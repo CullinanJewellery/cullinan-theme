@@ -31,6 +31,10 @@ photos before cleaning: `_стари снимки (не за качване)/п�
   cj-set-picker, cj-set.liquid, card-product). Way back: publish the draft, remove the tag.
 - **Лъвско сърце in silver**: €109, €99,99 with the sale (9 g × 12,1). Shopify holds 2048 variants in a product and the
   gold has 1728, so silver has all 16 sizes in 20 of the 36 stone pairs.
+  The other 16 pairs in silver open the inquiry („Цена по запитване“) with that pair's white gold photo
+  (`missingPair`, `drawMissing` in cj-natural-stones.js; photos listed in cj-stone-pair.liquid).
+- **Лазур – обеци, the choice**: two open tiles „Синя капка / Розова капка“ (product-variant-picker, `cj-stones--plain`). Only
+  the blue drop is photographed worn, so the set Зора shows no worn photo of the earrings.
 - **Куршум: silver on request**: product tag „Сребро по запитване“ (product-variant-picker, cj-natural-stones.js,
   card-product). Way back: remove the tag, the price returns.
 - **Fixed**: choosing 18K (or any metal on request) before a stone froze the page: two functions wrote the same line.

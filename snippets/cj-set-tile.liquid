@@ -104,7 +104,15 @@
     alt names no option value at all. A photo marked with another metal is never used.
   endcomment
   assign tile_second = null
-  if p.media.size > 1 and tile_media
+  comment
+    The earrings of Лазур and Зора are one product and only the blue drop is photographed worn, so in the set Зора they
+    have no second photo (2026-12-13).
+  endcomment
+  assign tile_pink_drop = false
+  if set_stone != blank and v_match.title contains 'капка'
+    assign tile_pink_drop = true
+  endif
+  if p.media.size > 1 and tile_media and tile_pink_drop == false
     assign free_ids = ','
     for v in p.variants
       if v.featured_media

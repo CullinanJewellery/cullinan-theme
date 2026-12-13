@@ -183,7 +183,10 @@
       assign card_photo_mode = 'preview'
     endif
     assign card_second_media = null
-    if card_photo_mode != '' and card_product.media.size > 1 and card_product.featured_media
+    comment
+      „Розова капка“ (Лазур – обеци in the set Зора, 2026-12-13): only the blue drop is photographed worn.
+    endcomment
+    if card_photo_mode != '' and card_product.media.size > 1 and card_product.featured_media and cj_stone_value != 'Розова капка'
       assign variant_media_ids = ','
       for v in card_product.variants
         if v.featured_media
