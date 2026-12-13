@@ -68,3 +68,11 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
 - 57: an invented stone in the slit between the two gold wires turned into the metal bridge of the real ring; blue
   glints removed; the stone arcs made white like rhodium.
 - Drafts `03 на ръка - … (чака одобрение).png` and `AI оригинал - на ръка.png` in each `чернови`. Silver = copy of white after the OK.
+
+## Ring 55: main photo in the pose of the raw photo (2026-12-13, owner's request)
+- Owner: the pose "feels strange, not that attractive"; "can it be as in the raw photo", where the ring looks more gentle.
+  The first main photo (ded07cc4) came from the raw photo turned upright, which showed the ring from the front, wide and flat.
+- New: `ac64c05c` from raw 01 33538c33 as it is (not turned), finish only from ded07cc4; same finish steps (gold 215, 181, 125).
+  Old three photos in `_стари снимки (не за качване)`. Lesson: keep the pose of the owner's own photo; do not straighten it.
+- Owner first wrote "54" by mistake: ring 54 remade in its raw pose (93bbbe8e, 3 credits), not asked for, kept as a spare
+  AI original in its `чернови`. Credits: 6 (3 + 3).
