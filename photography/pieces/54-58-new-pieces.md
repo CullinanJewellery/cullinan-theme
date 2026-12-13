@@ -121,3 +121,5 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
 - **Approved 2026-12-14** ("okay now tell me which ones are ready add them for uploading"): the 118 photos of 54, 55, 56 moved into the
   metal folders, silver copies made. All photos of 54-58 are ready; upload list: `Claude outputs/upload-54-58.md` (local).
   Missing before the products can be finished: names, prices, the two plate numbers.
+
+**In the store since 2026-12-14** (names: Крило, Плитка, Прегръдка, Вечност, Послание; `tools/new-products-54-58.mjs`). Still open: item numbers of the two plates; the shape of the small plate's top tab.

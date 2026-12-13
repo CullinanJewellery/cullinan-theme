@@ -28,6 +28,36 @@
         assign cj_all = cj_all | append: cj_value | append: '|'
       endfor
     endfor
+    comment
+      A worn photo marked for a metal and a stone together, „14К жълто злато, червен цирконий“ (2026-12-14, pieces
+      54–58: a worn photo shows the piece's own stone only): kept when the variant has both; silver without photos of
+      its own takes the white gold one, as below.
+    endcomment
+    assign cj_parts = cj_alt | split: ', '
+    if cj_parts.size == 2
+      assign cj_p1 = '|' | append: cj_parts[0] | append: '|'
+      assign cj_p2 = '|' | append: cj_parts[1] | append: '|'
+      if cj_all contains cj_p1 and cj_all contains cj_p2
+        assign cj_v = product.selected_or_first_available_variant
+        assign cj_have = '|'
+        for value in cj_v.options
+          assign cj_value = value | append: '' | strip | downcase
+          assign cj_have = cj_have | append: cj_value | append: '|'
+        endfor
+        if cj_have contains 'сребро' and cj_p1 contains 'бяло злато'
+          assign cj_have = cj_have | append: cj_p1
+        endif
+        assign cj_keep = false
+        if cj_have contains cj_p1 and cj_have contains cj_p2
+          assign cj_keep = true
+        elsif cj_v.featured_media and cj_v.featured_media.id == media.id
+          assign cj_keep = true
+        endif
+        unless cj_keep
+          echo 'hide'
+        endunless
+      endif
+    endif
     if cj_all contains cj_key
       assign cj_selected = '|'
       for value in product.selected_or_first_available_variant.options

@@ -9,7 +9,7 @@
      that we made to be first"). Lab-made, so shown under „Всички“ and „Отгледани в лаборатория“ (as Glamira's
      „Синтетичен цирконий“).
   2. „Диамант“ and 3. „Скъпоценни камъни“, „по запитване“: for every colour the piece has, the real stone (бял →
-     диамант, червен → рубин, зелен → изумруд, син → сапфир, розов → розов сапфир, черен → черен диамант), natural
+     диамант, червен → рубин, зелен → изумруд, син → сапфир, розов → розов сапфир, жълт → жълт сапфир, черен → черен диамант), natural
      first, then lab-grown („Синтетичен …“, CLAUDE.md 2026-11-30). Tags „Естествен …“ (2026-11-30) still add a stone.
      „Цветен цирконий“ (Лазур, Зора), pearls: no alternatives, no panel.
   The natural and lab tiles are buttons, not variants (three options at most). Choosing one puts <product-info> in
@@ -69,6 +69,10 @@
     endif
     if cj_src contains 'розов'
       assign cj_real = cj_real | append: 'розов сапфир|'
+      assign cj_colour_found = true
+    endif
+    if cj_src contains 'жълт'
+      assign cj_real = cj_real | append: 'жълт сапфир|'
       assign cj_colour_found = true
     endif
     if cj_src contains 'черен'

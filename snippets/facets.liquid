@@ -292,6 +292,8 @@
                           role="list"
                         >
                           {%- for value in sorted_values -%}
+                            {%- comment -%} „… без родий“ (2026-12-14) is a finish of the same gold, chosen on the product page: not a filter row. {%- endcomment -%}
+                            {%- if value.label contains 'без родий' and value.active == false -%}{%- continue -%}{%- endif -%}
                             {% liquid
                               assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-' | append: forloop.index
                               assign is_disabled = false
@@ -803,6 +805,8 @@
                               endif
                             -%}
                             {%- for value in sorted_values -%}
+                              {%- comment -%} „… без родий“ (2026-12-14) is a finish of the same gold, chosen on the product page: not a filter row. {%- endcomment -%}
+                              {%- if value.label contains 'без родий' and value.active == false -%}{%- continue -%}{%- endif -%}
                               {% liquid
                                 assign input_id = 'Filter-' | append: filter.param_name | escape | append: '-mobile-' | append: forloop.index
                                 assign is_disabled = false

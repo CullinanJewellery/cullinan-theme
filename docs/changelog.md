@@ -9,6 +9,28 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: pieces 54–58 in the store, photographs for „За нея и за него“, clean floor for „Ажурна лъжичка“
+
+- **Spoon** (owner: "yes clean it and replace it"): a grey dot in a small square and the faint wide squares on the floor of
+  „Ажурна лъжичка“ were removed in all four metals (`photography/floor-clean-spoon.cjs`, local, 0 credits; spoon and shadow
+  shape untouched) and the four store photos replaced. Way back: `_стари снимки (не за качване)/2026-12-14 преди почистен
+  под` in the piece's folder, or `tools/out/owner-list/old/`.
+- **Gift panels** (owner: "the photos … are ready"): `sections/cj-gift-duo.liquid` shows `assets/cj-gift-her.jpg` and
+  `cj-gift-him.jpg` (box photos, approved) while a panel has no photo chosen in the editor; the line under the name may be
+  44rem wide, as in the approved mock-up. Way back: the panel's checkbox „Use the theme's photograph“.
+- **Ten products** (`tools/new-products-54-58.mjs`): Крило (54, marquise stone set), Плитка (55), Прегръдка (56), Вечност
+  (57, infinity set), Послание – голяма / малка плочка (58). Names are ours. Gold in three colours and three silvers,
+  seven stone colours, rings 53–60. New sets: smart collections Комплект Крило and Комплект Вечност.
+- **„Жълт цирконий“** is a new stone colour: `assets/cj-stone-yellow.jpg` (the pink tile recoloured locally), known to
+  the stone picture, the stone panel (жълт сапфир on request), the script and the cards.
+- **With or without white rhodium** (55, 56, 57; yellow and rose): „14К жълто злато без родий“ is a value of the material
+  option (size, stone and metal already use Shopify's three options). The metal list shows „585 злато – 14K, с бял
+  родий“ and „…, без родий“ under the gold circle; cards and set cards show one circle per gold,
+  and the metal filter has no extra rows for it (`snippets/facets.liquid`).
+- **Worn photos** may be marked with a metal and a stone together, „14К жълто злато, червен цирконий“: then they show
+  only for a variant with both (gallery, viewer, cards, set cards). Used on the new rings, so a green stone never
+  shows beside a hand wearing the red one. Way back: remove the `cj_parts` / `m_pair` blocks.
+
 ## 2026-12-14 · Product page: silver circle, back button, tighter phone page; taller photos with a measured zoom; cleaner cards **(owner)**
 
 - **Owner:** silver circles missing on the product page; a gold colour could be picked while on silver; a back button on phones like moonmagic's; the description smaller and things closer; the site cleaner; photos a little taller and zoomed where needed („don't over do it“).

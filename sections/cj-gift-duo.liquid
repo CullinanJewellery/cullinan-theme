@@ -11,6 +11,9 @@
   one line and „Разгледайте“ with a line under it. Hover: the photograph slowly zooms and the frame closes in; the
   underline widens. Never a link to an empty collection: a panel whose collection has no pieces shows „Очаквайте
   скоро“ and is not a link. Phones: the line under the name is hidden (two narrow panels).
+  Photographs 2026-12-14 (owner: "the photos ... are ready"): the two box photos live in the theme,
+  assets/cj-gift-her.jpg and cj-gift-him.jpg (and -700 for phones), used by the panel's colour (rose = her, espresso =
+  him) while the panel has no photograph chosen in the editor. Way back: turn off „Use the theme's photograph“.
 {%- endcomment -%}
 
 <div class="gift-duo page-width">
@@ -32,6 +35,15 @@
     {%- for block in section.blocks -%}
       {%- liquid
         assign cj_link = block.settings.link
+        assign cj_photo = ''
+        assign cj_at = '50% 100%'
+        if block.settings.image == blank and block.settings.theme_photo
+          assign cj_photo = 'cj-gift-her'
+          if block.settings.tone == 'espresso'
+            assign cj_photo = 'cj-gift-him'
+            assign cj_at = '75% 75%'
+          endif
+        endif
         assign cj_soon = false
         if cj_link contains '/collections/'
           assign cj_handle = cj_link | split: '/collections/' | last | split: '?' | first | split: '/' | first | url_decode
@@ -49,7 +61,7 @@
         endif
       -%}
       <{{ cj_tag }}
-        class="gift-duo__panel gift-duo__panel--{{ block.settings.tone }}{% if block.settings.image == blank %} gift-duo__panel--empty{% endif %}"
+        class="gift-duo__panel gift-duo__panel--{{ block.settings.tone }}{% if block.settings.image == blank and cj_photo == '' %} gift-duo__panel--empty{% endif %}"
         {% unless cj_soon %}
           href="{{ cj_link }}"
         {% endunless %}
@@ -69,6 +81,20 @@
                 alt: '',
                 style: cj_focal
             }}
+          {%- elsif cj_photo != '' -%}
+            {%- assign cj_small = cj_photo | append: '-700.jpg' -%}
+            {%- assign cj_large = cj_photo | append: '.jpg' -%}
+            <img
+              class="gift-duo__image"
+              src="{{ cj_large | asset_url }}"
+              srcset="{{ cj_small | asset_url }} 700w, {{ cj_large | asset_url }} 1400w"
+              sizes="(min-width: 1200px) 600px, 50vw"
+              width="1400"
+              height="1738"
+              loading="lazy"
+              alt=""
+              style="object-position: {{ cj_at }};"
+            >
           {%- endif -%}
         </div>
         <span class="gift-duo__frame" aria-hidden="true"></span>
@@ -107,6 +133,7 @@
       "name": "Panel",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Photograph", "info": "Square on computers, tall (3:4.4) on phones. The words sit over its lower part." },
+        { "type": "checkbox", "id": "theme_photo", "label": "Use the theme's photograph", "info": "When no photograph is chosen above.", "default": true },
         {
           "type": "select",
           "id": "tone",
