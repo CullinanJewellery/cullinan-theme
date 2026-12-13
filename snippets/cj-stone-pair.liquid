@@ -1,0 +1,69 @@
+{%- comment -%}
+  Two stones chosen apart on one option (2026-12-13, Лъвско сърце: the eyes and the stone in the mouth; owner's OK for
+  one combined option „Камъни“, because Shopify allows three options and the ring also has size and metal). The option
+  values read „Очи червени, камък бял“; here they are drawn as two groups of tiles, „Очи“ and „Камък в устата“, in the
+  same panel as the other stones (assets/cj-stone-tiles.css). assets/cj-natural-stones.js joins the two picks into the
+  value and presses its hidden radio, so Dawn changes the variant, photo and price as usual.
+
+  Accepts:
+  - product: {Object}
+  - option: {Object} the „Камъни“ option
+  - own_inputs: {String} the option's own radios (product-variant-options)
+
+  Usage:
+  {% render 'cj-stone-pair', product: product, option: option, own_inputs: html %}
+{%- endcomment -%}
+{%- liquid
+  assign cj_one = 'бял,червен,зелен,син,розов,черен' | split: ','
+  assign cj_many = 'бели,червени,зелени,сини,розови,черни' | split: ','
+  assign cj_parts = 'eyes,mouth' | split: ','
+  assign cj_chosen = option.selected_value.name
+  assign cj_mouth = cj_chosen | split: ', камък ' | last | append: ' цирконий'
+-%}
+<div class="cj-stones" data-cj-stones data-cj-pair>
+  <button type="button" class="cj-stones__row" aria-expanded="false" aria-controls="CjStones-{{ product.id }}">
+    <span class="cj-stones__text">
+      <span class="cj-stones__title">Камъни</span>
+      <span class="cj-stones__value" data-selected-value>{{ cj_chosen | escape }}</span>
+    </span>
+    <span class="cj-stones__pic" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_mouth -%}</span>
+    <span class="cj-stones__chev" aria-hidden="true"></span>
+  </button>
+  <div class="cj-stones__panel" id="CjStones-{{ product.id }}" hidden>
+    <div class="cj-stones__scroll">
+      {%- for part in cj_parts -%}
+        <div class="cj-stone-group" data-cj-group="{{ part }}">
+          <button type="button" class="cj-stone-group__head" aria-expanded="true">
+            <span class="cj-stone-group__title">{% if part == 'eyes' %}Очи{% else %}Камък в устата{% endif %}</span>
+            <span class="cj-stone-group__count" data-cj-count>{{ cj_one.size }}</span>
+            <span class="cj-stone-group__chev" aria-hidden="true"></span>
+          </button>
+          <div class="cj-stone-tiles">
+            {%- for colour in cj_one -%}
+              {%- liquid
+                assign cj_key = colour
+                if part == 'eyes'
+                  assign cj_key = cj_many[forloop.index0]
+                endif
+                assign cj_name = colour | append: ' цирконий' | capitalize
+              -%}
+              <button
+                type="button"
+                class="cj-stone-tile"
+                data-cj-part="{{ part }}"
+                data-cj-key="{{ cj_key }}"
+                aria-pressed="false"
+              >
+                <span class="cj-stone-tile__picture" aria-hidden="true">
+                  {%- render 'cj-stone-picture', name: cj_name -%}
+                </span>
+                <span class="cj-stone-tile__name">{{ cj_name }}</span>
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div data-cj-pair-inputs hidden>{{ own_inputs }}</div>
+  </div>
+</div>

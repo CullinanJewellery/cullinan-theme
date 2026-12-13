@@ -1,0 +1,189 @@
+{{ 'section-your-choice.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  „Your choice“ band (2026-12-13, owner: "a section … for the people to know that they can choose the color and the
+  material of the jewelry they want … the three colors of our gold and … three option of stones white red and green").
+
+  Specification
+  - One ring, large, on the photo's own off-white (251, 251, 253), edge to edge, so no frame stays round the photo.
+  - Computers (990px up), three columns: the words | the ring | the choices. A fine line runs from the stone to
+    „Камък“ and one from the band to „Злато“, so each choice points at the part it changes.
+  - Three stone circles and three gold circles, the same pictures as on the product page (cj-stone-picture,
+    cj-metal-swatch), 48px, the chosen one ringed in espresso, its name under it.
+  - A tap: the new photo opens in a growing circle from the stone (stone) or the band (gold), 0.9s.
+  - Under the words: the choice in words, the price of exactly that variant, and the button to that variant.
+  - When the band comes into view it shows two combinations by itself and returns to the first (about 4.5s in all,
+    once); any tap stops it, and it never runs with „reduce motion“.
+  - Phones: words, ring, stones, gold, then the choice, price and button. No lines.
+  - Photos are the product's own variant photos (all made from one photo, so the ring never moves); nothing is uploaded
+    for this band, and a combination without a photo or a variant is left out.
+{%- endcomment -%}
+
+{%- liquid
+  assign cj_product = section.settings.product
+  assign cj_golds = 'жълто злато,бяло злато,розово злато' | split: ','
+  assign cj_stones = 'бял,червен,зелен' | split: ','
+  assign cj_m = -1
+  assign cj_s = -1
+  for o in cj_product.options_with_values
+    assign o_down = o.name | downcase
+    if o_down contains 'material' or o_down contains 'материал' or o_down contains 'метал'
+      assign cj_m = o.position | minus: 1
+    elsif o_down contains 'камък'
+      assign cj_s = o.position | minus: 1
+    endif
+  endfor
+-%}
+
+{%- if cj_product != blank and cj_m >= 0 and cj_s >= 0 -%}
+  {%- capture cj_photos -%}
+    {%- for g in cj_golds -%}
+      {%- assign g_index = forloop.index0 -%}
+      {%- for s in cj_stones -%}
+        {%- assign s_index = forloop.index0 -%}
+        {%- for v in cj_product.variants -%}
+          {%- liquid
+            assign v_metal = v.options[cj_m] | downcase
+            assign v_stone = v.options[cj_s] | downcase
+          -%}
+          {%- if v_metal contains g and v_stone contains s and v.featured_media -%}
+            {%- assign cj_first = false -%}
+            {%- if g_index == 0 and s_index == 0 -%}{%- assign cj_first = true -%}{%- endif -%}
+            <img
+              class="your-choice__photo{% if cj_first %} is-on{% endif %}"
+              src="{{ v.featured_media | image_url: width: 1100 }}"
+              srcset="{{ v.featured_media | image_url: width: 600 }} 600w, {{ v.featured_media | image_url: width: 900 }} 900w, {{ v.featured_media | image_url: width: 1300 }} 1300w, {{ v.featured_media | image_url: width: 1800 }} 1800w"
+              sizes="(min-width: 990px) 640px, 100vw"
+              width="1100"
+              height="1100"
+              loading="lazy"
+              alt="{{ cj_product.title | escape }}, {{ g }}, {{ s }} цирконий"
+              data-gold="{{ g_index }}"
+              data-stone="{{ s_index }}"
+              data-url="{{ v.url }}"
+              data-price="{{ v.price | money_without_trailing_zeros | strip_html | escape }}"
+              {% unless cj_first %}aria-hidden="true"{% endunless %}
+            >
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  <cj-your-choice
+    class="your-choice"
+    style="--stone-x: {{ section.settings.stone_x }}%; --stone-y: {{ section.settings.stone_y }}%; --gold-x: {{ section.settings.gold_x }}%; --gold-y: {{ section.settings.gold_y }}%;"
+  >
+    <div class="your-choice__inner page-width">
+      <div class="your-choice__words">
+        <h2 class="your-choice__heading">{{ section.settings.heading | escape }}</h2>
+        <div class="your-choice__text">{%- render 'cj-metals', text: section.settings.text -%}</div>
+      </div>
+
+      <div class="your-choice__stage">
+        <div class="your-choice__photos">{{ cj_photos }}</div>
+        <span class="your-choice__line your-choice__line--stone" aria-hidden="true"></span>
+        <span class="your-choice__line your-choice__line--gold" aria-hidden="true"></span>
+      </div>
+
+      <div class="your-choice__choices">
+        <fieldset class="your-choice__group your-choice__group--stone">
+          <legend class="your-choice__legend">Камък</legend>
+          <div class="your-choice__options">
+            {%- for s in cj_stones -%}
+              {%- assign cj_name = s | append: ' цирконий' -%}
+              <label class="your-choice__option">
+                <input type="radio" name="cj-stone-{{ section.id }}" value="{{ forloop.index0 }}" data-name="{{ cj_name }}"{% if forloop.first %} checked{% endif %}>
+                <span class="your-choice__circle your-choice__circle--stone" aria-hidden="true">
+                  {%- render 'cj-stone-picture', name: cj_name -%}
+                </span>
+                <span class="your-choice__name">
+                  {%- case s -%}
+                    {%- when 'бял' -%}Бял
+                    {%- when 'червен' -%}Червен
+                    {%- when 'зелен' -%}Зелен
+                  {%- endcase -%}
+                </span>
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+        <fieldset class="your-choice__group your-choice__group--gold">
+          <legend class="your-choice__legend">Злато</legend>
+          <div class="your-choice__options">
+            {%- for g in cj_golds -%}
+              {%- capture cj_dot -%}{%- render 'cj-metal-swatch', name: g, width: 120 -%}{%- endcapture -%}
+              <label class="your-choice__option">
+                <input type="radio" name="cj-gold-{{ section.id }}" value="{{ forloop.index0 }}" data-name="{{ g }}"{% if forloop.first %} checked{% endif %}>
+                <span class="your-choice__circle" style="--cj-dot: {{ cj_dot | strip }};" aria-hidden="true"></span>
+                <span class="your-choice__name">
+                  {%- case g -%}
+                    {%- when 'жълто злато' -%}Жълто
+                    {%- when 'бяло злато' -%}Бяло
+                    {%- when 'розово злато' -%}Розово
+                  {%- endcase -%}
+                </span>
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="your-choice__result">
+        <p class="your-choice__now">
+          <span class="your-choice__piece">{{ cj_product.title | escape }}</span>
+          <span data-cj-now>жълто злато, бял цирконий</span>
+        </p>
+        <p class="your-choice__price" data-cj-price></p>
+        <a class="button your-choice__button" href="{{ cj_product.url }}" data-cj-link>
+          {{- section.settings.button_label | escape -}}
+        </a>
+      </div>
+    </div>
+  </cj-your-choice>
+  <script src="{{ 'cj-your-choice.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Your choice",
+  "tag": "section",
+  "class": "section section-your-choice",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Piece",
+      "info": "A piece with a „Камък“ option and white, red and green stones in yellow, white and rose gold."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Вие избирате златото и камъка"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Докоснете цвят и вижте как се променя бижуто. Ще го изработим така, както го изберете.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Вижте бижуто"
+    },
+    {
+      "type": "header",
+      "content": "Where the lines start (percent of the photo)"
+    },
+    { "type": "range", "id": "stone_x", "label": "Stone, across", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 57 },
+    { "type": "range", "id": "stone_y", "label": "Stone, down", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 17 },
+    { "type": "range", "id": "gold_x", "label": "Gold, across", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 81 },
+    { "type": "range", "id": "gold_y", "label": "Gold, down", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 52 }
+  ],
+  "presets": [{ "name": "Your choice" }]
+}
+{% endschema %}

@@ -186,14 +186,19 @@
         {%- assign cj_own_stones = option.values | join: '|' -%}
         <fieldset class="js product-form__input product-form__input--stone">
           <legend class="visually-hidden">{{ option_label }}</legend>
-          {%- render 'cj-natural-stones',
-            product: product,
-            part: 'panel',
-            own: cj_own_stones,
-            own_tiles: cj_own_tiles,
-            own_count: option.values.size,
-            selected: option.selected_value.name
-          -%}
+          {%- comment -%} Two stones in one option, „Очи …, камък …“ (2026-12-13, Лъвско сърце): drawn as two groups. {%- endcomment -%}
+          {%- if cj_own_stones contains ', камък ' -%}
+            {%- render 'cj-stone-pair', product: product, option: option, own_inputs: cj_own_tiles -%}
+          {%- else -%}
+            {%- render 'cj-natural-stones',
+              product: product,
+              part: 'panel',
+              own: cj_own_stones,
+              own_tiles: cj_own_tiles,
+              own_count: option.values.size,
+              selected: option.selected_value.name
+            -%}
+          {%- endif -%}
         </fieldset>
       {%- elsif picker_type == 'swatch' -%}
         <fieldset class="js product-form__input product-form__input--swatch">

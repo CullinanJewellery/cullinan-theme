@@ -505,7 +505,7 @@
                     assign cj_stone_shown = ''
                     for option in product.options_with_values
                       assign o = option.name | downcase
-                      if o contains 'камък' or o contains 'stone'
+                      if o contains 'камък' or o contains 'камъни' or o contains 'stone'
                         assign cj_stone_opt = spec_variant.options[forloop.index0]
                         break
                       endif
@@ -544,6 +544,13 @@
                             than show the gold figure.
                           endcomment
                           if cj_colour == 'silver' and cj_label == 'Тегло'
+                            continue
+                          endif
+                          comment
+                            2026-12-13: where the stone is chosen, the description's „Камъни: бели циркони“ would stand
+                            beside a green stone; the Камък row (the chosen stone) says it instead.
+                          endcomment
+                          if cj_stone_opt != blank and cj_label contains 'Камъ' and cj_value contains 'циркон'
                             continue
                           endif
                           comment
@@ -642,7 +649,10 @@
                         assign spec_keys = 'metal,proba,stone' | split: ','
                       endif
                     endif
-                    assign cj_stone_shown = spec_variant.metafields.custom.stone.value | default: product.metafields.custom.stone.value | default: cj_stone_opt | append: '' | downcase
+                    assign cj_stone_shown = cj_stone_opt | default: spec_variant.metafields.custom.stone.value | default: product.metafields.custom.stone.value | append: '' | downcase
+                    if cj_stone_opt contains ', камък '
+                      assign cj_stone_shown = 'цирконий'
+                    endif
                     assign spec_no_fallback_list = 'metal,proba,weight_g,dimensions'
                     assign spec_stone_keys = 'stone,stone_count,stone_size,stone_weight_ct,cut' | split: ','
                     assign spec_many = false
@@ -753,7 +763,7 @@
                                     if spec_value == blank and key == 'proba'
                                       assign spec_value = cj_proba
                                     endif
-                                    if spec_value == blank and key == 'stone'
+                                    if key == 'stone' and cj_stone_opt != blank
                                       assign spec_value = cj_stone_opt
                                     endif
                                     case key
