@@ -6,7 +6,8 @@
 //   - with or without white rhodium (55, 56, 57, yellow and rose gold) is a value of the material, „14К жълто злато без
 //     родий“, not a fourth option: size, stone and metal already take Shopify's three;
 //   - silver (plain, с родий, с патина) uses the white gold photos, as on Лъвско сърце (the „сребро“ files are copies).
-// Photos: the approved PNGs in each piece's metal folders, sent as 2048 px JPEG. Alt = the material value.
+// Photos: the approved PNGs in each piece's metal folders, sent as 2048 px JPEG. Alt = the material value; a worn
+// photo's alt also names the piece's own stone, so it shows only with that stone (snippets/cj-metal-photo.liquid).
 //
 //   NODE_PATH=<node_modules with sharp> node tools/new-products-54-58.mjs [handle …]            plan
 //   … --apply                                                                                   create
@@ -47,6 +48,22 @@ async function upload(src, name) {
   form.append('file', new Blob([readFileSync(file)], { type: 'image/jpeg' }), name);
   const r = await fetch(t.url, { method: 'POST', body: form }); if (!r.ok) throw new Error(`upload ${name}: ${r.status}`);
   cache[key] = t.resourceUrl; writeFileSync(CACHE, JSON.stringify(cache, null, 1)); return t.resourceUrl;
+}
+
+// All of a piece's photos at once: one staged-upload request, six uploads at a time.
+async function uploadMany(files) {
+  const todo = files.filter((f) => !cache[f.s + '|' + f.name]); if (!todo.length) return;
+  for (const f of todo) await sharp(f.s).resize(2048, 2048, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#fbfbfd' })
+    .jpeg({ quality: 92, chromaSubsampling: '4:4:4', mozjpeg: true }).withMetadata({ icc: 'srgb' }).toFile(join(OUT, f.name));
+  const ts = gql(`mutation($i:[StagedUploadInput!]!){stagedUploadsCreate(input:$i){stagedTargets{url resourceUrl parameters{name value}} userErrors{message}}}`,
+    { i: todo.map((f) => ({ resource: 'IMAGE', filename: f.name, mimeType: 'image/jpeg', httpMethod: 'POST' })) }).stagedUploadsCreate.stagedTargets;
+  const jobs = todo.map((f, i) => [f, ts[i]]);
+  await Promise.all([...Array(6)].map(async () => { for (let j; (j = jobs.shift());) { const [f, t] = j;
+    const form = new FormData(); for (const p of t.parameters) form.append(p.name, p.value);
+    form.append('file', new Blob([readFileSync(join(OUT, f.name))], { type: 'image/jpeg' }), f.name);
+    const r = await fetch(t.url, { method: 'POST', body: form }); if (!r.ok) throw new Error(`upload ${f.name}: ${r.status}`);
+    cache[f.s + '|' + f.name] = t.resourceUrl; } }));
+  writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 }
 
 if (ONLY.includes('spoon')) {
@@ -133,7 +150,7 @@ for (const p of P.filter((x) => !ONLY.length || ONLY.includes(x.handle))) {
     const s = src(m, c); if (!existsSync(s)) throw new Error('missing ' + s);
     fileOf[`${c}|${m}`] = s; files.push({ s, name: `${p.stem}${c ? '-' + COL[c] : ''}${M[m][3] ? '-bez-rodiy' : ''}-${M[m][2]}-01.jpg`, alt: M[m][0] });
   }
-  const worn = []; for (const m of ['y', 'w', 'r']) { const s = join(dir, M[m][1], `03 на ръка - ${M[m][1]}.png`); if (existsSync(s)) worn.push({ s, name: `${p.stem}-${M[m][2]}-03-noseno.jpg`, alt: M[m][0] }); }
+  const worn = []; for (const m of ['y', 'w', 'r']) { const s = join(dir, M[m][1], `03 на ръка - ${M[m][1]}.png`); if (existsSync(s)) worn.push({ s, name: `${p.stem}-${M[m][2]}-03-noseno.jpg`, alt: M[m][0] + (own ? `, ${own} цирконий` : '') }); }
   files.push(...worn);
   const combos = []; for (const z of p.type === 'Пръстен' ? SIZES : [null]) for (const c of p.stones ?? [null]) for (const m of mats) combos.push({ z, c, m });
   console.log(`${p.title} (${p.handle}): ${files.length} photos (${worn.length} worn), ${combos.length} variants, ${p.cols.join(', ')}`);
@@ -144,7 +161,7 @@ for (const p of P.filter((x) => !ONLY.length || ONLY.includes(x.handle))) {
     setId[p.set] = COLS.find((c) => c.title === title)?.id ?? gql(`mutation($i:CollectionInput!){collectionCreate(input:$i){collection{id} userErrors{message}}}`,
       { i: { title, handle: SETS[p.set][0], descriptionHtml: SETS[p.set][1], ruleSet: { appliedDisjunctively: false, rules: [{ column: 'TITLE', relation: 'CONTAINS', condition: p.set + ' –' }] } } }).collectionCreate.collection.id;
   }
-  const url = {}; for (const f of files) url[f.s] = await upload(f.s, f.name);
+  await uploadMany(files); const url = {}; for (const f of files) url[f.s] = cache[f.s + '|' + f.name];
   const opts = [];
   if (p.type === 'Пръстен') opts.push({ name: 'Ring size', values: SIZES.map((name) => ({ name })) });
   if (p.stones) opts.push({ name: 'Камък', values: p.stones.map((c) => ({ name: cap(c) + ' цирконий' })) });

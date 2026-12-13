@@ -35,6 +35,13 @@
         assign o = option.name | downcase
         if o contains 'метал' or o contains 'материал' or o contains 'metal' or o contains 'material'
           for value in option.values
+            comment
+              The same gold without rhodium (2026-12-14, Вечност) is chosen on the product page, not a second circle.
+            endcomment
+            assign value_low = value.name | downcase
+            if value_low contains 'без родий'
+              continue
+            endif
             assign key = '|' | append: value.name | append: '|'
             unless metals contains key
               assign metals = metals | append: value.name | append: '|'
