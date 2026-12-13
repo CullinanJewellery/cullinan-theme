@@ -536,6 +536,19 @@
         "margin_bottom": 40
       }
     },
+    "your_choice": {
+      "type": "cj-your-choice",
+      "settings": {
+        "product": "sazvezdie-prasten",
+        "heading": "Вие избирате златото и камъка",
+        "text": "<p>Докоснете цвят и вижте как се променя бижуто. Ще го изработим така, както го изберете.</p>",
+        "button_label": "Вижте бижуто",
+        "stone_x": 57,
+        "stone_y": 17,
+        "gold_x": 81,
+        "gold_y": 52
+      }
+    },
     "gifts_duo": {
       "type": "cj-gift-duo",
       "blocks": {
@@ -1048,6 +1061,7 @@
     "hero_facts",
     "image_marquee",
     "featured_collection",
+    "your_choice",
     "gifts_duo",
     "category_mosaic",
     "zodiac",
