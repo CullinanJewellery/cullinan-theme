@@ -15,7 +15,7 @@ import { createRequire } from 'node:module';
 const sharp = createRequire(import.meta.url)('sharp');
 const HERE = dirname(fileURLToPath(import.meta.url)), APPLY = process.argv.includes('--apply');
 const TMP = mkdtempSync(join(tmpdir(), 'cj-zoom-')), OUT = join(HERE, 'out', 'zoom'); mkdirSync(OUT, { recursive: true });
-const CACHE = join(OUT, 'boxes.json'), cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
+const CACHE = join(OUT, 'boxes-2.json'), cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 // The frame is 10 wide, 11 tall. The piece may take 80% of the width and 80% of the height; never over 1.28.
 const WIDTH = 0.8, HEIGHT = 0.88, MAX = 1.28;
 function gql(query, variables = {}) {
@@ -34,7 +34,9 @@ async function box(url) {
   const W = i.width, H = i.height, cx = new Int32Array(W), cy = new Int32Array(H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const k = (y * W + x) * 3, mx = Math.max(d[k], d[k + 1], d[k + 2]), mn = Math.min(d[k], d[k + 1], d[k + 2]);
-    if (mx - mn > 28 || mx < 165) { cx[x]++; cy[y]++; }
+    // Coloured or dark, or a sharp edge (white metal on white); a soft shadow is none of these.
+    const g = d[k + 1], gx = x ? Math.abs(g - d[k - 2]) : 0, gy = y ? Math.abs(g - d[k + 1 - W * 3]) : 0;
+    if (mx - mn > 28 || mx < 165 || Math.max(gx, gy) > 16) { cx[x]++; cy[y]++; }
   }
   const span = (a, n) => { const lo = a.findIndex((v) => v >= 2); let hi = n - 1; while (hi > 0 && a[hi] < 2) hi--; return lo < 0 ? 0 : (hi + 1 - lo) / n; };
   let top = 255, bottom = 255;
@@ -60,8 +62,12 @@ const sets = [];
 for (const p of products) {
   const sq = p.media.nodes.filter((m) => cache[m.id] && cache[m.id].r > 0.95 && cache[m.id].w > 0.05);
   if (!sq.length) { console.log('no square photo:', p.title); continue; }
-  const d = zoom(cache[sq[0].id]), m = {};
-  for (const x of sq) { const z = zoom(cache[x.id]); if (Math.abs(z - d) > 0.02) m[x.id.split('/').pop()] = z; }
+  // The same view in another metal or stone (the number in the file name) gets one zoom, the smallest, so the photo does
+  // not jump when the shopper changes the colour.
+  const view = (x) => (x.image.url.split('/').pop().match(/-(0\d)(?=[-_.])/) || [, '01'])[1], least = {};
+  for (const x of sq) least[view(x)] = Math.min(least[view(x)] ?? 9, zoom(cache[x.id]));
+  const d = least[view(sq[0])], m = {};
+  for (const x of sq) { const z = least[view(x)]; if (Math.abs(z - d) > 0.02) m[x.id.split('/').pop()] = z; }
   const value = JSON.stringify({ d, m });
   console.log(String(d).padEnd(5), p.title, Object.keys(m).length ? `(${Object.keys(m).length} of ${sq.length} differ: ${[...new Set(Object.values(m))].join(' ')})` : '', cache[sq[0].id].top < 247 || cache[sq[0].id].bottom < 247 ? `edge ${cache[sq[0].id].top}/${cache[sq[0].id].bottom}` : '');
   if (p.metafield?.value !== value) sets.push({ ownerId: p.id, namespace: 'custom', key: 'photo_zoom', type: 'json', value });

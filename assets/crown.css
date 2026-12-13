@@ -12656,6 +12656,15 @@ html body .product-card-wrapper .card__media .media img.card__photo-preview {
     color: rgb(0 0 0);
   }
 
+  /* The section's own top padding (27px) is the button's place. */
+  .page-width > .cj-back {
+    margin-top: -2.4rem;
+  }
+
+  html body .product .product-form__input--metal {
+    margin-bottom: 0;
+  }
+
   .cj-back__arrow {
     width: 0.8rem;
     height: 0.8rem;
@@ -12722,8 +12731,19 @@ html body .product-card-wrapper .card__media .media img.card__photo-preview {
     white-space: nowrap;
   }
 
-  html body .product-card-wrapper .price .price-item--saved {
-    margin-inline-start: 0;
-    font-size: 1.15rem;
+  html body .product-card-wrapper .price .price__sale .price-item {
+    margin-right: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  html body .product-card-wrapper .price .price__sale .price-item--saved {
+    margin-inline: 0;
+    font-size: 1.1rem;
+  }
+}
+
+@media screen and (max-width: 374px) {
+  html body .product-card-wrapper .price__sale {
+    white-space: normal;
   }
 }
