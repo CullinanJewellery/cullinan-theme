@@ -9,6 +9,41 @@
 
   var ASK = 'Моля, изпратете ми цена за това бижу ';
 
+  // A pair of stones the silver has no variant for (2026-12-13, Лъвско сърце; snippets/cj-stone-pair.liquid): Shopify
+  // has no room for it, so instead of „Неналично“ the page asks for an inquiry and shows that pair's white gold photo.
+  function missingPair(root) {
+    var box = root.querySelector('[data-cj-pair]');
+    var chosen = root.querySelector('variant-selects [data-selected-variant]');
+    if (!box || !chosen || !/^(null)?$/.test(chosen.textContent.trim())) return null;
+    var pair = box.querySelector('[data-cj-pair-inputs] input:checked');
+    var metal = root.querySelector('.cj-metal__inputs input:checked');
+    if (!pair || !metal) return null;
+    var photos = {};
+    try { photos = JSON.parse(box.querySelector('[data-cj-pair-photos]').textContent); } catch (e) { photos = {}; }
+    return { pair: pair.value, metal: metal.value, photo: photos[pair.value] || '' };
+  }
+
+  function drawMissing(root) {
+    var lost = missingPair(root);
+    var first = root.querySelector('media-gallery li.product__media-item img');
+    root.querySelectorAll('media-gallery img[data-cj-src]').forEach(function (img) {
+      if (lost && lost.photo && img === first) return;
+      img.src = img.dataset.cjSrc;
+      img.srcset = img.dataset.cjSrcset;
+      delete img.dataset.cjSrc;
+      delete img.dataset.cjSrcset;
+    });
+    if (!lost || !lost.photo || !first) return;
+    if (first.dataset.cjSrc === undefined) {
+      first.dataset.cjSrc = first.getAttribute('src') || '';
+      first.dataset.cjSrcset = first.getAttribute('srcset') || '';
+    }
+    if (first.getAttribute('src') !== lost.photo) {
+      first.srcset = '';
+      first.src = lost.photo;
+    }
+  }
+
   function sync(root) {
     var value = root.dataset.cjNatural || '';
 
@@ -57,11 +92,14 @@
         if (metalValue.textContent !== metalShown) metalValue.textContent = metalShown;
       }
     }
+    var lost = missingPair(root);
+    if (lost) metalName = gold ? metalName : lost.metal;
     root.classList.toggle('cj-natural-on', value !== '' || metalName !== '');
     root.classList.toggle('cj-natural-stone', value !== '');
 
     // „със“ before с / з (със синтетичен рубин), „с“ otherwise (2026-12-12).
     var stonePhrase = value ? (/^[сз]/.test(lower) ? 'със ' : 'с ') + lower : '';
+    if (lost) stonePhrase = 'с ' + lost.pair.charAt(0).toLowerCase() + lost.pair.slice(1);
     var metalPhrase = metalName ? 'в ' + metalName : '';
     var phrase = [metalPhrase, stonePhrase].filter(Boolean).join(' ');
     var text = '';
@@ -391,7 +429,8 @@
   function start() {
     var observer = new MutationObserver(function () {
       document.querySelectorAll('product-info').forEach(function (root) {
-        if (root.dataset.cjNatural || root.dataset.cjGold18 || root.querySelector('[data-cj-ask]')) sync(root);
+        if (root.dataset.cjNatural || root.dataset.cjGold18 || root.querySelector('[data-cj-ask], [data-cj-pair]')) sync(root);
+        drawMissing(root);
         drawStones(root);
         drawMetal(root);
       });

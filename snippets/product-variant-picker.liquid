@@ -189,6 +189,18 @@
           {%- comment -%} Two stones in one option, „Очи …, камък …“ (2026-12-13, Лъвско сърце): drawn as two groups. {%- endcomment -%}
           {%- if cj_own_stones contains ', камък ' -%}
             {%- render 'cj-stone-pair', product: product, option: option, own_inputs: cj_own_tiles -%}
+          {%- elsif cj_own_stones contains 'капка' -%}
+            {%- comment -%}
+              One model in two colours, „Синя капка / Розова капка“ (2026-12-13, owner: Лазур and Зора earrings in one
+              place): two tiles, always open; no stones on request, so no panel.
+            {%- endcomment -%}
+            <div class="cj-stones cj-stones--plain">
+              <div class="cj-stones__text">
+                <span class="cj-stones__title">Камък</span>
+                <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
+              </div>
+              <div class="cj-stone-tiles">{{ cj_own_tiles }}</div>
+            </div>
           {%- else -%}
             {%- render 'cj-natural-stones',
               product: product,
