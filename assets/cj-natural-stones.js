@@ -165,7 +165,44 @@
     return root.querySelectorAll('.product-form__input--stone .cj-stones__panel input[type="radio"]');
   }
 
+  // Two stones in one option (2026-12-13, Лъвско сърце; snippets/cj-stone-pair.liquid): „Очи“ and „Камък в устата“.
+  // The picks live on <product-info> (data-cj-eyes, data-cj-mouth); a first pick already changes the photo, with the
+  // other stone as it is, and the choice counts as made when both are picked.
+  function pairBox(root) {
+    return root.querySelector('[data-cj-pair]');
+  }
+
+  function drawPair(root) {
+    var box = pairBox(root);
+    if (!box) return;
+    box.querySelectorAll('[data-cj-part]').forEach(function (tile) {
+      var picked = tile.dataset.cjPart === 'eyes' ? root.dataset.cjEyes : root.dataset.cjMouth;
+      var on = String(tile.dataset.cjKey === picked);
+      if (tile.getAttribute('aria-pressed') !== on) tile.setAttribute('aria-pressed', on);
+    });
+  }
+
+  function pickPair(root, tile) {
+    root.dataset[tile.dataset.cjPart === 'eyes' ? 'cjEyes' : 'cjMouth'] = tile.dataset.cjKey;
+    var radios = pairBox(root).querySelectorAll('[data-cj-pair-inputs] input[type="radio"]');
+    var checked = Array.prototype.find.call(radios, function (i) { return i.checked; });
+    var now = checked ? checked.value.match(/^Очи (.+), камък (.+)$/) : null;
+    var wanted = 'Очи ' + (root.dataset.cjEyes || (now && now[1])) + ', камък ' + (root.dataset.cjMouth || (now && now[2]));
+    drawStones(root);
+    var radio = Array.prototype.find.call(radios, function (i) { return i.value === wanted; });
+    if (radio && !radio.checked) radio.click();
+  }
+
+  document.addEventListener('click', function (event) {
+    var tile = event.target.closest('button[data-cj-part]');
+    var root = tile && tile.closest('product-info');
+    if (!root) return;
+    event.preventDefault();
+    pickPair(root, tile);
+  });
+
   function stonePending(root) {
+    if (pairBox(root)) return !(root.dataset.cjEyes && root.dataset.cjMouth);
     return root.dataset.cjStonePicked !== 'true' && !root.dataset.cjNatural && stoneChoices(root).length > 1;
   }
 
@@ -177,7 +214,7 @@
     var value = box.querySelector('.cj-stones__value');
     if (value) {
       if (value.dataset.cjChosen === undefined) value.dataset.cjChosen = value.textContent.trim();
-      var shown = pending ? 'Изберете камък' : (root.dataset.cjNatural || value.dataset.cjChosen);
+      var shown = pending ? (pairBox(root) ? 'Изберете камъни' : 'Изберете камък') : (root.dataset.cjNatural || value.dataset.cjChosen);
       if (value.textContent !== shown) value.textContent = shown;
     }
     if (!pending) {
@@ -196,7 +233,7 @@
       note = document.createElement('p');
       note.className = 'cj-stones__note';
       note.setAttribute('role', 'alert');
-      note.textContent = 'Моля, изберете камък.';
+      note.textContent = pairBox(root) ? 'Моля, изберете камък за очите и за устата.' : 'Моля, изберете камък.';
       box.querySelector('.cj-stones__row').after(note);
     }
     var top = box.getBoundingClientRect().top + window.scrollY - 120;
@@ -224,6 +261,7 @@
   function drawStones(root) {
     var box = root.querySelector('[data-cj-stones]');
     if (!box) return;
+    drawPair(root);
     drawPending(root);
     var open = root.dataset.cjStonesOpen === 'true' || (root.dataset.cjStonesOpen === undefined && stonePending(root));
     var origin = root.dataset.cjOrigin || 'all';

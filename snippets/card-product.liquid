@@ -136,7 +136,7 @@
     if cj_stone_colour != ''
       for o in card_product.options_with_values
         assign o_down = o.name | downcase
-        if o_down contains 'камък' or o_down contains 'stone'
+        if o_down contains 'камък' or o_down contains 'камъни' or o_down contains 'stone'
           for ov in o.values
             assign ov_down = ov.name | downcase
             if ov_down contains cj_stone_colour
