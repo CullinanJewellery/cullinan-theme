@@ -9,6 +9,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Stone colours as choices with their own photos; new main photos **(owner)**
+
+Owner: "1 okay … just for the rings, 2 okay make it that way, 3okay" (to the plan for „_за Shopify 2026-12-13“).
+- Admin, by `tools/stone-photos-2026-12-13.mjs` (plan only without `--apply`; safe to run again): 45 pieces got or filled
+  the option „Камък“ with six zircons (бял, червен, зелен, син, розов, черен), each with a photo in every metal; price
+  and SKU of every choice are those of the same metal and size before (checked against the backup, all pieces). 60 of 65
+  main photos replaced (the other five are silver photos of pieces not sold in silver). On rings the old option „Color“
+  was removed (Shopify allows three options; the metal already says the colour).
+- Лъвско сърце has two stones: one option „Камъни“ („Очи червени, камък бял“, 36 values, 1,728 choices), shown as two
+  groups, „Очи“ and „Камък в устата“ (`snippets/cj-stone-pair.liquid`, `assets/cj-natural-stones.js`; the panel opens
+  whole, `assets/cj-stone-tiles.css`). Nothing can be added to the cart until both are chosen.
+- `sections/main-product.liquid`: the details row „Камък“ follows the chosen stone.
+- Filter „Цвят на камъка“ (custom.stone_colours) filled with the new colours.
+- A photo marked exactly „925 сребро“ hides the white gold worn photo on silver (`cj-metal-photo`), so pieces without a
+  silver photo of their own have „925 сребро, зелен цирконий“.
+- Way back: `tools/out/products-before-stones-2026-12-13.json` (options, choices, prices, photos before; not in git); old
+  photos in `tools/out/stone-photos-2026-12-13/old`; revert f4930766 for the two-group picker.
+
 ## 2026-12-13 — Footer tidied; free delivery said once above it **(owner)**
 
 - Owner: "do you think the footer is good designed and postitioned", then "okay do it" to my list. Footer: the last row
