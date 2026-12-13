@@ -14,7 +14,9 @@
       "settings": {
         "show_collection_description": true,
         "show_collection_image": false,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "all_title": "Всички бижута",
+        "all_text": "<p>Пръстени, обеци, висулки и гривни от злато и сребро, <strong>изработени на ръка в нашето ателие</strong> от 1991. Изберете цвета на златото и камъка, а ако търсите нещо по-различно, ще го направим за вас.</p>"
       }
     },
     "product-grid": {
@@ -43,3 +45,4 @@
     "product-grid"
   ]
 }
+

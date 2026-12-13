@@ -189,6 +189,18 @@
           {%- comment -%} Two stones in one option, „Очи …, камък …“ (2026-12-13, Лъвско сърце): drawn as two groups. {%- endcomment -%}
           {%- if cj_own_stones contains ', камък ' -%}
             {%- render 'cj-stone-pair', product: product, option: option, own_inputs: cj_own_tiles -%}
+          {%- elsif cj_own_stones contains 'капка' -%}
+            {%- comment -%}
+              One model in two colours, „Синя капка / Розова капка“ (2026-12-13, owner: Лазур and Зора earrings in one
+              place): two tiles, always open; no stones on request, so no panel.
+            {%- endcomment -%}
+            <div class="cj-stones cj-stones--plain">
+              <div class="cj-stones__text">
+                <span class="cj-stones__title">Камък</span>
+                <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
+              </div>
+              <div class="cj-stone-tiles">{{ cj_own_tiles }}</div>
+            </div>
           {%- else -%}
             {%- render 'cj-natural-stones',
               product: product,
@@ -384,9 +396,16 @@
                 <p class="cj-metal__label">Метал</p>
                 <div class="cj-metal__list">
                   {%- for m in cj_metal_list -%}
-                    <button type="button" class="cj-metal__item" data-cj-metal="{{ m | escape }}" aria-pressed="{% if m == cj_sel_m %}true{% else %}false{% endif %}">
+                    {%- comment -%}
+                      The product tag „Сребро по запитване“ (2026-12-13, owner, Куршум): the silver can be chosen and shows
+                      its photo, but its price is given on request (assets/cj-natural-stones.js, data-cj-ask).
+                    {%- endcomment -%}
+                    {%- assign cj_ask = false -%}
+                    {%- if m contains 'сребро' and product.tags contains 'Сребро по запитване' -%}{%- assign cj_ask = true -%}{%- endif -%}
+                    <button type="button" class="cj-metal__item{% if cj_ask %} cj-metal__item--ask{% endif %}" data-cj-metal="{{ m | escape }}"{% if cj_ask %} data-cj-ask{% endif %} aria-pressed="{% if m == cj_sel_m %}true{% else %}false{% endif %}">
                       <span class="cj-metal__radio" aria-hidden="true"></span>
                       <span>{{ m | escape }}</span>
+                      {%- if cj_ask -%}<span class="cj-metal__note">по запитване</span>{%- endif -%}
                     </button>
                     {%- comment -%} 18K on request comes right after 14K. {%- endcomment -%}
                     {%- if m == '585 злато – 14K' -%}

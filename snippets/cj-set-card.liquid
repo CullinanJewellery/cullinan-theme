@@ -15,6 +15,10 @@
 {%- endcomment -%}
 {%- if set.products_count > 1 -%}
   {%- liquid
+    assign set_stone = ''
+    if set.handle == 'комплект-зора'
+      assign set_stone = 'Розов'
+    endif
     assign lead = set.products.first
     for p in set.products limit: 12
       assign kind = p.type | downcase
@@ -79,14 +83,14 @@
           {%- assign layer_metal = layer -%}
         {%- endif -%}
         <div class="cj-set-card__layer" {% unless forloop.first %}hidden{% endunless %}>
-          {%- render 'cj-set-tile', p: lead, metal: layer_metal, lead: true -%}
+          {%- render 'cj-set-tile', p: lead, metal: layer_metal, lead: true, set_stone: set_stone -%}
           {%- assign shown = 0 -%}
           {%- for p in set.products limit: 12 -%}
             {%- if p.id == lead.id or shown >= 2 -%}
               {%- continue -%}
             {%- endif -%}
             {%- assign shown = shown | plus: 1 -%}
-            {%- render 'cj-set-tile', p: p, metal: layer_metal, lead: false -%}
+            {%- render 'cj-set-tile', p: p, metal: layer_metal, lead: false, set_stone: set_stone -%}
           {%- endfor -%}
         </div>
       {%- endfor -%}

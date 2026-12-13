@@ -90,6 +90,13 @@
       endfor
     endif
     comment
+      2026-12-13 (owner: Вълна and Ветрило start with „сребро с патина“, its photo and its price): a product whose
+      very first variant is silver starts on that kind of silver, not on the plain one.
+    endcomment
+    if cj_first_down contains 'сребро'
+      assign cj_silver_start = card_product.variants.first
+    endif
+    comment
       2026-12-12 (owner: "when you pick the stone from the collection with the stones … the piece be with the same stone
       and just to change the colors for the metal"): on a stone collection (Червени / Зелени / Сини камъни, Рубини,
       Изумруди, Диаманти, Сапфири and their „… с рубини“ pages) a piece with a stone option starts on that colour's
@@ -110,6 +117,11 @@
         assign cj_stone_colour = 'черен'
       elsif cj_ch contains 'бели-камъни' or cj_ch contains 'диамант'
         assign cj_stone_colour = 'бял'
+      elsif cj_ch == 'комплект-зора'
+        comment
+          2026-12-13 (owner): the earrings of Лазур and Зора are one product; in the set Зора they start on pink.
+        endcomment
+        assign cj_stone_colour = 'розов'
       endif
     endif
     comment
@@ -171,7 +183,10 @@
       assign card_photo_mode = 'preview'
     endif
     assign card_second_media = null
-    if card_photo_mode != '' and card_product.media.size > 1 and card_product.featured_media
+    comment
+      „Розова капка“ (Лазур – обеци in the set Зора, 2026-12-13): only the blue drop is photographed worn.
+    endcomment
+    if card_photo_mode != '' and card_product.media.size > 1 and card_product.featured_media and cj_stone_value != 'Розова капка'
       assign variant_media_ids = ','
       for v in card_product.variants
         if v.featured_media
@@ -896,6 +911,12 @@
                 {% render 'price', product: card_product, variant: card_price_variant, price_class: '', show_compare_at_price: true %}
               {%- else -%}
                 {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {%- endif -%}
+              {%- comment -%} The tag „Сребро по запитване“ (2026-12-13, owner, Куршум): no silver price. {%- endcomment -%}
+              {%- if card_silver_variant and cj_card_natural == blank -%}
+                {%- if card_product.tags contains 'Сребро по запитване' -%}
+                  {%- assign card_silver_variant = null -%}
+                {%- endif -%}
               {%- endif -%}
               {%- if card_silver_variant and cj_card_natural == blank -%}
                 <p class="card__silver-price"{% unless card_price_white %} hidden{% endunless %}>

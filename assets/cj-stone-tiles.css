@@ -681,3 +681,13 @@ html body .cj-size-row__note {
   max-height: none;
   overflow: visible;
 }
+
+/* One model in two colours (Лазур – обеци, 2026-12-13): the tiles stand open under the word. */
+.cj-stones--plain {
+  border-top: 0;
+  padding: 1.2rem 0.2rem 1.6rem;
+}
+
+.cj-stones--plain .cj-stone-tiles {
+  margin-top: 1.2rem;
+}

@@ -134,6 +134,9 @@
         {%- endcomment -%}
         {%- liquid
           assign cj_desc = collection.description
+          if collection.handle == 'all' and cj_desc == blank
+            assign cj_desc = section.settings.all_text
+          endif
           if cj_desc contains '•'
             assign cj_parts = cj_desc | split: '•'
             assign cj_intro = cj_parts.first | strip
@@ -234,6 +237,11 @@
       "id": "all_title",
       "label": "Heading for all products",
       "info": "Empty: Shopify's own name for the page."
+    },
+    {
+      "type": "richtext",
+      "id": "all_text",
+      "label": "Text under the heading for all products"
     }
   ]
 }
