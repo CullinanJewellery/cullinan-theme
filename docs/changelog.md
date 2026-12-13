@@ -9,6 +9,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Reviews: no date at all **(owner)**
+
+- Owner, after seeing „Преди 4 дни“: "can we remove when they were made". The homepage cards show no time; on product
+  pages the date line under the name is hidden (`assets/crown.css`). `assets/cj-review-dates.js` deleted. „Проверено“
+  stays as in the entry below. Dates stay in Judge.me.
+- Way back: revert this commit for „Преди N дни“.
+
 ## 2026-12-13 — Reviews: „Преди 4 дни“ instead of a date, and „Проверено“ **(owner)**
 
 - Owner: "can we just write not the date but how many weeks ... are gone or with days" (hestiahome.bg), "and everywhere is
