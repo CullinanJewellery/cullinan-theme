@@ -9,6 +9,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Item numbers of the last eight pieces **(owner)**
+
+Written as SKU on every variant and in `tools/prices/weights.csv`: Лъжичка с релеф s515, Дълга лъжичка s1199, Лъжичка с
+роза s1386 (owner wrote 1386; „s“ as on the old site), Вилица s1273, Лазур – обеци and Зора – обеци 3315 (the same
+number, owner), Зора – пръстен 3293, Лазур – пръстен 3294. All 122 pieces now have one. Way back: empty the SKU.
+
 ## 2026-12-13 — Жар – висулка in silver €18; price tool reads every choice **(owner)**
 
 Owner: "check the weight and if the price is right keep if not make it". 1,20 g × 16,5 = €20 full price, right; the sale
