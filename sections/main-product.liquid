@@ -367,6 +367,9 @@
                               assign cj_has_size = true
                             endif
                           endfor
+                          if product.metafields.custom.ring_sizes.value.size > 0
+                            assign cj_has_size = true
+                          endif
                           if cj_has_size == false and cj_tab_text contains 'размер'
                             assign cj_tab_parts = cj_tab_text | split: '<p><strong>'
                             assign cj_tab_text = ''
@@ -1176,6 +1179,9 @@
                         assign has_size_option = true
                       endif
                     endfor
+                    if product.metafields.custom.ring_sizes.value.size > 0
+                      assign has_size_option = true
+                    endif
                   -%}
                   {%- if block.settings.size_guide_enable and has_size_option -%}
                     <dialog

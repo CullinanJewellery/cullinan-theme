@@ -9,6 +9,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14 · Лъвско сърце in all three silvers; its size is a note on the order
+
+- **Owner:** „didn't i say to you to add all the silver“. Added 925 сребро с родий (€117, full €129) and с патина (€99,99, full €109) beside plain silver, and plain silver for every stone pair. All 36 pairs are now buyable in six metals (216 variants); nothing is „по запитване“ except 18K.
+- **Why the size moved (owner's yes, same day):** 16 sizes × 36 pairs × 6 metals = 3456 variants, Shopify's limit is 2048. Every size has the same price, so the „Ring size“ option was removed from this product and its sizes put in the product metafield `custom.ring_sizes`. `snippets/cj-order-sizes.liquid` draws the same size row (after the variant picker) and sends the line property „Размер“; `cj-buy-helpers.liquid` asks for it when missing; `main-product.liquid` keeps the size guide and FAQ. Any product with that metafield and no size option gets the row.
+- **Cost:** the collection filter by ring size no longer finds this ring. Rhodium and patina use the white gold photos (no own photos).
+- The photo list for missing silver pairs left `cj-stone-pair.liquid` (no pair is missing any more).
+- **Tool:** `tools/owner-list-2026-12-13.mjs lion-silvers`. **Way back:** the whole product before (2048 variants) is in `tools/out/owner-list/lavsko-sartse-before-2026-12-14.json`; delete the metafield, add the option again and recreate the variants from it.
+
 ## 2026-12-14 · Лотос: the white-stone main photos
 
 - **Owner:** „Лотос fix it the photos ... they are missing“. The product was made with its worn photos only; the three white-stone main photos (approved later the same day) were never uploaded, the same fault as Близост. They are now first and linked to their 24 variants. All other products were checked: every one has its main photo.
