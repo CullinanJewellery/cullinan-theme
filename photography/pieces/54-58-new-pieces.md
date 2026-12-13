@@ -117,3 +117,7 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
   - A ragged mark in the shadow of the approved 54 earring photos (left by an earlier cleaning) smoothed in all four
     metals; nothing else in them changed. Old files in `_стари снимки (не за качване)`.
 - 118 drafts „(чака одобрение)“: 54 for set 54, 32 each for rings 55 and 56. The plates (58) have no stones.
+
+- **Approved 2026-12-14** ("okay now tell me which ones are ready add them for uploading"): the 118 photos of 54, 55, 56 moved into the
+  metal folders, silver copies made. All photos of 54-58 are ready; upload list: `Claude outputs/upload-54-58.md` (local).
+  Missing before the products can be finished: names, prices, the two plate numbers.
