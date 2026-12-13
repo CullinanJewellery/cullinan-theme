@@ -31,6 +31,8 @@
     assign top_bar_menu = linklists['top-bar']
   endif
 -%}
+{%- capture cj_order -%}{%- render 'cj-menu-order', menu: menu -%}{%- endcapture -%}
+{%- assign cj_order = cj_order | strip | split: ',' -%}
 <cj-desktop-menu class="cj-dmenu">
   <button
     type="button"
@@ -60,7 +62,11 @@
     <div class="cj-dmenu__body">
       <div class="cj-dmenu__main">
         <ul class="cj-dmenu__list list-unstyled" role="list">
-          {%- for link in menu.links -%}
+          {%- for cj_pos in cj_order -%}
+            {%- liquid
+              assign cj_n = cj_pos | plus: 0
+              assign link = menu.links[cj_n]
+            -%}
             <li>
               {%- if link.links != blank -%}
                 <button
@@ -118,7 +124,11 @@
           </li>
           {%- for link in top_bar_menu.links -%}
             <li>
-              <a class="cj-dmenu__extra cj-dmenu__extra--plain" href="{{ link.url }}">{{ link.title | escape }}</a>
+              {%- capture cj_icon -%}{%- render 'cj-menu-link-icon', title: link.title -%}{%- endcapture -%}
+              <a class="cj-dmenu__extra{% if cj_icon == blank %} cj-dmenu__extra--plain{% endif %}" href="{{ link.url }}">
+                {%- if cj_icon != blank -%}<span class="cj-dmenu__extra-icon" aria-hidden="true">{{ cj_icon }}</span>{%- endif -%}
+                {{ link.title | escape -}}
+              </a>
             </li>
           {%- endfor -%}
         </ul>
@@ -141,7 +151,11 @@
       </div>
 
       <div class="cj-dmenu__sub">
-        {%- for link in menu.links -%}
+        {%- for cj_pos in cj_order -%}
+          {%- liquid
+            assign cj_n = cj_pos | plus: 0
+            assign link = menu.links[cj_n]
+          -%}
           {%- if link.links != blank -%}
             <div
               id="CjDmenuSub-{{ forloop.index }}"

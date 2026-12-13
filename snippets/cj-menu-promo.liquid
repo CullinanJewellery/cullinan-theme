@@ -1,0 +1,66 @@
+{%- comment -%}
+  The picture at the end of a category's page in the phone menu, with „Всички …“ under it (2026-12-13, owner's OK): the
+  same picture, words and link as the computer menu's column (snippets/cj-desktop-menu.liquid): the header's „Mega menu
+  image panel“ block for that item, or the collection's own picture; for „Подаръци“ the five gift boxes. No picture,
+  nothing. With part: 'href' it prints only the picture's address (empty when there is no picture), so the menu can
+  leave out its own link to the same page.
+
+  Accepts:
+  - link: {Object} the top-level menu link
+  - section: {Object} the header section
+  - part: {String} 'href' or nothing
+
+  Usage:
+  {% render 'cj-menu-promo', link: link, section: section %}
+{%- endcomment -%}
+{%- liquid
+  assign cj_key = link.title | strip | downcase
+  assign cj_img = blank
+  assign cj_boxes = blank
+  assign cj_label = 'Всички ' | append: cj_key
+  assign cj_href = link.url
+  if link.type == 'collection_link' and link.object.image != blank
+    assign cj_img = link.object.image
+  endif
+  for block in section.blocks
+    if block.type == 'mega_menu_promo'
+      assign cj_block_key = block.settings.menu_item | strip | downcase
+      if cj_block_key == cj_key and cj_block_key != blank
+        if block.settings.image != blank
+          assign cj_img = block.settings.image
+        endif
+        if block.settings.label != blank
+          assign cj_label = block.settings.label
+        endif
+        if block.settings.link != blank
+          assign cj_href = block.settings.link
+        endif
+        break
+      endif
+    endif
+  endfor
+  if cj_key == 'подаръци'
+    assign cj_season = section.settings.menu_boxes_season | default: 'christmas'
+    if cj_season != 'none'
+      assign cj_boxes = 'cj-menu-boxes-' | append: cj_season | append: '-desktop.jpg'
+    endif
+  endif
+-%}
+{%- if cj_img != blank or cj_boxes != blank -%}
+  {%- if part == 'href' -%}
+    {{- cj_href -}}
+  {%- else -%}
+    <a class="cj-drawer-promo" href="{{ cj_href }}">
+      {%- if cj_boxes != blank -%}
+        <img class="cj-drawer-promo__image" src="{{ cj_boxes | asset_url }}" width="1000" height="1000" loading="lazy" alt="">
+      {%- else -%}
+        {{
+          cj_img
+          | image_url: width: 900
+          | image_tag: class: 'cj-drawer-promo__image', widths: '360, 600, 900', sizes: '90vw', loading: 'lazy', alt: ''
+        }}
+      {%- endif -%}
+      <span class="cj-drawer-promo__label">{{ cj_label | escape }}</span>
+    </a>
+  {%- endif -%}
+{%- endif -%}

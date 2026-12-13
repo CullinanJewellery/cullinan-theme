@@ -1,0 +1,26 @@
+{%- comment -%}
+  Order of the header menu's top items (2026-12-13, owner's OK): „Подаръци“ first up to and including 25 December, then
+  the Navigation's own order again by itself. Prints 0-based positions: „8,0,1,2…“. Change or empty the date below to
+  stop it. Used by snippets/cj-desktop-menu.liquid and snippets/header-drawer.liquid.
+
+  Accepts:
+  - menu: {Object} the header's linklist
+
+  Usage:
+  {%- capture cj_order -%}{%- render 'cj-menu-order', menu: menu -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign cj_first_until = 20261225
+  assign cj_today = 'now' | date: '%Y%m%d' | plus: 0
+  assign cj_head = ''
+  assign cj_tail = ''
+  for link in menu.links
+    assign cj_key = link.title | strip | downcase
+    if cj_today <= cj_first_until and cj_key == 'подаръци'
+      assign cj_head = cj_head | append: forloop.index0 | append: ','
+    else
+      assign cj_tail = cj_tail | append: forloop.index0 | append: ','
+    endif
+  endfor
+  echo cj_head | append: cj_tail
+-%}
