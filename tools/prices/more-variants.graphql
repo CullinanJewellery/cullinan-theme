@@ -1,0 +1,15 @@
+query MoreVariants($id: ID!, $cursor: String) {
+  product(id: $id) {
+    variants(first: 250, after: $cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        id
+        sku
+        price
+        compareAtPrice
+        selectedOptions { name value }
+        weight: metafield(namespace: "custom", key: "weight_g") { value }
+      }
+    }
+  }
+}

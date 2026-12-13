@@ -90,7 +90,8 @@ const saleOf = (full) => {
   const whole = Math.ceil(exact);
   const last = whole % 10;
   const charm = last === 8 || last === 9 ? Math.round((whole - last + 9.99) * 100) / 100 : whole;
-  if (charm < full) return charm;
+  // 2026-12-13: not when ...9,99 leaves almost no discount (20 -> 18 -> 19,99 showed „-0%“): then the whole euro.
+  if (charm <= full * 0.97) return charm;
   if (whole < full) return whole;
   return exact;
 };
@@ -157,6 +158,15 @@ do {
   products.push(...d.products.nodes);
   cursor = d.products.pageInfo.hasNextPage ? d.products.pageInfo.endCursor : null;
 } while (cursor);
+// Stone pieces have 144 and more variants since 2026-12-13 (Лъвско сърце 1728): the rest of each long list.
+for (const p of products) {
+  let pg = p.variants.pageInfo;
+  while (pg.hasNextPage) {
+    const v = shopify('more-variants.graphql', { id: p.id, cursor: pg.endCursor }, false).product.variants;
+    p.variants.nodes.push(...v.nodes);
+    pg = v.pageInfo;
+  }
+}
 
 // Before writing, keep every variant's price as it is now (way back: tools/prices/prices-before-<date>.csv).
 if (APPLY) {
@@ -239,8 +249,11 @@ if (!APPLY) {
 } else {
   let errors = 0;
   for (const p of plan) {
-    const d = shopify('set-prices.graphql', { productId: p.productId, variants: p.variants }, true);
-    const errs = d.productVariantsBulkUpdate?.userErrors || [];
+    const errs = [];
+    for (let i = 0; i < p.variants.length; i += 200) {
+      const d = shopify('set-prices.graphql', { productId: p.productId, variants: p.variants.slice(i, i + 200) }, true);
+      errs.push(...(d.productVariantsBulkUpdate?.userErrors || []));
+    }
     if (errs.length) { errors++; console.log(`  ${p.title}: ${errs.map((e) => e.message).join('; ')}`); }
   }
   console.log(errors ? `Done with errors on ${errors} products (see above).` : `Done: ${plan.length} products updated.`);

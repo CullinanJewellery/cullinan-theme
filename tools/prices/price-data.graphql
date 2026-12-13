@@ -7,6 +7,7 @@ query PriceData($cursor: String) {
       status
       weight: metafield(namespace: "custom", key: "weight_g") { value }
       variants(first: 100) {
+        pageInfo { hasNextPage endCursor }
         nodes {
           id
           sku

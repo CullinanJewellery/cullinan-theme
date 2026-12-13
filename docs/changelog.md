@@ -9,6 +9,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Жар – висулка in silver €18; price tool reads every choice **(owner)**
+
+Owner: "check the weight and if the price is right keep if not make it". 1,20 g × 16,5 = €20 full price, right; the sale
+price was €19,99 („-0%“) because €18 was rounded to …9,99. Now €18 (silver and patina, all six stones).
+- `tools/prices/update-prices.mjs`: …9,99 only when at least 3% of discount stays. It read only the first 100 variants of
+  a piece; it now reads all (`more-variants.graphql`) and writes 200 at a time (needed when the sale ends, 6 January).
+- All 5,726 variants checked against weight and rate: only these 12 were wrong. Missing weights of the new stone choices
+  written (custom.weight_g, from weights.csv).
+- Way back: the `prices-before-2026-12-13…csv` written by this run (tools/prices, not in git).
+
 ## 2026-12-13 — Сапфири filled, no Christmas order date, menu tidied **(owner)**
 
 Owner: "blue stones stays in sapfier … like we made for rubin and emerald", "remove the date for the christmas … i want
