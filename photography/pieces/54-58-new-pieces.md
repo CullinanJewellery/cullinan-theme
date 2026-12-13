@@ -86,3 +86,14 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
 - Owner withdrew his OK for this one photo: "he is not ready make him like in my photo the view is way better"; "the one that stands".
 - New: `c7740bc7` from raw 01 81155a5a unturned (3 credits), finish from 48823353; gold 217, 183, 125. New photos are drafts in
   `чернови`; the replaced ones (silver too) in `_стари снимки (не за качване)`. The worn photos stay approved.
+
+## Ring 57: stone colours and a version without rhodium (2026-12-14)
+- New main photo approved ("i aprove the new one") and moved into the metal folders (silver = copy of white).
+- Owner: "add the colors for the stone add yellow for this one to and with the free edit remove the rhodium so there is a
+  chooice without it do it how you think is best". Free, local, no credits: `photography/stone-colours-infinity-ring.py`.
+  - Colours: the eleven visible stones and every prong outlined by hand; зелен, червен, син, розов, черен learned from Пеперуда's AI
+    stones (`stone-colours.py`), жълт = own canary ramp (new colour, first piece with it). Prongs and setting untouched.
+  - Without rhodium: the neutral setting round the stones takes the same photo's own gold by brightness percentile.
+    Yellow and rose only: white gold is rhodium plated anyway, so it has no such choice.
+- 32 drafts in `чернови` „(чака одобрение)“: with rhodium 6 colours x 3 metals, without 7 (white zircon too) x 2. In Shopify:
+  options „Камък“ and „Родий“ (с родий / без родий).
