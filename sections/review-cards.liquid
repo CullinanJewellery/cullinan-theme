@@ -1,4 +1,6 @@
 {{ 'section-review-cards.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'review-cards.js' | asset_url }}" defer="defer"></script>
 
 {%- comment -%}
   Customer reviews on the homepage: „Отзиви от наши клиенти“.
@@ -17,6 +19,13 @@
   with a note saying what is missing. The earlier hand-filled review cards and their
   draft-only samples are gone. Our heading and eyebrow stay; the widget's own look is
   styled in assets/crown.css where Judge.me's classes allow (fails soft).
+
+  2026-12-13 (owner): three cards in a row. Judge.me's carousel shows one review at a
+  time, so assets/review-cards.js reads the reviews it has drawn and prints them as our
+  own cards in .review-cards__track; only then is Judge.me's carousel hidden. If the
+  script or the widget's classes fail, Judge.me's own carousel stays, as before.
+  „Вижте всички отзиви“ opens the row into a grid here (a separate reviews page is on
+  Judge.me's paid plan).
 {%- endcomment -%}
 
 {%- style -%}
@@ -63,7 +72,7 @@
 -%}
 
 {%- if show_section -%}
-  <div class="review-cards color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-margin" id="otzivi">
+  <review-cards class="review-cards color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-margin" id="otzivi">
     <div class="review-cards__inner page-width section-{{ section.id }}-padding">
       <div class="review-cards__header">
         <div class="review-cards__titles">
@@ -73,6 +82,38 @@
           {%- if section.settings.heading != blank -%}
             <h2 class="review-cards__heading">{{ section.settings.heading | escape }}</h2>
           {%- endif -%}
+          {%- if jm_count > 0 -%}
+            {%- assign jm_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0.0 | round: 1 -%}
+            <div class="review-cards__summary" hidden>
+              {%- if jm_rating > 0 -%}
+                {%- render 'review-stars', rating: jm_rating -%}
+                <span class="review-cards__score">{{ jm_rating | replace: '.', ',' }}</span>
+              {%- endif -%}
+              <span>{{ jm_count }} {% if jm_count == 1 %}отзив{% else %}отзива{% endif %}</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="review-cards__buttons" hidden>
+          <button
+            type="button"
+            class="slider-button slider-button--prev"
+            name="previous"
+            aria-label="{{ 'general.slider.previous_slide' | t }}"
+          >
+            <span class="svg-wrapper">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </button>
+          <button
+            type="button"
+            class="slider-button slider-button--next"
+            name="next"
+            aria-label="{{ 'general.slider.next_slide' | t }}"
+          >
+            <span class="svg-wrapper">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -89,6 +130,21 @@
         {%- endif -%}
       {%- endif -%}
 
+      <template data-review-stars>{% render 'review-stars', rating: 5 %}</template>
+      <ul class="review-cards__track" role="list" id="ReviewCards-{{ section.id }}" hidden></ul>
+      <div class="review-cards__more" hidden>
+        <button
+          type="button"
+          class="review-cards__all"
+          aria-expanded="false"
+          aria-controls="ReviewCards-{{ section.id }}"
+          data-open="Вижте всички отзиви"
+          data-close="Покажете по-малко"
+        >
+          Вижте всички отзиви
+        </button>
+      </div>
+
       <div class="review-cards__app">
         {%- for block in section.blocks -%}
           {%- if block.type == '@app' -%}
@@ -97,7 +153,7 @@
         {%- endfor -%}
       </div>
     </div>
-  </div>
+  </review-cards>
 {%- endif -%}
 
 {% schema %}
