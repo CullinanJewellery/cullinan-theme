@@ -9,6 +9,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-13 — Footer tidied; free delivery said once above it **(owner)**
+
+- Owner: "do you think the footer is good designed and postitioned", then "okay do it" to my list. Footer: the last row
+  centred under the logo (it stood on the left); „Предоставено от Shopify“ removed; the contact e-mail as large as the
+  links, on its own line (0.9rem on one line since 2026-09-19, the owner's wish then); the newsletter title on the left
+  like the other columns (computers); on a phone, space between the line and the logo and no loose dot in the last row.
+- Homepage dark band, third promise: „Бърза доставка / Готовите бижута пристигат за 3–5 работни дни.“ instead of
+  „Безплатна доставка / Подаряваме доставката при поръчка над 500 €.“, which the strip of three just below also says.
+  The product page's band is unchanged.
+- Way back: delete the last block of crown.css „Footer, tidied“; `{{ powered_by_link }}` in `sections/footer.liquid`; the
+  old words in `templates/index.json`.
+
 ## 2026-12-13 — Reviews: three cards in a row, and side by side on product pages **(owner)**
 
 - Owner (four screenshots of hestiahome.bg's reviews): "look how my friends reviews looks like", then "okay do what
