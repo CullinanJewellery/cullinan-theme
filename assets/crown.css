@@ -12747,3 +12747,19 @@ html body .product-card-wrapper .card__media .media img.card__photo-preview {
     white-space: normal;
   }
 }
+
+/* ===== Phone footer, less empty space (2026-12-14, owner: cleaner) ===== About 100px were empty between the social
+   circles and the logo. Way back: delete this block. */
+@media screen and (max-width: 749px) {
+  html body .footer .footer__content-top.page-width {
+    padding-bottom: 1.6rem;
+  }
+
+  html body .footer .footer__content-top .footer__blocks-wrapper {
+    padding-block: 0.8rem 0;
+  }
+
+  html body .footer .footer__content-top .footer-block--subscribe {
+    margin-block: 3.2rem 1.6rem;
+  }
+}

@@ -211,6 +211,7 @@ rules in `crown.css`. Way back: the values in the "Now" column. Known side effec
 | Dropdown picture 360px flush in the corner, panel 404px | Flush top, right and bottom, MoonMagic's 390:401 frame, 292×300, label inside near the bottom, panel 300px (an inset square, then a label strip, earlier the same day) | 2026-10-07 |
 | Bag icon on catalogue cards | Heart for „Любими“ (same place, circle and tap area) | 2026-10-07 |
 | Collection cards resizing with the filters | Fixed-size cards, centred grid glides left | 2026-10-07 |
+| Square photo frames on cards and in the gallery (until 12-14) | 10:11 frames, each piece with its own measured zoom (`custom.photo_zoom`), ground 251, 251, 253 | 2026-12-14 |
 | Photo-shaped collection frames on computers (10-06) | Square frames, contain, MoonMagic's grid spacing | 2026-10-07 |
 | Marble white page `#FBF8F6`, footer `#E9D9D0` | White page, blush footer `#E3CAC2` | 2026-10-06 |
 | Buy-box price 22px, card price 18px | 18px / 15px | 2026-10-04 |

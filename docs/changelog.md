@@ -9,6 +9,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14 · Product page: silver circle, back button, tighter phone page; taller photos with a measured zoom; cleaner cards **(owner)**
+
+- **Owner:** silver circles missing on the product page; a gold colour could be picked while on silver; a back button on phones like moonmagic's; the description smaller and things closer; the site cleaner; photos a little taller and zoomed where needed („don't over do it“).
+- **Metal panel** (`product-variant-picker.liquid`, `cj-natural-stones.js`, `cj-stone-tiles.css`): own circle „Сребро“; the metal list shows only what exists in the chosen colour (silver: 925 / с родий / с патина, each with its small circle; gold: 14K / 18K). Before: silver counted as „Бяло“ and every metal was always listed. All 121 products checked.
+- **„Назад“** (`main-product.liquid`, `.cj-back`, under 750px): back to the page the shopper came from in this shop, otherwise the collection or all jewellery.
+- **Phone product page**: title 30 → 26px, description 15 → 14px, smaller gaps, one line (was two) between metal and stones. **Phone footer**: less empty space.
+- **Photo frames** on cards and in the gallery 10:11 (were square). Each piece has its own zoom (1 to 1.28) in the product metafield `custom.photo_zoom`, measured and written by `tools/photo-zoom.mjs`; run it again after uploading photos (a product without it gets 1.1). Wide pieces (red-thread bracelets, wide earrings) are not zoomed. Frame ground 251, 251, 253.
+- **Cards**: the „Разпродажба“ label over the photo removed (the price line already says (-10%)); old price, price and percent on one line on phones.
+- **Way back:** delete the blocks „Taller photo frames“, „Phone product page, tighter“, „Phone footer, less empty space“ at the end of `crown.css`; the rest: revert commits ce2cc4c5 and the one after it.
+
 ## 2026-12-14 · Лъвско сърце in all three silvers; its size is a note on the order
 
 - **Owner:** „didn't i say to you to add all the silver“. Added 925 сребро с родий (€117, full €129) and с патина (€99,99, full €109) beside plain silver, and plain silver for every stone pair. All 36 pairs are now buyable in six metals (216 variants); nothing is „по запитване“ except 18K.
