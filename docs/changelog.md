@@ -9,6 +9,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14 · Лотос: the white-stone main photos
+
+- **Owner:** „Лотос fix it the photos ... they are missing“. The product was made with its worn photos only; the three white-stone main photos (approved later the same day) were never uploaded, the same fault as Близост. They are now first and linked to their 24 variants. All other products were checked: every one has its main photo.
+- The six white gold photos had a pale yellow spot inside the band; only those tinted pixels were made neutral (local, 0 credits). Files replaced in folder 49 and in the store.
+- **Tool:** `tools/owner-list-2026-12-13.mjs lotos`. **Way back:** the photos before the cleaning are in folder 49, `_стари снимки (не за качване)/преди 2026-12-14 без жълто петно/`, the old store copies in `tools/out/owner-list/old`.
+
 ## 2026-12-13 — The owner's list: silver first, missing photos, one pair of earrings, collection texts **(owner)**
 
 Tool: `tools/owner-list-2026-12-13.mjs` (steps photos, silver-first, listopad, merge, lion, descriptions). Way back for
