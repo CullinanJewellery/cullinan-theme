@@ -346,17 +346,11 @@
     display: contents;
   }
 
-  .your-choice__now {
-    position: relative;
-    z-index: 1;
-    order: 3;
-    text-align: center;
-  }
-
+  /* 2026-12-14 (owner): no name, choice and price on phones, so the stones and the golds come up under the ring;
+     the button stays. Way back: delete this block (order 3 and 4 were the name and the price). */
+  .your-choice__now,
   .your-choice__price {
-    order: 4;
-    margin: -1.2rem 0 0.4rem;
-    text-align: center;
+    display: none;
   }
 
   .your-choice__choices {

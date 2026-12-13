@@ -151,7 +151,36 @@
         for computers and a tall one for phones. <picture> is display: contents (crown.css), so
         the img still sits in .banner__media as before. 
       {%- endcomment -%}
-      {%- if section.settings.image_mobile != blank and section.settings.image_2 == blank -%}
+      {%- comment -%}
+        The same from the theme's own files (2026-12-14): <name>-750.jpg, -1100.jpg and -1500.jpg in assets, 2:3.
+      {%- endcomment -%}
+      {%- if section.settings.image_mobile == blank and section.settings.mobile_asset != blank and section.settings.image_2 == blank -%}
+        {%- liquid
+          assign cj_m750 = section.settings.mobile_asset | append: '-750.jpg'
+          assign cj_m1100 = section.settings.mobile_asset | append: '-1100.jpg'
+          assign cj_m1500 = section.settings.mobile_asset | append: '-1500.jpg'
+        -%}
+        <picture>
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ cj_m750 | asset_url }} 750w, {{ cj_m1100 | asset_url }} 1100w, {{ cj_m1500 | asset_url }} 1500w"
+            sizes="100vw"
+            width="1500"
+            height="2250"
+          >
+          {{
+            section.settings.image
+            | image_url: width: 3840
+            | image_tag:
+              width: section.settings.image.width,
+              height: image_height,
+              class: image_class,
+              sizes: sizes,
+              widths: widths,
+              fetchpriority: fetch_priority
+          }}
+        </picture>
+      {%- elsif section.settings.image_mobile != blank and section.settings.image_2 == blank -%}
         {%- assign mobile_widths = '375,550,750,1100,1500' | split: ',' -%}
         {%- capture mobile_srcset -%}
           {%- for mobile_width in mobile_widths -%}
@@ -368,6 +397,12 @@
       "id": "image_mobile",
       "label": "Phone image (optional)",
       "info": "Shown on phones instead of Image. Leave empty to use Image everywhere. Not used with a second image or a video."
+    },
+    {
+      "type": "text",
+      "id": "mobile_asset",
+      "label": "Phone image from the theme (optional)",
+      "info": "Name of a photo in the theme's assets without .jpg, for example cj-hero-phone. Used only while Phone image is empty."
     },
     {
       "type": "paragraph",
