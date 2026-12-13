@@ -1,0 +1,306 @@
+/* „Your choice“ band (sections/cj-your-choice.liquid, 2026-12-13): one ring, its gold and stone changed by a tap. */
+.your-choice {
+  display: block;
+  overflow: hidden;
+  background: rgb(251 251 253); /* the product photos' own background, so no edge shows round the photo */
+  color: rgb(42 30 26);
+}
+
+.your-choice__inner {
+  display: grid;
+  gap: 2.4rem;
+  padding-top: 5.6rem;
+  padding-bottom: 5.6rem;
+}
+
+.your-choice__inner > * {
+  min-width: 0;
+}
+
+.your-choice__words {
+  text-align: center;
+}
+
+.your-choice__heading {
+  margin: 0;
+  color: rgb(0 0 0);
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.8rem, 3.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.your-choice__text {
+  max-width: 44rem;
+  margin: 1.4rem auto 0;
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+.your-choice__text p {
+  margin: 0;
+}
+
+.your-choice__stage {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.your-choice__photos {
+  position: relative;
+  aspect-ratio: 1;
+  /* the ring's shadow runs to the photo's left edge: it fades out instead of being cut */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%);
+  mask-image: linear-gradient(to right, transparent, #000 14%);
+}
+
+.your-choice__photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+}
+
+.your-choice__photo.is-on {
+  z-index: 1;
+  visibility: visible;
+}
+
+.your-choice__photo.is-coming {
+  z-index: 2;
+  visibility: visible;
+  animation: your-choice-open 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes your-choice-open {
+  from {
+    clip-path: circle(0% at var(--from-x) var(--from-y));
+  }
+
+  to {
+    clip-path: circle(120% at var(--from-x) var(--from-y));
+  }
+}
+
+.your-choice__line {
+  display: none;
+}
+
+.your-choice__choices {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.your-choice__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.your-choice__legend {
+  width: 100%;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.your-choice__options {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.your-choice__option {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: 6.4rem;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.your-choice__option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.your-choice__circle {
+  display: block;
+  width: 4.8rem;
+  height: 4.8rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--cj-dot, rgb(255 255 255)) center / cover no-repeat;
+  outline: 0.1rem solid rgba(42, 30, 26, 0.18);
+  outline-offset: 0.4rem;
+  transition: outline-color 0.2s ease;
+}
+
+.your-choice__circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.your-choice__option:hover .your-choice__circle {
+  outline-color: rgba(42, 30, 26, 0.55);
+}
+
+.your-choice__option input:checked ~ .your-choice__circle {
+  outline: 0.2rem solid rgb(42 30 26);
+}
+
+.your-choice__option input:checked ~ .your-choice__name {
+  font-weight: 600;
+}
+
+.your-choice__option input:focus-visible ~ .your-choice__circle {
+  outline: 0.3rem solid rgb(42 30 26);
+  outline-offset: 0.6rem;
+}
+
+.your-choice__result {
+  text-align: center;
+}
+
+.your-choice__now {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.your-choice__piece {
+  display: block;
+  color: rgb(0 0 0);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.your-choice__price {
+  margin: 0.4rem 0 1.8rem;
+  color: rgb(0 0 0);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+@media screen and (min-width: 990px) {
+  .your-choice__inner {
+    grid-template-areas: 'words stage choices' 'result stage choices';
+    grid-template-columns: minmax(26rem, 1fr) minmax(0, 60rem) minmax(24rem, 0.8fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 3.2rem 0;
+    padding-top: 4.8rem;
+    padding-bottom: 4.8rem;
+  }
+
+  .your-choice__words {
+    grid-area: words;
+    align-self: end;
+    text-align: left;
+  }
+
+  .your-choice__text {
+    margin-left: 0;
+  }
+
+  .your-choice__result {
+    grid-area: result;
+    align-self: start;
+    text-align: left;
+  }
+
+  .your-choice__stage {
+    grid-area: stage;
+    max-width: none;
+  }
+
+  .your-choice__line {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    display: block;
+    height: 0.1rem;
+    background: rgba(42, 30, 26, 0.45);
+  }
+
+  .your-choice__line::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 0.1rem solid rgb(42 30 26);
+    border-radius: 50%;
+    background: rgb(255 255 255);
+    transform: translate(-50%, -50%);
+  }
+
+  .your-choice__line--stone {
+    top: var(--stone-y);
+    left: var(--stone-x);
+  }
+
+  .your-choice__line--gold {
+    top: var(--gold-y);
+    left: var(--gold-x);
+  }
+
+  /* Each group's heading sits on its line. */
+  .your-choice__choices {
+    position: relative;
+    display: block;
+    grid-area: choices;
+  }
+
+  .your-choice__group {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    padding-left: 1.4rem;
+  }
+
+  .your-choice__group--stone {
+    top: calc(var(--stone-y) - 0.8rem);
+  }
+
+  .your-choice__group--gold {
+    top: calc(var(--gold-y) - 0.8rem);
+  }
+
+  .your-choice__legend {
+    margin-bottom: 1.8rem;
+    line-height: 1.6rem;
+    text-align: left;
+  }
+
+  .your-choice__options {
+    justify-content: flex-start;
+    gap: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .your-choice__photo.is-coming {
+    animation-duration: 0.01s;
+  }
+}
