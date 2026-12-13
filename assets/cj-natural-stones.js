@@ -27,7 +27,9 @@
     }
 
     var legend = root.querySelector('.product-form__input--stone [data-selected-value]');
-    if (legend) {
+    // Inside the stone panel drawPending writes this line; both writing it changed it back and forth without end and
+    // froze the page when 18K or a metal on request was chosen before a stone (2026-12-13).
+    if (legend && !legend.closest('[data-cj-stones]')) {
       if (legend.dataset.cjOwn === undefined) legend.dataset.cjOwn = legend.textContent;
       var shown = value || legend.dataset.cjOwn;
       if (legend.textContent !== shown) legend.textContent = shown;
