@@ -25,7 +25,8 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   the stone picture, the stone panel (жълт сапфир on request), the script and the cards.
 - **With or without white rhodium** (55, 56, 57; yellow and rose): „14К жълто злато без родий“ is a value of the material
   option (size, stone and metal already use Shopify's three options). The metal list shows „585 злато – 14K, с бял
-  родий“ and „…, без родий“ under the gold circle; cards show one circle per gold.
+  родий“ and „…, без родий“ under the gold circle; cards and set cards show one circle per gold,
+  and the metal filter has no extra rows for it (`snippets/facets.liquid`).
 - **Worn photos** may be marked with a metal and a stone together, „14К жълто злато, червен цирконий“: then they show
   only for a variant with both (gallery, viewer, cards, set cards). Used on the new rings, so a green stone never
   shows beside a hand wearing the red one. Way back: remove the `cj_parts` / `m_pair` blocks.
