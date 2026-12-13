@@ -42,6 +42,10 @@
   margin: 0;
 }
 
+.your-choice__text--phone {
+  display: none;
+}
+
 .your-choice__stage {
   position: relative;
   width: 100%;
@@ -307,8 +311,62 @@
     padding-bottom: 4rem;
   }
 
+  .your-choice__text--wide {
+    display: none;
+  }
+
+  .your-choice__text--phone {
+    display: block;
+    margin-top: 0.8rem;
+  }
+
+  /* Second phone version (2026-12-13): the ring across the whole screen, its name and price right under it. */
+  .your-choice__stage {
+    width: 100vw;
+    max-width: none;
+    margin: 0 calc(50% - 50vw);
+  }
+
   .your-choice__photos {
-    margin: -1.6rem 0;
+    margin: -1.2rem 0 -1.6rem;
+    transform: scale(1.14);
+  }
+
+  .your-choice__words {
+    position: relative;
+    z-index: 1;
+    order: 1;
+  }
+
+  .your-choice__stage {
+    order: 2;
+  }
+
+  .your-choice__result {
+    display: contents;
+  }
+
+  .your-choice__now {
+    position: relative;
+    z-index: 1;
+    order: 3;
+    text-align: center;
+  }
+
+  .your-choice__price {
+    order: 4;
+    margin: -1.2rem 0 0.4rem;
+    text-align: center;
+  }
+
+  .your-choice__choices {
+    order: 5;
+  }
+
+  .your-choice__button {
+    order: 6;
+    justify-self: center;
+    margin-top: 0.8rem;
   }
 
   .your-choice__choices {
