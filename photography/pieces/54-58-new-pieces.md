@@ -105,3 +105,15 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
   On the earrings the first version without rhodium was too brown (their gold has large dark reflections); the setting
   now keeps more of its own brightness.
 - 32 drafts for each piece in `чернови` „(чака одобрение)“.
+
+## Pieces 54, 55 and 56: stone colours, 55 and 56 also without rhodium (2026-12-14)
+- Colours of the 57 earrings and pendant approved ("yes i aprove the") and moved into the metal folders, with silver copies.
+- Owner: "do for the new ones we made with stones the same thing". Free and local: `photography/stone-colours-54-56.py`.
+  - 54 (ring, earrings, pendant): only the big marquise changes (white, green, blue, pink, black, yellow; red is the photo
+    already approved); the tiny stone stays white; no rhodium on this set, so no second version. The stone is found by its
+    tint (blue at least as strong as green, which gold never has). Its red reflections in the gold take the new colour.
+    Big smooth faces need tone by half rank, half brightness: rank alone gave speckled light patches.
+  - 55 and 56: every stone in the row, and the whole white band turned to gold for "без родий" (yellow and rose).
+  - A ragged mark in the shadow of the approved 54 earring photos (left by an earlier cleaning) smoothed in all four
+    metals; nothing else in them changed. Old files in `_стари снимки (не за качване)`.
+- 118 drafts „(чака одобрение)“: 54 for set 54, 32 each for rings 55 and 56. The plates (58) have no stones.
