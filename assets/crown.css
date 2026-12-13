@@ -4498,6 +4498,7 @@ card-swatches {
 }
 
 .jm-review-widget:has(.jm-review-item ~ .jm-review-item ~ .jm-review-item) .jm-review-item {
+  margin: 0; /* Judge.me's stack pushes every card but the first down */
   padding: 2.8rem 2.4rem;
   border-bottom: 0;
   background-color: #F3EBE6;
