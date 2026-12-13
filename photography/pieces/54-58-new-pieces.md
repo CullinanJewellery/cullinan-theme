@@ -81,3 +81,8 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
 - All ten main photos (ring 55 in its new pose) and the four worn photos, in yellow, white and rose, moved from `чернови`
   into each piece's metal folder; `сребро` is a copy of the white. Ready for upload; not yet in Shopify.
 - Still open: item numbers of the two plates (owner, promised for 2026-12-14); product names and prices.
+
+## Ring 57: main photo in the pose of the raw photo (2026-12-14, waiting for the owner's OK)
+- Owner withdrew his OK for this one photo: "he is not ready make him like in my photo the view is way better"; "the one that stands".
+- New: `c7740bc7` from raw 01 81155a5a unturned (3 credits), finish from 48823353; gold 217, 183, 125. New photos are drafts in
+  `чернови`; the replaced ones (silver too) in `_стари снимки (не за качване)`. The worn photos stay approved.
