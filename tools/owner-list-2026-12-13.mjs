@@ -2,7 +2,7 @@
 // The owner's list of 2026-12-13 (changelog, same day): photos, silver first, Листопад's main photo, the earrings of
 // Лазур and Зора in one product, silver for Лъвско сърце, descriptions. Each step is safe to run again.
 //   NODE_PATH=<node_modules with sharp> node tools/owner-list-2026-12-13.mjs <step> [--apply]
-//   steps: photos silver-first listopad merge lion descriptions
+//   steps: photos lotos silver-first listopad merge lion descriptions
 // Way back: tools/out/products-before-silver-first-2026-12-13.json; deleted photos are kept in tools/out/owner-list/old.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync } from 'node:fs';
@@ -133,6 +133,12 @@ const steps = {
     await newPhoto('dantela-grivna', '20-azhurna-grivna-srebro-02', d + 'сребро/02 отгоре - сребро.png', '925 сребро', 1);
     await newPhoto('dantela-grivna', '20-azhurna-grivna-srebro-03-noseno', d + 'сребро/03 на китката - сребро.png', '925 сребро', 2);
     for (const [m, l] of M.slice(1)) await newPhoto('dantela-grivna', `20-azhurna-grivna-${l}-03-noseno`, `${d}${m} злато/03 на китката - ${m} злато.png`, `14К ${m} злато`, 99);
+  },
+  // 2026-12-14: Лотос had only its worn photo and the coloured stones; its white gold photos lost a pale yellow spot.
+  async lotos() {
+    const d = B + '49 Пръстен цвете с два камъка - номер предстои/';
+    for (const [i, [m, l]] of M.entries()) await newPhoto('lotos', `49-prasten-tsvete-s-dva-kamaka-${l}-01`, `${d}${m} злато/01 основна снимка - ${m} злато.png`, `14К ${m} злато`, i, (v) => stone(v) === 'Бял цирконий' && metal(v) === `14К ${m} злато`);
+    for (const [s, sl] of S) await replacePhoto('lotos', `49-prasten-tsvete-s-dva-kamaka-${sl}-tsirkoniy-byalo-01`, `${d}бяло злато/01 основна снимка - ${s} цирконий - бяло злато.png`);
   },
   async 'silver-first'() {
     for (const [h, first] of [['akant', '925 сребро'], ['vetrilo-visulka', '925 сребро с патина'], ['vetrilo-prasten', '925 сребро с патина'], ['vetrilo-obetsi', '925 сребро с патина'], ['valna', '925 сребро с патина'], ['dantela-grivna', '925 сребро'], ['lavsko-sartse', '925 сребро']]) {
