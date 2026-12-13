@@ -358,7 +358,8 @@
       return;
     } else if (colour || metal) {
       event.preventDefault();
-      if (metal) root.dataset.cjGold18 = '';
+      // Silver is never 18K gold, so the silver circle ends the 18K request (2026-12-14).
+      if (metal || colour.dataset.cjColour === SILVER) root.dataset.cjGold18 = '';
       pickMetal(root, colour ? colour.dataset.cjColour : null, metal ? metal.dataset.cjMetal : null);
       sync(root);
       return;
@@ -377,6 +378,23 @@
     drawStones(root);
     drawMetal(root);
   });
+
+  var SILVER = 'Сребро';
+
+  // Only the metals made in the chosen colour are listed (2026-12-14, owner: "you can pick the color for the gold when
+  // you pick the metal silver which is not right"): the silvers under „Сребро“, 14K and 18K under a gold colour.
+  function fitMetals(box) {
+    var on = box.querySelector('.cj-metal__colour[aria-pressed="true"]');
+    if (!on) return;
+    var colour = on.dataset.cjColour;
+    var map = metalMap(box);
+    box.querySelectorAll('.cj-metal__item').forEach(function (item) {
+      var fits = item.hasAttribute('data-cj-gold18') ? colour !== SILVER : map.some(function (e) {
+        return e.colour === colour && e.metal === item.dataset.cjMetal;
+      });
+      if (item.hidden === fits) item.hidden = !fits;
+    });
+  }
 
   // The metal like Glamira's „Сплав/Цвят“ (2026-12-12): colour circles, then the metal list. Each option value is a
   // colour and a metal together (data-cj-map: „value::colour::metal||…“, snippets/product-variant-picker.liquid); a
@@ -410,6 +428,7 @@
     box.querySelectorAll('.cj-metal__item').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.cjMetal === target.metal));
     });
+    fitMetals(box);
     var input = Array.prototype.find.call(box.querySelectorAll('.cj-metal__inputs input[type="radio"]'), function (i) {
       return i.value === target.value;
     });
@@ -424,6 +443,7 @@
     var panel = box.querySelector('.cj-stones__panel');
     if (row && row.getAttribute('aria-expanded') !== String(open)) row.setAttribute('aria-expanded', String(open));
     if (panel && panel.hidden === open) panel.hidden = !open;
+    fitMetals(box);
   }
 
   function start() {

@@ -80,6 +80,22 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
+      {%- comment -%}
+        „Назад“ over the photo on phones (2026-12-14, owner: "for phone like moonmagic a go back button"; theirs is
+        „‹ GO BACK“, 12px capitals, between the header and the photo). Goes back to the page the shopper came from in
+        this shop, at the same place; opened from outside, to the collection or all the jewellery. crown.css „Phone
+        product page, tighter“.
+      {%- endcomment -%}
+      <a class="cj-back" href="{{ collection.url | default: routes.all_products_collection_url }}" data-cj-back>
+        <span class="cj-back__arrow" aria-hidden="true"></span>Назад
+      </a>
+      <script>
+        document.querySelector('[data-cj-back]').addEventListener('click', function (event) {
+          if (document.referrer.indexOf(location.origin + '/') !== 0 || history.length < 2) return;
+          event.preventDefault();
+          history.back();
+        });
+      </script>
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}

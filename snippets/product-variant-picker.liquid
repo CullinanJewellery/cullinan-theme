@@ -284,8 +284,10 @@
           owner likes, snippets/cj-metal-swatch.liquid) with their names, then the metals as a list. A value is a
           colour and a metal together („14К жълто злато“ = Жълто + 585 злато – 14K); the circles and the list press
           the option's own radio inputs (kept, hidden, so Dawn and the hidden colour option work as before;
-          assets/cj-natural-stones.js). Silver is white: choosing a silver selects „Бяло“; a gold colour while on
-          silver goes back to 14K gold of that colour.
+          assets/cj-natural-stones.js).
+          2026-12-14 (owner: the silver circle was missing, and gold colours could be picked while on silver): silver
+          has its own circle „Сребро“, and the list under it shows only the metals made in the chosen colour: the
+          silvers (each with its small circle) or 14K and 18K gold. Before, silver was „Бяло“ and the list showed all.
         {%- endcomment -%}
         {%- liquid
           assign cj_colours = ''
@@ -294,7 +296,9 @@
           for v in option.values
             assign vd = v.name | downcase
             assign c = 'Бяло'
-            if vd contains 'жълто и бяло'
+            if vd contains 'сребро'
+              assign c = 'Сребро'
+            elsif vd contains 'жълто и бяло'
               assign c = 'Жълто и бяло'
             elsif vd contains 'розово и бяло'
               assign c = 'Розово и бяло'
@@ -362,7 +366,9 @@
                           if c_value == ''
                             assign vd = v.name | downcase
                             assign c_test = 'Бяло'
-                            if vd contains 'жълто и бяло'
+                            if vd contains 'сребро'
+                              assign c_test = 'Сребро'
+                            elsif vd contains 'жълто и бяло'
                               assign c_test = 'Жълто и бяло'
                             elsif vd contains 'розово и бяло'
                               assign c_test = 'Розово и бяло'
@@ -371,13 +377,16 @@
                             elsif vd contains 'розово'
                               assign c_test = 'Розово'
                             endif
-                            if c_test == c and vd contains 'злато'
+                            if c_test == c
                               assign c_value = v.name
                             endif
                           endif
                         endfor
                         if c_value == ''
                           assign c_value = c
+                        endif
+                        if c == 'Сребро'
+                          assign c_value = '925 сребро'
                         endif
                         capture c_dot
                           render 'cj-metal-swatch', name: c_value, width: 120
@@ -402,15 +411,20 @@
                     {%- endcomment -%}
                     {%- assign cj_ask = false -%}
                     {%- if m contains 'сребро' and product.tags contains 'Сребро по запитване' -%}{%- assign cj_ask = true -%}{%- endif -%}
-                    <button type="button" class="cj-metal__item{% if cj_ask %} cj-metal__item--ask{% endif %}" data-cj-metal="{{ m | escape }}"{% if cj_ask %} data-cj-ask{% endif %} aria-pressed="{% if m == cj_sel_m %}true{% else %}false{% endif %}">
+                    {%- assign cj_fit = '::' | append: cj_sel_c | append: '::' | append: m | append: '||' -%}
+                    <button type="button" class="cj-metal__item{% if cj_ask %} cj-metal__item--ask{% endif %}" data-cj-metal="{{ m | escape }}"{% if cj_ask %} data-cj-ask{% endif %} aria-pressed="{% if m == cj_sel_m %}true{% else %}false{% endif %}"{% unless cj_map contains cj_fit %} hidden{% endunless %}>
                       <span class="cj-metal__radio" aria-hidden="true"></span>
                       <span>{{ m | escape }}</span>
                       {%- if cj_ask -%}<span class="cj-metal__note">по запитване</span>{%- endif -%}
+                      {%- if m contains 'сребро' -%}
+                        {%- capture m_dot -%}{% render 'cj-metal-swatch', name: m, width: 80 %}{%- endcapture -%}
+                        <span class="cj-metal__dot cj-metal__dot--row" aria-hidden="true" style="--cj-dot: {{ m_dot | strip }};"></span>
+                      {%- endif -%}
                     </button>
                     {%- comment -%} 18K on request comes right after 14K. {%- endcomment -%}
                     {%- if m == '585 злато – 14K' -%}
                       {%- unless cj_metal_list contains '750 злато – 18K' -%}
-                        <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false">
+                        <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false"{% if cj_sel_c == 'Сребро' %} hidden{% endif %}>
                       <span class="cj-metal__radio" aria-hidden="true"></span>
                       <span>750 злато – 18K</span>
                       <span class="cj-metal__note">по запитване</span>

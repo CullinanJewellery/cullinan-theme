@@ -560,9 +560,27 @@ product-info.cj-natural-on [id^='DeliveryNote-'] {
   padding-bottom: 1.4rem;
 }
 
-/* The metal and stone rows share one line between them. */
-.product-form__input--metal + .product-form__input--stone .cj-stones {
+/* The metal and stone rows share one line between them (a <link> sits between the two, so ~ and not +: until
+   2026-12-14 two lines showed). */
+.product-form__input--metal ~ .product-form__input--stone {
+  margin-top: 0;
+}
+
+.product-form__input--metal ~ .product-form__input--stone .cj-stones {
   border-top: 0;
+}
+
+.cj-metal__item[hidden] {
+  display: none;
+}
+
+/* The silvers' own small circles at the end of their rows (2026-12-14). */
+.cj-metal__dot--row {
+  margin-left: auto;
+}
+
+.cj-metal__note + .cj-metal__dot--row {
+  margin-left: 0;
 }
 
 .cj-metal__note {

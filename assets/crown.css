@@ -7143,7 +7143,7 @@ html body .product-card-wrapper .card__media .media img {
 /* The frame behind a fitted photo is white, like the product photos' own ground, so a
    white-ground photo fills the square seamlessly and only an odd-shaped one shows a margin. */
 html body .product-card-wrapper .card__media .media {
-  background-color: rgb(255 255 255);
+  background-color: rgb(251 251 253);
 }
 
 /* ---------------------------------------------------------------------------
@@ -7564,7 +7564,7 @@ html body .card-wrapper.product-card-wrapper .card[data-photo-preview] .card__ph
    whole in its square no longer sits on the page's marble with visible bands. */
 html body [id^='shopify-section-'][id$='__featured_collection'] .product-card-wrapper .card__media,
 html body [id^='shopify-section-'][id$='__related-products'] .product-card-wrapper .card__media {
-  background-color: #fff;
+  background-color: rgb(251 251 253);
 }
 
 /* ---------------------------------------------------------------------------
@@ -12900,3 +12900,195 @@ html body .cj-choice__dot img {
 }
 
 /* re-sent 2026-12-13: Shopify skipped the previous push of this file */
+
+/* ===== Taller photo frames (2026-12-14, owner: "make them a little bit longer also zoomed, don't over do it, check
+   who need that") =====
+   Product cards everywhere and the product page's gallery: the frame is 10 wide, 11 tall (square before). A square
+   photo is enlarged by its own measured amount (--cj-zoom, 1 to 1.28: the product metafield custom.photo_zoom, written
+   by tools/photo-zoom.mjs), so a small pendant comes closer and a wide pair of earrings is not cut. „scale“ leaves the
+   hover's transform alone. Worn photos fill the frame. The ground is the photos' own 251, 251, 253, so no edge shows.
+   Way back: delete this block (and make the two grounds above white again). */
+html body .product-card-wrapper .card,
+html body .product-card-wrapper .card__inner {
+  --ratio-percent: 110% !important;
+}
+
+html body .product-card-wrapper .card__track > .card__slide,
+html body .product-card-wrapper .card__photo-link {
+  overflow: hidden;
+}
+
+html body .card-wrapper.product-card-wrapper .card .card__media .media img[style*='--cj-zoom'],
+html body #product-grid .card-wrapper.product-card-wrapper .card .card__media .media img[style*='--cj-zoom'] {
+  object-fit: contain;
+  scale: var(--cj-zoom, 1.1);
+}
+
+html body .product-card-wrapper .card__media .media img.card__photo-2,
+html body .product-card-wrapper .card__media .media img.card__photo-preview {
+  object-fit: cover;
+}
+
+@media screen and (max-width: 749px) {
+  .product .product-media-container.media-type-image.global-media-settings {
+    --ratio-percent: 110%;
+  }
+
+  .product .product-media-container.constrain-height.media-type-image .media {
+    padding-top: 110%;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .product .product__media-item:not(:only-child) .product-media-container.media-type-image {
+    --ratio-percent: 110%;
+  }
+
+  .product .product__media-item:not(:only-child) .product-media-container.constrain-height.media-type-image .media {
+    padding-top: 110%;
+  }
+}
+
+.product .product__media-item .cj-photo-square .product__media {
+  background-color: rgb(251 251 253);
+}
+
+.product .product__media-item .product-media-container.cj-photo-square .product__media > img {
+  object-fit: contain;
+  scale: var(--cj-zoom, 1.1);
+}
+
+.product .product__media-item .cj-material {
+  aspect-ratio: 10 / 11;
+}
+
+/* ===== Phone product page, tighter (2026-12-14, owner: a back button like moonmagic's, the description smaller, the
+   rest closer "so it doesn't look that big") =====
+   The description 15 -> 14px, the title 30 -> 26px, smaller gaps in the buy box. The size boxes keep their 44px.
+   Way back: delete this block. */
+.cj-back {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .cj-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 4.4rem;
+    padding-right: 1.6rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(0 0 0);
+  }
+
+  /* The section's own top padding (27px) is the button's place. */
+  .page-width > .cj-back {
+    margin-top: -2.4rem;
+  }
+
+  html body .product .product-form__input--metal {
+    margin-bottom: 0;
+  }
+
+  .cj-back__arrow {
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-left: 0.2rem;
+    border-bottom: 0.15rem solid currentColor;
+    border-left: 0.15rem solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .cj-back:focus-visible {
+    outline: 0.2rem solid rgb(0 0 0);
+    outline-offset: -0.4rem;
+  }
+
+  html body .product .product__info-container .product__title,
+  html body .product .product__info-container .product__title > * {
+    font-size: 2.6rem;
+  }
+
+  .product .product__info-container > .product-breadcrumb {
+    margin-bottom: 0.6rem;
+  }
+
+  .product .product__description,
+  .product .product__description .cj-desc-more__text,
+  .product .product__description .cj-desc-more__lead {
+    font-size: 1.4rem;
+    line-height: 1.45;
+  }
+
+  .product .product__description .cj-desc-more__toggle {
+    font-size: 1.3rem;
+  }
+
+  .product .product__info-container .product__description {
+    margin-bottom: 0.6rem;
+  }
+
+  html body .product .cj-stones__row {
+    padding-block: 0.9rem;
+  }
+
+  html body .product .cj-metal__box {
+    padding: 0.9rem 1.2rem 1rem;
+  }
+
+  html body .product .cj-metal__label {
+    margin-bottom: 0.7rem;
+  }
+
+  html body .product .cj-metal__item {
+    min-height: 4.4rem;
+    padding-block: 0.6rem;
+  }
+
+  html body .product .product-form__input--stone .cj-stone-tile {
+    min-height: 8.4rem;
+    gap: 0.4rem;
+    padding-block: 0.7rem 0.6rem;
+  }
+
+  /* One line for the old price, the new price and the percent on a card. */
+  html body .product-card-wrapper .price__sale {
+    white-space: nowrap;
+  }
+
+  html body .product-card-wrapper .price .price__sale .price-item {
+    margin-right: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+
+  html body .product-card-wrapper .price .price__sale .price-item--saved {
+    margin-inline: 0;
+    font-size: 1.1rem;
+  }
+}
+
+@media screen and (max-width: 374px) {
+  html body .product-card-wrapper .price__sale {
+    white-space: normal;
+  }
+}
+
+/* ===== Phone footer, less empty space (2026-12-14, owner: cleaner) ===== About 100px were empty between the social
+   circles and the logo. Way back: delete this block. */
+@media screen and (max-width: 749px) {
+  html body .footer .footer__content-top.page-width {
+    padding-bottom: 1.6rem;
+  }
+
+  html body .footer .footer__content-top .footer__blocks-wrapper {
+    padding-block: 0.8rem 0;
+  }
+
+  html body .footer .footer__content-top .footer-block--subscribe {
+    margin-block: 3.2rem 1.6rem;
+  }
+}
