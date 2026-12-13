@@ -65,22 +65,5 @@
       {%- endfor -%}
     </div>
     <div data-cj-pair-inputs hidden>{{ own_inputs }}</div>
-    {%- comment -%}
-      Silver has only 20 of the 36 pairs (Shopify holds 2048 variants in a product). For the others the page asks for
-      an inquiry and shows the white gold photo, as silver does everywhere (assets/cj-natural-stones.js, 2026-12-13).
-    {%- endcomment -%}
-    {%- assign cj_first_size = product.options_with_values[0].values[0].name -%}
-    <script type="application/json" data-cj-pair-photos>
-      {
-        {%- assign cj_comma = false -%}
-        {%- for v in product.variants -%}
-          {%- if v.option1 == cj_first_size and v.options contains '14К бяло злато' and v.featured_media -%}
-            {%- if cj_comma -%},{%- endif -%}
-            {{ v.option2 | json }}: {{ v.featured_media | image_url: width: 1100 | json }}
-            {%- assign cj_comma = true -%}
-          {%- endif -%}
-        {%- endfor -%}
-      }
-    </script>
   </div>
 </div>

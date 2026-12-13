@@ -1,0 +1,46 @@
+{%- comment -%}
+  Ring size as a note on the order, not as a Shopify option (2026-12-14, Лъвско сърце). Shopify holds at most 2048
+  variants in a product; 16 sizes × 36 stone pairs × 6 metals do not fit, and every size has the same price. The sizes
+  are in the product metafield custom.ring_sizes (list); the row looks and works like the „Ring size“ option's and
+  sends the size with the piece as the line property „Размер“ (cart, checkout, order e-mails, the Admin's order).
+  It sits outside <variant-selects>, so Dawn neither counts it as an option nor redraws it on a metal or stone change.
+  „Моля, изберете размер.“ and the pending look: snippets/cj-buy-helpers.liquid.
+
+  Accepts:
+  - product: {Object}
+  - block: {Object} the variant picker block (size guide settings)
+  - product_form_id: {String}
+{%- endcomment -%}
+{%- assign cj_sizes = product.metafields.custom.ring_sizes.value -%}
+{%- if cj_sizes.size > 0 -%}
+  <div class="cj-order-sizes" data-cj-order-sizes>
+    <fieldset class="js product-form__input product-form__input--pill">
+      <legend class="form__label">
+        Изберете вашия размер:
+        <span data-selected-value></span>
+      </legend>
+      {%- for cj_size in cj_sizes -%}
+        <input
+          type="radio"
+          id="{{ section.id }}-order-size-{{ forloop.index0 }}"
+          name="properties[Размер]"
+          value="{{ cj_size | escape }}"
+          form="{{ product_form_id }}"
+          autocomplete="off"
+        >
+        <label for="{{ section.id }}-order-size-{{ forloop.index0 }}">{{ cj_size | escape }}</label>
+      {%- endfor -%}
+      {%- if block.settings.size_guide_enable -%}
+        <button
+          type="button"
+          class="size-guide__open"
+          data-size-guide-open
+          aria-controls="SizeGuide-{{ section.id }}"
+          aria-haspopup="dialog"
+        >
+          {{- block.settings.size_guide_label | default: 'Таблица с размери' | escape -}}
+        </button>
+      {%- endif -%}
+    </fieldset>
+  </div>
+{%- endif -%}

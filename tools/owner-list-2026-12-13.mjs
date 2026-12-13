@@ -2,7 +2,7 @@
 // The owner's list of 2026-12-13 (changelog, same day): photos, silver first, Листопад's main photo, the earrings of
 // Лазур and Зора in one product, silver for Лъвско сърце, descriptions. Each step is safe to run again.
 //   NODE_PATH=<node_modules with sharp> node tools/owner-list-2026-12-13.mjs <step> [--apply]
-//   steps: photos lotos silver-first listopad merge lion descriptions
+//   steps: photos lotos silver-first listopad merge lion lion-silvers descriptions
 // Way back: tools/out/products-before-silver-first-2026-12-13.json; deleted photos are kept in tools/out/owner-list/old.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync } from 'node:fs';
@@ -218,6 +218,33 @@ const steps = {
     const def = so.optionValues[0].name;
     await newPhoto(h, '46-prasten-lav-srebro-01', d + '01 основна снимка - бяло злато.png', '925 сребро', 0, (v) => metal(v) === '925 сребро' && stone(v) === def);
     await newPhoto(h, '46-prasten-lav-srebro-03-noseno', d + '03 на ръка - бяло злато.png', '925 сребро', 1);
+  },
+  // 2026-12-14 (owner: the silver with rhodium and with patina too). The size leaves the variants (product metafield
+  // custom.ring_sizes, snippets/cj-order-sizes.liquid), so all 36 stone pairs fit in all six metals: 216 variants.
+  async 'lion-silvers'() {
+    const h = 'lavsko-sartse'; let p = product(h); const ro = p.options.find((o) => /size/i.test(o.name));
+    const back = join(OUT, 'lavsko-sartse-before-2026-12-14.json');
+    if (ro) {
+      if (!existsSync(back)) writeFileSync(back, JSON.stringify(p));
+      const sizes = ro.optionValues.map((v) => v.name); console.log('sizes to the metafield:', sizes.join(' '), '; option', ro.name, 'removed from', p.variants.length, 'variants');
+      if (APPLY) {
+        gql(`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{field message}}}`, { m: [{ ownerId: p.id, namespace: 'custom', key: 'ring_sizes', type: 'list.single_line_text_field', value: JSON.stringify(sizes) }] });
+        gql(`mutation($p:ID!,$o:[ID!]!){productOptionsDelete(productId:$p,options:$o,strategy:POSITION){deletedOptionsIds userErrors{field message}}}`, { p: p.id, o: [ro.id] });
+        p = product(h); console.log('variants now', p.variants.length);
+      }
+    }
+    const so = p.options.find((o) => /камъни/i.test(o.name)), mo = p.options.find((o) => /material/i.test(o.name));
+    const KIND = { '925 сребро': 12.1, '925 сребро с родий': 14.3, '925 сребро с патина': 12.1 };
+    const price = (rate) => { const full = Math.ceil(9 * rate), s = Math.ceil(Math.round(full * 90) / 100); return { compareAtPrice: String(full), price: s % 10 >= 8 ? (s - (s % 10) + 9.99).toFixed(2) : String(s) }; };
+    const photo = {}; let sku = '';
+    for (const v of p.variants) if (metal(v) === '14К бяло злато') { photo[stone(v)] ??= v.media.nodes[0]?.id; sku ||= v.sku; }
+    const plain = p.media.nodes.find((m) => fileOf(m) === '46-prasten-lav-srebro-01'); photo[so.optionValues[0].name] = plain.id;
+    const have = new Set(p.variants.map((v) => metal(v) + '|' + stone(v))), list = [];
+    for (const k of Object.keys(KIND)) for (const s of so.optionValues) if (!have.has(k + '|' + s.name)) list.push({ optionValues: [{ optionId: so.id, name: s.name }, { optionId: mo.id, name: k }], ...price(KIND[k]), mediaId: photo[s.name], inventoryPolicy: 'CONTINUE', inventoryItem: { tracked: false, requiresShipping: true, sku } });
+    console.log(list.length, 'new variants', Object.keys(KIND).map((k) => k + ' ' + JSON.stringify(price(KIND[k]))).join(' | '), '; without photo', list.filter((v) => !v.mediaId).length);
+    if (!APPLY) return;
+    for (let i = 0; i < list.length; i += 100) gql(`mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkCreate(productId:$p,variants:$v,strategy:DEFAULT){userErrors{field message}}}`, { p: p.id, v: list.slice(i, i + 100) });
+    gql(`mutation($p:ID!,$o:[OptionReorderInput!]!){productOptionsReorder(productId:$p,options:$o){userErrors{field message}}}`, { p: p.id, o: [{ name: so.name }, { name: mo.name, values: [...Object.keys(KIND), '14К жълто злато', '14К бяло злато', '14К розово злато'].map((name) => ({ name })) }] });
   },
   async descriptions() {
     const st = (l, words) => `<p>${l}<br>• ${words.join('<br>• ')}</p>`;

@@ -4170,6 +4170,15 @@ card-swatches {
   margin-bottom: 1.8rem;
 }
 
+/* Sizes kept as a note on the order (2026-12-14, snippets/cj-order-sizes.liquid) follow the options directly. */
+.product .product__info-container > variant-selects:has(+ .cj-order-sizes) {
+  margin-bottom: 0;
+}
+
+.product .product__info-container > .cj-order-sizes {
+  margin-bottom: 1.8rem;
+}
+
 /* Phones have a narrower column again, and the same line has to hold one row
    there too, so it goes down one more step with the icon and gap to match. */
 @media screen and (max-width: 749px) {

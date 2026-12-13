@@ -59,6 +59,15 @@
             this.applySize();
           });
 
+          // Sizes kept as a note on the order (snippets/cj-order-sizes.liquid): Dawn does not write their value.
+          this.root.addEventListener('change', (event) => {
+            const row = event.target.closest('[data-cj-order-sizes]');
+            if (!row) return;
+            row.querySelector('[data-selected-value]').textContent = event.target.value;
+            this.root.dataset.cjSizePicked = 'true';
+            this.applySize();
+          });
+
           // Add to cart without a size: scroll to the sizes instead (capture phase, before Dawn's product-form).
           document.addEventListener(
             'submit',
@@ -80,7 +89,7 @@
         }
 
         sizeRow() {
-          return Array.from(this.root.querySelectorAll('variant-selects fieldset')).find((fieldset) => {
+          return Array.from(this.root.querySelectorAll('variant-selects fieldset, [data-cj-order-sizes] fieldset')).find((fieldset) => {
             const legend = fieldset.querySelector('legend');
             const words = legend ? legend.textContent.toLowerCase() : '';
             return words.includes('размер') && fieldset.querySelectorAll('input[type="radio"]').length > 1;
