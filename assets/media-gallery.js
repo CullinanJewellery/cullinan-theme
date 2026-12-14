@@ -56,6 +56,9 @@ if (!customElements.get('media-gallery')) {
           if (!this.mql.matches || this.elements.thumbnails) {
             activeMedia.parentElement.scrollTo({ left: activeMedia.offsetLeft });
           }
+          // Cullinan (2026-12-14, owner: "when i click to choose it get me up"): a new metal, stone or size changes the
+          // photo but never moves the page. Only a tapped thumbnail still scrolls to its photo.
+          if (prepend) return;
           const activeMediaRect = activeMedia.getBoundingClientRect();
           // Don't scroll if the image is already in view
           if (activeMediaRect.top > -0.5) return;

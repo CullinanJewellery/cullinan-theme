@@ -102,6 +102,25 @@
       Изумруди, Диаманти, Сапфири and their „… с рубини“ pages) a piece with a stone option starts on that colour's
       stone: its photo, the link (?variant=) and every metal circle keep that stone.
     endcomment
+    comment
+      2026-12-14 (owner: "make a collection for them where the ones are in rose gold with first main picture and the
+      worn to be in the rose gold with the price of the gold … for the other colors the same"): on Жълто злато, Бяло
+      злато and Розово злато every card starts on that gold: main photo, worn photo, price, link and pressed circle.
+    endcomment
+    assign cj_gold_word = ''
+    if template.name == 'collection' and collection
+      case collection.handle
+        when 'жълто-злато'
+          assign cj_gold_word = 'жълто злато'
+        when 'бяло-злато'
+          assign cj_gold_word = 'бяло злато'
+        when 'розово-злато'
+          assign cj_gold_word = 'розово злато'
+      endcase
+      if cj_gold_word != ''
+        assign cj_silver_start = null
+      endif
+    endif
     assign cj_stone_colour = ''
     if template.name == 'collection' and collection
       assign cj_ch = collection.handle
@@ -174,6 +193,20 @@
     endif
     if cj_stone_start
       assign card_main_media = cj_stone_start.featured_media
+    endif
+    assign cj_gold_start = null
+    if cj_gold_word != ''
+      for v in card_product.variants
+        assign cj_v_down = v.title | downcase
+        if cj_v_down contains cj_gold_word and v.featured_media
+          if cj_stone_slot >= 0 and v.options[cj_stone_slot] != cj_stone_value
+            continue
+          endif
+          assign cj_gold_start = v
+          assign card_main_media = v.featured_media
+          break
+        endif
+      endfor
     endif
 
     assign card_photo_mode = ''
@@ -303,11 +336,12 @@
         assign card_url = card_url | append: '?natural=' | append: cj_card_natural_q
       endif
     endif
-    if cj_stone_start
+    assign cj_link_start = cj_gold_start | default: cj_stone_start
+    if cj_link_start
       if card_url contains '?'
-        assign card_url = card_url | append: '&variant=' | append: cj_stone_start.id
+        assign card_url = card_url | append: '&variant=' | append: cj_link_start.id
       else
-        assign card_url = card_url | append: '?variant=' | append: cj_stone_start.id
+        assign card_url = card_url | append: '?variant=' | append: cj_link_start.id
       endif
     endif
     comment
@@ -740,6 +774,11 @@
                             endfor
                           endif
 
+                          if cj_gold_start and cj_gold_start.options[colour_slot] == value.name
+                            assign swatch_variant = cj_gold_start
+                            assign swatch_media = cj_gold_start.featured_media
+                          endif
+
                           if swatch_variant
                             assign swatch_money_price = swatch_variant.price | money_without_trailing_zeros
                             if settings.currency_code_enabled
@@ -929,6 +968,8 @@
               {%- if cj_silver_start -%}
                 {%- assign card_price_variant = cj_silver_start -%}
                 {%- assign card_price_white = false -%}
+              {%- elsif cj_gold_start -%}
+                {%- assign card_price_variant = cj_gold_start -%}
               {%- endif -%}
               {%- if cj_card_natural != blank -%}
                 <span class="cj-card-ask">Цена по запитване</span>
