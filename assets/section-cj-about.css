@@ -705,3 +705,259 @@ a.cj-about__metal:focus-visible {
     transition: none;
   }
 }
+
+/* ===== Phones (2026-12-14, owner: "needs fixing for phone it look really bad"): everything centred, smaller type, the
+   four steps as two rows of two, promises and metals each in one row, the stones' heading above their photograph. ===== */
+@media screen and (max-width: 989px) {
+  .cj-stones-story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4.4rem 0 4.8rem;
+  }
+
+  .cj-stones-story__media,
+  .cj-stones-story__panel,
+  .cj-stones-story__words {
+    display: contents;
+  }
+
+  .cj-stones-story .cj-about__heading {
+    order: 1;
+  }
+
+  .cj-stones-story .cj-about__lead {
+    order: 2;
+  }
+
+  .cj-stones-story__picture {
+    order: 3;
+    width: 100%;
+    max-width: 60rem;
+    margin-top: 2.4rem;
+  }
+
+  .cj-stones-story__circles {
+    order: 4;
+    justify-content: center;
+    width: 100%;
+    max-width: 40rem;
+    margin-top: 2rem;
+    padding: 0 1.5rem;
+  }
+
+  .cj-stones-story__labels {
+    order: 5;
+    width: 100%;
+    padding: 1.6rem 1.5rem 0;
+    background: none;
+  }
+
+  .cj-stones-story__label {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    text-align: center;
+  }
+
+  .cj-stones-story__label .cj-stones-story__go {
+    align-self: center;
+    margin-top: 0.4rem;
+  }
+
+  .cj-stones-story__points {
+    order: 6;
+    gap: 1.2rem;
+    max-width: 60rem;
+    margin-top: 2.4rem;
+    padding: 2.4rem 2rem 0;
+  }
+
+  .cj-stones-story__points li {
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+    gap: 1.2rem;
+    font-size: 1.5rem;
+    line-height: 1.55;
+  }
+
+  .cj-stones-story__points svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .cj-stones-story__button {
+    order: 7;
+    margin-top: 2.8rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .cj-about__heading {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+
+  .cj-about__lead {
+    margin-top: 1rem;
+    font-size: 1.6rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .cj-about__body {
+    margin-top: 1.2rem;
+    font-size: 1.5rem;
+    line-height: 1.65;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  .cj-about--year .cj-about__inner {
+    padding-top: 4rem;
+    padding-bottom: 4.4rem;
+  }
+
+  .cj-about__year {
+    font-size: 9.6rem;
+    text-align: center;
+  }
+
+  .cj-about--year .cj-about__words {
+    margin-top: 2.4rem;
+  }
+
+  .cj-about--dark .cj-about__media {
+    aspect-ratio: 3 / 2;
+  }
+
+  .cj-about--dark .cj-about__inner {
+    padding-top: 0.8rem;
+    padding-bottom: 4.4rem;
+  }
+
+  .cj-about__figures {
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+    padding-top: 2.4rem;
+  }
+
+  .cj-about__figure {
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .cj-about__figure dt {
+    font-size: 1.3rem;
+  }
+
+  .cj-about__figure dd {
+    font-size: 3.6rem;
+  }
+
+  .cj-steps__inner {
+    padding-top: 4.4rem;
+    padding-bottom: 4rem;
+  }
+
+  .cj-steps__lead {
+    margin: 1rem auto 0;
+    font-size: 1.5rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .cj-steps__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.8rem 1.2rem;
+    margin: 2.4rem 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .cj-steps__number {
+    margin-top: 1.2rem;
+    font-size: 2.6rem;
+  }
+
+  .cj-steps__title {
+    margin-top: 0.6rem;
+    font-size: 1.6rem;
+  }
+
+  .cj-steps__text {
+    margin-top: 0.4rem;
+    font-size: 1.35rem;
+    line-height: 1.5;
+  }
+
+  .cj-steps__promises {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: 3.2rem;
+    padding-top: 2.4rem;
+  }
+
+  .cj-steps__promise {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .cj-steps__icon .benefit__icon {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .cj-steps__promise-title {
+    font-size: 1.35rem;
+  }
+
+  .cj-steps__promise-text {
+    display: none;
+  }
+
+  .cj-about--metals .cj-about__media {
+    aspect-ratio: 3 / 2;
+  }
+
+  .cj-about--metals .cj-about__inner {
+    padding-top: 3.6rem;
+    padding-bottom: 4rem;
+  }
+
+  .cj-about__metals {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-top: 2.4rem;
+    border-top: 0;
+  }
+
+  .cj-about__metals li {
+    border-bottom: 0;
+  }
+
+  .cj-about__metal {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+    text-align: center;
+  }
+
+  .cj-about__dot {
+    width: 5.2rem;
+    height: 5.2rem;
+  }
+
+  .cj-about__metal-name {
+    font-size: 1.35rem;
+  }
+
+  .cj-about__metal-note,
+  .cj-about__arrow {
+    display: none;
+  }
+}

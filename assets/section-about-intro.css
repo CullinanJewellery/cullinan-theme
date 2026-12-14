@@ -179,11 +179,13 @@ a.about-intro__link:hover {
 }
 
 @media screen and (max-width: 749px) {
+  /* The photograph keeps its size and the stage ends a little under the hands, so no empty sky is left. */
   .about-intro__stage {
-    height: 52rem;
+    height: 36rem;
   }
 
   .about-intro__photo {
+    height: 52rem;
     object-position: 50% 50%;
   }
 
@@ -199,13 +201,53 @@ a.about-intro__link:hover {
     margin-top: 1rem;
   }
 
-  /* Five links: the last one takes the whole row. */
-  .about-intro__item:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .about-intro--photo .about-intro__heading {
+    font-size: 4.4rem;
   }
 
-  .about-intro__item:last-child:nth-child(odd) .about-intro__link {
-    justify-content: center;
-    padding-left: 1.4rem;
+  .about-intro--photo .about-intro__text {
+    font-size: 1.6rem;
+    line-height: 1.5;
+  }
+
+  .about-intro--photo .about-intro__inner {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  /* One row, swiped sideways: five links under each other took a third of the screen (owner, 2026-12-14). */
+  .about-intro--photo .about-intro__links {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    margin: 0 -1.5rem;
+    padding: 0.4rem 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .about-intro--photo .about-intro__links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .about-intro--photo .about-intro__item {
+    flex: none;
+  }
+
+  .about-intro--photo .about-intro__link {
+    min-height: 4.4rem;
+    padding-right: 1.6rem;
+    white-space: nowrap;
+  }
+
+  .about-intro--photo .about-intro__icon {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .about-intro--photo .about-intro__icon .benefit__icon {
+    width: 2rem;
+    height: 2rem;
   }
 }

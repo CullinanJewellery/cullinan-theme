@@ -6,8 +6,8 @@
 
   Spec: heading and one line on the left, then up to four steps side by side, each a square photograph with its number,
   a short title and one or two sentences; the second and fourth stand a little lower, so the row reads as a path. Under
-  them a hairline row of promises, each a line icon, a title and one sentence. Phones: the steps are a row swiped
-  sideways with the next one peeking in; the promises stand under each other. Only facts from CLAUDE.md.
+  them a hairline row of promises, each a line icon, a title and one sentence. Phones: the steps are
+  two rows of two, the promises one row of three with their titles only. Only facts from CLAUDE.md.
 {%- endcomment -%}
 {%- liquid
   assign cj_reveal = ''
@@ -39,7 +39,7 @@
       {%- endif -%}
     </div>
 
-    <ol class="cj-steps__list" role="list" tabindex="0" aria-label="{{ section.settings.heading | escape }}">
+    <ol class="cj-steps__list" role="list">
       {%- for block in section.blocks -%}
         {%- if block.type != 'step' -%}{%- continue -%}{%- endif -%}
         {%- assign cj_n = cj_n | plus: 1 -%}
@@ -55,7 +55,7 @@
               {{
                 block.settings.image
                 | image_url: width: 1000
-                | image_tag: class: 'cj-steps__image', widths: '350, 500, 700, 1000', sizes: '(min-width: 990px) 24vw, 74vw', loading: 'lazy'
+                | image_tag: class: 'cj-steps__image', widths: '350, 500, 700, 1000', sizes: '(min-width: 990px) 24vw, 46vw', loading: 'lazy'
               }}
             {%- endif -%}
           </div>
