@@ -9,6 +9,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: band text, him centred on phones, Листопад – пръстен lying photos (owner)
+
+- **Band „Вие избирате“ in collections:** „Открийте бижутата с любимия ви камък и цвят злато. По поръчка изработваме бижуто и с друг камък,
+  метал или размер.“ (was „Докоснете цвят и вижте бижутата в него. …“; owner: "sound bad make it professional and luxury").
+- **За него, phones:** picture moved to the right, boxes centred (`object-position: 36%`; before 50% with --gift-x -1.2%, zoom 1.03).
+- **Листопад – пръстен:** the three lying photos with white stones are marked „… злато, бял цирконий“ and show only with the white stone
+  (`tools/owner-list-2026-12-13.mjs listopad-white`). Same marking still missing (asked the owner): second photos of Жар – висулка,
+  Патечка – обеци, Скреж – обеци.
+
 ## 2026-12-14: „За нас“: true circles, rings round the metals, all links in sight (owner)
 
 - Stone circles have one fixed size (they stretched to ellipses on the owner's phone); the same thin ring stands round the

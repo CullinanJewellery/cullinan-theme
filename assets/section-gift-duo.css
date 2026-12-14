@@ -232,8 +232,14 @@ a.gift-duo__panel:focus-visible {
   }
 
   .gift-duo__panel--espresso picture {
-    --gift-x: -1.2%;
-    --gift-zoom: 1.03;
+    --gift-x: 0%;
+    --gift-zoom: 1;
+  }
+
+  /* 2026-12-14 (owner: him to the right on phones "so it gets centered"): the photo is wider than the panel, so another
+     part of it is shown; both boxes stand with the same space left and right. */
+  .gift-duo__panel--espresso picture .gift-duo__image {
+    object-position: 36% 50%;
   }
 
   a.gift-duo__panel.is-live .gift-duo__frame,

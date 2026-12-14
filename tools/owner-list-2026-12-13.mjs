@@ -183,6 +183,18 @@ const steps = {
     }
     const p = product(h); p.media.nodes.forEach((m, i) => console.log(i, fileOf(m), '|', m.alt, '|', [...new Set(p.variants.filter((v) => v.media.nodes[0]?.id === m.id).map((v) => stone(v) + ' ' + metal(v)))].join(';'), p.variants.filter((v) => v.media.nodes[0]?.id === m.id).length));
   },
+  // 2026-12-14 (owner: "a bug ... one with the chosen stone and one with the white zircons"): the lying photos with white
+  // stones were marked with the metal only, so they stood beside every stone colour. Way back: alt „14К … злато“.
+  'listopad-white'() {
+    const p = product('listopad-prasten');
+    for (const [m, l] of M) {
+      const o = p.media.nodes.find((x) => fileOf(x) === `16-komplekt-s-lista-prasten-${l}-01`), alt = `14К ${m} злато, бял цирконий`;
+      if (!o) throw new Error('no lying photo ' + l);
+      if (p.variants.some((v) => v.media.nodes[0]?.id === o.id)) throw new Error('variants on it ' + l);
+      console.log(fileOf(o), '|', o.alt, '->', alt);
+      if (APPLY && o.alt !== alt) gql(`mutation($p:ID!,$m:[UpdateMediaInput!]!){productUpdateMedia(productId:$p,media:$m){media{id alt} mediaUserErrors{field message}}}`, { p: p.id, m: [{ id: o.id, alt }] });
+    }
+  },
   // The earrings of Лазур and Зора are one model (owner). Зора's product stays (it has the review), takes Лазур's name,
   // photos, address and collections; Лазур's old product becomes a draft.
   async merge() {
