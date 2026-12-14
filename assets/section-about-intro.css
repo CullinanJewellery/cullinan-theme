@@ -215,39 +215,46 @@ a.about-intro__link:hover {
     padding-bottom: 2rem;
   }
 
-  /* One row, swiped sideways: five links under each other took a third of the screen (owner, 2026-12-14). */
+  /* Six links, all in sight: three and three, the icon's circle above its name (owner, 2026-12-14: a swipe row hid
+     them). */
   .about-intro--photo .about-intro__links {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0.8rem;
-    margin: 0 -1.5rem;
-    padding: 0.4rem 1.5rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .about-intro--photo .about-intro__links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .about-intro--photo .about-intro__item {
-    flex: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8rem 0.8rem;
+    margin: 0;
   }
 
   .about-intro--photo .about-intro__link {
-    min-height: 4.4rem;
-    padding-right: 1.6rem;
-    white-space: nowrap;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 1.35rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .about-intro--photo a.about-intro__link:hover {
+    background: none;
   }
 
   .about-intro--photo .about-intro__icon {
-    width: 3.6rem;
-    height: 3.6rem;
+    width: 5.6rem;
+    height: 5.6rem;
+    background-color: rgb(235 223 216);
   }
 
   .about-intro--photo .about-intro__icon .benefit__icon {
-    width: 2rem;
-    height: 2rem;
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+}
+
+/* Computers: the history begins right under the links, so its own link is for phones, where it makes six. */
+@media screen and (min-width: 750px) {
+  .about-intro--photo .about-intro__item:first-child:nth-last-child(6) {
+    display: none;
   }
 }

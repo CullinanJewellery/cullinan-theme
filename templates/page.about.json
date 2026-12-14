@@ -20,6 +20,14 @@
     "intro": {
       "type": "about-intro",
       "blocks": {
+        "link_history": {
+          "type": "jump_link",
+          "settings": {
+            "label": "Нашата история",
+            "target": "istoriya",
+            "icon": "clock"
+          }
+        },
         "link_inspiration": {
           "type": "jump_link",
           "settings": {
@@ -62,6 +70,7 @@
         }
       },
       "block_order": [
+        "link_history",
         "link_inspiration",
         "link_design",
         "link_stones",
