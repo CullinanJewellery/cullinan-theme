@@ -200,9 +200,9 @@
                 {%- if shop.customer_accounts_enabled -%}
                   <li class="medium-hide large-up-hide">
                     {%- if customer -%}
-                      <a href="{{ routes.account_url }}" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>Моят профил</a>
+                      <a href="{{ routes.all_products_collection_url }}?view=profile" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>Моят профил</a>
                     {%- else -%}
-                      <a href="{{ routes.account_login_url }}" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>Вход / Регистрация</a>
+                      <a href="{{ routes.all_products_collection_url }}?view=profile" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>Вход / Регистрация</a>
                     {%- endif -%}
                   </li>
                 {%- endif -%}
