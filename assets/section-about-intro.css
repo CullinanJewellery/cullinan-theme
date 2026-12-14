@@ -180,7 +180,7 @@ a.about-intro__link:hover {
 
 @media screen and (max-width: 749px) {
   .about-intro__stage {
-    height: 46rem;
+    height: 52rem;
   }
 
   .about-intro__photo {
@@ -188,7 +188,15 @@ a.about-intro__link:hover {
   }
 
   .about-intro__over {
-    padding-top: 4.4rem;
+    padding-top: 2.8rem;
+  }
+
+  .about-intro__eyebrow {
+    margin-bottom: 0.8rem;
+  }
+
+  .about-intro--photo .about-intro__text {
+    margin-top: 1rem;
   }
 
   /* Five links: the last one takes the whole row. */
