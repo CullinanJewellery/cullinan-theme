@@ -211,8 +211,8 @@ collection), **social band** („Още от нашите бижута“ / „�
   `cj-about-chapter` istoriya (look `year`) and vdahnovenie (`dark`) → `cj-about-steps` dizain → `cj-about-stones` kamani →
   `cj-about-chapter` materiali (`metals`) → FAQ vaprosi → new pieces. Styles in `section-cj-about.css`; the photograph of the six
   rings is the asset `cj-about-stones.jpg`, its points are block settings in percent. `split-story` and `cj-design-points` are unused.
-- **Контакти** (`templates/page.contact.json`): `page-banner` (picture, veil) → `contact-methods` rows: e-mail form,
-  phone (button only), shop (address, hours, map link).
+- **Контакти** (`templates/page.contact.json`, since 2026-12-14): `page-banner` (picture, veil) → `cj-contact`: round icons, open
+  form with topic pills, links to answers. `contact-methods` (the closed rows) is unused.
 - `main-page.liquid` has `show_title` (off where the template brings its own heading).
 - **Отказ от договора** (`templates/page.withdrawal.json`, `sections/cj-withdrawal.liquid`, 2026-11-03): the EU
   online withdrawal function. Shopify's contact form with subject „Отказ от договора“ (name, email, order number,

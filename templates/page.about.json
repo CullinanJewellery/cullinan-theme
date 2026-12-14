@@ -25,7 +25,7 @@
           "settings": {
             "label": "Нашата история",
             "target": "istoriya",
-            "icon": "clock"
+            "icon": "book"
           }
         },
         "link_inspiration": {
@@ -41,7 +41,7 @@
           "settings": {
             "label": "Нашият дизайн",
             "target": "dizain",
-            "icon": "ring-tools"
+            "icon": "pencil"
           }
         },
         "link_stones": {
@@ -57,7 +57,7 @@
           "settings": {
             "label": "Нашите материали",
             "target": "materiali",
-            "icon": "crystals"
+            "icon": "bars"
           }
         },
         "link_faq": {

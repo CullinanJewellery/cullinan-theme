@@ -9,6 +9,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: Контакти redesigned; three new icons on „За нас“ (owner)
+
+- **Контакти:** new section `cj-contact`: round icons (call, e-mail, Instagram, Facebook), the form open at once with topic pills and a
+  workshop photograph beside it on computers, links to questions, delivery, returns. The phone number is still not printed and the
+  shop stays off the page. Banner centred on phones. Way back: `templates/page.contact.json` and `section-page-banner.css` of ba48d0c6
+  (`contact-methods` stays in the theme).
+- **„За нас“ links:** book (история), pencil (дизайн), gold bars (материали) instead of clock, ring with tweezers, crystal.
+
 ## 2026-12-14: band text, him centred on phones, Листопад – пръстен lying photos (owner)
 
 - **Band „Вие избирате“ in collections:** „Открийте бижутата с любимия ви камък и цвят злато. По поръчка изработваме бижуто и с друг камък,

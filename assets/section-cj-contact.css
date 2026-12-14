@@ -1,0 +1,322 @@
+/* Контакти (sections/cj-contact.liquid, 2026-12-14): round icons, the open form, links to the answers. */
+.cj-contact__ways {
+  padding-top: 3.2rem;
+  padding-bottom: 3.2rem;
+}
+
+.cj-contact__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-contact__way {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cj-contact__icon {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: rgb(235 223 216);
+  transition: background-color 0.3s ease;
+}
+
+.cj-contact__icon .benefit__icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  stroke-width: 1.25px;
+}
+
+.cj-contact__icon svg:not(.benefit__icon) {
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+a.cj-contact__way:hover .cj-contact__icon {
+  background: rgb(225 205 194);
+}
+
+a.cj-contact__way:focus-visible,
+a.cj-contact__link:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.4rem;
+}
+
+/* ---- The form ---- */
+.cj-contact__media {
+  display: none;
+}
+
+.cj-contact__panel {
+  padding: 4.4rem 1.5rem 4.8rem;
+}
+
+.cj-contact__words {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.cj-contact__heading {
+  margin: 0;
+  font-size: clamp(2.8rem, 3vw, 4.4rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.cj-contact__text {
+  margin: 1rem 0 0;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.cj-contact__status {
+  margin: 2.4rem 0 0;
+  padding: 1.4rem 1.6rem;
+  background: #fff;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cj-contact__topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  min-width: 0;
+  margin: 2.4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.cj-contact__topic {
+  position: relative;
+  cursor: pointer;
+}
+
+.cj-contact__topic input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cj-contact__topic span {
+  display: block;
+  padding: 1.1rem 1.6rem;
+  border: 0.1rem solid rgba(42, 30, 26, 0.3);
+  border-radius: 99rem;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.cj-contact__topic input:checked + span {
+  border-color: rgb(42 30 26);
+  background: rgb(42 30 26);
+  color: #fff;
+}
+
+.cj-contact__topic input:focus-visible + span {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.3rem;
+}
+
+.cj-contact__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+}
+
+.cj-contact__fields .field {
+  margin: 0;
+  background: #fff;
+}
+
+.cj-contact__fields .field .field__input {
+  background-color: #fff;
+}
+
+.cj-contact__wide {
+  grid-column: 1 / -1;
+}
+
+.cj-contact__send.button {
+  width: 100%;
+  margin-top: 1.6rem;
+}
+
+/* ---- The links ---- */
+.cj-contact__help {
+  padding-top: 4.4rem;
+  padding-bottom: 4.8rem;
+}
+
+.cj-contact__links {
+  max-width: 96rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-contact__links li {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.14);
+}
+
+.cj-contact__link {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.8rem 0.4rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.cj-contact__link-icon {
+  flex: none;
+}
+
+.cj-contact__link-icon .benefit__icon {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  stroke-width: 1.25px;
+}
+
+.cj-contact__link-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cj-contact__link-title {
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.cj-contact__link-text {
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.cj-contact__arrow {
+  flex: none;
+  transition: transform 0.3s ease;
+}
+
+/* Phones: the four topics in one row. */
+@media screen and (max-width: 749px) {
+  .cj-contact__topics {
+    gap: 0.6rem;
+  }
+
+  .cj-contact__topic span {
+    padding: 1.1rem 1.2rem;
+    font-size: 1.35rem;
+  }
+}
+
+@media (hover: hover) {
+  a.cj-contact__link:hover .cj-contact__arrow {
+    transform: translateX(0.4rem);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cj-contact__ways {
+    padding-top: 5.6rem;
+    padding-bottom: 5.6rem;
+  }
+
+  .cj-contact__way {
+    font-size: 1.6rem;
+  }
+
+  .cj-contact__icon {
+    width: 7.6rem;
+    height: 7.6rem;
+  }
+
+  .cj-contact__icon .benefit__icon {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .cj-contact__band:not(.cj-contact__band--plain) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cj-contact__media {
+    position: relative;
+    display: block;
+  }
+
+  .cj-contact__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cj-contact__panel {
+    padding: 8rem 4rem;
+  }
+
+  .cj-contact__text {
+    font-size: 1.7rem;
+  }
+
+  .cj-contact__help {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+
+  .cj-contact__links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.2rem;
+    max-width: none;
+    margin-top: 4rem;
+  }
+
+  .cj-contact__links li {
+    border: 0.1rem solid rgba(var(--color-foreground), 0.14);
+  }
+
+  .cj-contact__link {
+    height: 100%;
+    padding: 2.8rem 2.4rem;
+  }
+}
