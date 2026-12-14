@@ -21,7 +21,7 @@
       "type": "page-banner",
       "settings": {
         "heading": "Как можем да помогнем?",
-        "text": "<p>Имате въпрос за бижу, размер или гравиране? Вижте <a href=\"/pages/за-нас#vaprosi\" title=\"Въпроси и отговори\">Въпроси и отговори</a>.</p><p>За нас грижата за клиента е най-важна — подхождаме лично и с внимание към всеки.</p>",
+        "text": "<p>Имате въпрос за бижу, размер или гравиране? Ще ви отговорим лично.</p>",
         "color_scheme": "scheme-5",
         "image": "shopify://shop_images/ChatGPT_Image_Sep_15_2026_12_04_20_PM.png",
         "overlay_opacity": 0,
@@ -29,39 +29,53 @@
       }
     },
     "methods": {
-      "type": "contact-methods",
+      "type": "cj-contact",
       "blocks": {
-        "email": {
-          "type": "form",
+        "faq": {
+          "type": "help_link",
           "settings": {
-            "icon": "envelope",
-            "title": "Имейл",
-            "text": "<p>Изпратете ни съобщение и ще ви отговорим възможно най-скоро.</p>",
-            "button_label": "Изпратете",
-            "success_message": "Благодарим! Получихме съобщението ви и ще се свържем с вас възможно най-скоро.",
-            "error_message": "Моля, въведете валиден имейл адрес."
+            "icon": "question",
+            "title": "Въпроси и отговори",
+            "text": "Размер, грижа и изработка",
+            "link": "/pages/за-нас#vaprosi"
           }
         },
-        "phone": {
-          "type": "phone",
+        "delivery": {
+          "type": "help_link",
           "settings": {
-            "icon": "phone",
-            "title": "Телефон",
-            "phone": "+359 88 287 4895",
-            "text": "<p>Предпочитате да поговорим? Ще се радваме да чуем от вас.</p>",
-            "button_label": "Обадете се"
+            "icon": "delivery-truck",
+            "title": "Доставка",
+            "text": "С Еконт до офис или адрес",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "returns": {
+          "type": "help_link",
+          "settings": {
+            "icon": "return-arrow",
+            "title": "Връщане и замяна",
+            "text": "14 дни за връщане или замяна",
+            "link": "/policies/refund-policy"
           }
         }
       },
       "block_order": [
-        "email",
-        "phone"
+        "faq",
+        "delivery",
+        "returns"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "panel_color_scheme": "scheme-8",
-        "padding_top": 72,
-        "padding_bottom": 32
+        "phone": "+359 88 287 4895",
+        "email": "cullinanjewellery.bg@gmail.com",
+        "image": "shopify://shop_images/kak-se-razhda-03-finishing.jpg",
+        "heading": "Пишете ни",
+        "text": "Разкажете ни какво бижу търсите и ще се свържем с вас възможно най-скоро.",
+        "topics": "Въпрос за бижу, Размер, Гравиране, Поръчка",
+        "button_label": "Изпратете",
+        "success_message": "Благодарим! Получихме съобщението ви и ще се свържем с вас възможно най-скоро.",
+        "error_message": "Моля, въведете валиден имейл адрес.",
+        "help_heading": "Може би търсите",
+        "color_scheme": "scheme-2"
       }
     }
   },
