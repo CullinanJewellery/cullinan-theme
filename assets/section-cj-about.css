@@ -41,7 +41,7 @@
 
 .cj-about__year {
   margin: 0;
-  font-size: clamp(11rem, 33vw, 18rem);
+  font-size: clamp(11rem, 41vw, 18rem);
   font-weight: 300;
   line-height: 0.8;
   letter-spacing: -0.04em;
@@ -431,6 +431,10 @@ a.cj-about__metal:focus-visible {
 .cj-stones-story__media {
   position: relative;
   align-self: start;
+}
+
+.cj-stones-story__picture {
+  position: relative;
   aspect-ratio: 1;
 }
 
@@ -492,11 +496,20 @@ a.cj-about__metal:focus-visible {
   outline-offset: -0.2rem;
 }
 
-/* The label stands on the photograph's empty top. */
+/* Phones: the label is a line under the photograph. Computers: it stands on the photograph's empty top. */
 .cj-stones-story__labels {
-  position: absolute;
-  top: 6%;
-  left: 6%;
+  padding: 1.8rem 1.5rem;
+  background: #fff;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-stones-story__labels {
+    position: absolute;
+    top: 6%;
+    left: 6%;
+    padding: 0;
+    background: none;
+  }
 }
 
 .cj-stones-story__label {
@@ -513,13 +526,13 @@ a.cj-about__metal:focus-visible {
 }
 
 .cj-stones-story__name {
-  font-size: clamp(2.4rem, 2.6vw, 3.8rem);
+  font-size: clamp(2rem, 2.6vw, 3.8rem);
   font-weight: 500;
   line-height: 1.1;
 }
 
 .cj-stones-story__meaning {
-  font-size: clamp(1.7rem, 1.5vw, 2.2rem);
+  font-size: clamp(1.5rem, 1.5vw, 2.2rem);
   font-style: italic;
   line-height: 1.3;
 }
@@ -536,6 +549,29 @@ a.cj-about__metal:focus-visible {
 .cj-stones-story__label:focus-visible {
   outline: 0.2rem solid rgb(42 30 26);
   outline-offset: 0.6rem;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-stones-story__label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.6rem;
+  }
+
+  .cj-stones-story__label .cj-stones-story__meaning {
+    grid-column: 1;
+  }
+
+  .cj-stones-story__label .cj-stones-story__go {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .cj-stones-story__label[hidden] {
+    display: none;
+  }
 }
 
 @keyframes cj-stone-label {
@@ -616,6 +652,22 @@ a.cj-about__metal:focus-visible {
 
 .cj-stones-story__button {
   margin-top: 3.6rem;
+}
+
+/* Phones: the six circles fit one row. */
+@media screen and (max-width: 749px) {
+  .cj-stones-story__circles {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .cj-stones-story__circle {
+    width: 100%;
+    max-width: 5.2rem;
+    height: auto;
+    aspect-ratio: 1;
+  }
 }
 
 @media screen and (min-width: 990px) {

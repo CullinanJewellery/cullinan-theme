@@ -20,6 +20,7 @@
   class="cj-stones-story color-{{ section.settings.color_scheme }} gradient"
 >
   <div class="cj-stones-story__media">
+    <div class="cj-stones-story__picture">
     <img
       class="cj-stones-story__image"
       src="{{ 'cj-about-stones.jpg' | asset_url }}"
@@ -40,6 +41,7 @@
         {{ block.shopify_attributes }}
       ></button>
     {%- endfor -%}
+    </div>
     <div class="cj-stones-story__labels" aria-live="polite">
       {%- for block in section.blocks -%}
         {%- liquid
