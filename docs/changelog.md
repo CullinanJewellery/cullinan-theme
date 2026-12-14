@@ -9,6 +9,21 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: phone homepage, new phone hero photograph, pieces 54-58 gold only (owner)
+
+Phones only; computers unchanged.
+- **Hero**: new photograph (Higgsfield, nano_banana_2_1). Owner: use ring 48 (Морска звезда), a woman touching her face or hair,
+  another model, a clean luxury background, the jewellery exactly the same. Ivory studio, black satin dress, the ring with red
+  stones. The ring was redone from the product photo on a close crop and joined back at its real size. Files:
+  `assets/cj-hero-phone-750/-1100/-1500.jpg`, setting "Phone image from the theme" (`mobile_asset`) in `sections/image-banner.liquid`;
+  original `Коледа - начална снимка/Морска звезда - телефон.jpg`. The shade under the words: end of the hero block in `crown.css`.
+  Way back: choose `hero-koleda-model-telefon-3.jpg` as Phone image in the theme editor (it wins over the theme file).
+- **За нея и за него**: the two panels run to the screen edges and are taller (3 / 5). Way back: `section-gift-duo.css`, phone block.
+- **Вие избирате златото и камъка**: name, choice and price hidden on phones, the button stays. Way back: `section-your-choice.css`.
+- **Всеки камък има значение**: opens on Сапфир, Рубин, Изумруд (setting "Stone in the middle on phones" = 3). Way back: set it to 1.
+- **Pieces 54-58**: silver removed from all ten products (the owner never said they are made in silver). Rule: new products are
+  gold only; silver only for pieces the owner names. The entry below that says they come in silver is out of date.
+
 ## 2026-12-14: pieces 54–58 in the store, photographs for „За нея и за него“, clean floor for „Ажурна лъжичка“
 
 - **Spoon** (owner: "yes clean it and replace it"): a grey dot in a small square and the faint wide squares on the floor of
