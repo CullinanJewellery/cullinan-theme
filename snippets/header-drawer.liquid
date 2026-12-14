@@ -78,13 +78,14 @@
                           <ul class="menu-drawer__menu list-menu" role="list" tabindex="-1">
                             {%- comment -%}
                               2026-12-13 (owner's OK): the picture with „Всички …“ closes the page, as on computers, and
-                              the Navigation's own link to the same page is left out, so it is not there twice. In a
-                              long list (Зодии) the link stays: there the picture is far below.
+                              the Navigation's own link to the same page is left out, so it is not there twice.
+                              2026-12-14 (owner): „Всички …“ is also the first line of every list.
                             {%- endcomment -%}
                             {%- capture cj_promo_href -%}{%- render 'cj-menu-promo', link: link, section: section, part: 'href' -%}{%- endcapture -%}
                             {%- assign cj_promo_tail = cj_promo_href | strip | url_decode | downcase | split: '?' | first | split: '/collections/' | last -%}
+                            {%- render 'cj-menu-promo', link: link, section: section, part: 'first' -%}
                             {%- for childlink in link.links -%}
-                              {%- if cj_promo_tail != blank and link.links.size <= 9 and childlink.links == blank -%}
+                              {%- if cj_promo_tail != blank and childlink.links == blank -%}
                                 {%- assign cj_child_tail = childlink.url | url_decode | downcase | split: '?' | first | split: '/collections/' | last -%}
                                 {%- if cj_child_tail == cj_promo_tail -%}{%- continue -%}{%- endif -%}
                               {%- endif -%}

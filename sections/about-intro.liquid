@@ -12,18 +12,49 @@
   links 200 x 57px with 30px between them, each a rounded pill with its picture
   in a 51px circle. Rounded here at the owner's request (2026-09-13), though
   the rest of the site keeps square corners.
-{%- endcomment -%}
 
-<div class="about-intro color-{{ section.settings.color_scheme }} gradient">
+  2026-12-14 (owner: "you make a better design for the whole page За нас"): with a Photograph the opening is the picture
+  across the whole screen, the small line, the title and the sentence on its empty top part, and the links on the
+  white under it. Without one it stays the plain centred title. The photograph must be empty at the top.
+{%- endcomment -%}
+{%- assign cj_photo = section.settings.image -%}
+
+<div class="about-intro{% if cj_photo != blank %} about-intro--photo{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  {%- if cj_photo != blank -%}
+    <div class="about-intro__stage">
+      {{
+        cj_photo
+        | image_url: width: 2400
+        | image_tag:
+          class: 'about-intro__photo',
+          widths: '750, 1100, 1500, 1900, 2400',
+          sizes: '(max-width: 749px) 170vw, 100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: cj_photo.alt
+      }}
+      <div class="about-intro__over">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="about-intro__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h1 class="about-intro__heading">{{ section.settings.heading | escape }}</h1>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="about-intro__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
   <div
     class="about-intro__inner page-width"
     style="--about-intro-pt: {{ section.settings.padding_top | divided_by: 10.0 }}rem; --about-intro-pb: {{ section.settings.padding_bottom | divided_by: 10.0 }}rem;"
   >
-    {%- if section.settings.heading != blank -%}
+    {%- if section.settings.heading != blank and cj_photo == blank -%}
       <h1 class="about-intro__heading">{{ section.settings.heading | escape }}</h1>
     {%- endif -%}
 
-    {%- if section.settings.text != blank -%}
+    {%- if section.settings.text != blank and cj_photo == blank -%}
       <p class="about-intro__text">{{ section.settings.text | escape }}</p>
     {%- endif -%}
 
@@ -61,6 +92,18 @@
   "class": "section",
   "max_blocks": 6,
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photograph",
+      "info": "Across the whole screen, with the title on its empty top part. Empty: a plain centred title."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading",
+      "info": "Shown only with a photograph."
+    },
     {
       "type": "text",
       "id": "heading",
