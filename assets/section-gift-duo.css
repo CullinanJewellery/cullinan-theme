@@ -32,6 +32,7 @@
 }
 
 .gift-duo__text {
+  text-wrap: balance;
   margin-top: 1.8rem;
   font-size: 1.7rem;
   line-height: 1.55;
@@ -83,7 +84,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: translateX(var(--gift-x, 0)) scale(var(--gift-zoom, 1));
   transition: transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 2026-12-14 (owner: "a little bit to the left ... zoom them very little"): the theme's own box photographs sit a touch
+   to the left, him more than her. The shift stays under half of the zoom, so no edge shows. Way back: delete. */
+.gift-duo__panel--rose picture {
+  --gift-x: -1.4%;
+  --gift-zoom: 1.04;
+}
+
+.gift-duo__panel--espresso picture {
+  --gift-x: -2.4%;
+  --gift-zoom: 1.055;
 }
 
 /* The shade: only the lower part, where the words are. */
@@ -162,7 +176,7 @@
 a.gift-duo__panel:hover .gift-duo__image,
 a.gift-duo__panel:focus-visible .gift-duo__image,
 a.gift-duo__panel.is-live .gift-duo__image {
-  transform: scale(1.05);
+  transform: translateX(var(--gift-x, 0)) scale(calc(var(--gift-zoom, 1) + 0.05));
 }
 
 a.gift-duo__panel:hover .gift-duo__frame,
@@ -209,6 +223,17 @@ a.gift-duo__panel:focus-visible {
 
   .gift-duo__frame {
     inset: 0.9rem;
+  }
+
+  /* Phones: the panels are narrow, so less of both, and the boxes stay inside the frame line. */
+  .gift-duo__panel--rose picture {
+    --gift-x: -0.8%;
+    --gift-zoom: 1.02;
+  }
+
+  .gift-duo__panel--espresso picture {
+    --gift-x: -1.2%;
+    --gift-zoom: 1.03;
   }
 
   a.gift-duo__panel.is-live .gift-duo__frame,

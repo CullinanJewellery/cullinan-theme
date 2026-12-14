@@ -1,0 +1,707 @@
+/* The About page (2026-12-14, owner: "you make a better design for the whole page За нас"): chapters, steps, stones.
+   sections/cj-about-chapter.liquid, cj-about-steps.liquid, cj-about-stones.liquid. Way back: templates/page.about.json
+   of commit 482df33e (the split-story and design-points sections are still in the theme). */
+
+.cj-about__heading {
+  margin: 0;
+  font-size: clamp(3.2rem, 3.5vw, 5rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.cj-about__lead {
+  margin: 2rem 0 0;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgb(var(--color-foreground));
+  text-wrap: pretty;
+}
+
+.cj-about__body {
+  margin-top: 1.6rem;
+  font-size: 1.7rem;
+  line-height: 1.75;
+}
+
+.cj-about__body > * {
+  margin: 0;
+}
+
+.cj-about__body > * + * {
+  margin-top: 1.2rem;
+}
+
+/* ---- A large number and the text ---- */
+.cj-about--year .cj-about__inner {
+  padding-top: 5.6rem;
+  padding-bottom: 6.4rem;
+}
+
+.cj-about__year {
+  margin: 0;
+  font-size: clamp(11rem, 41vw, 18rem);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  color: rgb(206 170 157);
+}
+
+.cj-about--year .cj-about__words {
+  margin-top: 4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-about--year .cj-about__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    padding-top: 12rem;
+    padding-bottom: 12rem;
+  }
+
+  .cj-about__year {
+    font-size: clamp(18rem, 19vw, 30rem);
+  }
+
+  .cj-about--year .cj-about__words {
+    margin-top: 0;
+    padding-left: clamp(4rem, 5vw, 8rem);
+    border-left: 0.1rem solid rgba(var(--color-foreground), 0.18);
+  }
+}
+
+/* ---- Dark: the photograph runs into the ground ---- */
+.cj-about--dark {
+  position: relative;
+  overflow: hidden;
+  background: #14141d;
+  color: #fff;
+}
+
+.cj-about--dark .cj-about__lead,
+.cj-about--dark .cj-about__heading {
+  color: #fff;
+}
+
+.cj-about--dark .cj-about__body {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cj-about--dark .cj-about__media {
+  aspect-ratio: 4 / 3;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+
+.cj-about__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cj-about--dark .cj-about__inner {
+  position: relative;
+  padding-top: 1.6rem;
+  padding-bottom: 6.4rem;
+}
+
+.cj-about__figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4rem 5.6rem;
+  margin: 4rem 0 0;
+  padding-top: 3.2rem;
+  border-top: 0.1rem solid rgba(255, 255, 255, 0.22);
+}
+
+.cj-about__figure {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.8rem;
+}
+
+@media screen and (max-width: 749px) {
+  .cj-about__figures {
+    flex-wrap: nowrap;
+    gap: 2.4rem;
+  }
+
+  .cj-about__figure {
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+}
+
+.cj-about__figure dt {
+  max-width: 18rem;
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cj-about__figure dd {
+  margin: 0;
+  font-size: clamp(4rem, 4vw, 5.6rem);
+  font-weight: 300;
+  line-height: 1;
+  color: #fff;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-about--dark .cj-about__media {
+    position: absolute;
+    inset: 0 0 0 38%;
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 32%);
+  }
+
+  .cj-about--dark .cj-about__inner {
+    display: flex;
+    align-items: center;
+    min-height: clamp(60rem, 50vw, 82rem);
+    padding-top: 9.6rem;
+    padding-bottom: 9.6rem;
+  }
+
+  .cj-about--dark .cj-about__words {
+    max-width: 48rem;
+  }
+}
+
+/* ---- The metals: a wide photograph with a panel over its edge ---- */
+.cj-about--metals .cj-about__media {
+  aspect-ratio: 4 / 3;
+}
+
+.cj-about--metals .cj-about__inner {
+  padding-top: 4.8rem;
+  padding-bottom: 6.4rem;
+}
+
+.cj-about__metals {
+  margin: 3.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.14);
+}
+
+.cj-about__metals li {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.14);
+}
+
+.cj-about__metal {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 1.4rem 0;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.cj-about__dot {
+  flex: none;
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 50%;
+  transition: transform 0.4s ease;
+}
+
+.cj-about__metal-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.cj-about__metal-name {
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cj-about__metal-note {
+  font-size: 1.4rem;
+  line-height: 1.45;
+  color: rgba(var(--color-foreground), 0.72);
+}
+
+.cj-about__arrow {
+  flex: none;
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  a.cj-about__metal:hover .cj-about__dot {
+    transform: scale(1.08);
+  }
+
+  a.cj-about__metal:hover .cj-about__arrow {
+    transform: translateX(0.4rem);
+  }
+}
+
+a.cj-about__metal:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-about--metals {
+    position: relative;
+  }
+
+  .cj-about--metals .cj-about__media {
+    position: absolute;
+    inset: 9.6rem 0 9.6rem 38%;
+    aspect-ratio: auto;
+  }
+
+  .cj-about--metals .cj-about__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(72rem, 60vw, 96rem);
+    padding-top: 14rem;
+    padding-bottom: 14rem;
+    pointer-events: none;
+  }
+
+  .cj-about--metals .cj-about__words {
+    width: 46%;
+    max-width: 56rem;
+    padding: 5.6rem;
+    background: rgb(var(--color-background));
+    pointer-events: auto;
+  }
+}
+
+/* ---- The steps ---- */
+.cj-steps__inner {
+  padding-top: 5.6rem;
+  padding-bottom: 5.6rem;
+}
+
+.cj-steps__lead {
+  max-width: 56rem;
+  margin: 1.6rem 0 0;
+  font-size: 1.7rem;
+  line-height: 1.6;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.cj-steps__list {
+  display: flex;
+  gap: 1.6rem;
+  margin: 3.2rem -1.5rem 0;
+  padding: 0 1.5rem 0.4rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  scrollbar-width: none;
+}
+
+.cj-steps__list::-webkit-scrollbar {
+  display: none;
+}
+
+.cj-steps__list:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.4rem;
+}
+
+.cj-steps__step {
+  flex: 0 0 74%;
+  scroll-snap-align: start;
+}
+
+.cj-steps__photo {
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: rgb(225 205 194);
+}
+
+.cj-steps__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cj-steps__number {
+  margin: 2rem 0 0;
+  font-size: 4rem;
+  font-weight: 300;
+  line-height: 1;
+  color: rgb(176 122 106);
+}
+
+.cj-steps__title {
+  margin: 1.2rem 0 0;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cj-steps__text {
+  margin: 0.8rem 0 0;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.cj-steps__promises {
+  display: grid;
+  gap: 2.4rem;
+  margin: 4.8rem 0 0;
+  padding: 3.2rem 0 0;
+  list-style: none;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.18);
+}
+
+.cj-steps__promise {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.cj-steps__icon {
+  flex: none;
+}
+
+.cj-steps__icon .benefit__icon {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  stroke-width: 1.25;
+}
+
+.cj-steps__promise-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cj-steps__promise-title {
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cj-steps__promise-text {
+  font-size: 1.45rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+@media (hover: hover) {
+  .cj-steps__step:hover .cj-steps__image {
+    transform: scale(1.04);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cj-steps__inner {
+    padding-top: 10.4rem;
+    padding-bottom: 8rem;
+  }
+
+  .cj-steps__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3.2rem;
+    margin: 5.6rem 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .cj-steps__step:nth-child(even) {
+    margin-top: 5.6rem;
+  }
+
+  .cj-steps__promises {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4rem;
+    margin-top: 7.2rem;
+    padding-top: 4.8rem;
+  }
+}
+
+/* ---- The stones ---- */
+.cj-stones-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cj-stones-story__media {
+  position: relative;
+  align-self: start;
+}
+
+.cj-stones-story__picture {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.cj-stones-story__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A point beside every stone: a small white dot with a ring that opens on the chosen one. 44px to touch. */
+.cj-stones-story__point {
+  position: absolute;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin: -2.2rem 0 0 -2.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cj-stones-story__point::before,
+.cj-stones-story__point::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cj-stones-story__point::before {
+  width: 0.9rem;
+  height: 0.9rem;
+  background: #fff;
+  box-shadow: 0 0 0 0.1rem rgba(42, 30, 26, 0.25), 0 0.2rem 0.6rem rgba(42, 30, 26, 0.35);
+}
+
+.cj-stones-story__point::after {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0.1rem solid rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), height 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+.cj-stones-story__point.is-on::after {
+  width: 3.6rem;
+  height: 3.6rem;
+  opacity: 1;
+}
+
+.cj-stones-story__point:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: -0.2rem;
+}
+
+/* Phones: the label is a line under the photograph. Computers: it stands on the photograph's empty top. */
+.cj-stones-story__labels {
+  padding: 1.8rem 1.5rem;
+  background: #fff;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-stones-story__labels {
+    position: absolute;
+    top: 6%;
+    left: 6%;
+    padding: 0;
+    background: none;
+  }
+}
+
+.cj-stones-story__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: rgb(42 30 26);
+  text-decoration: none;
+  animation: cj-stone-label 0.5s ease both;
+}
+
+.cj-stones-story__label[hidden] {
+  display: none;
+}
+
+.cj-stones-story__name {
+  font-size: clamp(2rem, 2.6vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.cj-stones-story__meaning {
+  font-size: clamp(1.5rem, 1.5vw, 2.2rem);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.cj-stones-story__go {
+  align-self: flex-start;
+  margin-top: 0.6rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.1rem solid currentColor;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.cj-stones-story__label:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.6rem;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-stones-story__label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.6rem;
+  }
+
+  .cj-stones-story__label .cj-stones-story__meaning {
+    grid-column: 1;
+  }
+
+  .cj-stones-story__label .cj-stones-story__go {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .cj-stones-story__label[hidden] {
+    display: none;
+  }
+}
+
+@keyframes cj-stone-label {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+}
+
+.cj-stones-story__panel {
+  display: flex;
+  align-items: center;
+}
+
+.cj-stones-story__words {
+  width: 100%;
+  padding: 4rem 1.5rem 5.6rem;
+}
+
+.cj-stones-story__circles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-stones-story__circle {
+  display: block;
+  width: 4.8rem;
+  height: 4.8rem;
+  padding: 0.4rem;
+  border: 0.1rem solid rgba(42, 30, 26, 0.18);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cj-stones-story__circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cj-stones-story__circle.is-on {
+  border-color: rgb(42 30 26);
+  box-shadow: 0 0 0 0.1rem rgb(42 30 26);
+}
+
+.cj-stones-story__circle:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.3rem;
+}
+
+.cj-stones-story__points {
+  display: grid;
+  gap: 1.6rem;
+  margin: 3.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-stones-story__points li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1.4rem;
+  font-size: 1.6rem;
+  line-height: 1.65;
+}
+
+.cj-stones-story__points svg {
+  margin-top: 0.3rem;
+}
+
+.cj-stones-story__button {
+  margin-top: 3.6rem;
+}
+
+/* Phones: the six circles fit one row. */
+@media screen and (max-width: 749px) {
+  .cj-stones-story__circles {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .cj-stones-story__circle {
+    width: 100%;
+    max-width: 5.2rem;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cj-stones-story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cj-stones-story__words {
+    max-width: 68rem;
+    padding: 6.4rem clamp(4rem, 7.4vw, 10.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cj-stones-story__label {
+    animation: none;
+  }
+
+  .cj-stones-story__point::after,
+  .cj-steps__image,
+  .cj-about__dot,
+  .cj-about__arrow {
+    transition: none;
+  }
+}

@@ -9,6 +9,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: „За нас“ redesigned, „Всички …“ first in the menu, no stars in the hero (owner)
+
+- **„За нас“** (owner: "i like the pictures ... add something for the stones like moonmagic but you make a better design for
+  the whole page"): the hands photograph is the opening with the title on its sky (`about-intro`, new Photograph and small line);
+  „Нашата история“ beside a large 1991, „Нашето вдъхновение“ on the diamond photograph's own dark, „Нашите материали“ a panel over the
+  photograph with links to the three golds and silver (all `cj-about-chapter`); „Нашият дизайн“ is four steps with the
+  workshop photographs and three promises (`cj-about-steps`); new „Нашите камъни“ (`cj-about-stones`, `kamani`): one photograph
+  of six of our rings, a point on each stone, its name, meaning and collection, and the true facts about the stones.
+  Footer anchors unchanged. Way back: `templates/page.about.json` of 482df33e; split-story and design-points stay in the theme.
+- **New photograph** `assets/cj-about-stones.jpg`: Higgsfield nano_banana_2_1, 4K, 3 credits, job 5aa4a7ec, references = the
+  finished photos of Грация, Жар, Корона (green), Крило (blue), Вихър (pink), Орбита (black). 4K original in Pictures, `_за нас`.
+- **Menu:** „Всички …“ is the first line of every column and the picture at the end stays (`cj-desktop-menu`, `cj-menu-promo`
+  part 'first', `header-drawer`). Replaces 2026-10-20 / 2026-11-24 / 2026-12-13 (left out).
+- **Hero:** review stars off until there are more reviews (`show_review_rating` false in index.json; true brings them back).
+- **„За нея и за него“:** pictures a touch to the left and 2–5% larger (`--gift-x`, `--gift-zoom`); on a computer they move only
+  under the cursor again, on phones on scroll.
+- **Band in collections:** title „Вие избирате“ (was „Изберете злато и камък“).
+
 ## 2026-12-14: choosing stays in place, gift pictures whole, gold collections, better words (owner)
 
 - **Product page:** choosing metal, colour or stone no longer moves the page or closes the panel. The jump was the gallery

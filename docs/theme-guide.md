@@ -207,10 +207,10 @@ collection), **social band** („Още от нашите бижута“ / „�
 
 ## 8. Story pages
 
-- **За нас** (`templates/page.about.json`): `about-intro` (jump-link pills) → `split-story` panels istoriya and
-  vdahnovenie → `cj-design-points` (anchor dizain, since 2026-11-11: centred heading, four points in two columns, each
-  an `icon-benefit` icon in a white circle with a fine outer ring, title and text; one column on phones; circle turns
-  pink on hover) → `split-story` materiali → questions (anchor vaprosi).
+- **За нас** (`templates/page.about.json`, since 2026-12-14): `about-intro` (photograph with the title, jump-link pills) →
+  `cj-about-chapter` istoriya (look `year`) and vdahnovenie (`dark`) → `cj-about-steps` dizain → `cj-about-stones` kamani →
+  `cj-about-chapter` materiali (`metals`) → FAQ vaprosi → new pieces. Styles in `section-cj-about.css`; the photograph of the six
+  rings is the asset `cj-about-stones.jpg`, its points are block settings in percent. `split-story` and `cj-design-points` are unused.
 - **Контакти** (`templates/page.contact.json`): `page-banner` (picture, veil) → `contact-methods` rows: e-mail form,
   phone (button only), shop (address, hours, map link).
 - `main-page.liquid` has `show_title` (off where the template brings its own heading).

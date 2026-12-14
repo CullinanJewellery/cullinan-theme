@@ -8,7 +8,7 @@
   Accepts:
   - link: {Object} the top-level menu link
   - section: {Object} the header section
-  - part: {String} 'href' or nothing
+  - part: {String} 'href', 'first' (2026-12-14, owner: „Всички …“ as the first line of the list too) or nothing
 
   Usage:
   {% render 'cj-menu-promo', link: link, section: section %}
@@ -49,6 +49,12 @@
 {%- if cj_img != blank or cj_boxes != blank -%}
   {%- if part == 'href' -%}
     {{- cj_href -}}
+  {%- elsif part == 'first' -%}
+    <li>
+      <a class="menu-drawer__menu-item link link--text list-menu__item focus-inset cj-menu-all" href="{{ cj_href }}">
+        <span class="cj-menu-text"><span class="cj-menu-label">{{ cj_label | escape }}</span></span>
+      </a>
+    </li>
   {%- else -%}
     <a class="cj-drawer-promo" href="{{ cj_href }}">
       {%- if cj_boxes != blank -%}

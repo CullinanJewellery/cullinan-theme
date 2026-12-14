@@ -1,0 +1,134 @@
+{{ 'section-cj-about.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  „Нашият дизайн“ on the About page as the way a piece is made (2026-12-14, owner: a better design for the whole page;
+  it replaces the four icon points of 2026-11-11, sections/cj-design-points.liquid, kept in the theme as the way back).
+
+  Spec: heading and one line on the left, then up to four steps side by side, each a square photograph with its number,
+  a short title and one or two sentences; the second and fourth stand a little lower, so the row reads as a path. Under
+  them a hairline row of promises, each a line icon, a title and one sentence. Phones: the steps are a row swiped
+  sideways with the next one peeking in; the promises stand under each other. Only facts from CLAUDE.md.
+{%- endcomment -%}
+{%- liquid
+  assign cj_reveal = ''
+  if settings.animations_reveal_on_scroll
+    assign cj_reveal = ' scroll-trigger animate--slide-in'
+  endif
+  assign cj_n = 0
+  assign cj_promises = 0
+  for block in section.blocks
+    if block.type == 'promise'
+      assign cj_promises = cj_promises | plus: 1
+    endif
+  endfor
+-%}
+
+<div
+  {% if section.settings.anchor != blank %}
+    id="{{ section.settings.anchor | strip | escape }}"
+  {% endif %}
+  class="cj-steps color-{{ section.settings.color_scheme }} gradient"
+>
+  <div class="cj-steps__inner page-width">
+    <div class="cj-steps__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="cj-about__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.lead != blank -%}
+        <p class="cj-steps__lead">{{ section.settings.lead | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <ol class="cj-steps__list" role="list" tabindex="0" aria-label="{{ section.settings.heading | escape }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'step' -%}{%- continue -%}{%- endif -%}
+        {%- assign cj_n = cj_n | plus: 1 -%}
+        <li
+          class="cj-steps__step{{ cj_reveal }}"
+          {% if cj_reveal != '' %}
+            data-cascade style="--animation-order: {{ cj_n }};"
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <div class="cj-steps__photo">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 1000
+                | image_tag: class: 'cj-steps__image', widths: '350, 500, 700, 1000', sizes: '(min-width: 990px) 24vw, 74vw', loading: 'lazy'
+              }}
+            {%- endif -%}
+          </div>
+          <p class="cj-steps__number" aria-hidden="true">{{ cj_n }}</p>
+          <h3 class="cj-steps__title">{{ block.settings.title | escape }}</h3>
+          <p class="cj-steps__text">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    {%- if cj_promises > 0 -%}
+      <ul class="cj-steps__promises" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'promise' -%}{%- continue -%}{%- endif -%}
+          <li class="cj-steps__promise" {{ block.shopify_attributes }}>
+            <span class="cj-steps__icon" aria-hidden="true">{%- render 'icon-benefit', icon: block.settings.icon -%}</span>
+            <span class="cj-steps__promise-words">
+              <span class="cj-steps__promise-title">{{ block.settings.title | escape }}</span>
+              <span class="cj-steps__promise-text">{{ block.settings.text | escape }}</span>
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About steps",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor", "info": "Latin letters, no spaces." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Нашият дизайн" },
+    { "type": "text", "id": "lead", "label": "Line under the heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photograph", "info": "Square." },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "promise",
+      "name": "Promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "certificate",
+          "options": [
+            { "value": "certificate", "label": "Certificate" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "ring-tools", "label": "Ring and tools" },
+            { "value": "brilliant", "label": "Brilliant" },
+            { "value": "box", "label": "Box" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "About steps" }
+  ]
+}
+{% endschema %}
