@@ -22,7 +22,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "Не се сваля. Ръчна изработка.",
+            "text": "Изработени на ръка бижута, които няма да искате да свалите.",
             "text_style": "body"
           }
         },
@@ -307,7 +307,7 @@
             "image": "shopify://shop_images/home-tile-earrings_3305754a-7451-40b7-bccf-763e4c790344.jpg",
             "image_phone": "shopify://shop_images/home-tile-earrings-phone_99fbe1ec-bac4-4ad5-906a-0e5a03381d11.jpg",
             "label": "Обеци",
-            "subline": "Фини акценти, които се носят цял ден.",
+            "subline": "Нежен блясък до лицето, от сутрин до вечер.",
             "link": "/collections/обеци",
             "phone_button": "Вижте обеците",
             "desktop_position": 6
@@ -577,7 +577,7 @@
       "settings": {
         "eyebrow": "Подаръци",
         "heading": "За нея и за него",
-        "text": "<p>Бижу за човека, когото обичате – ръчно изработено и подбрано с мисъл.</p>"
+        "text": "<p>Бижу за човека, когото обичате – изработено на ръка, избрано с внимание.</p>"
       }
     },
     "gift_guide": {
