@@ -5,7 +5,8 @@
 //   - options: „Ring size“ (rings), „Камък“ (own stone first, with the new „Жълт цирконий“), „Jewelry material“;
 //   - with or without white rhodium (55, 56, 57, yellow and rose gold) is a value of the material, „14К жълто злато без
 //     родий“, not a fourth option: size, stone and metal already take Shopify's three;
-//   - silver (plain, с родий, с патина) uses the white gold photos, as on Лъвско сърце (the „сребро“ files are copies).
+//   - gold only: created with the three silvers, removed the same day (owner: "i never told that they were made in
+//     silver"; `… nosilver --apply`). Never add silver to a piece unless the owner says it is made in silver.
 // Photos: the approved PNGs in each piece's metal folders, sent as 2048 px JPEG. Alt = the material value; a worn
 // photo's alt also names the piece's own stone, so it shows only with that stone (snippets/cj-metal-photo.liquid).
 //
@@ -66,6 +67,17 @@ async function uploadMany(files) {
   writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 }
 
+if (ONLY.includes('nosilver')) {
+  const d = gql(`{products(first:10,sortKey:CREATED_AT,reverse:true){nodes{id title descriptionHtml options{id name optionValues{id name}}}}}`).products.nodes;
+  for (const p of d) {
+    if (!/^(Крило|Плитка|Прегръдка|Вечност|Послание)/.test(p.title)) continue;
+    const o = p.options.find((x) => x.name === 'Jewelry material'), del = o.optionValues.filter((v) => v.name.includes('сребро'));
+    console.log(p.title, del.map((v) => v.name).join(', ')); if (!APPLY) continue;
+    if (del.length) gql(`mutation($p:ID!,$o:OptionUpdateInput!,$d:[ID!]){productOptionUpdate(productId:$p,option:$o,optionValuesToDelete:$d,variantStrategy:MANAGE){userErrors{field message}}}`, { p: p.id, o: { id: o.id }, d: del.map((v) => v.id) });
+    gql(`mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{field message}}}`, { p: { id: p.id, descriptionHtml: p.descriptionHtml.replace('Злато 14К (585) или сребро 925, с проба', 'Злато 14К (585), с проба') } });
+  }
+  process.exit();
+}
 if (ONLY.includes('spoon')) {
   const Q = `{productByHandle(handle:"azhurna-lazhichka"){id media(first:30){nodes{id alt status ... on MediaImage{image{url}}}} variants(first:50){nodes{id media(first:1){nodes{id}}}}}}`;
   const p = gql(Q).productByHandle, dir = join(ROOT, '30 Сребърни лъжички и вилица - номер предстои/Лъжичка с халка');
@@ -92,12 +104,12 @@ if (ONLY.includes('spoon')) {
 const M = { y: ['14К жълто злато', 'жълто злато', 'zhalto'], yn: ['14К жълто злато без родий', 'жълто злато', 'zhalto', 1], w: ['14К бяло злато', 'бяло злато', 'byalo'],
   r: ['14К розово злато', 'розово злато', 'rozovo'], rn: ['14К розово злато без родий', 'розово злато', 'rozovo', 1],
   s: ['925 сребро'], sr: ['925 сребро с родий'], sp: ['925 сребро с патина'] };
-const PLAIN = ['y', 'w', 'r', 's', 'sr', 'sp'], RH = ['y', 'yn', 'w', 'r', 'rn', 's', 'sr', 'sp'];
+const PLAIN = ['y', 'w', 'r'], RH = ['y', 'yn', 'w', 'r', 'rn']; // gold only (owner, 2026-12-14: silver only where the owner says so)
 const SIZES = ['53', '54', '55', '56', '57', '58', '59', '60'];
 const CAT = { Пръстен: 'aa-6-9', Обеци: 'aa-6-6', Висулка: 'aa-6-5' };
 const COL = { бял: 'byal', червен: 'cherven', зелен: 'zelen', син: 'sin', розов: 'rozov', черен: 'cheren', жълт: 'zhalt' };
 const WHITE = ['бял', 'червен', 'зелен', 'син', 'розов', 'черен', 'жълт'], RED = ['червен', 'бял', 'зелен', 'син', 'розов', 'черен', 'жълт'];
-const METAL = 'Злато 14К (585) или сребро 925, с проба', BOX = 'Пристига в кутия, с индивидуален сертификат';
+const METAL = 'Злато 14К (585), с проба', BOX = 'Пристига в кутия, с индивидуален сертификат';
 const RHO = 'Редицата с камъни е с бял родий; жълтото и розовото злато може да изберете и без родий';
 const made = { Пръстен: 'Изработен на ръка в нашето ателие', Обеци: 'Изработени на ръка в нашето ателие', Висулка: 'Изработена на ръка в нашето ателие' };
 const D54 = '54 Комплект с камък маркиз - номер предстои', D57 = '57 Комплект безкрайност - номер предстои', D58 = '58 Висулка плочка - номер предстои';

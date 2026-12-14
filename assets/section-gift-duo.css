@@ -193,8 +193,15 @@ a.gift-duo__panel:focus-visible {
     font-size: 1.5rem;
   }
 
+  /* 2026-12-14 (owner: "bigger pictures like how they are next to each other"): the two panels run to the edges of
+     the screen, with a hairline between them, and are taller. Before: inside the page's margins, 3 / 4.4. */
+  .gift-duo__grid {
+    margin-inline: -1.5rem; /* the page-width side padding on phones */
+    gap: 0.4rem;
+  }
+
   .gift-duo__panel {
-    aspect-ratio: 3 / 4.4;
+    aspect-ratio: 3 / 5;
   }
 
   .gift-duo__frame {

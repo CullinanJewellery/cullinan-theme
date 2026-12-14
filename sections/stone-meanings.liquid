@@ -168,6 +168,10 @@
     var originals = [].slice.call(track.querySelectorAll('.stones__item'));
     if (!originals.length) return;
 
+    // The stone in the middle when the page opens (2026-12-14, owner: start with сапфир, рубин, изумруд on phones):
+    // three stones show at once, so the middle one is the ruby, the third stone.
+    var opening = originals[Math.min({{ section.settings.phone_first }}, originals.length) - 1];
+
     var items = originals.slice();
     var clones = [];
     var setWidth = 0;
@@ -181,9 +185,9 @@
       return clones.length > 0;
     }
 
-    // Where the first real stone sits when it is the centred one.
+    // Where the opening stone sits when it is the centred one.
     function home() {
-      var first = originals[0];
+      var first = opening;
       return first.offsetLeft - (track.clientWidth - first.offsetWidth) / 2;
     }
 
@@ -235,7 +239,7 @@
       track.appendChild(after);
       items = [].slice.call(track.querySelectorAll('.stones__item'));
       setWidth = items[originals.length].offsetLeft - items[0].offsetLeft;
-      centreOn(originals[0], false);
+      centreOn(opening, false);
     }
 
     function teardownLoop() {
@@ -343,6 +347,7 @@
   "class": "section",
   "max_blocks": 8,
   "settings": [
+    { "type": "range", "id": "phone_first", "label": "Stone in the middle on phones", "info": "Its place in the list. The stones before and after it show beside it.", "min": 1, "max": 6, "step": 1, "default": 3 },
     {
       "type": "text",
       "id": "heading",
