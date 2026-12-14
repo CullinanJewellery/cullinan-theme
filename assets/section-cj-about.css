@@ -124,6 +124,18 @@
   gap: 0.8rem;
 }
 
+@media screen and (max-width: 749px) {
+  .cj-about__figures {
+    flex-wrap: nowrap;
+    gap: 2.4rem;
+  }
+
+  .cj-about__figure {
+    flex: 1 1 0;
+    justify-content: flex-end;
+  }
+}
+
 .cj-about__figure dt {
   max-width: 18rem;
   font-size: 1.4rem;

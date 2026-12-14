@@ -162,6 +162,7 @@ a.about-intro__link:hover {
 }
 
 .about-intro--photo .about-intro__text {
+  text-wrap: balance;
   margin-top: 1.6rem;
   font-size: 1.8rem;
   color: rgb(42 30 26);
@@ -179,7 +180,7 @@ a.about-intro__link:hover {
 
 @media screen and (max-width: 749px) {
   .about-intro__stage {
-    height: 52rem;
+    height: 46rem;
   }
 
   .about-intro__photo {
