@@ -1,0 +1,130 @@
+{{ 'section-cj-profile.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  „Моят профил“ (2026-12-14, owner: "The profile page can you design it to"). Shopify hosts its own sign-in, orders and
+  address pages (new customer accounts) and a theme cannot redraw them, so this page of ours stands before them:
+  /collections/all?view=profile (templates/collection.profile.json, the same way as „Любими“: no admin page needed). The
+  header's profile icon and „Вход / Регистрация“ / „Моят профил“ in the menus lead here.
+
+  Signed out: a photograph, „Моят профил“, one sentence, „Вход / Регистрация“ (Shopify's page: an e-mail and a code, no
+  password; storefront_login_url brings the customer back here) and what a profile gives.
+  Signed in: „Здравейте, …“, the tiles (orders, details and addresses, saved pieces, contact), the last three orders, „Изход“.
+  Saved pieces live in the browser, not in the profile (assets/wishlist.js), so they are never promised as part of it.
+{%- endcomment -%}
+{%- liquid
+  assign cj_login = routes.storefront_login_url | default: routes.account_login_url
+  assign cj_details = routes.account_profile_url | default: routes.account_addresses_url
+  assign cj_wish = routes.all_products_collection_url | append: '?view=wishlist'
+-%}
+
+<div class="cj-profile">
+  <div class="cj-profile__top color-{{ section.settings.color_scheme }} gradient">
+    <div class="cj-profile__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1800
+          | image_tag: class: 'cj-profile__image', widths: '600, 900, 1300, 1800', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', alt: ''
+        }}
+      {%- else -%}
+        <img class="cj-profile__image" src="{{ 'cj-gift-her.jpg' | asset_url }}" width="1400" height="1738" alt="">
+      {%- endif -%}
+    </div>
+    <div class="cj-profile__panel">
+      <div class="cj-profile__words">
+        {%- if customer -%}
+          <p class="cj-profile__eyebrow">Моят профил</p>
+          <h1 class="cj-profile__heading">
+            {%- if customer.first_name != blank -%}
+              Здравейте, {{ customer.first_name | escape }}
+            {%- else -%}
+              Здравейте
+            {%- endif -%}
+          </h1>
+          <p class="cj-profile__text">Тук са поръчките и данните ви.</p>
+          <a class="button button--primary cj-profile__button" href="{{ routes.account_url }}">Моите поръчки</a>
+          <a class="cj-profile__out" href="{{ routes.account_logout_url }}">Изход</a>
+        {%- else -%}
+          <h1 class="cj-profile__heading">Моят профил</h1>
+          <p class="cj-profile__text">{{ section.settings.text | escape }}</p>
+          <a class="button button--primary cj-profile__button" href="{{ cj_login }}">Вход / Регистрация</a>
+          <p class="cj-profile__note">{{ section.settings.note | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if customer and customer.orders.size > 0 -%}
+    <div class="cj-profile__orders page-width">
+      <h2 class="cj-profile__subheading">Последни поръчки</h2>
+      <ul class="cj-profile__order-list" role="list">
+        {%- for order in customer.orders limit: 3 -%}
+          <li>
+            <a class="cj-profile__order" href="{{ order.customer_url | default: routes.account_url }}">
+              <span class="cj-profile__order-name">Поръчка {{ order.name | escape }}</span>
+              <span>{{ order.created_at | date: '%d.%m.%Y' }}</span>
+              <span>
+                {%- if order.cancelled -%}
+                  Отказана
+                {%- elsif order.fulfillment_status == 'fulfilled' -%}
+                  Изпратена
+                {%- else -%}
+                  Приета
+                {%- endif -%}
+              </span>
+              <span class="cj-profile__order-total">{{ order.total_price | money }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  <nav class="cj-profile__more page-width" aria-label="Моят профил">
+    <ul class="cj-profile__tiles" role="list">
+      <li>
+        <a class="cj-profile__tile" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+          <span class="cj-profile__icon">{%- render 'icon-benefit', icon: 'box' -%}</span>
+          <span class="cj-profile__name">Моите поръчки</span>
+          <span class="cj-profile__line">Вижте докъде е поръчката ви</span>
+        </a>
+      </li>
+      <li>
+        <a class="cj-profile__tile" href="{% if customer %}{{ cj_details }}{% else %}{{ routes.account_login_url }}{% endif %}">
+          <span class="cj-profile__icon">{%- render 'icon-benefit', icon: 'map-pin' -%}</span>
+          <span class="cj-profile__name">Данни и адреси</span>
+          <span class="cj-profile__line">Запазете адреса си за следващия път</span>
+        </a>
+      </li>
+      <li>
+        <a class="cj-profile__tile" href="{{ cj_wish }}">
+          <span class="cj-profile__icon cj-profile__icon--heart">{%- render 'icon-heart' -%}</span>
+          <span class="cj-profile__name">Любими</span>
+          <span class="cj-profile__line">Бижутата, които сте харесали</span>
+        </a>
+      </li>
+      <li>
+        <a class="cj-profile__tile" href="/pages/contact">
+          <span class="cj-profile__icon">{%- render 'icon-benefit', icon: 'envelope' -%}</span>
+          <span class="cj-profile__name">Пишете ни</span>
+          <span class="cj-profile__line">Ще ви отговорим лично</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Profile page",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photograph", "info": "Empty: the gift box photograph of the theme." },
+    { "type": "text", "id": "text", "label": "Sentence (signed out)", "default": "Вашите поръчки и адреси на едно място." },
+    { "type": "text", "id": "note", "label": "Small line under the button", "default": "Нужен е само имейл – ще получите код, без парола." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-2" }
+  ]
+}
+{% endschema %}

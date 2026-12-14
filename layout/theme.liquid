@@ -40,12 +40,15 @@
     <title>
       {%- comment -%} „Любими“ is the catalogue's wishlist view (templates/collection.wishlist.json). {%- endcomment -%}
       {%- comment -%} Shopify's own Bulgarian title for the shipping policy („Правила за извършване на доставка“) cannot be edited in admin; ours is used (2026-11-16). {%- endcomment -%}
-      {%- if template == 'collection.wishlist' -%}Любими{%- else -%}{%- if request.path contains '/policies/legal-notice' -%}{{ page_title | replace: 'Правна информация', 'Гаранция' }}{%- else -%}{{ page_title | replace: 'Правила за извършване на доставка', 'Политика за доставка' }}{%- endif -%}{%- endif -%}
+      {%- if template == 'collection.wishlist' -%}Любими{%- elsif template == 'collection.profile' -%}Моят профил{%- else -%}{%- if request.path contains '/policies/legal-notice' -%}{{ page_title | replace: 'Правна информация', 'Гаранция' }}{%- else -%}{{ page_title | replace: 'Правила за извършване на доставка', 'Политика за доставка' }}{%- endif -%}{%- endif -%}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name and template != 'collection.wishlist' %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless page_title contains shop.name and template != 'collection.wishlist' and template != 'collection.profile' %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
+    {%- if template == 'collection.profile' %}
+      <meta name="robots" content="noindex">
+    {%- endif %}
     <meta name="description" content="{{ cj_description | escape }}">
 
     {% render 'meta-tags', cj_description: cj_description %}
