@@ -9,6 +9,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: Листопад – пръстен stands in every stone colour (owner: "Yes, upload them")
+
+- 15 new photos (red, green, blue, pink, black × yellow, white, rose), made locally from the standing photo, no credits
+  (`photography/stone-colours-listopad.py`); each is the main photo of its 8 variants. Prices and variants unchanged.
+- The lying photos of the coloured stones stay as a second view in yellow and rose, alt „14К … злато, … цирконий“, so each shows only
+  with its own stone. The five white gold ones are removed (the left leaf's stone sat too far right).
+- Left as it was: the lying and the worn photo with white stones still show beside every stone colour.
+- Tool: `tools/owner-list-2026-12-13.mjs listopad-stones`. Way back: `tools/out/listopad-prasten-before-2026-12-14.json`, removed photos in
+  `tools/out/owner-list/old` and in the ring's `_стари снимки (не за качване)`.
+
 ## 2026-12-14: phone homepage, new phone hero photograph, pieces 54-58 gold only (owner)
 
 Phones only; computers unchanged.

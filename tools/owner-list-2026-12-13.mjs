@@ -2,7 +2,7 @@
 // The owner's list of 2026-12-13 (changelog, same day): photos, silver first, Листопад's main photo, the earrings of
 // Лазур and Зора in one product, silver for Лъвско сърце, descriptions. Each step is safe to run again.
 //   NODE_PATH=<node_modules with sharp> node tools/owner-list-2026-12-13.mjs <step> [--apply]
-//   steps: photos lotos silver-first listopad merge lion lion-silvers descriptions
+//   steps: photos lotos silver-first listopad listopad-stones merge lion lion-silvers descriptions
 // Way back: tools/out/products-before-silver-first-2026-12-13.json; deleted photos are kept in tools/out/owner-list/old.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync } from 'node:fs';
@@ -164,6 +164,24 @@ const steps = {
     console.log('standing first;', list.length, 'variants');
     if (!APPLY) return;
     setVariants(p.id, list); order(p, [...front, ...p.media.nodes.map((m) => m.id).filter((i) => !front.includes(i))]);
+  },
+  // 2026-12-14 (owner: "Yes, upload them"): the standing photo in five stone colours takes the coloured variants. The yellow
+  // and rose lying ones stay as a second view, marked „metal, stone“ (cj-metal-photo.liquid); white gold's are removed (the
+  // left leaf's stone sits too far right), copies in out/owner-list/old. Before: out/listopad-prasten-before-2026-12-14.json.
+  async 'listopad-stones'() {
+    const h = 'listopad-prasten', d = B + '16 Комплект с листа - номер предстои/Пръстен/', bak = join(HERE, 'out', 'listopad-prasten-before-2026-12-14.json');
+    if (!existsSync(bak)) writeFileSync(bak, JSON.stringify(product(h), null, 1));
+    for (const [s, sl] of S) for (const [m, l] of M) {
+      const lying = `16-komplekt-s-lista-prasten-${sl}-tsirkoniy-${l}-01`, st = `16-komplekt-s-lista-prasten-${sl}-tsirkoniy-${l}-02`, mt = `14К ${m} злато`;
+      const at = product(h).media.nodes.findIndex((x) => fileOf(x) === lying);
+      await newPhoto(h, st, `${d}${m} злато/02 отгоре - ${s} цирконий - ${m} злато.png`, mt, at, (v) => stone(v).toLowerCase() === `${s} цирконий` && metal(v) === mt);
+      if (!APPLY || at < 0) continue;
+      const p = product(h), o = p.media.nodes.find((x) => fileOf(x) === lying);
+      if (p.variants.some((v) => v.media.nodes[0]?.id === o.id)) throw new Error('variants still on ' + lying);
+      if (m === 'бяло') await removeMedia(p, o);
+      else gql(`mutation($p:ID!,$m:[UpdateMediaInput!]!){productUpdateMedia(productId:$p,media:$m){media{id alt} mediaUserErrors{field message}}}`, { p: p.id, m: [{ id: o.id, alt: `${mt}, ${s} цирконий` }] });
+    }
+    const p = product(h); p.media.nodes.forEach((m, i) => console.log(i, fileOf(m), '|', m.alt, '|', [...new Set(p.variants.filter((v) => v.media.nodes[0]?.id === m.id).map((v) => stone(v) + ' ' + metal(v)))].join(';'), p.variants.filter((v) => v.media.nodes[0]?.id === m.id).length));
   },
   // The earrings of Лазур and Зора are one model (owner). Зора's product stays (it has the review), takes Лазур's name,
   // photos, address and collections; Лазур's old product becomes a draft.
