@@ -12030,6 +12030,12 @@ html body .card-information .cj-card-ask {
     object-position: 50% 50%;
     scale: 1;
   }
+
+  /* 2026-12-14: light studio photograph with a black dress (assets/cj-hero-phone-*.jpg). The white words stand on
+     the dress; the shade is neutral black and a little stronger, and it stops below the ring. */
+  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom):has(.banner__media:not(.banner__media--empty)) .banner__media::after {
+    background: linear-gradient(0deg, rgba(10, 9, 10, 0.9) 0%, rgba(10, 9, 10, 0.78) 22%, rgba(10, 9, 10, 0.42) 36%, rgba(10, 9, 10, 0) 47%);
+  }
 }
 
 /* ---------------------------------------------------------------------------
