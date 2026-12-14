@@ -9,6 +9,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: „За нас“ on phones, stones text, smaller „Вие избирате“ band (owner)
+
+- **Phones** ("needs fixing for phone it look really bad"): everything centred, smaller type, no empty sky under the hands, links
+  in one swipe row, steps two by two, promises and the four metals each in one row, the stones' heading above their photo with
+  circles and label under it. Way back: the „Phones“ block at the end of `section-cj-about.css` and the last media query of
+  `section-about-intro.css`.
+- **Stones text** (owner: "we work with all kind of stones ... people can order whatever they want"): new three lines, button
+  „Вижте бижутата с камъни“ (was „Разгледайте камъните“).
+- **Band „Вие избирате“ in collections, phones** ("when it was on one row it was better"): golds one row, six stones one row,
+  3rem circles with the ring and links; the second sentence is hidden on phones. Way back: `crown.css` `.cj-choice` ≤989px.
+
 ## 2026-12-14: „За нас“ redesigned, „Всички …“ first in the menu, no stars in the hero (owner)
 
 - **„За нас“** (owner: "i like the pictures ... add something for the stones like moonmagic but you make a better design for

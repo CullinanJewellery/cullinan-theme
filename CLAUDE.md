@@ -51,7 +51,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   exchange: our mistake, we pay both ways; theirs, a piece of the same price or the same piece in another size (they
   pay the extra gold), delivery theirs; made-to-size or engraved pieces are not exchanged. State none of this on the site until the policy is published.
 - **Owner, 2026-11-11**: delivery is free on orders over €500; below that the price depends on the order (no figure
-  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones (owner, 2026-11-30): most are synthetic;
+  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones (owner, 2026-12-14): „we work with all kind of stones“, customers can order whatever stone they want. (2026-11-30): most are synthetic;
   the coloured ones are believed to be cubic zirconia, written „цирконий“ („Бял / Червен / Зелен цирконий“, „в цвят рубин“
   only as a colour), never „рубин“ / „изумруд“ in a piece's own name or details. **Owner, 2026-12-13:** the menu and collections are called
   Рубини, Изумруди, Сапфири and hold the pieces with red, green and blue stones (real ones can be ordered); never rename
