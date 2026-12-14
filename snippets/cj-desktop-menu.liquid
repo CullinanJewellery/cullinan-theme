@@ -98,12 +98,12 @@
           {%- if shop.customer_accounts_enabled -%}
             <li>
               {%- if customer -%}
-                <a class="cj-dmenu__extra" href="{{ routes.account_url }}">
+                <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=profile">
                   <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>
                   Моят профил
                 </a>
               {%- else -%}
-                <a class="cj-dmenu__extra" href="{{ routes.account_login_url }}">
+                <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=profile">
                   <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>
                   Вход / Регистрация
                 </a>

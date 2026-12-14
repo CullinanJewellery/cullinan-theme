@@ -9,6 +9,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: „Моят профил“ (owner: "The profile page can you design it to")
+
+- New page of ours at `/collections/all?view=profile` (`templates/collection.profile.json`, `sections/cj-profile.liquid`, no admin page):
+  signed out a photograph, one sentence and „Вход / Регистрация“; signed in „Здравейте, име“, the last three orders and „Изход“; four
+  round icons (orders, details, Любими, contact) and the new pieces. `noindex`, own title.
+- The header's profile icon (before: Shopify's `<shopify-account>` panel with the purple Shop button and English words) and the
+  sign-in lines of both menus lead there. Way back: `sections/header.liquid` and the two menu snippets of 737e82cb.
+- Shopify's own sign-in, orders and address pages cannot be redrawn by a theme; their logo, colours and font are set in admin
+  (Checkout and accounts editor), shared with the checkout: needs the owner's OK. The signed-in look was not tested with a real customer.
+
 ## 2026-12-14: Контакти redesigned; three new icons on „За нас“ (owner)
 
 - **Контакти:** new section `cj-contact`: round icons (call, e-mail, Instagram, Facebook), the form open at once with topic pills and a

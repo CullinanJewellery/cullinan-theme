@@ -188,6 +188,8 @@ collection), **social band** („Още от нашите бижута“ / „�
   (filled while anything is saved). Phones (<750px): no account icon in the header; „Вход / Регистрация“ (signed in: „Моят профил“) is the first `.menu-drawer__secondary-link` in the drawer, `routes.account_login_url` / `routes.account_url` (new customer accounts: one Shopify page signs in or creates an account).
   **Storage is per browser and device**: another browser, another device, a private window or cleared site data
   starts empty; nothing is sent to Shopify or tied to an account.
+- „Моят профил“ (2026-12-14): `/collections/all?view=profile` (templates/collection.profile.json → sections/cj-profile.liquid). The header
+  icon and „Вход / Регистрация“ / „Моят профил“ in both menus open it; its button goes to Shopify's sign-in and back.
 - (Until 2026-10-07) Bag icon (top-right of the photo, 30px rose-clay circle) = Dawn's quick add, `quick_add: standard` per section; markup in the
   `quick-add--icon` branch, styles „Card cart icon“ in crown.css. Options → Dawn's panel (`quick-add.js` loads the
   product page's `product-info`; blocks with `quick-add-hidden` or listed in crown.css are hidden there). No options →

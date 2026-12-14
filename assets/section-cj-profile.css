@@ -1,0 +1,245 @@
+/* „Моят профил“ (sections/cj-profile.liquid, 2026-12-14): a photograph and the words, then four round icons. */
+.cj-profile__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+}
+
+.cj-profile__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.cj-profile__panel {
+  padding: 3.6rem 1.5rem 4rem;
+}
+
+.cj-profile__words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cj-profile__eyebrow {
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.cj-profile__heading {
+  margin: 0;
+  font-size: clamp(3.2rem, 3.8vw, 5.6rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.cj-profile__text {
+  margin: 1.2rem 0 0;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.cj-profile__button.button {
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 2.4rem;
+}
+
+.cj-profile__note {
+  margin: 1.4rem 0 0;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.75);
+  text-wrap: balance;
+}
+
+.cj-profile__out {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  color: inherit;
+  font-size: 1.4rem;
+  text-underline-offset: 0.4rem;
+}
+
+.cj-profile__more {
+  padding-top: 3.6rem;
+  padding-bottom: 4rem;
+}
+
+.cj-profile__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.8rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-profile__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: rgb(var(--color-foreground));
+  text-align: center;
+  text-decoration: none;
+}
+
+.cj-profile__icon {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: rgb(235 223 216);
+  transition: background-color 0.3s ease;
+}
+
+.cj-profile__icon svg {
+  display: block;
+  width: 2.8rem;
+  height: 2.8rem;
+}
+
+.cj-profile__icon .benefit__icon {
+  stroke-width: 1.25px;
+}
+
+.cj-profile__icon--heart svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+a.cj-profile__tile:hover .cj-profile__icon {
+  background: rgb(225 205 194);
+}
+
+.cj-profile__name {
+  margin-top: 1.2rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cj-profile__line {
+  margin-top: 0.4rem;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: rgba(var(--color-foreground), 0.75);
+  text-wrap: balance;
+}
+
+.cj-profile a:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.4rem;
+}
+
+/* ---- The last orders (signed in) ---- */
+.cj-profile__orders {
+  padding-top: 3.6rem;
+}
+
+.cj-profile__subheading {
+  margin: 0;
+  font-size: clamp(2.4rem, 2.4vw, 3.4rem);
+  font-weight: var(--font-heading-weight);
+  text-align: center;
+}
+
+.cj-profile__order-list {
+  max-width: 88rem;
+  margin: 1.6rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-profile__order-list li {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.14);
+}
+
+.cj-profile__order {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.6rem;
+  padding: 1.6rem 0;
+  color: rgb(var(--color-foreground));
+  font-size: 1.45rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.cj-profile__order > :nth-child(even) {
+  text-align: right;
+}
+
+.cj-profile__order-name,
+.cj-profile__order-total {
+  font-weight: 500;
+}
+
+@media screen and (min-width: 750px) {
+  .cj-profile__order {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .cj-profile__order > :nth-child(2) {
+    text-align: left;
+  }
+
+  .cj-profile__tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cj-profile__top {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(52rem, 40vw, 68rem);
+  }
+
+  .cj-profile__media {
+    aspect-ratio: auto;
+  }
+
+  .cj-profile__image {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cj-profile__panel {
+    display: flex;
+    align-items: center;
+    padding: 6.4rem 4rem;
+  }
+
+  .cj-profile__words {
+    width: 100%;
+  }
+
+  .cj-profile__text {
+    font-size: 1.8rem;
+  }
+
+  .cj-profile__more {
+    padding-top: 6.4rem;
+    padding-bottom: 6.4rem;
+  }
+
+  .cj-profile__icon {
+    width: 7.6rem;
+    height: 7.6rem;
+  }
+
+  .cj-profile__icon svg {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+}

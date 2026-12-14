@@ -299,13 +299,17 @@
       {% render 'header-search', input_id: 'Search-In-Modal' %}
 
       {%- if shop.customer_accounts_enabled -%}
-        <shopify-account
-          menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
+        {%- comment -%}
+          2026-12-14 (owner: the profile page designed): the icon opens our own „Моят профил“ (sections/cj-profile.liquid),
+          whose button leads to Shopify's sign-in. Before: Shopify's own account panel (git, 53a1d037).
+        {%- endcomment -%}
+        <a
+          href="{{ routes.all_products_collection_url }}?view=profile"
           class="header__icon header__icon--account link focus-inset"
         >
-          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
-        </shopify-account>
+          <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+          <span class="visually-hidden">Моят профил</span>
+        </a>
       {%- endif -%}
 
       {%- for block in section.blocks -%}
