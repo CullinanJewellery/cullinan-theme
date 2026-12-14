@@ -9,6 +9,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: „За нас“: true circles, rings round the metals, all links in sight (owner)
+
+- Stone circles have one fixed size (they stretched to ellipses on the owner's phone); the same thin ring stands round the
+  four metals. Phones: the links at the top are six (new „Нашата история“), three and three, instead of a swipe row.
+  Way back: `section-cj-about.css` (`__circle`, `__dot::after`), end of `section-about-intro.css`, `link_history`.
+
 ## 2026-12-14: „За нас“ on phones, stones text, smaller „Вие избирате“ band (owner)
 
 - **Phones** ("needs fixing for phone it look really bad"): everything centred, smaller type, no empty sky under the hands, links

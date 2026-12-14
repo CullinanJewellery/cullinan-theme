@@ -203,8 +203,19 @@
   text-decoration: none;
 }
 
+/* The same thin ring round the metals as round the stones. */
+.cj-about__dot::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+  border: 0.1rem solid rgba(42, 30, 26, 0.3);
+  border-radius: 50%;
+}
+
 .cj-about__dot {
+  position: relative;
   flex: none;
+  margin: 0.5rem;
   width: 4.8rem;
   height: 4.8rem;
   border-radius: 50%;
@@ -614,10 +625,18 @@ a.cj-about__metal:focus-visible {
 
 .cj-stones-story__circle {
   display: block;
+  /* One fixed size, so it is a true circle on every phone (2026-12-14, owner: "not ellipses"). */
+  flex: none;
+  box-sizing: border-box;
   width: 4.8rem;
+  min-width: 0;
   height: 4.8rem;
+  min-height: 0;
+  margin: 0;
   padding: 0.4rem;
-  border: 0.1rem solid rgba(42, 30, 26, 0.18);
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0.1rem solid rgba(42, 30, 26, 0.3);
   border-radius: 50%;
   background: #fff;
   cursor: pointer;
@@ -669,16 +688,8 @@ a.cj-about__metal:focus-visible {
 /* Phones: the six circles fit one row. */
 @media screen and (max-width: 749px) {
   .cj-stones-story__circles {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0.8rem;
-  }
-
-  .cj-stones-story__circle {
-    width: 100%;
-    max-width: 5.2rem;
-    height: auto;
-    aspect-ratio: 1;
+    flex-wrap: nowrap;
+    gap: clamp(0.3rem, 2.4vw, 1rem);
   }
 }
 
@@ -948,8 +959,8 @@ a.cj-about__metal:focus-visible {
   }
 
   .cj-about__dot {
-    width: 5.2rem;
-    height: 5.2rem;
+    width: 4.8rem;
+    height: 4.8rem;
   }
 
   .cj-about__metal-name {
