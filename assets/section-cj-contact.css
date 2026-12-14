@@ -159,6 +159,10 @@ a.cj-contact__link:focus-visible {
   background: #fff;
 }
 
+.cj-contact__fields .field .field__input {
+  background-color: #fff;
+}
+
 .cj-contact__wide {
   grid-column: 1 / -1;
 }
@@ -228,6 +232,18 @@ a.cj-contact__link:focus-visible {
 .cj-contact__arrow {
   flex: none;
   transition: transform 0.3s ease;
+}
+
+/* Phones: the four topics in one row. */
+@media screen and (max-width: 749px) {
+  .cj-contact__topics {
+    gap: 0.6rem;
+  }
+
+  .cj-contact__topic span {
+    padding: 1.1rem 1.2rem;
+    font-size: 1.35rem;
+  }
 }
 
 @media (hover: hover) {
