@@ -44,7 +44,7 @@
         "buttons"
       ],
       "settings": {
-        "show_review_rating": true,
+        "show_review_rating": false,
         "image": "shopify://shop_images/hero-koleda-model-kompyutar-2.jpg",
         "mobile_asset": "cj-hero-phone",
         "video_url": "",

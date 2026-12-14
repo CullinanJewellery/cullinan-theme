@@ -36,6 +36,14 @@
             "icon": "ring-tools"
           }
         },
+        "link_stones": {
+          "type": "jump_link",
+          "settings": {
+            "label": "Нашите камъни",
+            "target": "kamani",
+            "icon": "gem"
+          }
+        },
         "link_materials": {
           "type": "jump_link",
           "settings": {
@@ -56,100 +64,278 @@
       "block_order": [
         "link_inspiration",
         "link_design",
+        "link_stones",
         "link_materials",
         "link_faq"
       ],
       "settings": {
+        "image": "shopify://shop_images/about-story-hands_183c9512-6dd9-43a9-ad3b-6b48a7a375d9.jpg",
+        "eyebrow": "Ателие за бижута от 1991 година",
         "heading": "За нас",
         "text": "Всяко бижу разказва история. Ето и нашата.",
         "color_scheme": "scheme-1",
-        "padding_top": 72,
-        "padding_bottom": 88
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "history": {
-      "type": "split-story",
+      "type": "cj-about-chapter",
       "settings": {
+        "layout": "year",
         "anchor": "istoriya",
-        "image": "shopify://shop_images/about-story-hands_183c9512-6dd9-43a9-ad3b-6b48a7a375d9.jpg",
-        "media_position": "left",
-        "color_scheme": "scheme-2",
+        "number": "1991",
         "heading": "Нашата история",
         "lead": "Като пръстена — без начало и без край.",
-        "body": "<p>Всяко бижу затваря един кръг: от първата идея до ръката, която ще го носи. Нашият започна през 1991 година във Велико Търново, старата столица на България. Оттогава в ателието ни се раждат пръстени, обеци, гривни, висулки, колиета и комплекти от злато и сребро — със същото внимание, с което направихме първото.</p>"
+        "body": "<p>Всяко бижу затваря един кръг: от първата идея до ръката, която ще го носи. Нашият започна през 1991 година във Велико Търново, старата столица на България. Оттогава в ателието ни се раждат пръстени, обеци, гривни, висулки, колиета и комплекти от злато и сребро — със същото внимание, с което направихме първото.</p>",
+        "color_scheme": "scheme-6"
       }
     },
     "inspiration": {
-      "type": "split-story",
-      "settings": {
-        "anchor": "vdahnovenie",
-        "image": "shopify://shop_images/about-inspiration-diamond.jpg",
-        "media_position": "right",
-        "color_scheme": "scheme-1",
-        "heading": "Нашето вдъхновение",
-        "lead": "Името ни идва от Кулинан — най-големия диамант с ювелирно качество, откриван някога.",
-        "body": "<p>Намерен е през 1905 година — камък от над 3100 карата, превърнат в камъни, които и днес блестят сред британските коронни бижута. Такава красота търсим във всяко наше бижу.</p>"
-      }
-    },
-    "design_points": {
-      "type": "cj-design-points",
+      "type": "cj-about-chapter",
       "blocks": {
-        "p1": {
-          "type": "point",
+        "f1": {
+          "type": "figure",
           "settings": {
-            "icon": "model-3d",
-            "title": "Собствен 3D модел",
-            "text": "Всяко бижу започва като 3D модел, създаден в ателието ни. Отпечатваме го и го оглеждаме от всеки ъгъл, преди да го изработим в метал."
+            "value": "1905",
+            "label": "годината, в която е намерен"
           }
         },
-        "p2": {
-          "type": "point",
+        "f2": {
+          "type": "figure",
           "settings": {
-            "icon": "hammer",
-            "title": "Изработено на ръка",
-            "text": "Златарите ни във Велико Търново изработват и изпипват всяко бижу на ръка, до последния детайл. Така работим от 1991 година."
-          }
-        },
-        "p3": {
-          "type": "point",
-          "settings": {
-            "icon": "brilliant",
-            "title": "Камъни, оценени от специалист",
-            "text": "Камъните ни се оценяват от специалист с квалификация от HRD Антверпен, а златото е 14 или 18 карата."
-          }
-        },
-        "p4": {
-          "type": "point",
-          "settings": {
-            "icon": "certificate",
-            "title": "Сертификат и гаранция",
-            "text": "Всяко бижу идва със свой сертификат и има гаранция. Ателието почиства и поправя бижутата ви и след покупката."
+            "value": "3100+",
+            "label": "карата тежи необработеният камък"
           }
         }
       },
       "block_order": [
+        "f1",
+        "f2"
+      ],
+      "settings": {
+        "layout": "dark",
+        "anchor": "vdahnovenie",
+        "image": "shopify://shop_images/about-inspiration-diamond.jpg",
+        "number": "",
+        "heading": "Нашето вдъхновение",
+        "lead": "Името ни идва от Кулинан — най-големия диамант с ювелирно качество, откриван някога.",
+        "body": "<p>От него са изработени камъни, които и днес блестят сред британските коронни бижута. Такава красота търсим във всяко наше бижу.</p>",
+        "color_scheme": "scheme-3"
+      }
+    },
+    "design_points": {
+      "type": "cj-about-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/kak-se-razhda-01-3d-model.jpg",
+            "title": "Собствен 3D модел",
+            "text": "Всяко бижу започва като 3D модел, създаден в ателието ни."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/kak-se-razhda-02-3d-print.jpg",
+            "title": "Отпечатване и проверка",
+            "text": "Отпечатваме модела на 3D принтер и проверяваме формата и пропорциите му от всеки ъгъл."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/kak-se-razhda-03-finishing.jpg",
+            "title": "Изработка на ръка",
+            "text": "Златарите ни изработват и изпипват всяко бижу на ръка, до последния детайл."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/kak-se-razhda-04-polish.jpg",
+            "title": "Полиране до блясък",
+            "text": "Накрая полираме метала, докато светлината заиграе по него. Така работим от 1991 година."
+          }
+        },
+        "p1": {
+          "type": "promise",
+          "settings": {
+            "icon": "certificate",
+            "title": "Сертификат",
+            "text": "Всяко бижу идва със свой сертификат."
+          }
+        },
+        "p2": {
+          "type": "promise",
+          "settings": {
+            "icon": "shield",
+            "title": "Гаранция",
+            "text": "Всяко бижу има гаранция."
+          }
+        },
+        "p3": {
+          "type": "promise",
+          "settings": {
+            "icon": "ring-tools",
+            "title": "Грижа след покупката",
+            "text": "Ателието почиства и поправя бижутата ви."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
         "p1",
         "p2",
-        "p3",
-        "p4"
+        "p3"
       ],
       "settings": {
         "anchor": "dizain",
         "heading": "Нашият дизайн",
-        "lead": "Всяко бижу е изработено на ръка.",
+        "lead": "От 3D модела до последното полиране – всяко бижу минава през ръцете на нашите златари.",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "stones": {
+      "type": "cj-about-stones",
+      "blocks": {
+        "k1": {
+          "type": "stone",
+          "settings": {
+            "name": "Бял цирконий",
+            "meaning": "Яснота и блясък",
+            "collection": "диаманти",
+            "x": 10,
+            "y": 25
+          }
+        },
+        "k2": {
+          "type": "stone",
+          "settings": {
+            "name": "Червен цирконий",
+            "meaning": "Страст и любов",
+            "collection": "рубини",
+            "x": 57,
+            "y": 23
+          }
+        },
+        "k3": {
+          "type": "stone",
+          "settings": {
+            "name": "Зелен цирконий",
+            "meaning": "Надежда",
+            "collection": "изумруди",
+            "x": 81,
+            "y": 26
+          }
+        },
+        "k4": {
+          "type": "stone",
+          "settings": {
+            "name": "Син цирконий",
+            "meaning": "Мъдрост и вярност",
+            "collection": "сапфири",
+            "x": 17,
+            "y": 56
+          }
+        },
+        "k5": {
+          "type": "stone",
+          "settings": {
+            "name": "Розов цирконий",
+            "meaning": "Нежност",
+            "collection": "розови-камъни",
+            "x": 47,
+            "y": 53
+          }
+        },
+        "k6": {
+          "type": "stone",
+          "settings": {
+            "name": "Черен цирконий",
+            "meaning": "Сила и характер",
+            "collection": "черни-камъни",
+            "x": 70,
+            "y": 55
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5",
+        "k6"
+      ],
+      "settings": {
+        "anchor": "kamani",
+        "heading": "Нашите камъни",
+        "lead": "Всеки цвят носи свое значение.",
+        "points": "Най-често работим с цирконии – камъни, създадени в лаборатория, с ярък блясък и наситен цвят.\nПо поръчка изработваме бижуто и с естествен диамант, рубин, изумруд или сапфир.\nКамъните се оценяват от специалист с квалификация от HRD Antwerp.",
+        "button_label": "Разгледайте камъните",
+        "button_collection": "камъни",
         "color_scheme": "scheme-2"
       }
     },
     "materials": {
-      "type": "split-story",
+      "type": "cj-about-chapter",
+      "blocks": {
+        "m1": {
+          "type": "metal",
+          "settings": {
+            "name": "жълто злато",
+            "label": "Жълто злато",
+            "note": "14 и 18 карата – топлина и увереност",
+            "collection": "жълто-злато"
+          }
+        },
+        "m2": {
+          "type": "metal",
+          "settings": {
+            "name": "бяло злато",
+            "label": "Бяло злато",
+            "note": "14 и 18 карата, с родиево покритие – изчистена елегантност",
+            "collection": "бяло-злато"
+          }
+        },
+        "m3": {
+          "type": "metal",
+          "settings": {
+            "name": "розово злато",
+            "label": "Розово злато",
+            "note": "14 и 18 карата – нежност и романтика",
+            "collection": "розово-злато"
+          }
+        },
+        "m4": {
+          "type": "metal",
+          "settings": {
+            "name": "сребро",
+            "label": "Сребро 925",
+            "note": "без покритие, с родий или с патина",
+            "collection": "сребро"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
       "settings": {
+        "layout": "metals",
         "anchor": "materiali",
         "image": "shopify://shop_images/about-materials-atelier.jpg",
-        "media_position": "right",
-        "color_scheme": "scheme-1",
+        "number": "",
         "heading": "Нашите материали",
-        "lead": "Злато 14 и 18 карата, сребро и скъпоценни камъни.",
-        "body": "<p>Работим със злато 14 карата (проба 585) — за всеки ден, и 18 карата (проба 750) — за бижута с особено значение. Среброто ни е 925 проба. Камъните се оценяват от специалист с квалификация от HRD Антверпен.</p>"
+        "lead": "Злато в три цвята и сребро.",
+        "body": "<p>Златото от 14 карата (проба 585) е по-твърдо и подходящо за всеки ден. Златото от 18 карата (проба 750) съдържа повече чисто злато – за бижу с особено значение.</p>",
+        "color_scheme": "scheme-1"
       }
     },
     "faq": {
@@ -280,10 +466,9 @@
     "history",
     "inspiration",
     "design_points",
+    "stones",
     "materials",
     "faq",
     "new_arrivals"
   ]
 }
-
-

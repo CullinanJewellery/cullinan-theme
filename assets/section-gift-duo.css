@@ -32,6 +32,7 @@
 }
 
 .gift-duo__text {
+  text-wrap: balance;
   margin-top: 1.8rem;
   font-size: 1.7rem;
   line-height: 1.55;
