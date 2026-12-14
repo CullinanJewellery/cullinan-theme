@@ -123,3 +123,7 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
   Missing before the products can be finished: names, prices, the two plate numbers.
 
 **In the store since 2026-12-14** (names: Крило, Плитка, Прегръдка, Вечност, Послание; `tools/new-products-54-58.mjs`). Still open: item numbers of the two plates; the shape of the small plate's top tab.
+
+## Gold only in the store (owner, 2026-12-14)
+
+Silver was removed from all ten products: the owner never said these pieces are made in silver. The `сребро` photo folders stay unused.

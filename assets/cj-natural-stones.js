@@ -227,6 +227,7 @@
 
   function pickPair(root, tile) {
     root.dataset[tile.dataset.cjPart === 'eyes' ? 'cjEyes' : 'cjMouth'] = tile.dataset.cjKey;
+    root.dataset.cjStonesOpen = 'true'; // stays open after a pick (2026-12-14, owner)
     var radios = pairBox(root).querySelectorAll('[data-cj-pair-inputs] input[type="radio"]');
     var checked = Array.prototype.find.call(radios, function (i) { return i.checked; });
     var now = checked ? checked.value.match(/^Очи (.+), камък (.+)$/) : null;
@@ -298,6 +299,8 @@
     var root = pick.closest('product-info');
     if (!root) return;
     root.dataset.cjStonePicked = 'true';
+    // The panel stays open after a pick (2026-12-14, owner: "i want it not to close"); only its own row closes it.
+    root.dataset.cjStonesOpen = 'true';
     drawPending(root);
   }, true);
 

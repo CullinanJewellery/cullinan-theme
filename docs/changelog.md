@@ -9,6 +9,36 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-14: choosing stays in place, gift pictures whole, gold collections, better words (owner)
+
+- **Product page:** choosing metal, colour or stone no longer moves the page or closes the panel. The jump was the gallery
+  scrolling to the new photo (`assets/media-gallery.js`, `if (prepend) return;`), plus `preventScroll` in `product-info.js`
+  and `data-cj-stones-open` in `cj-natural-stones.js`. Way back: those three lines.
+- **„За нея и за него“:** same panels, boxes whole and centred (`photography/gift-panels-tall.py` adds paper round the
+  finished pictures, boxes untouched, 0 credits). Zoom, frame and line also play on scroll (`assets/cj-gift-duo.js`,
+  phone and computer). Way back: the `<picture>` in `sections/cj-gift-duo.liquid` and the script tag.
+- **Gold collections:** Жълто / Бяло / Розово злато (smart, by variant title): cards open on that gold with its main photo,
+  worn photo and price (`snippets/card-product.liquid`, `cj_gold_word`), a title line, description and links between the
+  three (`cj-menu-stone`, `cj-collection-pills`). Розови камъни and Черни камъни made the same way, because the band links to them.
+- **Band „Изберете злато и камък“:** circles are links to the collections; the ring walks over them like „Вие избирате златото и
+  камъка“ (`assets/cj-choice.js`). Way back: `cj-collection-extras.liquid` part 'choice'.
+- **Silver:** Дантела, Акант and Вилица got the silver kinds they lacked (`tools/owner-list-2026-12-14.mjs`); all 26 silver
+  pieces now have the three. The photo of the same piece stands in for patina and rhodium.
+- **Texts:** 85 product and collection descriptions reworded (`tools/texts-2026-12-14.mjs --apply`; way back `--back`, reads
+  `tools/out/texts-before-2026-12-14.json`). Facts corrected on the way: pieces sold in silver say „Сребро 925 или злато“; stone
+  pages no longer say the shown models are natural; FAQ no longer says all silver is rhodium plated; „цирконии“, not „циркони“.
+  Theme lines: hero subtitle, Обеци tile, gift intro, About and product FAQ, cart row heading. „Дамски Пръстени“ → „Дамски пръстени“.
+
+## 2026-12-14: Листопад – пръстен stands in every stone colour (owner: "Yes, upload them")
+
+- 15 new photos (red, green, blue, pink, black × yellow, white, rose), made locally from the standing photo, no credits
+  (`photography/stone-colours-listopad.py`); each is the main photo of its 8 variants. Prices and variants unchanged.
+- The lying photos of the coloured stones stay as a second view in yellow and rose, alt „14К … злато, … цирконий“, so each shows only
+  with its own stone. The five white gold ones are removed (the left leaf's stone sat too far right).
+- Left as it was: the lying and the worn photo with white stones still show beside every stone colour.
+- Tool: `tools/owner-list-2026-12-13.mjs listopad-stones`. Way back: `tools/out/listopad-prasten-before-2026-12-14.json`, removed photos in
+  `tools/out/owner-list/old` and in the ring's `_стари снимки (не за качване)`.
+
 ## 2026-12-14: phone homepage, new phone hero photograph, pieces 54-58 gold only (owner)
 
 Phones only; computers unchanged.

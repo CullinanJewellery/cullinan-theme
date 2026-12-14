@@ -203,3 +203,11 @@ White, rose and silver for every photo: free (`recolour-piece.cjs`). Check the H
 
 - 2026-11-07: all twelve raw files examined zoomed in (two earring files identical); sheet written; questions above
   for the owner. Credits: 0.
+
+## Ring: standing photo in five stone colours (2026-12-14, approved and uploaded)
+- Owner: "Yes, make them". Until now the coloured stones had only the lying photo, so the ring changed pose with the stone.
+- Free and local, no credits: `photography/stone-colours-listopad.py` on „02 отгоре“ (the store's standing main photo). Four stones
+  outlined by hand, prongs left out; colours from the ring's approved lying photos. Outside the stones every pixel is the same.
+- 15 drafts in `Пръстен/чернови` „02 отгоре - {цвят} цирконий - {метал} (чака одобрение).png“; sheet
+  `Claude outputs/stone-colours-listopad-standing.jpg`.
+- Approved the same day ("Yes, upload them"): moved into the metal folders without the suffix, uploaded (changelog 2026-12-14).

@@ -14,6 +14,11 @@
   Photographs 2026-12-14 (owner: "the photos ... are ready"): the two box photos live in the theme,
   assets/cj-gift-her.jpg and cj-gift-him.jpg (and -700 for phones), used by the panel's colour (rose = her, espresso =
   him) while the panel has no photograph chosen in the editor. Way back: turn off „Use the theme's photograph“.
+  2026-12-14, evening (owner: "keep the same size of the boxes ... just don't cut off the pictures ... center the
+  picture ... when i scroll down or up the picture to zoom like they do now and the square and line to do the same"):
+  the panels keep their size; phones get a taller photograph (cj-gift-*-tall.jpg, photography/gift-panels-tall.py) and
+  computers a centred one for him (cj-gift-him-square.jpg). Where nothing can be hovered, the panel in the middle of
+  the screen plays the hover by itself (assets/cj-gift-duo.js).
 {%- endcomment -%}
 
 <div class="gift-duo page-width">
@@ -41,7 +46,6 @@
           assign cj_photo = 'cj-gift-her'
           if block.settings.tone == 'espresso'
             assign cj_photo = 'cj-gift-him'
-            assign cj_at = '75% 75%'
           endif
         endif
         assign cj_soon = false
@@ -84,17 +88,29 @@
           {%- elsif cj_photo != '' -%}
             {%- assign cj_small = cj_photo | append: '-700.jpg' -%}
             {%- assign cj_large = cj_photo | append: '.jpg' -%}
-            <img
-              class="gift-duo__image"
-              src="{{ cj_large | asset_url }}"
-              srcset="{{ cj_small | asset_url }} 700w, {{ cj_large | asset_url }} 1400w"
-              sizes="(min-width: 1200px) 600px, 50vw"
-              width="1400"
-              height="1738"
-              loading="lazy"
-              alt=""
-              style="object-position: {{ cj_at }};"
-            >
+            {%- assign cj_tall = cj_photo | append: '-tall.jpg' -%}
+            {%- assign cj_tall_small = cj_photo | append: '-tall-700.jpg' -%}
+            <picture>
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ cj_tall_small | asset_url }} 700w, {{ cj_tall | asset_url }} 1400w"
+                sizes="50vw"
+              >
+              {%- if cj_photo == 'cj-gift-him' -%}
+                <source media="(min-width: 750px)" srcset="{{ 'cj-gift-him-square.jpg' | asset_url }}">
+              {%- endif -%}
+              <img
+                class="gift-duo__image"
+                src="{{ cj_large | asset_url }}"
+                srcset="{{ cj_small | asset_url }} 700w, {{ cj_large | asset_url }} 1400w"
+                sizes="(min-width: 1200px) 600px, 50vw"
+                width="1400"
+                height="1738"
+                loading="lazy"
+                alt=""
+                style="object-position: {{ cj_at }};"
+              >
+            </picture>
           {%- endif -%}
         </div>
         <span class="gift-duo__frame" aria-hidden="true"></span>
@@ -115,6 +131,7 @@
     {%- endfor -%}
   </div>
 </div>
+<script src="{{ 'cj-gift-duo.js' | asset_url }}" defer="defer"></script>
 
 {% schema %}
 {

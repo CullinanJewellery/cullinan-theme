@@ -330,7 +330,7 @@
             "image_phone": "shopify://shop_images/home-tile-earrings-phone_99fbe1ec-bac4-4ad5-906a-0e5a03381d11.jpg",
             "desktop_position": 6,
             "label": "Обеци",
-            "subline": "Фини акценти, които се носят цял ден.",
+            "subline": "Нежен блясък до лицето, от сутрин до вечер.",
             "link": "/collections/обеци",
             "phone_button": "Вижте обеците"
           }
@@ -599,7 +599,7 @@
       "settings": {
         "eyebrow": "Подаръци",
         "heading": "За нея и за него",
-        "text": "<p>Бижу за човека, когото обичате – ръчно изработено и подбрано с мисъл.</p>"
+        "text": "<p>Бижу за човека, когото обичате – изработено на ръка, избрано с внимание.</p>"
       }
     },
     "gift_guide": {

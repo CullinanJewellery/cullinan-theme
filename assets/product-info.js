@@ -126,7 +126,8 @@ if (!customElements.get('product-info')) {
             const html = new DOMParser().parseFromString(responseText, 'text/html');
             callback(html);
             // set focus to last clicked option value
-            document.querySelector(`#${targetId}`)?.focus();
+            // Cullinan (2026-12-14): without scrolling the page to it.
+            document.querySelector(`#${targetId}`)?.focus({ preventScroll: true });
           })
           .catch((error) => {
             if (error.name === 'AbortError') {
