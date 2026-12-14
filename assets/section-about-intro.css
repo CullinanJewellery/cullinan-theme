@@ -181,7 +181,7 @@ a.about-intro__link:hover {
 @media screen and (max-width: 749px) {
   /* The photograph keeps its size and the stage ends a little under the hands, so no empty sky is left. */
   .about-intro__stage {
-    height: 36rem;
+    height: 40rem;
   }
 
   .about-intro__photo {
