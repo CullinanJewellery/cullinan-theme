@@ -8,7 +8,7 @@ draft links to it. Phone left out: the site shows it only as a call button (CLAU
 Търговец: „Кулинан Джулари“ ЕООД
 ЕИК: 208990435
 Не е регистрирана по ДДС.
-Седалище и адрес на управление: гр. Велико Търново 5000, ул. „Баба Мота“ № 16, вх. А, ет. 3, ап. 9
+Седалище и адрес на управление: гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9
 
 Имейл: cullinanjewellery.bg@gmail.com
 Instagram: @cullinan_jewellery.bg

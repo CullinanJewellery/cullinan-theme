@@ -9,6 +9,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-15: company address changed **(owner)**
+
+- Registry (04.12.2026): гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9; before ул. „Баба Мота“ № 16.
+- Admin: Общи условия, Поверителност, Връщане (two places), Информация за контакт, „Последна актуализация: 15.12.2026“; Settings → General
+  (business details, store address, 5006 → 5000), Locations (name and address), Billing address. Not changed: company name on the
+  billing profile, VAT number, payment method. Checked on the store: no old address left in any policy.
+- Way back: each policy's „View activity“ keeps the earlier version; the old address is above. Outside Shopify (Meta business details): still old.
+
 ## 2026-12-14: „Моят профил“ (owner: "The profile page can you design it to")
 
 - New page of ours at `/collections/all?view=profile` (`templates/collection.profile.json`, `sections/cj-profile.liquid`, no admin page):

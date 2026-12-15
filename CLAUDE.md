@@ -31,7 +31,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
 - Engraving on request (name, date or message); terms unknown.
 - A chain can be added to a pendant if the customer wants one, chosen like the parts of a set (owner, 2026-11-10); chain price and kinds not yet given, so never say a chain is included.
 - Some pieces are ready, others are made to order (owner, 2026-11-11, replacing „3–20 работни дни“ of 2026-11-03): pieces in
-  stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). The
+  stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). **Owner, 2026-12-12 (latest):** every product line says 3–5; made to order is 3–20 working days in the policies, tab and FAQ. The
   product page line follows the variant's Shopify stock (quantity tracked and above 0 = in stock). A piece can be made
   with another stone, metal or size.
 - Delivery with **Econt only** (owner, 2026-12-05: "only with econt not speedy") to an office or address in Bulgaria. Cash on delivery is the **intended** method, but
@@ -60,7 +60,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   site never mentions nickel and never invites allergy questions ("i am not a doctor"). The FAQ says only: noble
   metals, every skin reacts in its own way, we take no responsibility for a skin's reaction. The promise band keeps „нежни към кожата“ (owner). Never „хипоалергенно“.
 - **The company (registry printout, owner, 2026-11-16)**: „Кулинан Джулари“ ЕООД (CULLINAN JEWELRY Ltd.), ЕИК 208990435,
-  registered 12.11.2026; seat: гр. Велико Търново 5000, ул. „Баба Мота“ № 16, вх. А, ет. 3, ап. 9. Not VAT-registered (owner, 2026-11-16). Intended payments: cash on
+  registered 12.11.2026; seat: гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9 (registry since 04.12.2026, owner 2026-12-15; before: ул. „Баба Мота“ № 16). Not VAT-registered (owner, 2026-11-16). Intended payments: cash on
   delivery and card (owner, 2026-11-16). Used only in the legal texts (docs/legal), never the manager's name.
 - **Not confirmed, never claimed**: a delivery price figure, engraving price or limit, a named designer, a number of designs, "hypoallergenic".
 

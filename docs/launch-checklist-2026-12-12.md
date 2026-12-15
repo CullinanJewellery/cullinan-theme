@@ -46,7 +46,7 @@ Worth asking the bank: a business debit card, and online banking for the transfe
 4. The document that goes in each parcel (Н-18 sales document for cash on delivery): accountant to confirm.
 5. Precious metals: the owner buys through their other firm, which has the certificates; the new firm's come later.
 6. The −10% Christmas sale: accountant to confirm the „lowest price in the last 30 days“ rule.
-7. ~~Store address~~ owner: left as it is (they changed it). Settings → General reads „улица „Баба Мота“ 16, **5006**“, without вх. А, ет. 3, ап. 9; the
+7. ~~Store address~~ **done 15 December**: бул. „Васил Левски“ 21, вх. А, ет. 3, ап. 9, 5000. Before: Settings → General reads „улица „Баба Мота“ 16, **5006**“, without вх. А, ет. 3, ап. 9; the
    registry has 5000. It is printed on invoices and packing slips.
 8. Checkout has no company-name or VAT field. Firms that want an invoice in the company's name cannot enter it.
    Optional.
