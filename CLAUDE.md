@@ -60,7 +60,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   site never mentions nickel and never invites allergy questions ("i am not a doctor"). The FAQ says only: noble
   metals, every skin reacts in its own way, we take no responsibility for a skin's reaction. The promise band keeps „нежни към кожата“ (owner). Never „хипоалергенно“.
 - **The company (registry printout, owner, 2026-11-16)**: „Кулинан Джулари“ ЕООД (CULLINAN JEWELRY Ltd.), ЕИК 208990435,
-  registered 12.11.2026; seat: гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9 (registry since 04.12.2026, owner 2026-12-15; before: ул. „Баба Мота“ № 16). Not VAT-registered (owner, 2026-11-16). Intended payments: cash on
+  registered 12.11.2026; seat: гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9 (registry since 04.12.2026, owner 2026-12-15; before: ул. „Баба Мота“ № 16). VAT: registered only under чл. 97а, ал. 1 ЗДДС (receiving Shopify's services from Ireland; act of 17.12.2026, owner), so it pays VAT on Shopify's bills but charges no VAT on sales and prices do not change; not fully VAT-registered (owner, 2026-11-16). Intended payments: cash on
   delivery and card (owner, 2026-11-16). Used only in the legal texts (docs/legal), never the manager's name.
 - **Not confirmed, never claimed**: a delivery price figure, engraving price or limit, a named designer, a number of designs, "hypoallergenic".
 
