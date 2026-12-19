@@ -39,6 +39,16 @@
   assign cj_i_box = '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h22v14H5z"/><path d="M4 8h24v4H4zM16 8v18"/><path d="M16 8c-2-4-7-4-6-1 .6 1.4 3.6 1 6 1 2.4 0 5.4.4 6-1 1-3-4-3-6 1"/></svg>'
   assign cj_i_truck = '<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h16v14H3zM19 13h6l4 5v4H19"/><circle cx="9" cy="24" r="2.4"/><circle cx="24" cy="24" r="2.4"/></svg>'
 -%}
+{%- comment -%}
+  The chains are bought ready-made (owner, 2026-12-19), so on their pages the „Ръчна изработка“ lines give way to the
+  hallmark.
+{%- endcomment -%}
+{%- liquid
+  assign cj_chain = false
+  if product.type == 'Верижка' or collection.handle == 'верижки' and template.name == 'collection'
+    assign cj_chain = true
+  endif
+-%}
 {%- case part -%}
   {%- when 'trust' or 'quality' -%}
     <li class="grid__item cj-tile cj-tile--{{ part }}">
@@ -57,7 +67,11 @@
           <ul class="cj-tile__list" role="list">
             <li class="cj-tile__item">{{ cj_i_gold }}<span>Злато 14K и 18K, сребро 925</span></li>
             <li class="cj-tile__item">{{ cj_i_gem }}<span>Камъни, оценени от специалист с квалификация от HRD Antwerp</span></li>
-            <li class="cj-tile__item">{{ cj_i_hand }}<span>Ръчна изработка от 1991</span></li>
+            {%- if cj_chain -%}
+              <li class="cj-tile__item">{{ cj_i_shield }}<span>С проба 585</span></li>
+            {%- else -%}
+              <li class="cj-tile__item">{{ cj_i_hand }}<span>Ръчна изработка от 1991</span></li>
+            {%- endif -%}
             <li class="cj-tile__item">{{ cj_i_box }}<span>Всяко бижу пристига в кутия</span></li>
           </ul>
         {%- endif -%}
@@ -143,7 +157,11 @@
   {%- when 'strip' -%}
     <ul class="cj-coll-strip" role="list">
       <li class="cj-coll-strip__item">{{ cj_i_truck }}<span><strong>Безплатна доставка</strong> при поръчка над €500</span></li>
-      <li class="cj-coll-strip__item">{{ cj_i_hand }}<span><strong>Ръчна изработка</strong> в нашето ателие от 1991</span></li>
+      {%- if cj_chain -%}
+        <li class="cj-coll-strip__item">{{ cj_i_gold }}<span><strong>Злато 14К</strong> с проба 585</span></li>
+      {%- else -%}
+        <li class="cj-coll-strip__item">{{ cj_i_hand }}<span><strong>Ръчна изработка</strong> в нашето ателие от 1991</span></li>
+      {%- endif -%}
       <li class="cj-coll-strip__item">{{ cj_i_cert }}<span><strong>Сертификат</strong> за всяко бижу</span></li>
     </ul>
 {%- endcase -%}

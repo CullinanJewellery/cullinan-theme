@@ -1441,6 +1441,12 @@
                         assign icon_key = 'icon_' | append: i
                         assign line_text = block.settings[text_key]
                         assign line_icon = block.settings[icon_key]
+                        comment
+                          No engraving on a chain (2026-12-19).
+                        endcomment
+                        if product.type == 'Верижка' and line_icon == 'engraving-pen'
+                          assign line_text = ''
+                        endif
                       -%}
                       {%- if line_text != blank -%}
                         <li class="product-trust__item">

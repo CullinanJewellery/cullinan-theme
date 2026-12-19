@@ -440,7 +440,8 @@
                     {%- assign cj_after_14 = false -%}
                     {%- if m contains '585 злато' -%}{%- unless cj_next_metal contains '585 злато' -%}{%- assign cj_after_14 = true -%}{%- endunless -%}{%- endif -%}
                     {%- if cj_after_14 -%}
-                      {%- unless cj_metal_list contains '750 злато – 18K' -%}
+                      {%- comment -%} Not on the chains (2026-12-19): they are bought ready-made in 14K. {%- endcomment -%}
+                      {%- unless cj_metal_list contains '750 злато – 18K' or product.type == 'Верижка' -%}
                         <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false"{% if cj_sel_c == 'Сребро' %} hidden{% endif %}>
                       <span class="cj-metal__radio" aria-hidden="true"></span>
                       <span>750 злато – 18K</span>
