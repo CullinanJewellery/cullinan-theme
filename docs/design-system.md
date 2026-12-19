@@ -48,7 +48,7 @@ White label on black button: 21:1. Espresso on white 16.2:1, on greige 14.6:1, o
 | `#2A1E1A`, field `#382B26`, text `#F3EAE5`, outline `#85736B` | Newsletter band | Dark band with its own form colours |
 | `#E3CAC2` muted warm blush, lines `#C9ABA1` | Footer ground (`.footer.gradient` in `crown.css`), 2026-10-06 | Scheme-5 is shared with the hero; espresso 10.4:1, 75% text 5.5:1. `#E9D9D0` with lines `#CDB5A8` before |
 | `#F5F3EF` | Phone band behind „Разгледайте по категория“ (`section-category-mosaic.css`) | Matches scheme-6; `#F3EBE6` before |
-| `rgba(24,14,9,.66 → 0)` gradient | Over the hero photograph, from the left, ≥750px | Keeps the light hero words legible |
+| `rgba(24,14,9,.66 → 0)` gradient | Over the hero photograph, from the left, ≥750px | Keeps the light hero words legible. Off when the hero setting „Dark words on computers“ is ticked (light photograph, espresso words `#2A1E1A`; on since 2026-12-19) |
 | `#D62246` ruby, white label (5.0:1) | Hero button „Разгледайте колекцията“ | **Exception**, see §8 (black for about an hour on 2026-10-06, then restored by the owner) |
 | `#D62246` ruby | Homepage trust row: headings, sentences, icon circles (solid, white icon, since 2026-10-22) and card outlines, on a ruby wash #FDF3F4 → #F8E1E5 (`section-icon-benefits.css`, end) | Owner 2026-10-06: matches the hero button; 5.0:1 on white |
 | `#D62246` ruby, amount `#C41D3F` | Free delivery bar under the product price (`snippets/cj-free-delivery.liquid`, `crown.css` „Free delivery bar“): ruby badge, 6px bar with „€500“ at its end, on the trust row's ruby wash | Owner 2026-11-23: "a color ... we make the eye see it"; amount 4.7:1 on the wash |
