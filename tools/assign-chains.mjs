@@ -4,7 +4,7 @@
 // snippets/cj-set-picker.liquid. Rule (docs/changelog.md 2026-12-19): the chain weighs at least about as much as the
 // pendant; a box chain is stronger than a cable one of the same weight; curb with a lobster clasp for the heavy ones.
 //   up to 1.35 g  verizhka-2 (1.35 g long box)      1.36-1.5 g  verizhka-1 (1.5 g cable)
-//   1.51-2.99 g   verizhka-4 (1.5 g box)            3-10 g      verizhka-3 (5 g curb)      over 10 g  none
+//   1.51-2.99 g   verizhka-4 (1.5 g box)            3 g and over  verizhka-3 (5 g curb; over 10 g too: owner, 2026-12-19)
 // Weight: the heaviest of the gold variants' custom.weight_g, else of the piece's rows in tools/prices/weights.csv.
 // A chain already chosen (by hand in admin too) is kept; --redo chooses all again.
 //   node tools/assign-chains.mjs [--apply] [--redo]
@@ -31,7 +31,7 @@ function gql(query, variables = {}) {
   return d;
 }
 const num = (s) => Number(String(s).trim().replace(',', '.'));
-const chainFor = (g) => (g <= 1.35 ? 'verizhka-2' : g <= 1.5 ? 'verizhka-1' : g < 3 ? 'verizhka-4' : g <= 10 ? 'verizhka-3' : null);
+const chainFor = (g) => (g <= 1.35 ? 'verizhka-2' : g <= 1.5 ? 'verizhka-1' : g < 3 ? 'verizhka-4' : 'verizhka-3');
 
 const table = {};
 for (const line of readFileSync(join(HERE, 'prices/weights.csv'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).slice(1)) {
@@ -52,7 +52,7 @@ const rows = all.filter((p) => p.productType !== 'Верижка').map((p) => {
   const pick = g ? chainFor(g) : null;
   const kept = p.chain?.value && !REDO;
   if (pick && !kept) sets.push({ ownerId: p.id, namespace: 'custom', key: 'verizhka', type: 'product_reference', value: id[pick] });
-  return { g, title: p.title, to: kept ? name[p.chain.value] + ' (kept)' : pick ?? (g ? 'none, too heavy' : 'none, no weight') };
+  return { g, title: p.title, to: kept ? name[p.chain.value] + ' (kept)' : pick ?? 'none, no weight' };
 });
 rows.sort((a, b) => a.g - b.g).forEach((r) => console.log(`${r.g ?? '?'} g\t${r.title}\t${r.to}`));
 console.log(`${sets.length} to write`);

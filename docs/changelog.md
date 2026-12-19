@@ -20,6 +20,7 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   chain is stronger than a cable one at the same visual weight, heavy on light cable "reads stressed"; LearningJewelry: cable for
   any weight when properly sized. These are sellers' guidance, not a standard; our chains' thickness and length are unknown, and
   whether the clasp passes each bail is not checked.
+- Later the same day, owner: "over 10 g the 5g chain will be good": Ветрило – висулка (15.36 g) shows `verizhka-3` too.
 - Stored in the product metafield custom.verizhka („Подходяща верижка“ in admin); a choice made by hand is kept by the script.
   New pendants: run the script again. Way back: the previous version of `cj-set-picker.liquid`.
 
