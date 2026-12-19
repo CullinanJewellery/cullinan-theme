@@ -10315,6 +10315,11 @@ html body quick-add-modal .product .cj-set-picker {
   margin-bottom: 0.4rem;
 }
 
+/* The chains under the set's rows, on a pendant or a cross (2026-12-19, owner). */
+.cj-set-picker__head--chains {
+  margin-top: 1.2rem;
+}
+
 .cj-set-picker__legend {
   margin: 0;
   font-size: 1.2rem;

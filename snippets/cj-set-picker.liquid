@@ -14,6 +14,11 @@
   changes the variant (`CjSet-<section id>`), so the rows follow the choice without a script here.
   No add button: each piece needs its own metal or size, chosen on its page.
 
+  Chains (2026-12-19, owner: "when someone is where are the pending to apear like for the sets and if there are
+  sets this to apear there"): on a pendant or a cross the same panel ends with „Добавете верижка“ and the rows of the
+  collection „Верижки“ (handle верижки); with a set they come under the set's rows, without one they are the whole
+  panel. All chains share one name, so a row tells its weight (variant custom.weight_g). Links, as the set's rows.
+
   Accepts:
   - product: {Object} the page's product
   - block: {Object} the block, for its settings and editor attributes
@@ -54,8 +59,17 @@
   endfor
 -%}
 
-{%- if set_count > 0 -%}
+{%- liquid
+  assign chains = null
+  if product.type == 'Висулка' or product.type == 'Кръст'
+    assign chains = collections['верижки']
+  endif
+  assign chain_count = chains.products_count | default: 0
+-%}
+
+{%- if set_count > 0 or chain_count > 0 -%}
   <div id="CjSet-{{ section_id }}" class="cj-set-picker" {{ block.shopify_attributes }}>
+    {%- if set_count > 0 -%}
     <div class="cj-set-picker__head">
       <p class="cj-set-picker__legend" id="CjSetLegend-{{ section_id }}">{{ block.settings.heading | escape }}</p>
       {%- if block.settings.all_label != blank -%}
@@ -194,5 +208,56 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- endif -%}
+    {%- if chain_count > 0 -%}
+      <div class="cj-set-picker__head{% if set_count > 0 %} cj-set-picker__head--chains{% endif %}">
+        <p class="cj-set-picker__legend" id="CjChainLegend-{{ section_id }}">Добавете верижка</p>
+        <a class="cj-set-picker__all" href="{{ chains.url }}">Вижте верижките</a>
+      </div>
+      <ul class="cj-set-picker__list" role="list" aria-labelledby="CjChainLegend-{{ section_id }}">
+        {%- for p in chains.products limit: 6 -%}
+          {%- liquid
+            assign cv = p.selected_or_first_available_variant
+            assign chain_weight = cv.metafields.custom.weight_g.value
+            assign chain_metal = cv.options[0]
+            capture chain_dot
+              render 'cj-metal-swatch', name: chain_metal, width: 50
+            endcapture
+            assign chain_dot = chain_dot | strip
+          -%}
+          <li>
+            <a class="cj-set-picker__row" href="{{ p.url }}">
+              <span class="cj-set-picker__photo">
+                {%- if p.featured_media -%}
+                  {{
+                    p.featured_media.preview_image
+                    | image_url: width: 200
+                    | image_tag: alt: '', loading: 'lazy', widths: '132, 200', sizes: '66px'
+                  }}
+                {%- endif -%}
+              </span>
+              <span class="cj-set-picker__text">
+                <span class="cj-set-picker__name">{{ p.title | escape }}</span>
+                <span class="cj-set-picker__meta">
+                  {%- if chain_weight != blank -%}
+                    <span>{{ chain_weight | append: '' | replace: '.', ',' }} г</span>
+                  {%- endif -%}
+                  <span class="cj-set-picker__metal">
+                    {%- if chain_dot != '' -%}
+                      <span class="option-menu__dot" style="--option-dot: {{ chain_dot }};"></span>
+                    {%- endif -%}
+                    {{- chain_metal | escape -}}
+                  </span>
+                </span>
+              </span>
+              <span class="cj-set-picker__price">{{ cv.price | money_without_trailing_zeros }}</span>
+              <span class="cj-set-picker__arrow" aria-hidden="true">
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
 {%- endif -%}
