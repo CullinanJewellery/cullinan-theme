@@ -19,3 +19,7 @@ Bulgarian names are mine, not confirmed. Open: lengths (the weights belong to on
 - Free, local: the solid tag plate opened into a link as on the raw; gold-standard --keep-sat; `chain-paper.py` instead of
   bg-soft.cjs, which left specks in the shadow on warm paper. check-photo: PASS (215, 186, 130, shine 224). No frame-photo: the
   chain runs out of the top edge.
+
+## Whole chain on a woman (2026-12-19, waiting for OK)
+- Owner likes the main photo of chain 1 as it is, and wants a photo with the whole chain, "like in the raw or on a woman". Job 65901e39, 3 credits, first try:
+  green satin, length copied from the bust photo, links finer than in the main photo.
