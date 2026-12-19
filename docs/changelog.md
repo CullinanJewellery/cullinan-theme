@@ -9,6 +9,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-19: one chain per pendant, chosen by weight **(owner)**
+
+- Owner: "put one variant for chain supposed on the weight of the jewelry do reaserch to how to decide which is for which one".
+  The panel shows one chain under „Подходяща верижка“ instead of four; „Вижте верижките“ still opens them all.
+- Rule (`tools/assign-chains.mjs`): pendant up to 1.35 g → `verizhka-2` (1.35 g); 1.36–1.5 g → `verizhka-1` (1.5 g cable);
+  1.51–2.99 g → `verizhka-4` (1.5 g box); 3–10 g → `verizhka-3` (5 g curb, lobster clasp); over 10 g → none. 28 / 10 / 9 / 5 pieces;
+  Ветрило – висулка (15.36 g) has none. Спаси и съхрани (5.8 g) is a little heavier than its chain.
+- Why: H.E. Phillips: chain weight equal to or greater than the pendant's, curb or rope for heavy pieces; Walker Metalsmiths: a box
+  chain is stronger than a cable one at the same visual weight, heavy on light cable "reads stressed"; LearningJewelry: cable for
+  any weight when properly sized. These are sellers' guidance, not a standard; our chains' thickness and length are unknown, and
+  whether the clasp passes each bail is not checked.
+- Stored in the product metafield custom.verizhka („Подходяща верижка“ in admin); a choice made by hand is kept by the script.
+  New pendants: run the script again. Way back: the previous version of `cj-set-picker.liquid`.
+
 ## 2026-12-19: chains on the pendant pages and in the menu **(owner)**
 
 - Owner: "i want to put this collection in the pendants collection in the menu", and the chains on the pendant pages "like for
