@@ -170,7 +170,8 @@ collection), **social band** („Още от нашите бижута“ / „�
 - Product rows (Най-продавани, Може да ви хареса; sections with `show_secondary_image`): preview mode, no bag
   (`quick_add: none`). A relevant second photo fades in on CSS `:hover` of `.card__photo-link`
   (both photos in one product link over the card; as moonmagic's rows; no script). Наскоро разгледани does the same
-  via `data-image2`.
+  via `data-image2`. On touch screens `assets/cj-touch-photo.js` marks the photo under the finger `.is-touched` (2026-12-19):
+  second photo at once, quick tap opens, a hold (0.5 s) only looks; set tiles too.
 - **Photo sharpness (2026-10-11)**: card `sizes` must match our grid (3 columns ≥990px, 2 below; card-product.liquid),
   the gallery's phone `sizes` is 100vw (product-thumbnail.liquid), and `.card__inner` carries no transform
   (crown.css; a transform makes browsers soften the photo). Check `currentSrc` width ≥ frame width × screen density.

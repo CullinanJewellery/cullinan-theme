@@ -12828,3 +12828,30 @@ html body .product-card-wrapper .card__media .media img.card__photo-preview {
     opacity: 1;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Worn photo under the finger (2026-12-19, owner: "when i hover with my finger the photo doesn't change to the worn
+   one"). assets/cj-touch-photo.js puts .is-touched on the photo a finger is on; it shows what a mouse shows. A quick
+   tap still opens the piece. Way back: remove the script from layout/theme.liquid and this block.
+   --------------------------------------------------------------------------- */
+html body .card-wrapper.product-card-wrapper .card[data-photo-preview] .card__photo-link.is-touched > img.card__photo-preview,
+html body .recently-viewed__link[data-photo-preview] .recently-viewed__media.is-touched .recently-viewed__image--preview,
+html body .cj-set-card__tile.is-touched .cj-set-card__second {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  /* Holding a finger on the photo shows the photo, not the browser's link menu. */
+  html body .card[data-photo-preview] .card__photo-link,
+  html body .recently-viewed__link[data-photo-preview],
+  html body .cj-set-card__tile {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Only the touched photo: a phone's own :hover stays behind after a tap. */
+  html body .recently-viewed__link[data-photo-preview] .recently-viewed__media:hover:not(.is-touched) .recently-viewed__image--preview {
+    opacity: 0;
+  }
+}
