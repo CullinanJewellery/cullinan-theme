@@ -9,6 +9,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-19: four gold chains in the shop **(owner)**
+
+- Owner: "there are new products for uploading" (set 59). `tools/new-products-59.mjs` made four ACTIVE products, all „Верижка“
+  (`verizhka-1` to `-4`), type Верижка, only „14К жълто злато“, two photos each, weights 1,5 / 1,35 / 5 / 1,5 g on the variant.
+  Prices by weight with the usual rates and the −10%: €194, €175, €644, €194 (full €215, €194, €715, €215); the owner has not
+  named chain prices. Lengths not given: „Дължина: по запитване“.
+- New automatic collection „Верижки“ (type Верижка), in the Online Store (added in admin, like the products). Not in the menu yet.
+- The chains are bought ready-made, so their pages do not say handmade, engraving or 18K on request: conditions on the type in
+  `product-variant-picker`, `cj-collection-extras`, `main-product` (trust lines), and each has its own Google text.
+- Way back: archive the four products and the collection; the conditions do nothing without them.
+
 ## 2026-12-19: product page: a new colour or stone brings the photo into view **(owner)**
 
 - Owner: on computer and phone, changing the colour or stone should go up, "so you can have a look at what you change". Reverses part of

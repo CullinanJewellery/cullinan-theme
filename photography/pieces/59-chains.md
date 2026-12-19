@@ -43,3 +43,7 @@ Bulgarian names are mine, not confirmed. Open: lengths (the weights belong to on
 ## Names (owner, 2026-12-19): "the names are bad just chains"
 - Every one is called simply „Верижка“ on the site; never Котва, Венецианска, Панцер or another model name. Folders: `Верижка 1` to
   `Верижка 4` (1 = 1.5 g cable, 2 = 1.35 g long box, 3 = 5 g curb, 4 = 1.5 g box); the paths written above use the old names.
+
+## In the shop (2026-12-19)
+- Products `verizhka-1` to `verizhka-4`, collection „Верижки“ (changelog 2026-12-19). Open: lengths in cm; the owner's word on the
+  prices by weight (€194, €175, €644, €194 with the −10%).
