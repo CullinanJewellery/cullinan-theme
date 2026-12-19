@@ -9,6 +9,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-19: the homepage's first picture on computers **(owner)**
+
+- Owner: "the picture for the home page the first i want it for computer". The phone's photograph of 2026-12-14 (the woman with
+  Морска звезда) is now on computers too, widened to 21:9 (5090 x 2160). Her face, hand and ring are the approved photo's own pixels;
+  only the ends of the shoulders come from a Higgsfield outpaint, the ivory studio is continued from the photo's own background.
+  File `hero-morska-zvezda-kompyutar.jpg` (Shopify Files); original `Коледа - начална снимка/Морска звезда - компютър.png`.
+- Light photo, so the words are espresso on computers, without the dark shade: new setting „Dark words on computers“
+  (`dark_words_desktop`, `sections/image-banner.liquid`; styles at the end of `crown.css`). Phones unchanged.
+- Way back: in the theme editor choose `hero-koleda-model-kompyutar-2.jpg` as Image and untick the setting.
+
 ## 2026-12-19: the main theme is the one we use; two Christmas parts moved to it **(owner)**
 
 - Owner: the Christmas theme (branch `fluid-sizes`) will not be used. From it, main gets:

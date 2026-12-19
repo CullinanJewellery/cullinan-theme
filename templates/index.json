@@ -45,8 +45,9 @@
       ],
       "settings": {
         "show_review_rating": false,
-        "image": "shopify://shop_images/hero-koleda-model-kompyutar-2.jpg",
+        "image": "shopify://shop_images/hero-morska-zvezda-kompyutar.jpg",
         "mobile_asset": "cj-hero-phone",
+        "dark_words_desktop": true,
         "video_url": "",
         "image_overlay_opacity": 0,
         "image_height": "large",
