@@ -1,2 +1,8 @@
 {"date":"2026-12-19","piece":"59 chains, 1 cable, main photo yellow","model":"nano_banana_2_1 4k","credits":3,"job":"545b5b02","refs":"raw sheet 3fb58f11 + ring A d3489c52","local":"tag link opened, gold-standard --keep-sat, chain-paper.py","verdict":"check PASS; waiting for owner"}
 {"date":"2026-12-19","piece":"59 chains, 1 cable, worn","model":"nano_banana_2_1 4k 3:4","credits":3,"job":"65901e39","refs":"raw sheet 3fb58f11 + main 545b5b02","verdict":"owner likes the main photo; wanted the whole chain: on a woman, length as on the raw bust; waiting for owner"}
+{"date": "2026-12-19", "piece": "59 chains, 2 elongated box, main", "model": "nano_banana_2_1 4k", "credits": 3, "job": "ee9eaa2d", "verdict": "waiting for owner; FAULT: links too long and the open/solid links do not alternate strictly as in the raw photo, remake proposed"}
+{"date": "2026-12-19", "piece": "59 chains, 3 curb, main", "model": "nano_banana_2_1 4k", "credits": 3, "job": "3be5995c", "verdict": "waiting for owner"}
+{"date": "2026-12-19", "piece": "59 chains, 4 box, main", "model": "nano_banana_2_1 4k", "credits": 3, "job": "91af3b20", "verdict": "waiting for owner"}
+{"date": "2026-12-19", "piece": "59 chains, 2 elongated box, worn", "model": "nano_banana_2_1 4k", "credits": 3, "job": "3eac5f06", "verdict": "waiting for owner; links alternate correctly"}
+{"date": "2026-12-19", "piece": "59 chains, 3 curb, worn", "model": "nano_banana_2_1 4k", "credits": 3, "job": "4a9d2787", "verdict": "waiting for owner"}
+{"date": "2026-12-19", "piece": "59 chains, 4 box, worn", "model": "nano_banana_2_1 4k", "credits": 3, "job": "79e6802f", "verdict": "waiting for owner"}

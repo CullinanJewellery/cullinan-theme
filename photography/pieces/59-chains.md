@@ -23,3 +23,9 @@ Bulgarian names are mine, not confirmed. Open: lengths (the weights belong to on
 ## Whole chain on a woman (2026-12-19, waiting for OK)
 - Owner likes the main photo of chain 1 as it is, and wants a photo with the whole chain, "like in the raw or on a woman". Job 65901e39, 3 credits, first try:
   green satin, length copied from the bust photo, links finer than in the main photo.
+
+## Chains 2, 3, 4 (2026-12-19, owner: "yes make the other three chains the same way"; waiting for OK)
+- Two photos each, 18 credits: white background (gold-standard --keep-sat, chain-paper --deep 10, check passed) and on a woman.
+- Chain 2's white-background photo is not faithful: links too long, open and solid links do not alternate strictly. Remake before upload.
+- Chain 1's worn photo: pinkish gold moved to yellow with `photography/chain-worn.py` (path on the chain, half width 5). Its white
+  mode is NOT ready: at full strength it tints the skin beside the links.
