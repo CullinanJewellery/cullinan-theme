@@ -9,6 +9,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-19: the main theme is the one we use; two Christmas parts moved to it **(owner)**
+
+- Owner: the Christmas theme (branch `fluid-sizes`) will not be used. From it, main gets:
+  - the homepage band „Коледа / Подарък, който остава“ (`xmas_band`, after „Най-продавани“) with its two photographs; first line and
+    button outline in champagne gold (end of `assets/section-gift-guide.css`);
+  - the gift box in place of the shopping bag in the header, and in `sections/cart-icon-bubble.liquid`, where the Christmas theme
+    had missed it (the bag came back after adding a piece).
+- Not moved: emerald top bar and footer, the Christmas hero, „Весела Коледа“, the 7 December lines.
+- Way back, after Christmas: delete `xmas_band` from `templates/index.json` (or hide it in the theme editor); put `icon-cart.svg` /
+  `icon-cart-empty.svg` back in the two files.
+
 ## 2026-12-15: company address changed **(owner)**
 
 - Registry (04.12.2026): гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9; before ул. „Баба Мота“ № 16.

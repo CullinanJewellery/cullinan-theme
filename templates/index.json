@@ -285,6 +285,20 @@
         "padding_bottom": 64
       }
     },
+    "xmas_band": {
+      "type": "cj-gift-guide",
+      "settings": {
+        "content_side": "left",
+        "image": "shopify://shop_images/xmas-gift-band-boxes.jpg",
+        "image_mobile": "shopify://shop_images/xmas-gift-band-boxes-phone-square.jpg",
+        "phone_words": "below",
+        "eyebrow": "Коледа",
+        "heading": "Подарък, който остава",
+        "text": "<p>По желание гравираме име, дата или кратко послание.</p>",
+        "button_label": "Разгледайте бижутата",
+        "button_link": "/collections/all"
+      }
+    },
     "category_mosaic": {
       "type": "category-mosaic",
       "blocks": {
@@ -1061,6 +1075,7 @@
     "hero_facts",
     "image_marquee",
     "featured_collection",
+    "xmas_band",
     "your_choice",
     "gifts_duo",
     "category_mosaic",
