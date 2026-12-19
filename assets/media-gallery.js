@@ -80,11 +80,22 @@ if (!customElements.get('media-gallery')) {
       showPhoto(media) {
         if (this.closest('quick-add-modal')) return;
         const header = document.querySelector('.section-header');
-        const space = (header ? header.offsetHeight : 0) + 10;
-        const top = media.getBoundingClientRect().top;
-        if (top >= space - 10) return;
+        const space = header ? header.offsetHeight : 0;
+        if (media.getBoundingClientRect().top >= space) return;
+        // The photo column can be sticky on a computer, so the photo does not move one for one with the page. The
+        // nearest place up the page where the whole photo is under the header is tried out, then put back, all before
+        // the browser draws anything; only then does the page glide there.
+        const from = window.scrollY;
+        let to = from;
+        for (let i = 0; i < 60 && to > 0; i++) {
+          const missing = space + 10 - media.getBoundingClientRect().top;
+          if (missing <= 1) break;
+          to = Math.max(0, to - Math.max(missing, 20));
+          window.scrollTo({ top: to, behavior: 'instant' });
+        }
+        window.scrollTo({ top: from, behavior: 'instant' });
         const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: Math.max(0, top + window.scrollY - space), behavior: still ? 'auto' : 'smooth' });
+        window.scrollTo({ top: to, behavior: still ? 'auto' : 'smooth' });
       }
 
       setActiveThumbnail(thumbnail) {
