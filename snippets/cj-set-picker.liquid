@@ -19,7 +19,9 @@
   a cross the same panel ends with „Подходяща верижка“ and one chain, chosen by the pendant's weight: the product
   metafield custom.verizhka, filled by tools/assign-chains.mjs and free to change in admin. Empty: no chain. With a set
   it comes under the set's rows, without one it is the whole panel; „Вижте верижките“ opens all of them. The row tells
-  the chain's weight (variant custom.weight_g) and is a link, as the set's rows.
+  the chain's weight (variant custom.weight_g) and is a link, as the set's rows. Hidden while silver is chosen (owner,
+  2026-12-19): the chains are gold. The panel is still printed then, empty without a set (crown.css hides it), so
+  product-info.js can bring the chain back when a gold is chosen.
 
   Accepts:
   - product: {Object} the page's product
@@ -67,12 +69,18 @@
     assign chain = product.metafields.custom.verizhka.value
   endif
   assign chain_count = 0
+  assign chain_waits = false
   if chain.available
-    assign chain_count = 1
+    assign here_title = here_variant.title | downcase
+    if here_title contains 'сребро'
+      assign chain_waits = true
+    else
+      assign chain_count = 1
+    endif
   endif
 -%}
 
-{%- if set_count > 0 or chain_count > 0 -%}
+{%- if set_count > 0 or chain_count > 0 or chain_waits -%}
   <div id="CjSet-{{ section_id }}" class="cj-set-picker" {{ block.shopify_attributes }}>
     {%- if set_count > 0 -%}
     <div class="cj-set-picker__head">

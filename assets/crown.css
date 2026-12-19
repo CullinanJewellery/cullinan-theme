@@ -10298,6 +10298,11 @@ html body .product .product__info-container > .cj-set-picker {
   color: rgb(0 0 0);
 }
 
+/* Silver chosen on a pendant without a set: no chain, so no panel (2026-12-19, owner). */
+html body .product .product__info-container > .cj-set-picker:not(:has(.cj-set-picker__row)) {
+  display: none;
+}
+
 html body .product .cj-set-picker + .product-trust {
   margin-top: 1.6rem;
 }
