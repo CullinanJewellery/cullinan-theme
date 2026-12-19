@@ -34,3 +34,8 @@ Bulgarian names are mine, not confirmed. Open: lengths (the weights belong to on
 - Owner approved chain 2's worn photo. The paid remake (6d33ed88, 3 credits) failed too: the model cannot keep strict alternation.
 - Final: `photography/box-chain.py` builds the links along the first photo's path, open and solid in strict turn, about 2:1 as in
   the raw photo; ring, tag and clasp are the photo's own. Check passed (218,187,129). Waiting for the owner's OK.
+
+## Approved (owner, 2026-12-19): "they are good no other colors for now"
+- All eight photos (main + on a woman, chains 1–4) are final, in `59 Верижки - номер предстои/<chain>/жълто злато/`, ready to upload.
+- **Yellow gold only for now**: no white, rose or silver versions, no such variants.
+- Not in Shopify yet: lengths in cm and prices are still open. The main photo of chain 2 is the box-chain.py one.
