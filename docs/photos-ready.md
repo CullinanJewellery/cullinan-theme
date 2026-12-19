@@ -2,6 +2,10 @@
 
 **Uploaded 2026-11-22: all 87 products are live on Shopify (active), with these photos** (changelog 2026-11-22; generator `tools/products-csv.py`). New photos of a piece: re-run `tools/upload-copies.cjs`, upload to Files, edit the product.
 
+**2026-12-19: chains 59 added to `_за качване`** (owner approved; `tools/upload-copies.cjs 59`): four bought 14K chains,
+folders `Верижка 1` to `Верижка 4`, yellow gold only, main photo + worn. Called simply „Верижка“. No products yet: lengths
+and prices still with the owner.
+
 **2026-12-01: pieces 28–33 added to `_за качване`** (`tools/upload-copies.cjs 28` … `33`; the tool now also copies
 „сребро с патина“ as `…-srebro-patina-NN.jpg`, alt text „925 сребро с патина“). Left out on purpose: ring 29's worn photo
 (owner: stones in the wrong place; waiting for a new hand photo) and the stacked two-ring photo (not made). Not yet on
