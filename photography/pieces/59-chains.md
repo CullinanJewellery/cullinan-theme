@@ -29,3 +29,8 @@ Bulgarian names are mine, not confirmed. Open: lengths (the weights belong to on
 - Chain 2's white-background photo is not faithful: links too long, open and solid links do not alternate strictly. Remake before upload.
 - Chain 1's worn photo: pinkish gold moved to yellow with `photography/chain-worn.py` (path on the chain, half width 5). Its white
   mode is NOT ready: at full strength it tints the skin beside the links.
+
+## Chain 2, white background, redone (2026-12-19; owner: "redo chain 2 the main photo the worn is good")
+- Owner approved chain 2's worn photo. The paid remake (6d33ed88, 3 credits) failed too: the model cannot keep strict alternation.
+- Final: `photography/box-chain.py` builds the links along the first photo's path, open and solid in strict turn, about 2:1 as in
+  the raw photo; ring, tag and clasp are the photo's own. Check passed (218,187,129). Waiting for the owner's OK.

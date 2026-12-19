@@ -6,3 +6,4 @@
 {"date": "2026-12-19", "piece": "59 chains, 2 elongated box, worn", "model": "nano_banana_2_1 4k", "credits": 3, "job": "3eac5f06", "verdict": "waiting for owner; links alternate correctly"}
 {"date": "2026-12-19", "piece": "59 chains, 3 curb, worn", "model": "nano_banana_2_1 4k", "credits": 3, "job": "4a9d2787", "verdict": "waiting for owner"}
 {"date": "2026-12-19", "piece": "59 chains, 4 box, worn", "model": "nano_banana_2_1 4k", "credits": 3, "job": "79e6802f", "verdict": "waiting for owner"}
+{"date": "2026-12-19", "piece": "59 chains, 2 elongated box, main remake", "model": "nano_banana_2_1 4k", "credits": 3, "job": "6d33ed88", "verdict": "rejected by me: hanging ends became cable links, two solid links together; links then built locally with box-chain.py on job ee9eaa2d, free; waiting for owner"}
