@@ -12806,3 +12806,25 @@ html body .product-card-wrapper .card__media .media img.card__photo-preview {
     margin-block: 3.2rem 1.6rem;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Hero with a light photograph on computers (2026-12-19, owner: the phone's first picture for the computer too).
+   The section's setting „Dark words on computers“: espresso words, no dark shade, no shadow under the words. The ruby
+   button and the phone are unchanged. Way back: untick the setting.
+   --------------------------------------------------------------------------- */
+@media screen and (min-width: 750px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner.banner--dark-words.banner--dark-words::before {
+    content: none;
+  }
+
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner.banner--dark-words.banner--dark-words .banner__box {
+    --color-foreground: 42, 30, 26;
+    color: #2a1e1a;
+  }
+
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner.banner--dark-words.banner--dark-words .banner__box > :is(.banner__heading, .banner__text) {
+    color: #2a1e1a;
+    text-shadow: none;
+    opacity: 1;
+  }
+}
