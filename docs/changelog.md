@@ -15,6 +15,8 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   2026-12-14 (no pick moved the page). Now the page glides up to the photo only when the pick changes the photo and the photo is
   out of view; a size, or 14K to 18K in the same colour, leaves the page in place. The stone panel stays open.
   `assets/product-info.js` (which picks), `assets/media-gallery.js` (`showPhoto`); no animation with reduced motion.
+- Found while testing: with the stone panel open, picking a size pushed the page up by the panel's height (the browser's scroll
+  anchoring while the picker is redrawn). Anchoring is now off for the second the picker is redrawn (`product-info.js`).
 - Way back: in `media-gallery.js` remove the `showPhoto` call inside `if (prepend)`.
 
 ## 2026-12-19: phones: the worn photo shows under the finger **(owner)**

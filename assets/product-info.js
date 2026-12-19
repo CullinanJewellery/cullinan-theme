@@ -129,6 +129,13 @@ if (!customElements.get('product-info')) {
           .then((responseText) => {
             this.pendingRequestUrl = null;
             const html = new DOMParser().parseFromString(responseText, 'text/html');
+            // Cullinan (2026-12-19): the new picker arrives with the stone panel closed and cj-natural-stones.js opens it
+            // again; the browser's scroll anchoring took that for a move and pushed the page up. Off while it is drawn.
+            document.documentElement.style.overflowAnchor = 'none';
+            clearTimeout(this.cjAnchorTimer);
+            this.cjAnchorTimer = setTimeout(() => {
+              document.documentElement.style.overflowAnchor = '';
+            }, 1000);
             callback(html);
             // set focus to last clicked option value
             // Cullinan (2026-12-14): without scrolling the page to it.
