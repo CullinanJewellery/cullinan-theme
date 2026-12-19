@@ -26,6 +26,8 @@ if (!customElements.get('product-info')) {
         );
 
         this.initQuantityHandlers();
+        // Cullinan (2026-12-19): the photo on show, so a pick that changes it can bring it into view (updateMedia).
+        this.cjPhotoId = this.getSelectedVariant(this)?.featured_media?.id;
         this.dispatchEvent(new CustomEvent('product-info:loaded', { bubbles: true }));
       }
 
@@ -64,6 +66,9 @@ if (!customElements.get('product-info')) {
         if (!this.contains(event.target)) return;
 
         this.resetProductFormState();
+
+        // A real pick, not the request variant-twin-sync.js sends by itself when the page loads.
+        this.cjPicked = event.target.matches('input, select');
 
         const productUrl = target.dataset.productUrl || this.pendingRequestUrl || this.dataset.url;
         this.pendingRequestUrl = productUrl;
@@ -320,10 +325,16 @@ if (!customElements.get('product-info')) {
           });
         }
 
+        // Cullinan (2026-12-19, owner): a pick that changes the photo (a metal, a stone) brings it into view; a size
+        // keeps the photo, so the page stays.
+        const showPhoto = this.cjPicked === true && variantFeaturedMediaId !== this.cjPhotoId;
+        this.cjPhotoId = variantFeaturedMediaId;
+
         // set featured media as active in the media gallery
         this.querySelector(`media-gallery`)?.setActiveMedia?.(
           `${this.dataset.section}-${variantFeaturedMediaId}`,
-          true
+          true,
+          showPhoto
         );
 
         // update media modal

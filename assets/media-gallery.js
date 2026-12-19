@@ -28,7 +28,7 @@ if (!customElements.get('media-gallery')) {
         this.setActiveThumbnail(thumbnail);
       }
 
-      setActiveMedia(mediaId, prepend) {
+      setActiveMedia(mediaId, prepend, showPhoto) {
         const activeMedia =
           this.elements.viewer.querySelector(`[data-media-id="${mediaId}"]`) ||
           this.elements.viewer.querySelector('[data-media-id]');
@@ -56,9 +56,13 @@ if (!customElements.get('media-gallery')) {
           if (!this.mql.matches || this.elements.thumbnails) {
             activeMedia.parentElement.scrollTo({ left: activeMedia.offsetLeft });
           }
-          // Cullinan (2026-12-14, owner: "when i click to choose it get me up"): a new metal, stone or size changes the
-          // photo but never moves the page. Only a tapped thumbnail still scrolls to its photo.
-          if (prepend) return;
+          // Cullinan (2026-12-19, owner: "when you change color or stone i want it to go up so you can have a look"): a
+          // new photo glides into view, under the header; a size leaves the page where it is (product-info.js decides).
+          // From 2026-12-14 to 12-19 no pick moved the page.
+          if (prepend) {
+            if (showPhoto === true) this.showPhoto(activeMedia);
+            return;
+          }
           const activeMediaRect = activeMedia.getBoundingClientRect();
           // Don't scroll if the image is already in view
           if (activeMediaRect.top > -0.5) return;
@@ -71,6 +75,16 @@ if (!customElements.get('media-gallery')) {
         const activeThumbnail = this.elements.thumbnails.querySelector(`[data-target="${mediaId}"]`);
         this.setActiveThumbnail(activeThumbnail);
         this.announceLiveRegion(activeMedia, activeThumbnail.dataset.mediaPosition);
+      }
+
+      showPhoto(media) {
+        if (this.closest('quick-add-modal')) return;
+        const header = document.querySelector('.section-header');
+        const space = (header ? header.offsetHeight : 0) + 10;
+        const top = media.getBoundingClientRect().top;
+        if (top >= space - 10) return;
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, top + window.scrollY - space), behavior: still ? 'auto' : 'smooth' });
       }
 
       setActiveThumbnail(thumbnail) {

@@ -9,6 +9,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-19: product page: a new colour or stone brings the photo into view **(owner)**
+
+- Owner: on computer and phone, changing the colour or stone should go up, "so you can have a look at what you change". Reverses part of
+  2026-12-14 (no pick moved the page). Now the page glides up to the photo only when the pick changes the photo and the photo is
+  out of view; a size, or 14K to 18K in the same colour, leaves the page in place. The stone panel stays open.
+  `assets/product-info.js` (which picks), `assets/media-gallery.js` (`showPhoto`); no animation with reduced motion.
+- Way back: in `media-gallery.js` remove the `showPhoto` call inside `if (prepend)`.
+
 ## 2026-12-19: phones: the worn photo shows under the finger **(owner)**
 
 - Owner: in „Избрани бижута“ the photo does not change to the worn one under a finger; wants it in every such row on every page.
