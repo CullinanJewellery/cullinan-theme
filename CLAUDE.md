@@ -100,7 +100,7 @@ Full list in `docs/theme-guide.md` §1. The ones that have cost the most time:
   and locales can only be seen on a preview.
 - Preview links expire; with the owner signed in, copy a new one in admin (Online Store → theme „…“ → Preview →
   preview bar „…“ → Copy preview link). Current (main, 2026-12-04):
-  https://nrlev90hou9x0slh-107185537364.shopifypreview.com; experiments (Christmas) theme (fluid-sizes, 2026-12-04): https://3il9z0itpn3lja8x-107185537364.shopifypreview.com (expired; while signed in to admin, `https://2fp38p-az.myshopify.com/?preview_theme_id=207850340692` works; main is 202948182356)
+  https://nrlev90hou9x0slh-107185537364.shopifypreview.com; experiments (Christmas) theme (fluid-sizes, 2026-12-04): https://3il9z0itpn3lja8x-107185537364.shopifypreview.com (expired; while signed in to admin, `https://2fp38p-az.myshopify.com/?preview_theme_id=207850340692` works; main is 202948182356). **Owner, 2026-12-19: the main theme is the one we use; the Christmas theme is no longer used, so main is not merged into `fluid-sizes` any more**
 
 ## How we work
 
