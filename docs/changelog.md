@@ -9,6 +9,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ---
 
 
+## 2026-12-19: chains on the pendant pages and in the menu **(owner)**
+
+- Owner: "i want to put this collection in the pendants collection in the menu", and the chains on the pendant pages "like for
+  the sets and if there are sets this to apear there". Main menu (admin): „Верижки“ last under Висулки.
+- `snippets/cj-set-picker.liquid`: on products of type Висулка and Кръст the greige panel ends with „Добавете верижка“, the four
+  chains (photo, weight, metal, price) and „Вижте верижките“. With a set it comes under the set's rows; without one it is the whole
+  panel. Rings and earrings of a set do not show it. Chains stay yellow when a white pendant is chosen: there is no other yet.
+- Way back: remove the second part of the snippet (`chains`) and the menu item.
+
 ## 2026-12-19: four gold chains in the shop **(owner)**
 
 - Owner: "there are new products for uploading" (set 59). `tools/new-products-59.mjs` made four ACTIVE products, all „Верижка“
