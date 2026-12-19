@@ -16,7 +16,8 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
   the photo shows the worn photo at once (and it stays until another place is touched), a quick tap opens the piece, holding the
   finger only shows the photo. New `assets/cj-touch-photo.js` (all pages), `crown.css` „Worn photo under the finger“.
 - Rows with it: every card-product row (Избрани бижута, Може да ви хареса, search, profile, За нас), Наскоро разгледани, set tiles.
-  Collection grids unchanged: there the photos are swiped, with the two circles.
+  Любими and the profile are collection templates, so their rows had the grid's swipe cards; `card-product.liquid` now
+  gives every row the preview. Collection grids unchanged: there the photos are swiped, with the two circles.
 - Way back: remove the script line from `layout/theme.liquid` and the crown.css block.
 
 ## 2026-12-19: the homepage's first picture on computers **(owner)**

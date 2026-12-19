@@ -209,11 +209,15 @@
       endfor
     endif
 
+    comment
+      2026-12-19: a row asks for the second photo (show_secondary_image) and gets the preview on every page, also on
+      Любими and the profile, which are collection templates; only the collection grid swipes.
+    endcomment
     assign card_photo_mode = ''
-    if template.name == 'collection'
-      assign card_photo_mode = 'swipe'
-    elsif show_secondary_image
+    if show_secondary_image
       assign card_photo_mode = 'preview'
+    elsif template.name == 'collection'
+      assign card_photo_mode = 'swipe'
     endif
     assign card_second_media = null
     comment
