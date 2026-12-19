@@ -39,3 +39,7 @@ Bulgarian names are mine, not confirmed. Open: lengths (the weights belong to on
 - All eight photos (main + on a woman, chains 1–4) are final, in `59 Верижки - номер предстои/<chain>/жълто злато/`, ready to upload.
 - **Yellow gold only for now**: no white, rose or silver versions, no such variants.
 - Not in Shopify yet: lengths in cm and prices are still open. The main photo of chain 2 is the box-chain.py one.
+
+## Names (owner, 2026-12-19): "the names are bad just chains"
+- Every one is called simply „Верижка“ on the site; never Котва, Венецианска, Панцер or another model name. Folders: `Верижка 1` to
+  `Верижка 4` (1 = 1.5 g cable, 2 = 1.35 g long box, 3 = 5 g curb, 4 = 1.5 g box); the paths written above use the old names.
