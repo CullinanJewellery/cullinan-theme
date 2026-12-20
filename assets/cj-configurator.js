@@ -1,3 +1,4 @@
+// Experiments theme first (fluid-sizes).
 // Configurator page (sections/cj-configurator.liquid, 2026-12-21): choose a piece, then its material, stone, size
 // and chain; the photo, the words and the price follow the exact variant; the button puts it in the cart.
 if (!customElements.get('cj-configurator')) {
