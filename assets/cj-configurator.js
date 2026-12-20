@@ -170,11 +170,14 @@ if (!customElements.get('cj-configurator')) {
         }
         const withChain = chain && !chain.hidden && chain.querySelector('input').checked;
 
+        const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
         const words = this.groups()
           .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1)
+          .sort((a, b) => rank(a) - rank(b))
           .map((g) => g.querySelector('input:checked').value);
         const size = this.piece.querySelector('[data-cj-size] input:checked');
         if (size) words.push(`размер ${size.value}`);
+        words.forEach((w, i) => { if (/^\d+$/.test(w)) words[i] = `размер ${w}`; });
         if (withChain) words.push('с верижка');
         this.piece.querySelector('[data-cj-now]').textContent = words.join(', ');
 

@@ -183,6 +183,34 @@
   transition: opacity 0.2s;
 }
 
+/* Material first, then the stone, then size and the rest, whatever order the product's options have. */
+.cj-config__piece {
+  display: flex;
+  flex-direction: column;
+}
+
+.cj-config__group--metal {
+  order: 1;
+}
+
+.cj-config__group--stone {
+  order: 2;
+}
+
+.cj-config__group--pill,
+.cj-config__group--single,
+.cj-config__group--size {
+  order: 3;
+}
+
+.cj-config__chain {
+  order: 4;
+}
+
+.cj-config__sum {
+  order: 5;
+}
+
 .cj-config__type {
   margin: 0;
   font-size: 1.3rem;
