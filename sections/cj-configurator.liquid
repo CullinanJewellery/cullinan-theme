@@ -1,0 +1,134 @@
+{{ 'section-cj-configurator.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Configurator page (2026-12-21, owner: "a page where you can configurate a jewelry like the one in the home page …
+  all the things for the product we choose like the material stones and size … for every jewelry"). Experiments theme
+  first. Address: /collections/<handle>?view=configurator (templates/collection.configurator.json); every piece of
+  that collection can be chosen, /collections/all for all of them; ?piece=<handle> opens one piece.
+
+  Specification
+  - Top: heading, one line, then „1. Изберете бижу“: one chip per kind of piece (Пръстени, Обеци …) and a row of
+    the pieces (photo, name, „от“ price). Chains are not offered as pieces: they are added to a pendant.
+  - Under it, computers (990px up): the piece's photo large on the left (stays in view while the choices scroll),
+    the choices on the right. Phones: the photo across the screen, the choices under it, the price and the button
+    stay at the bottom of the screen while choosing.
+  - Choices are the piece's own (snippets/cj-config-panel.liquid). A tap changes the photo to that variant's own
+    photo, opened in a growing circle from the middle (as the home page band; instant with „reduce motion“).
+  - The result: the choice in words, the price of exactly that variant (plus the chain when added; the old price
+    struck through while the sale lasts), „Добавете в количката“ (opens the cart drawer) and „Вижте бижуто“.
+  - Nothing is invented: no delivery promise, no engraving field, no stock count.
+{%- endcomment -%}
+
+{%- liquid
+  assign cj_pieces_count = 0
+  assign cj_types = ''
+-%}
+
+<cj-configurator class="cj-config" data-section="{{ section.id }}" data-money="{{ 100000 | money_without_trailing_zeros | strip_html | escape }}">
+  <div class="page-width cj-config__top">
+    <h1 class="cj-config__heading">{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.text != blank -%}
+      <p class="cj-config__intro">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- paginate collection.products by 120 -%}
+    {%- capture cj_cards -%}
+      {%- for p in collection.products -%}
+        {%- if p.type == 'Верижка' or p.variants.size < 2 -%}{%- continue -%}{%- endif -%}
+        {%- assign cj_pieces_count = cj_pieces_count | plus: 1 -%}
+        {%- assign t = p.type | strip -%}
+        {%- assign t_key = '|' | append: t | append: '|' -%}
+        {%- unless cj_types contains t_key -%}{%- assign cj_types = cj_types | append: t_key -%}{%- endunless -%}
+        {%- if cj_pieces_count == 1 -%}{%- assign cj_first = p -%}{%- endif -%}
+        <li class="cj-config__card" data-type="{{ t | escape }}">
+          <button
+            type="button"
+            class="cj-config__card-button"
+            data-handle="{{ p.handle }}"
+            data-url="{{ p.url }}"
+            aria-pressed="{% if cj_pieces_count == 1 %}true{% else %}false{% endif %}"
+          >
+            {%- if p.featured_media -%}
+              <img
+                src="{{ p.featured_media | image_url: width: 300 }}"
+                srcset="{{ p.featured_media | image_url: width: 200 }} 200w, {{ p.featured_media | image_url: width: 400 }} 400w"
+                sizes="140px"
+                alt=""
+                width="300"
+                height="300"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <span class="cj-config__card-name">{{ p.title | escape }}</span>
+            <span class="cj-config__card-price">от {{ p.price_min | money_without_trailing_zeros }}</span>
+          </button>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+  {%- endpaginate -%}
+
+  {%- if cj_pieces_count > 0 -%}
+    <div class="page-width cj-config__pick">
+      <h2 class="cj-config__step">1. Изберете бижу</h2>
+      {%- assign cj_type_list = cj_types | remove_first: '|' | split: '||' -%}
+      {%- if cj_type_list.size > 1 -%}
+        <div class="cj-config__chips" role="group" aria-label="Вид бижу">
+          <button type="button" class="cj-config__chip" data-type="" aria-pressed="true">Всички</button>
+          {%- for t in cj_type_list -%}
+            {%- assign t = t | remove: '|' -%}
+            {%- case t -%}
+              {%- when 'Пръстен' -%}{%- assign t_label = 'Пръстени' -%}
+              {%- when 'Висулка' -%}{%- assign t_label = 'Висулки' -%}
+              {%- when 'Гривна' -%}{%- assign t_label = 'Гривни' -%}
+              {%- when 'Кръст' -%}{%- assign t_label = 'Кръстове' -%}
+              {%- when 'Брошка' -%}{%- assign t_label = 'Брошки' -%}
+              {%- when 'Лъжичка' -%}{%- assign t_label = 'Лъжички' -%}
+              {%- when 'Вилица' -%}{%- assign t_label = 'Вилици' -%}
+              {%- when 'Щипка за вратовръзка' -%}{%- assign t_label = 'Щипки за вратовръзка' -%}
+              {%- else -%}{%- assign t_label = t -%}
+            {%- endcase -%}
+            <button type="button" class="cj-config__chip" data-type="{{ t | escape }}" aria-pressed="false">
+              {{- t_label | escape -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <ul class="cj-config__cards" role="list">{{ cj_cards }}</ul>
+    </div>
+
+    <div class="page-width cj-config__main">
+      <div class="cj-config__stage">
+        <div class="cj-config__photos" data-cj-photos></div>
+      </div>
+      <div class="cj-config__panel" data-cj-panel>
+        <h2 class="cj-config__step">2. Изберете как да бъде</h2>
+        <div data-cj-panel-body>{%- render 'cj-config-panel', p: cj_first -%}</div>
+      </div>
+    </div>
+  {%- endif -%}
+</cj-configurator>
+<script src="{{ 'cj-configurator.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Configurator",
+  "tag": "section",
+  "class": "section section-cj-configurator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Създайте своето бижу"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Изберете бижу, злато, камък и размер. Ще го изработим така, както го изберете."
+    }
+  ],
+  "presets": [{ "name": "Configurator" }]
+}
+{% endschema %}

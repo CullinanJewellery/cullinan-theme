@@ -1,0 +1,14 @@
+{%- comment -%}
+  Fetched by the configurator for one piece: /products/<handle>?section_id=cj-config-panel (2026-12-21).
+  Not meant to be added to a page.
+{%- endcomment -%}
+{%- if product -%}
+  {%- render 'cj-config-panel', p: product -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Configurator piece",
+  "settings": []
+}
+{% endschema %}
