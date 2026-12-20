@@ -22,9 +22,11 @@
 {%- liquid
   assign cj_pieces_count = 0
   assign cj_types = ''
+  assign cj_firsts = ''
+  assign cj_order = 'Пръстен,Обеци,Висулка,Гривна,Кръст,Брошка,Щипка за вратовръзка,Лъжичка,Вилица' | split: ','
 -%}
 
-<cj-configurator class="cj-config" data-section="{{ section.id }}" data-money="{{ 100000 | money_without_trailing_zeros | strip_html | escape }}">
+<cj-configurator class="cj-config" data-section="{{ section.id }}" data-money="{{ 123456 | money | strip_html | escape }}">
   <div class="page-width cj-config__top">
     <h1 class="cj-config__heading">{{ section.settings.heading | escape }}</h1>
     {%- if section.settings.text != blank -%}
@@ -39,15 +41,17 @@
         {%- assign cj_pieces_count = cj_pieces_count | plus: 1 -%}
         {%- assign t = p.type | strip -%}
         {%- assign t_key = '|' | append: t | append: '|' -%}
-        {%- unless cj_types contains t_key -%}{%- assign cj_types = cj_types | append: t_key -%}{%- endunless -%}
-        {%- if cj_pieces_count == 1 -%}{%- assign cj_first = p -%}{%- endif -%}
+        {%- unless cj_types contains t_key -%}
+          {%- assign cj_types = cj_types | append: t_key -%}
+          {%- assign cj_firsts = cj_firsts | append: t | append: '::' | append: p.handle | append: ';;' -%}
+        {%- endunless -%}
         <li class="cj-config__card" data-type="{{ t | escape }}">
           <button
             type="button"
             class="cj-config__card-button"
             data-handle="{{ p.handle }}"
             data-url="{{ p.url }}"
-            aria-pressed="{% if cj_pieces_count == 1 %}true{% else %}false{% endif %}"
+            aria-pressed="false"
           >
             {%- if p.featured_media -%}
               <img
@@ -69,31 +73,52 @@
   {%- endpaginate -%}
 
   {%- if cj_pieces_count > 0 -%}
-    <div class="page-width cj-config__pick">
+    {%- liquid
+      assign cj_start = ''
+      for t in cj_order
+        assign t_key = '|' | append: t | append: '|'
+        if cj_types contains t_key
+          assign cj_start = t
+          break
+        endif
+      endfor
+      assign cj_first = section.settings.product
+      if cj_first == blank
+        assign cj_pairs = cj_firsts | split: ';;'
+        for pair in cj_pairs
+          assign pair_parts = pair | split: '::'
+          if pair_parts[0] == cj_start
+            assign cj_first = all_products[pair_parts[1]]
+          endif
+        endfor
+      endif
+      if cj_first != blank
+        assign cj_start = cj_first.type | strip
+      endif
+    -%}
+    <div class="page-width cj-config__pick" data-cj-first="{{ cj_first.handle }}">
       <h2 class="cj-config__step">1. Изберете бижу</h2>
-      {%- assign cj_type_list = cj_types | remove_first: '|' | split: '||' -%}
-      {%- if cj_type_list.size > 1 -%}
-        <div class="cj-config__chips" role="group" aria-label="Вид бижу">
-          <button type="button" class="cj-config__chip" data-type="" aria-pressed="true">Всички</button>
-          {%- for t in cj_type_list -%}
-            {%- assign t = t | remove: '|' -%}
-            {%- case t -%}
-              {%- when 'Пръстен' -%}{%- assign t_label = 'Пръстени' -%}
-              {%- when 'Висулка' -%}{%- assign t_label = 'Висулки' -%}
-              {%- when 'Гривна' -%}{%- assign t_label = 'Гривни' -%}
-              {%- when 'Кръст' -%}{%- assign t_label = 'Кръстове' -%}
-              {%- when 'Брошка' -%}{%- assign t_label = 'Брошки' -%}
-              {%- when 'Лъжичка' -%}{%- assign t_label = 'Лъжички' -%}
-              {%- when 'Вилица' -%}{%- assign t_label = 'Вилици' -%}
-              {%- when 'Щипка за вратовръзка' -%}{%- assign t_label = 'Щипки за вратовръзка' -%}
-              {%- else -%}{%- assign t_label = t -%}
-            {%- endcase -%}
-            <button type="button" class="cj-config__chip" data-type="{{ t | escape }}" aria-pressed="false">
-              {{- t_label | escape -}}
-            </button>
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
+      <div class="cj-config__chips" role="group" aria-label="Вид бижу" data-cj-start="{{ cj_start | escape }}">
+        {%- for t in cj_order -%}
+          {%- assign t_key = '|' | append: t | append: '|' -%}
+          {%- unless cj_types contains t_key -%}{%- continue -%}{%- endunless -%}
+          {%- case t -%}
+            {%- when 'Пръстен' -%}{%- assign t_label = 'Пръстени' -%}
+            {%- when 'Висулка' -%}{%- assign t_label = 'Висулки' -%}
+            {%- when 'Гривна' -%}{%- assign t_label = 'Гривни' -%}
+            {%- when 'Кръст' -%}{%- assign t_label = 'Кръстове' -%}
+            {%- when 'Брошка' -%}{%- assign t_label = 'Брошки' -%}
+            {%- when 'Лъжичка' -%}{%- assign t_label = 'Лъжички' -%}
+            {%- when 'Вилица' -%}{%- assign t_label = 'Вилици' -%}
+            {%- when 'Щипка за вратовръзка' -%}{%- assign t_label = 'Щипки за вратовръзка' -%}
+            {%- else -%}{%- assign t_label = t -%}
+          {%- endcase -%}
+          <button type="button" class="cj-config__chip" data-type="{{ t | escape }}" aria-pressed="{% if t == cj_start %}true{% else %}false{% endif %}">
+            {{- t_label | escape -}}
+          </button>
+        {%- endfor -%}
+        <button type="button" class="cj-config__chip" data-type="" aria-pressed="false">Всички</button>
+      </div>
       <ul class="cj-config__cards" role="list">{{ cj_cards }}</ul>
     </div>
 
@@ -121,6 +146,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "Създайте своето бижу"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "First piece",
+      "info": "Empty: the first ring."
     },
     {
       "type": "text",

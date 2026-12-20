@@ -20,10 +20,20 @@ if (!customElements.get('cj-configurator')) {
           if (event.target.closest('[data-cj-add]')) this.add();
         });
 
+        const startChip = this.querySelector('.cj-config__chip[aria-pressed="true"]');
+        if (startChip) this.filter(startChip);
+        const firstHandle = this.querySelector('[data-cj-first]')?.dataset.cjFirst;
+        this.querySelectorAll('.cj-config__card-button').forEach((c) =>
+          c.setAttribute('aria-pressed', String(c.dataset.handle === firstHandle))
+        );
         this.setup(true);
         const wanted = new URLSearchParams(location.search).get('piece');
         const card = wanted && this.querySelector(`.cj-config__card-button[data-handle="${CSS.escape(wanted)}"]`);
-        if (card && card.getAttribute('aria-pressed') !== 'true') this.choosePiece(card, true);
+        if (card && card.getAttribute('aria-pressed') !== 'true') {
+          const chip = this.querySelector(`.cj-config__chip[data-type="${CSS.escape(card.parentElement.dataset.type)}"]`);
+          if (chip) this.filter(chip);
+          this.choosePiece(card, true);
+        }
       }
 
       // Kinds of piece: only that kind's cards stay.
@@ -211,14 +221,18 @@ if (!customElements.get('cj-configurator')) {
       }
 
       money(cents) {
-        // The shop's own format, read from a printed sample („€1,000“ or „1 000 €“).
-        const sample = this.dataset.money || '€1,000';
-        const match = sample.match(/1(\D?)000/);
-        const sep = match ? match[1] : '';
-        const whole = Math.round(cents / 100)
+        // The shop's own format, read from a printed sample of 1234.56 („€1.234,56“); whole euros drop the cents,
+        // as money_without_trailing_zeros does.
+        const sample = this.dataset.money || '€1.234,56';
+        const match = sample.match(/1(\D?)234(\D)56/);
+        const thousands = match ? match[1] : '';
+        const decimal = match ? match[2] : ',';
+        const whole = Math.floor(cents / 100)
           .toString()
-          .replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-        return sample.replace(/1\D?000(\D00)?/, whole);
+          .replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
+        const rest = cents % 100;
+        const number = rest ? `${whole}${decimal}${String(rest).padStart(2, '0')}` : whole;
+        return sample.replace(/1\D?234\D56/, number);
       }
 
       error(text) {
