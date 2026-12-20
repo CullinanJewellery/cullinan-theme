@@ -1,4 +1,4 @@
-/* Configurator page (sections/cj-configurator.liquid, 2026-12-21). */
+/* Configurator page (sections/cj-configurator.liquid, 2026-12-21; experiments theme). */
 .cj-config {
   display: block;
   color: rgb(42 30 26);
@@ -464,6 +464,19 @@
 
   .cj-config__card {
     flex-basis: 11.6rem;
+  }
+
+  /* The kinds on one line that scrolls, so the pieces stay near the top. */
+  .cj-config__chips {
+    flex-wrap: nowrap;
+    margin-right: -1.5rem;
+    padding-right: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cj-config__chip {
+    flex: 0 0 auto;
   }
 
   .cj-config__sum {
