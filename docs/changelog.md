@@ -25,6 +25,10 @@ branch (experiments theme, id 207850340692), nothing on main. Address: `/collect
 - Left out on purpose: engraving (terms unknown), delivery times, stock. Checked on the store preview: computer, 390px
   frame, stone/gold change, piece change, silver hides the chain, add to cart (test line removed again).
 Way back: delete those five files and the template on `fluid-sizes`.
+Menu (owner: "put this in the menu so i can open it"): „Създайте своето бижу“ as the last menu word, written in the
+experiments theme's code (`cj-desktop-menu.liquid`, `header-drawer.liquid`, `header-mega-menu.liquid`), not in the Admin
+menu, which the main theme shares and where the page does not exist yet. Checked on computer and 390px. Way back:
+remove the three marked `<li>` blocks.
 
 
 ## 2026-12-19: one chain per pendant, chosen by weight **(owner)**
