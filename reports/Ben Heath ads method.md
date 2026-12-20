@@ -61,3 +61,56 @@ In the e-commerce reviews he warns that loud, salesy openings can sell now but h
 - **Before starting**: shop open and a test order done; Facebook & Instagram app in Shopify with the pixel, and the cookie
   consent it needs; business account with page, Instagram, ad account in EUR and Sofia time (cannot be changed later); card; VAT number.
   State of these not checked.
+
+# Part 2: the advanced videos (2026-12-20)
+
+Owner: "there are things that are for more advance adds so do that to". 17 more videos read from their transcripts by a helper; the points
+marked ✔ were checked again in his own words. Where he contradicts himself, the newer video wins.
+
+## First month (about €15 a day)
+
+- **Know the break-even first** ✔ ([The real secret](https://www.youtube.com/watch?v=S7K_RybaTmw)): average order x profit share = the
+  most one sale may cost in ads. His example: $200 x 50% = $100. Above it we lose money on the first order. Needs the owner's costs.
+- **Tiny budget: stay out of Meta's way** ✔ ([$100 vs $100,000](https://www.youtube.com/watch?v=du6rDgRf06g)): one campaign, ad set and
+  offer, no hard limits, no own audiences of past visitors, no value rules. One big test a month.
+- **The result we ask for** ([Most important setting](https://www.youtube.com/watch?v=WRyAUXjBlJM)): website purchases, by value when
+  prices differ. Never link clicks or page views under a Sales campaign: it then acts like a traffic one.
+- **What to test, in order** ([Testing strategy](https://www.youtube.com/watch?v=8dJxOaZrK1M)): offer, then angle (one reason to buy per
+  ad), then style, then the opening seconds, and only last small words and colours.
+- **Picture settings** ([Creative enhancements](https://www.youtube.com/watch?v=mMKLLRTk-7c)): he leaves touch-ups and flexible formats on.
+  **We keep every automatic picture change off**: Meta may alter the jewellery, which our photo rules forbid. Text options are fine.
+- **Page after the click**: the product or set page, not the homepage.
+
+## When it sells steadily
+
+- **Raise the budget** ✔ ([Scaling](https://www.youtube.com/watch?v=FyWyHJh_6Ng)): small budgets may jump ($3 to $10 a day is fine), then wait
+  5–10 days between steps. Big ones slowly: two automatic rules, +3% a day while a sale costs less than the limit over 7 days, -3% when
+  it costs more, with a lowest budget. Never copy the campaign to grow it.
+- **Test a new ad without spoiling the rest** ✔ ([New way to test](https://www.youtube.com/watch?v=9mUwsvSK0NY)): ad > Show more settings >
+  „Push delivery to this ad“, 20% of the budget, 7 days, longer with few sales. Not in every account yet. The „Creative testing“ tool
+  needs dozens of sales a week. Three sales prove nothing.
+- **A different hint per ad** ([Targeting changed](https://www.youtube.com/watch?v=ajaR78bFvSs)): age and sex for each ad in the same ad set,
+  for example the gift ad to men. Suggestion only.
+- **Past visitors** ([Retargeting](https://www.youtube.com/watch?v=YZ_zNzXHOio)): no separate campaign; Meta shows them ads by itself (about 40%
+  of spend in one client). Only define „engaged“ and „existing customers“ in the settings, to see the split.
+- **Creators** ([E-commerce hacks](https://www.youtube.com/watch?v=tNljLcyZ6t4)): small local creators film the piece and the ad runs from both
+  pages. He calls it the strongest and most ignored tip.
+
+## Later
+
+- **Value rules** ✔ ([7 hidden settings](https://www.youtube.com/watch?v=1Or1B4L_bdY)): his example is a jewellery shop owner he talked to: men
+  bought one gift, women came back, so women were worth more to him. Only with our own sales numbers; men may buy dearer gifts here.
+- **Best opening on the best ad** ([Copy this ad](https://www.youtube.com/watch?v=bAo6SICFyIE)): hook rate = 3-second plays / views. Put the
+  strongest opening on the ad that sells best but starts weakly.
+- **Lookalikes** ([5 days old](https://www.youtube.com/watch?v=Es2xtQcfH-I)): back as a hint, from the customer list; for sales campaigns he
+  still waits. Uploading customers' data to Meta needs their consent and the privacy policy: ask first.
+- **More ads** ([Hormozi](https://www.youtube.com/watch?v=oTWfDI_91Fs)): the old limit of 6 ads is gone; the limit is how many good ones we make.
+
+## Not for us now
+
+- **Super Burst** ([video](https://www.youtube.com/watch?v=yrVkUnVxcDE)): a month's budget in hours, for big brands.
+- **Omnipresent content** ([video](https://www.youtube.com/watch?v=hHuxr_ancXQ)): 14 ad sets, one ad each, usually £5 a day each = £70 a day,
+  for months; for customers worth over $1,000.
+- **Frequent sales**: he likes them; for a premium shop they teach people to wait. Our -10% already ends on 6 January.
+
+He never covers cash on delivery, Bulgaria or a shop with no sales yet, and gives no target number for one.
