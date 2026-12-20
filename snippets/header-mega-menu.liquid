@@ -144,6 +144,16 @@
         {%- endif -%}
       </li>
     {%- endfor -%}
+    {%- comment -%} Experiments theme only (2026-12-21): the configurator page; see header-drawer.liquid. {%- endcomment -%}
+    <li>
+      <a
+        id="HeaderMenu-configurator"
+        href="{{ routes.all_products_collection_url }}?view=configurator"
+        class="header__menu-item list-menu__item link link--text focus-inset"
+      >
+        <span>Създайте своето бижу</span>
+      </a>
+    </li>
   </ul>
 </nav>
 {%- comment -%}
