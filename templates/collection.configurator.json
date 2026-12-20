@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "configurator": {
+      "type": "cj-configurator",
+      "settings": {
+        "heading": "Създайте своето бижу",
+        "text": "Изберете бижу, злато, камък и размер. Ще го изработим така, както го изберете."
+      }
+    }
+  },
+  "order": ["configurator"]
+}
