@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-21: configurator page, experiments theme only **(owner)**
+
+Owner: "a page where you can configurate a jewelry like the one in the home page … all the things for the product we
+choose like the material stones and size … show it in the other theme where … experiments". Built on the `fluid-sizes`
+branch (experiments theme, id 207850340692), nothing on main. Address: `/collections/all?view=configurator`
+(`templates/collection.configurator.json`; any collection works, `&piece=<handle>` opens one piece).
+- `sections/cj-configurator.liquid`: heading, „1. Изберете бижу“ with kinds (rings first and chosen at start) and a
+  row of pieces (chains left out: they are added to a pendant); under it the photo (sticky on computers) and the choices.
+- `snippets/cj-config-panel.liquid` (+ `sections/cj-config-panel.liquid`, fetched as `/products/<h>?section_id=cj-config-panel`):
+  every option of the piece, material circles, stone pictures, pills for size and the rest; „Color“ hidden when a
+  material option exists; ring sizes from `custom.ring_sizes` sent as „Размер“; the pendant's chain (`custom.verizhka`)
+  as „Добавете верижка“, hidden with silver; price of the exact variant (+ chain), old price struck through.
+- `assets/cj-configurator.js`: photo changes to the variant's own photo in a circle from the middle; „Добавете в
+  количката“ adds the piece (and chain) and opens the cart drawer. Phones: price and button stay at the bottom.
+- Left out on purpose: engraving (terms unknown), delivery times, stock. Checked on the store preview: computer, 390px
+  frame, stone/gold change, piece change, silver hides the chain, add to cart (test line removed again).
+Way back: delete those five files and the template on `fluid-sizes`.
+
 
 ## 2026-12-19: one chain per pendant, chosen by weight **(owner)**
 
