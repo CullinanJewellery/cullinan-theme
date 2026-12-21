@@ -77,7 +77,8 @@ if (!customElements.get('cj-configurator')) {
               this.closeSheet();
               const auto = this.groups().find((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched);
               const group = auto || this.piece.querySelector('.cj-config__choices');
-              if (group) group.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'start' });
+              // Below the sticky header bar, so the row's heading shows.
+              this.scrollToStep(group);
             }
             const pick = event.target.closest('[data-cj-set-pick]');
             if (pick) {
@@ -764,7 +765,7 @@ if (!customElements.get('cj-configurator')) {
         };
         if (this.reduce) done();
         else setTimeout(done, 350);
-        if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus();
+        if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus({ preventScroll: true });
       }
 
       metalValue() {
