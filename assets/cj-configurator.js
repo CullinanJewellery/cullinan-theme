@@ -60,6 +60,12 @@ if (!customElements.get('cj-configurator')) {
               real.checked = chain.checked;
               this.update(false);
             }
+            if (event.target.matches('[data-cj-set-size]')) {
+              event.target.removeAttribute('aria-invalid');
+              // Choosing a size for a piece means wanting it.
+              const pick = this.sheet.querySelector(`[data-cj-set-pick="${event.target.dataset.cjSetSize}"]`);
+              if (event.target.value && pick.getAttribute('aria-pressed') !== 'true') pick.click();
+            }
             this.sheetError('');
             this.sheetTotal();
           });
@@ -693,6 +699,10 @@ if (!customElements.get('cj-configurator')) {
           const select = this.sheet.querySelector(`[data-cj-set-size="${n}"]`);
           if (item.sizes.length) {
             if (!select || !select.value) {
+              if (!missing && select) {
+                select.setAttribute('aria-invalid', 'true');
+                select.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
+              }
               missing = missing || `Моля, изберете размер за „${item.title}“.`;
               return;
             }
