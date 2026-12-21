@@ -38,7 +38,7 @@ if (!customElements.get('cj-configurator')) {
               // where they come to rest. Computers: they sit beside the photo, so go to „02“.
               if (matchMedia('(min-width: 990px)').matches) this.scrollToStep(this.querySelector('.cj-config__step--two'));
               else {
-                const end = this.querySelector('[data-cj-panel]').getBoundingClientRect().bottom;
+                const end = this.querySelector('[data-cj-main]').getBoundingClientRect().bottom;
                 const top = end + window.scrollY - window.innerHeight + 8;
                 window.scrollTo({ top: Math.max(top, 0), behavior: this.reduce ? 'auto' : 'smooth' });
               }
