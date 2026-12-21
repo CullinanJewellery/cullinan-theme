@@ -148,6 +148,33 @@ if (!customElements.get('cj-configurator')) {
         load(2);
       }
 
+      // Only when the photo is not already in full view (under the header bar, above the price bar).
+      toPhoto() {
+        const header = document.querySelector('.section-header');
+        const top = header && header.getBoundingClientRect().bottom > 0 ? header.getBoundingClientRect().bottom : 0;
+        const bar = this.piece.querySelector('.cj-config__sum');
+        const bottom = bar ? bar.getBoundingClientRect().top : window.innerHeight;
+        const box = this.photos.getBoundingClientRect();
+        if (box.top >= top - 4 && box.bottom <= bottom + 4) return;
+        this.toPiece();
+      }
+
+      // Phones: a row that slides fades out at the side where more choices wait.
+      edges() {
+        this.piece.querySelectorAll('.cj-config__options').forEach((row) => {
+          const mark = () => {
+            const more = row.scrollWidth - row.clientWidth > 2;
+            row.classList.toggle('is-more-right', more && row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+            row.classList.toggle('is-more-left', more && row.scrollLeft > 4);
+          };
+          if (!row.dataset.cjEdges) {
+            row.dataset.cjEdges = '1';
+            row.addEventListener('scroll', mark, { passive: true });
+          }
+          mark();
+        });
+      }
+
       toPiece() {
         const step = this.querySelector('.cj-config__step--two');
         if (!step) return;
@@ -186,6 +213,11 @@ if (!customElements.get('cj-configurator')) {
         }
         this.update(false);
         if (fresh) this.findParts();
+        this.edges();
+        if (!this.edgesWatch) {
+          this.edgesWatch = true;
+          window.addEventListener('resize', () => this.piece && this.edges(), { passive: true });
+        }
       }
 
       // Lines from the part each choice changes to its heading (computers). The variant photos of a piece are made
@@ -448,6 +480,8 @@ if (!customElements.get('cj-configurator')) {
             if (near) this.check(near.options);
           }
           this.update(true);
+          // Phones: a choice that changes the photo brings the photo into view, so the change is seen.
+          if (window.innerWidth < 990 && !group.hasAttribute('data-cj-noline')) this.toPhoto();
           return;
         }
         if (input.closest('[data-cj-size]')) {

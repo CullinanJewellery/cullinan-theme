@@ -875,6 +875,22 @@
     scrollbar-width: none;
   }
 
+  /* More choices off the edge: that side fades softly into the page, so it reads „slide to see more“. */
+  .cj-config__options.is-more-right {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 7rem), rgba(0, 0, 0, 0.15) calc(100% - 0.5rem));
+    mask-image: linear-gradient(to right, #000 calc(100% - 7rem), rgba(0, 0, 0, 0.15) calc(100% - 0.5rem));
+  }
+
+  .cj-config__options.is-more-left {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 7rem), rgba(0, 0, 0, 0.15) calc(100% - 0.5rem));
+    mask-image: linear-gradient(to left, #000 calc(100% - 7rem), rgba(0, 0, 0, 0.15) calc(100% - 0.5rem));
+  }
+
+  .cj-config__options.is-more-left.is-more-right {
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.15) 0.5rem, #000 7rem, #000 calc(100% - 7rem), rgba(0, 0, 0, 0.15) calc(100% - 0.5rem));
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.15) 0.5rem, #000 7rem, #000 calc(100% - 7rem), rgba(0, 0, 0, 0.15) calc(100% - 0.5rem));
+  }
+
   .cj-config__options::-webkit-scrollbar {
     display: none;
   }
