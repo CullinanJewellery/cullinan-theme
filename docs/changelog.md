@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: free delivery label seen better
+
+Owner: "make the free delivery seen better don't over do it". `.cj-config__free` became a small square-cornered label:
+white, a fine ruby edge (40%), 1.4rem ruby text with the check; centred on phones, left on computers, right in the
+finishing box. Way back: the previous block (plain ruby line, 1.3rem) in git history.
+
+
 ## 2026-12-22 — Configurator: „✓ Безплатна доставка“ from €500
 
 Owner liked the idea ("you can add it now"). Under the price (`snippets/cj-config-panel.liquid`, `data-cj-free`) and

@@ -1613,15 +1613,28 @@ html body .cj-config__more.link:hover {
 
 /* „✓ Безплатна доставка“ under the price when it reaches €500 (page and finishing box). The free delivery bar's
    ruby amount colour #C41D3F (docs/design-system.md). */
+/* Seen better (2026-12-22, owner: "make the free delivery seen better don't over do it"): a small square-cornered
+   label, white with a fine ruby edge, a touch larger; nothing moves. */
 .cj-config__free {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: 0.6rem;
+  width: fit-content;
   margin: 0;
-  font-size: 1.3rem;
+  padding: 0.5rem 1.2rem;
+  border: 0.1rem solid rgba(214, 34, 70, 0.4);
+  background: rgb(255 255 255);
+  font-size: 1.4rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #c41d3f;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__free {
+    justify-self: center;
+  }
 }
 
 .cj-config__free[hidden] {
@@ -1633,6 +1646,5 @@ html body .cj-config__more.link:hover {
 }
 
 .cj-sheet__free {
-  justify-content: flex-end;
-  margin-top: -0.4rem;
+  margin: -0.2rem 0 0 auto;
 }
