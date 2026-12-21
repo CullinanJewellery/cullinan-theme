@@ -11,7 +11,13 @@
      disabled) and presses it, so the size check, the natural-stone mode and the cart drawer all work as before. Hidden
      wherever the page's own buy row is hidden.
 
-  Look: assets/crown.css „Buy helpers“.
+  3. „Вашият избор“ before adding (2026-12-22, owner: what the configurator shows for choices left as they were, on
+     the product page too). When the size is fine but the metal or the stone was never touched, „Добави в
+     количката“ opens a small box: the photo, the name, every choice, a ruby dot after the ones left as they were and
+     one line saying so, then „Добавете в количката“ (adds) and „Промени избора“ (goes to the first of them). Nothing
+     is required except the size; with every choice touched the box does not appear.
+
+  Look: assets/crown.css „Buy helpers“ and „Вашият избор“.
 
   Accepts:
   - product: {Object}
@@ -68,15 +74,39 @@
             this.applySize();
           });
 
+          // Choices the customer touched (by the option's input name, which survives Dawn's re-render). Capture phase:
+          // the stone tiles' scripts stop their clicks.
+          this.touched = new Set();
+          const touch = (event) => {
+            if (!event.target.closest('label, input, button[data-cj-part]')) return;
+            const row = event.target.closest('variant-selects fieldset');
+            const input = row && row.querySelector('input[type="radio"]');
+            if (input) this.touched.add(input.name.trim());
+          };
+          this.root.addEventListener('click', touch, true);
+          this.root.addEventListener('change', touch, true);
+
           // Add to cart without a size: scroll to the sizes instead (capture phase, before Dawn's product-form).
+          // With the size fine but a choice left as it was: the „Вашият избор“ box first.
           document.addEventListener(
             'submit',
             (event) => {
               const form = event.target;
-              if (!this.root.contains(form) || !this.needsSize()) return;
+              if (!this.root.contains(form)) return;
+              if (this.needsSize()) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                this.askForSize();
+                return;
+              }
+              if (this.pass) {
+                this.pass = false;
+                return;
+              }
+              if (!this.untouched().length || this.root.dataset.cjNatural) return;
               event.preventDefault();
               event.stopImmediatePropagation();
-              this.askForSize();
+              this.openRemind();
             },
             true
           );
@@ -128,6 +158,108 @@
           window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           const first = row.querySelector('input[type="radio"]');
           if (first) first.focus({ preventScroll: true });
+        }
+
+        choiceRows() {
+          return Array.from(this.root.querySelectorAll('variant-selects fieldset')).filter(
+            (row) => row.offsetParent !== null && row.querySelectorAll('input[type="radio"]').length > 1 && row !== this.sizeRow()
+          );
+        }
+
+        untouched() {
+          return this.choiceRows().filter((row) => !this.touched.has(row.querySelector('input[type="radio"]').name.trim()));
+        }
+
+        rowLabel(row) {
+          if (row.classList.contains('product-form__input--metal')) return 'Метал';
+          if (row.classList.contains('product-form__input--stone')) return row.querySelector('[data-cj-pair]') ? 'Камъни' : 'Камък';
+          const legend = row.querySelector('legend');
+          const words = (legend ? legend.firstChild.textContent : '').replace(/изберете( вашия| вашата| вашето)?/i, '').replace(':', '').trim();
+          return words.charAt(0).toUpperCase() + words.slice(1);
+        }
+
+        openRemind() {
+          const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+          const auto = this.untouched();
+          const rows = this.choiceRows()
+            .map((row) => {
+              const on = row.querySelector('input:checked');
+              if (!on) return '';
+              return `<div${auto.includes(row) ? ' class="is-auto"' : ''}><dt>${esc(this.rowLabel(row))}</dt><dd>${esc(on.value)}</dd></div>`;
+            })
+            .join('');
+          const size = this.sizeRow();
+          const sizeOn = size && size.querySelector('input:checked');
+          const sizeRow = sizeOn ? `<div><dt>Размер</dt><dd>${esc(sizeOn.value)}</dd></div>` : '';
+          const img = this.root.querySelector('media-gallery .product__media-item.is-active img') || this.root.querySelector('media-gallery img');
+          const title = this.root.querySelector('.product__title h1, .product__title');
+          if (!this.remind) {
+            this.remind = document.createElement('div');
+            this.remind.className = 'cj-remind';
+            this.remind.hidden = true;
+            this.remind.innerHTML = `<div class="cj-remind__shade" data-cj-remind-close></div>
+              <div class="cj-remind__box" role="dialog" aria-modal="true" aria-labelledby="CjRemindTitle-${this.sid}" tabindex="-1">
+                <div class="cj-remind__top"><p class="cj-remind__title" id="CjRemindTitle-${this.sid}">Вашият избор</p>
+                <button type="button" class="cj-remind__close" data-cj-remind-close aria-label="Затворете"><span></span></button></div>
+                <div class="cj-remind__body" data-cj-remind-body></div>
+                <div class="cj-remind__foot">
+                  <button type="button" class="button button--primary cj-remind__add" data-cj-remind-add>Добавете в количката</button>
+                  <button type="button" class="button button--secondary cj-remind__change" data-cj-remind-change>Промени избора</button>
+                </div>
+              </div>`;
+            document.body.appendChild(this.remind);
+            this.remind.addEventListener('click', (event) => {
+              if (event.target.closest('[data-cj-remind-close]')) this.closeRemind(true);
+              if (event.target.closest('[data-cj-remind-add]')) {
+                this.closeRemind(false);
+                const main = this.mainButton();
+                if (main && !main.disabled) {
+                  this.pass = true;
+                  main.click();
+                }
+              }
+              if (event.target.closest('[data-cj-remind-change]')) {
+                const first = this.untouched()[0];
+                this.closeRemind(false);
+                if (!first) return;
+                const toggle = first.querySelector('.cj-stones__row[aria-expanded="false"]');
+                if (toggle) toggle.click();
+                const top = first.getBoundingClientRect().top + window.scrollY - 120;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                const input = first.querySelector('input:checked') || first.querySelector('input');
+                if (input) input.focus({ preventScroll: true });
+              }
+            });
+            document.addEventListener('keydown', (event) => {
+              if (event.key === 'Escape' && this.remind && !this.remind.hidden) this.closeRemind(true);
+            });
+          }
+          this.remind.querySelector('[data-cj-remind-body]').innerHTML = `
+            <div class="cj-remind__piece">
+              ${img ? `<img src="${esc(img.currentSrc || img.src)}" alt="" width="96" height="96">` : ''}
+              <div>
+                <p class="cj-remind__name">${esc(title ? title.textContent.trim() : '')}</p>
+                <dl class="cj-remind__choices">${rows}${sizeRow}</dl>
+              </div>
+            </div>
+            <p class="cj-remind__check"><span class="cj-remind__dot" aria-hidden="true"></span>${
+              auto.length === 1 ? 'Отбелязаният избор е' : 'Отбелязаните избори са'
+            } по подразбиране. Ако искате друг, натиснете „Промени избора“.</p>`;
+          this.lastFocus = document.activeElement;
+          this.remind.hidden = false;
+          document.documentElement.classList.add('cj-remind-open');
+          requestAnimationFrame(() => {
+            this.remind.classList.add('is-open');
+            this.remind.querySelector('[data-cj-remind-add]').focus({ preventScroll: true });
+          });
+        }
+
+        closeRemind(back) {
+          if (!this.remind || this.remind.hidden) return;
+          this.remind.classList.remove('is-open');
+          this.remind.hidden = true;
+          document.documentElement.classList.remove('cj-remind-open');
+          if (back && this.lastFocus) this.lastFocus.focus({ preventScroll: true });
         }
 
         mainButton() {

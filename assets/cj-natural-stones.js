@@ -218,8 +218,11 @@
   function drawPair(root) {
     var box = pairBox(root);
     if (!box) return;
+    // Nothing picked yet: the tiles show the pair the page starts with (2026-12-22, only the size is required now).
+    var checked = box.querySelector('[data-cj-pair-inputs] input:checked');
+    var now = checked ? checked.value.match(/^Очи (.+), камък (.+)$/) : null;
     box.querySelectorAll('[data-cj-part]').forEach(function (tile) {
-      var picked = tile.dataset.cjPart === 'eyes' ? root.dataset.cjEyes : root.dataset.cjMouth;
+      var picked = tile.dataset.cjPart === 'eyes' ? root.dataset.cjEyes || (now && now[1]) : root.dataset.cjMouth || (now && now[2]);
       var on = String(tile.dataset.cjKey === picked);
       if (tile.getAttribute('aria-pressed') !== on) tile.setAttribute('aria-pressed', on);
     });
@@ -245,9 +248,12 @@
     pickPair(root, tile);
   });
 
-  function stonePending(root) {
-    if (pairBox(root)) return !(root.dataset.cjEyes && root.dataset.cjMouth);
-    return root.dataset.cjStonePicked !== 'true' && !root.dataset.cjNatural && stoneChoices(root).length > 1;
+  // 2026-12-22 (owner: "it gets you back when you didn't pick anything, make it only for the size"): the stone is
+  // no longer required; the page starts with its stone chosen and „Добави в количката“ adds. A stone left as it was
+  // is named, with a ruby dot, in the „Вашият избор“ box before adding (snippets/cj-buy-helpers.liquid). Way back:
+  // the two lines of git history before this comment.
+  function stonePending() {
+    return false;
   }
 
   function drawPending(root) {
@@ -309,7 +315,8 @@
     if (!box) return;
     drawPair(root);
     drawPending(root);
-    var open = root.dataset.cjStonesOpen === 'true' || (root.dataset.cjStonesOpen === undefined && stonePending(root));
+    // The panel still starts open on a piece with a choice of stones, as before.
+    var open = root.dataset.cjStonesOpen === 'true' || (root.dataset.cjStonesOpen === undefined && Boolean(pairBox(root) || stoneChoices(root).length > 1));
     var origin = root.dataset.cjOrigin || 'all';
     var closed = (root.dataset.cjClosed || '').split(' ');
 

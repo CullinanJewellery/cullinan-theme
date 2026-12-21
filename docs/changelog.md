@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Product page: only the size is required; „Вашият избор“ for choices left as they were
+
+Owner: "in the product page it gets you back when you didn't pick anything, make it only for the size … and make the
+things that appear when you add from the configurator appear when you add from the product page, for the default
+picks".
+- `assets/cj-natural-stones.js`: the stone is no longer required (since 2026-12-12 „Добави в количката“ sent the
+  customer back to the stones with „Моля, изберете камък.“). The page starts with its stone chosen and shown;
+  Лъвско сърце's eye and stone tiles show the starting pair; the stone panel still starts open.
+- `snippets/cj-buy-helpers.liquid` (3) + `assets/crown.css` „Вашият избор“: the size check is unchanged; then, when a
+  metal or stone row was never touched, a small box like the configurator's: photo, name, every choice (ruby dot
+  after the ones left as they were), the one-line reminder, black „Добавете в количката“ (adds; the cart drawer opens
+  as before) and outlined „Промени избора“ (scrolls to the first of them). Sheet from the bottom on phones, centred
+  on computers; Escape and the shade close it. No box when every choice was touched; none in natural-stone mode.
+Way back: revert this commit (the stone requirement returns with it).
+
+
 ## 2026-12-22 — Cart drawer (computers): reviews as one sliding row
 
 Owner: "for computer the reviews in the cart looks not sized well and position is bad". Judge.me's cart widget put
