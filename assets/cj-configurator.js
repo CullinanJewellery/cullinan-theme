@@ -115,12 +115,30 @@ if (!customElements.get('cj-configurator')) {
           );
           if (!other) return null;
           return Promise.all([this.pixels(base.img), this.pixels(other.img)])
-            .then(([a, b]) => ({ group, point: this.difference(a, b) }))
+            .then(([a, b]) => ({ group, changed: this.changed(a, b) }))
             .catch(() => null);
         });
+        // The page takes the photo's own paper colour, so no square shows round any photo.
+        this.pixels(base.img)
+          .then((data) => {
+            if (token !== this.partsToken) return;
+            const at = (x, y) => (y * 96 + x) * 4;
+            const corners = [at(1, 1), at(94, 1), at(1, 94), at(94, 94)];
+            const rgb = [0, 1, 2].map((c) => Math.round(corners.reduce((t, i) => t + data[i + c], 0) / 4));
+            if (rgb.every((v) => v > 225)) this.style.setProperty('--cj-paper', `rgb(${rgb.join(' ')})`);
+          })
+          .catch(() => {});
         Promise.all(jobs).then((found) => {
           if (token !== this.partsToken) return;
-          this.anchors = found.filter((f) => f && f.point);
+          const chosen = [];
+          this.anchors = found
+            .filter((f) => f && f.changed)
+            .map(({ group, changed }) => {
+              const point = this.pick(changed, chosen);
+              if (point) chosen.push(point);
+              return { group, point };
+            })
+            .filter((f) => f.point);
           this.drawLines(true);
         });
       }
@@ -147,27 +165,54 @@ if (!customElements.get('cj-configurator')) {
         });
       }
 
-      // The changed pixel nearest the middle of all changed pixels, in % of the photo.
-      difference(a, b) {
+      // The pixels that differ between two photos of the piece (96 × 96).
+      changed(a, b) {
         const size = 96;
-        const changed = [];
+        const on = new Uint8Array(size * size);
+        let count = 0;
         for (let i = 0; i < a.length; i += 4) {
           const d = Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
-          if (d > 70) changed.push([(i / 4) % size, Math.floor(i / 4 / size)]);
-        }
-        if (changed.length < 4) return null;
-        const cx = changed.reduce((t, p) => t + p[0], 0) / changed.length;
-        const cy = changed.reduce((t, p) => t + p[1], 0) / changed.length;
-        let best = changed[0];
-        let bestD = Infinity;
-        changed.forEach((p) => {
-          const d = (p[0] - cx) ** 2 + (p[1] - cy) ** 2;
-          if (d < bestD) {
-            bestD = d;
-            best = p;
+          if (d > 70) {
+            on[i / 4] = 1;
+            count += 1;
           }
-        });
-        return { x: ((best[0] + 0.5) / size) * 100, y: ((best[1] + 0.5) / size) * 100 };
+        }
+        return count < 4 ? null : on;
+      }
+
+      // One point on the part, in % of the photo: inside the part (most changed neighbours), near its middle, a little
+      // towards the choices on the right, and never on top of a point already taken by another line.
+      pick(on, taken) {
+        const size = 96;
+        let cx = 0;
+        let cy = 0;
+        let n = 0;
+        for (let i = 0; i < on.length; i++) {
+          if (!on[i]) continue;
+          cx += i % size;
+          cy += Math.floor(i / size);
+          n += 1;
+        }
+        cx /= n;
+        cy /= n;
+        let best = null;
+        let bestScore = -Infinity;
+        for (let y = 2; y < size - 2; y++) {
+          for (let x = 2; x < size - 2; x++) {
+            if (!on[y * size + x]) continue;
+            let dense = 0;
+            for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) dense += on[(y + dy) * size + x + dx];
+            const px = ((x + 0.5) / size) * 100;
+            const py = ((y + 0.5) / size) * 100;
+            const near = taken.reduce((m, t) => Math.min(m, Math.hypot(t.x - px, t.y - py)), Infinity);
+            const score = dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0);
+            if (score > bestScore) {
+              bestScore = score;
+              best = { x: px, y: py };
+            }
+          }
+        }
+        return best;
       }
 
       drawLines(animate) {
