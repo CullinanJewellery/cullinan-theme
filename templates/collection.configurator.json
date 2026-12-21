@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "configurator": {
+      "type": "cj-configurator",
+      "settings": {
+        "heading": "Създайте своето бижу",
+        "text": "Изберете бижу, злато, камък и размер. Ще го изработим така, както го изберете."
+      }
+    },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "configurator",
+    "trust_strip"
+  ]
+}
