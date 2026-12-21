@@ -8,6 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: „✓ Безплатна доставка“ from €500
+
+Owner liked the idea ("you can add it now"). Under the price (`snippets/cj-config-panel.liquid`, `data-cj-free`) and
+under the finishing box's total (`sections/cj-configurator.liquid`, `data-cj-sheet-free`): a small ruby line with a
+check, shown only when the price on screen (with the chain) or the box's total (with set pieces) reaches €500 —
+50000 cents, the product page bar's threshold (owner's rule, 2026-11-11). It counts this order only, not what is
+already in the cart. Shopify admin's free shipping rate must start at €500 for checkout to match (docs/tasks.md).
+Way back: delete the two `<p>`, the two lines in `cj-configurator.js` (`update`, `sheetTotal`) and the CSS block.
+
+
 ## 2026-12-22 — Configurator: „Преглед и тест преди плащане“ under the buttons
 
 Owner: "if you think we should add something that is important and it is not going to distract … do it". One quiet

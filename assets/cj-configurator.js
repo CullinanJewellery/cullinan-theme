@@ -597,6 +597,9 @@ if (!customElements.get('cj-configurator')) {
 
         const extra = withChain ? Number(chain.dataset.cjChainPrice) : 0;
         this.piece.querySelector('[data-cj-price]').textContent = this.money(variant.price + extra);
+        // Free delivery from €500 (cents), as the product page's bar.
+        const free = this.piece.querySelector('[data-cj-free]');
+        if (free) free.hidden = variant.price + extra < 50000;
         const compare = this.piece.querySelector('[data-cj-compare]');
         compare.textContent = variant.compare > variant.price ? this.money(variant.compare + extra) : '';
         this.piece.querySelector('[data-cj-link]').href = variant.url;
@@ -823,6 +826,8 @@ if (!customElements.get('cj-configurator')) {
           total += this.setItems[Number(b.dataset.cjSetPick)].variant.price;
         });
         this.sheet.querySelector('[data-cj-sheet-total]').textContent = this.money(total);
+        const free = this.sheet.querySelector('[data-cj-sheet-free]');
+        if (free) free.hidden = total < 50000;
       }
 
       sheetError(text) {

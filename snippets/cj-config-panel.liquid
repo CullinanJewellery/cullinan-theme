@@ -241,6 +241,11 @@
       <span data-cj-price>{{ cj_v.price | money_without_trailing_zeros }}</span>
       <s class="cj-config__compare" data-cj-compare></s>
     </p>
+    {%- comment -%}
+      Free delivery from €500 (owner, 2026-11-11; the product page's bar uses the same 50000 cents). Shown by the
+      script only when the price on screen (with the chain) reaches €500 (2026-12-22, owner liked the idea).
+    {%- endcomment -%}
+    <p class="cj-config__free" data-cj-free{% if cj_v.price < 50000 %} hidden{% endif %}><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Безплатна доставка</span></p>
     <p class="cj-config__error" data-cj-error hidden></p>
     <button type="button" class="button cj-config__add" data-cj-add>Добавете в количката</button>
     {%- comment -%} The product pages' delivery line, same words (product.json delivery_note; owner 2026-12-12: every line 3–5). {%- endcomment -%}
