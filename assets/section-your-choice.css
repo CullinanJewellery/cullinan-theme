@@ -206,18 +206,25 @@
   font-weight: 500;
 }
 
-/* Configurator link, 2026-12-21 (experiments theme, main since the same day), owner asked for it under „Вижте бижуто“.
-   A quiet underlined text link; it takes the alignment of the button above it. */
+/* Configurator button, 2026-12-21 (experiments theme, main since the same day), under „Вижте бижуто“. First a text link;
+   then (owner, same day: "a button like вижте бижуто … make it stand out") a button of the same size in the hero
+   button's ruby, the site's one colour for a button meant to stand out (docs/design-system.md §8). */
 .your-choice__configure {
-  margin: 1.2rem 0 0;
-  font-size: 1.4rem;
-  line-height: 1.5;
+  margin: 1rem 0 0;
 }
 
-.your-choice__configure-link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+html body .your-choice__configure-link.button {
+  background-color: #d62246;
+  color: #fff;
+  border-color: #d62246;
+  --color-button: 214, 34, 70;
+  --color-button-text: 255, 255, 255;
+}
+
+html body .your-choice__configure-link.button:hover {
+  background-color: #b81c3c;
+  border-color: #b81c3c;
+  color: #fff;
 }
 
 .your-choice__configure-link:focus-visible {

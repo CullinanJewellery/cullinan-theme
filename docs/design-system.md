@@ -167,7 +167,7 @@ rules in `crown.css`. Way back: the values in the "Now" column. Known side effec
 | Exception | Where | Reason | Status |
 |---|---|---|---|
 | Words over a photograph | Hero (computers, and phones since 2026-10-13); Контакти banner and footer social block; newsletter; silver banner (hidden) | Owner's explicit choices (2026-09-06 to 09-21) | Current |
-| Bright ruby button `#D62246` | Hero only; the trust row under it takes the same ruby | Owner wants the main button to stand out (2026-09-21, 10-04; kept as the exception to the black buttons, 10-06) | Current |
+| Bright ruby button `#D62246` | Hero; „Създайте своето бижу“ under „Вижте бижуто“ in „Вие избирате златото и камъка“ (owner 2026-12-21: "make it stand out"); the trust row under the hero takes the same ruby | Owner wants the main button to stand out (2026-09-21, 10-04; kept as the exception to the black buttons, 10-06) | Current |
 | Ruby text `#D62246`, weight 600 | „Създайте своето бижу“, first in the menus (phone drawer, computer „Меню“ panel) | Owner 2026-12-21: "first in menu and change the color to stand out"; the hero button's ruby, so no new colour | Current |
 | Pure black text | Buy box, footer, stones lines, homepage social heading, header shop name (2026-10-13); „злато“ / „сребро“ in bold wherever a text names the metals (2026-11-23, `snippets/cj-metals.liquid`) | Owner asked for "the blackest" text by name; metals "in black, just be seen better" | Current |
 | Black `#000` band | Top bar (announcements and За нас / Контакти); dim layer behind the desktop menu (50%) | Owner 2026-10-13 ("change the color of the background to black"; black dim as on swarovski.com); the rule above keeps black off other bands | Current |
