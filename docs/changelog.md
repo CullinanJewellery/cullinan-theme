@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: „Преглед и тест преди плащане“ under the buttons
+
+Owner: "if you think we should add something that is important and it is not going to distract … do it". One quiet
+line with the open-box icon under „Вижте бижуто“ (`snippets/cj-config-panel.liquid`, `.cj-config__assure`): the
+homepage trust row's „Преглед и тест“ (owner, 2026-11-02), the one reassurance the trust strip under the page lacks,
+shown where the customer decides. Nothing else added (see the reply of that day for what was left out and why).
+Way back: delete the `<p class="cj-config__assure">` and its CSS block.
+
+
 ## 2026-12-22 — Configurator: „Вижте бижуто“ as an outlined button
 
 Owner: "make see the jewelry stand out to but not that much as the others". `assets/section-cj-configurator.css`

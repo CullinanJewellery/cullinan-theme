@@ -1588,3 +1588,25 @@ html body .cj-config__more.link:hover {
     transition: none;
   }
 }
+
+/* „Преглед и тест преди плащане“ under the buttons: small, soft, one line (2026-12-22). */
+.cj-config__assure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0.4rem 0 0;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: rgba(42, 30, 26, 0.72);
+}
+
+.cj-config__assure svg {
+  flex: none;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-config__assure {
+    justify-content: flex-start;
+  }
+}
