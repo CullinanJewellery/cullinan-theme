@@ -970,8 +970,9 @@ cart-drawer cart-drawer-items {
 /* Computers (2026-12-22, owner: "for computer the reviews in the cart looks not sized well and position is bad"):
    Judge.me squeezed the reviews into three 138px columns (stars on three lines, words split). Now: a hairline and
    space above, the heading in „Може да ви харесат и“'s style, one row of review cards (72% of the drawer, at least
-   24rem) that slides sideways and snaps, stars on one line, text up to four lines. Phones keep their one column. */
-@media screen and (min-width: 750px) {
+   24rem) that slides sideways and snaps, stars on one line, text up to four lines. Phones too since the same day
+   (owner: "for phone make them slide like for computer"): cards 82% wide, so the next one peeks in. */
+@media screen {
   #CartDrawer #jdgm-cart-drawer-widget {
     margin-top: 2.4rem;
     padding-top: 2rem;
@@ -1034,6 +1035,12 @@ cart-drawer cart-drawer-items {
     width: fit-content;
     margin-inline: auto;
     text-align: center;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  #CartDrawer #jdgm-cart-drawer-widget .jdgm-review-list {
+    grid-auto-columns: 82%;
   }
 }
 

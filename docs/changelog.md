@@ -14,7 +14,8 @@ Owner: "for computer the reviews in the cart looks not sized well and position i
 the five reviews in three 138px columns (stars over three lines, words split). `assets/cullinan-cart.css`, from 750px:
 a hairline and 2.4rem above, „Отзиви от клиенти“ in the „Може да ви харесат и“ heading style, one row of cards (72% of
 the drawer, min 24rem) that slides and snaps, stars on one line, text up to four lines, „Отзив за магазина“ centred.
-Phones unchanged (one column, already fine). Way back: delete that media block.
+Then (same day, owner: "for phone make them slide like for computer") at every width, cards 82% wide on
+phones so the next one peeks in. Way back: delete those two media blocks.
 
 
 ## 2026-12-22 — Configurator: pieces with very many choices
