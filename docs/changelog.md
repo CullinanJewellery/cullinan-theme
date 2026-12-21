@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator bug check (owner: "see if there are any bugs")
+
+Checked on the store, all 116 pieces: each loads with photo, price and words; every choice keeps a variant; the
+finishing box opens with name and total, the chain and set pieces change the total; a real add (ring; pendant with
+chain) reached the cart and was taken back. Two fixes in `assets/cj-configurator.js`:
+- A slow piece could replace a quick one tapped after it (the ticket moved only for pieces not yet loaded); the
+  ticket now moves before the cache.
+- Escape closed the finishing box only while the focus was inside it; now from anywhere while it is open.
+Way back: revert this commit.
+
+
 ## 2026-12-22 — Configurator: phone price block redesigned; ruby add-to-cart buttons
 
 Owner: "i don't like for phone how the ad to cart place look make it better and make the buttons stand out for

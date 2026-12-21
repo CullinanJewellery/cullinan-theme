@@ -115,8 +115,11 @@ if (!customElements.get('cj-configurator')) {
             this.sheetError('');
             this.sheetTotal();
           });
+          // Escape closes the box wherever the focus is (it could slip out of the box, and then Escape did nothing).
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !this.sheet.hidden) this.closeSheet();
+          });
           this.sheet.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') this.closeSheet();
             if (event.key !== 'Tab') return;
             const all = Array.from(this.sheet.querySelectorAll('button, input, select, a[href]')).filter((x) => x.offsetParent);
             if (!all.length) return;
@@ -170,9 +173,10 @@ if (!customElements.get('cj-configurator')) {
           this.body.removeAttribute('aria-busy');
           this.setup(true);
         };
-        if (this.cache[handle]) return done(this.cache[handle]);
-        // Only the last piece tapped is shown; a slow answer for an earlier one is dropped.
+        // Only the last piece tapped is shown; a slow answer for an earlier one is dropped (the ticket moves on before
+        // the cache too, so a slow piece cannot replace a quick one tapped after it).
         const ticket = (this.ticket = (this.ticket || 0) + 1);
+        if (this.cache[handle]) return done(this.cache[handle]);
         const load = (tries) =>
           fetch(`${card.dataset.url}?section_id=cj-config-panel`)
             .then((response) => {
