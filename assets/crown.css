@@ -12897,8 +12897,8 @@ html.cj-remind-open {
   color: rgb(42 30 26);
 }
 
-.cj-remind__shade {
-  display: block;
+html body .cj-remind__shade {
+  display: block; /* the theme hides empty boxes (div:empty) */
   position: absolute;
   inset: 0;
   background: rgba(20, 12, 9, 0.5);

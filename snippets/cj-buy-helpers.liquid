@@ -192,7 +192,7 @@
           const sizeOn = size && size.querySelector('input:checked');
           const sizeRow = sizeOn ? `<div><dt>Размер</dt><dd>${esc(sizeOn.value)}</dd></div>` : '';
           const img = this.root.querySelector('media-gallery .product__media-item.is-active img') || this.root.querySelector('media-gallery img');
-          const title = this.root.querySelector('.product__title h1, .product__title');
+          const title = this.root.querySelector('.product__title h1') || this.root.querySelector('h1');
           if (!this.remind) {
             this.remind = document.createElement('div');
             this.remind.className = 'cj-remind';
