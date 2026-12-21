@@ -8,6 +8,23 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-21: search checked and improved (owner: "the search … if not change it do what you want there")
+
+- Bug: typing stopped updating after the first letter. Dawn's updateSearchForTerm read the „Вижте всички резултати“
+  button with innerText, which our CSS writes in capitals; a lower-case term was not found, match() gave null and
+  onChange threw before saving the term, so every later letter compared against the first one and the results
+  (and the button's word) stayed on it. Now the line is rewritten from the new term with textContent (5519d54f).
+  Checked: „обеци“ → earrings only, „гривна“ → bracelets, the button shows the typed word.
+- Before typing, the pieces were the first eight of „all“ A–Z (a spoon first). Now the dearest ring, earrings, pendant,
+  bracelet and cross, then the next dearest; chains, spoons, forks and the tie clip left out (6ad172ea, 1674895a).
+  Way back: the old loop „for product in cj_best.products limit: 8“.
+- „Популярни търсения“ (about 60 lines, every menu collection, owner 2026-10-21 „add all“) shows ten and folds the rest
+  under „Вижте всички“; nothing removed. „Създайте своето бижу“ first, in ruby as in the menu. Way back: revert
+  6ad172ea.
+- Not changed: Shopify's own matching (typo tolerance gives some pieces even for nonsense words, so the box is never
+  empty; Latin letters work because the product addresses are Latin). The experiments theme keeps the old search.
+
+
 ## 2026-12-21: configurator page on main; menu link first in ruby; ruby button on the homepage
 
 - Owner: "add it in the main see if there are bugs". The configurator page, the finishing box, „Допълнете комплекта“ in
