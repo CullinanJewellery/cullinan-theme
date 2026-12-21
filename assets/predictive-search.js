@@ -106,16 +106,12 @@ class PredictiveSearch extends SearchForm {
   }
 
   updateSearchForTerm(previousTerm, newTerm) {
+    // Cullinan (2026-12-21): Dawn read innerText, which our CSS writes in capitals, so a lower-case term was not found,
+    // match() gave null and the error stopped every search after the first letter. Now: the button's own text, and the
+    // whole line rewritten from the new term, never a guess with a regular expression.
     const searchForTextElement = this.querySelector('[data-predictive-search-search-for-text]');
-    const currentButtonText = searchForTextElement?.innerText;
-    if (currentButtonText) {
-      if (currentButtonText.match(new RegExp(previousTerm, 'g')).length > 1) {
-        // The new term matches part of the button text and not just the search term, do not replace to avoid mistakes
-        return;
-      }
-      const newButtonText = currentButtonText.replace(previousTerm, newTerm);
-      searchForTextElement.innerText = newButtonText;
-    }
+    if (!searchForTextElement || !newTerm) return;
+    searchForTextElement.textContent = `Вижте всички резултати за „${newTerm}“`;
   }
 
   switchOption(direction) {
