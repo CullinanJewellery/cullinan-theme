@@ -206,6 +206,25 @@
   font-weight: 500;
 }
 
+/* Configurator link, 2026-12-21, experiments theme only, owner asked for it under „Вижте бижуто“.
+   A quiet underlined text link; it takes the alignment of the button above it. */
+.your-choice__configure {
+  margin: 1.2rem 0 0;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.your-choice__configure-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.your-choice__configure-link:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.4rem;
+}
+
 @media screen and (min-width: 990px) {
   .your-choice__inner {
     grid-template-areas: 'words stage choices' 'result stage choices';
@@ -361,6 +380,13 @@
     order: 6;
     justify-self: center;
     margin-top: 0.8rem;
+  }
+
+  /* The result box is display: contents here, so the configurator link is its own grid item under the button. */
+  .your-choice__configure {
+    order: 7;
+    justify-self: center;
+    margin-top: 0;
   }
 
   .your-choice__choices {
