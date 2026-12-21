@@ -217,8 +217,8 @@ if (!customElements.get('cj-configurator')) {
         Promise.all(jobs).then((found) => {
           if (token !== this.partsToken) return;
           const chosen = [];
-          // Dots in the same top-to-bottom order as their labels, so the lines never pass each other. The smallest
-          // part (a stone) is placed first, as it has the fewest places; the bigger parts then fit round it.
+          // The smallest part (a stone) is placed first, as it has the fewest places; the bigger parts fit round it.
+          // On computers the choices are then listed in the order of their parts, top to bottom (drawLines).
           const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
           const area = (on) => on.reduce((t, x) => t + x, 0);
           const placed = [];
@@ -300,9 +300,7 @@ if (!customElements.get('cj-configurator')) {
             const near = taken.reduce((m, t) => Math.min(m, Math.hypot(t.x - px, t.y - py)), Infinity);
             // Lines run level to the right, so their heights stay apart too.
             const level = taken.reduce((m, t) => Math.min(m, Math.abs(t.y - py)), Infinity);
-            // A label higher up should have its dot higher up (lines then never cross), but it matters less than a
-            // clear dot: never crowding another dot, and never with its line running right across another part.
-            const wrong = taken.some((t) => (t.rank < rank && py < t.y + 4) || (t.rank > rank && py > t.y - 4));
+            // Never crowding another dot, and never with its line running right across another part's dot.
             const across = taken.some((t) => t.x > px - 2 && Math.abs(t.y - py) < 9);
             // Its line, level to the right, would run over a smaller part that has a line of its own (a stone).
             let over = 0;
@@ -314,8 +312,7 @@ if (!customElements.get('cj-configurator')) {
               (near < 13 ? 200 : 0) -
               (level < 7 ? 60 : 0) -
               (across ? 200 : 0) -
-              (over > 2 ? 120 : 0) -
-              (wrong ? 150 : 0);
+              (over > 2 ? 120 : 0);
             if (score > bestScore) {
               bestScore = score;
               best = { x: px, y: py, rank };
@@ -334,7 +331,15 @@ if (!customElements.get('cj-configurator')) {
           this.watching.observe(main);
         }
         svg.innerHTML = '';
-        if (!this.anchors || !this.anchors.length || window.innerWidth < 990) return;
+        // Computers: the choices with a line in the photo's top-to-bottom order of their parts, so no line crosses
+        // another (a ring's stone on top puts „Камък“ first). Phones keep the usual order.
+        const wide = window.innerWidth >= 990;
+        this.groups().forEach((g) => g.style.removeProperty('order'));
+        if (wide && this.anchors && this.anchors.length > 1) {
+          const slots = this.anchors.map((a) => Number(getComputedStyle(a.group).order) || 0).sort((x, y) => x - y);
+          [...this.anchors].sort((a, b) => a.point.y - b.point.y).forEach((a, n) => a.group.style.setProperty('order', slots[n]));
+        }
+        if (!this.anchors || !this.anchors.length || !wide) return;
         const box = main.getBoundingClientRect();
         const photo = this.photos.getBoundingClientRect();
         svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
