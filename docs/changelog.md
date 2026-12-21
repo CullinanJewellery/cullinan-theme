@@ -8,6 +8,15 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Cart drawer (computers): reviews as one sliding row
+
+Owner: "for computer the reviews in the cart looks not sized well and position is bad". Judge.me's cart widget put
+the five reviews in three 138px columns (stars over three lines, words split). `assets/cullinan-cart.css`, from 750px:
+a hairline and 2.4rem above, „Отзиви от клиенти“ in the „Може да ви харесат и“ heading style, one row of cards (72% of
+the drawer, min 24rem) that slides and snaps, stars on one line, text up to four lines, „Отзив за магазина“ centred.
+Phones unchanged (one column, already fine). Way back: delete that media block.
+
+
 ## 2026-12-22 — Configurator: pieces with very many choices
 
 Owner: „Лъвско сърце“ has too many stone circles ("too much space"); "if there are so many options on some other

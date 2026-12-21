@@ -967,6 +967,76 @@ cart-drawer cart-drawer-items {
   display: none;
 }
 
+/* Computers (2026-12-22, owner: "for computer the reviews in the cart looks not sized well and position is bad"):
+   Judge.me squeezed the reviews into three 138px columns (stars on three lines, words split). Now: a hairline and
+   space above, the heading in „Може да ви харесат и“'s style, one row of review cards (72% of the drawer, at least
+   24rem) that slides sideways and snaps, stars on one line, text up to four lines. Phones keep their one column. */
+@media screen and (min-width: 750px) {
+  #CartDrawer #jdgm-cart-drawer-widget {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 0.1rem solid rgba(42, 30, 26, 0.12);
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jm-cart-mode-body {
+    gap: 1.2rem;
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jm-cart-mode-body__title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(42 30 26);
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jdgm-review-list {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(24rem, 72%);
+    gap: 1.2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-bottom: 0.8rem;
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jm-review-item {
+    min-width: 0;
+    padding: 2rem 2rem 1.8rem;
+    scroll-snap-align: start;
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jm-review-item > .jm-stack,
+  #CartDrawer #jdgm-cart-drawer-widget .jm-review-item__body,
+  #CartDrawer #jdgm-cart-drawer-widget .jm-review-item__content {
+    width: 100%;
+    max-width: none;
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jm-review-item .jm-cluster {
+    flex-wrap: nowrap;
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jm-review-content__body {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 1.4rem;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  #CartDrawer #jdgm-cart-drawer-widget .jm-store-review-banner {
+    width: fit-content;
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
 /* „Към плащане“ at the foot (2026-11-23, owner). First raised like moonmagic's CHECKOUT with the tax note under it;
    then the owner: remove the note and "move a little bit the button down": the button's foot now 52px above the
    panel's foot (87px with the note). The three reassurance lines above „Общо“ are gone too (snippets/cart-drawer.liquid). */
