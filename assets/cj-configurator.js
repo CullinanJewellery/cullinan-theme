@@ -157,8 +157,9 @@ if (!customElements.get('cj-configurator')) {
         history.replaceState(null, '', url);
 
         this.body.setAttribute('aria-busy', 'true');
-        // Phones: straight to the piece (its name line and photo), just under the header bar, while it loads.
-        if (!quiet && window.innerWidth < 990) this.toPiece();
+        // Straight to „02“ (the piece's line, photo and choices), just under the header bar, while it loads; on
+        // computers too since 2026-12-22 (owner: "when you pick the jewelry i want it to go to the second point").
+        if (!quiet) this.toPiece();
         const done = (html) => {
           this.body.innerHTML = html;
           this.body.removeAttribute('aria-busy');

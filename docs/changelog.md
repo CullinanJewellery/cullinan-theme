@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: picking a piece goes to „02“ on computers too
+
+Owner: "when you pick the jewelry i want it to go to the second point where you start configarating it". Phones
+already scrolled there; `assets/cj-configurator.js` `choosePiece` now does it at every width (not when a piece opens
+from the address `?piece=`). Way back: put back `&& window.innerWidth < 990` on that line.
+
+
 ## 2026-12-22 — Configurator: the step circles breathe on computers too
 
 Owner: "i like how you make it for phone do it for computer to". `assets/section-cj-configurator.css`: the breathing
