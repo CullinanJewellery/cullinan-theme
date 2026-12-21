@@ -45,6 +45,7 @@ Handles (web addresses) keep their old words. Replaces the 2026-10-28 virtue nam
 | 31 | openwork silver bangle | Акант |
 | 32 | fan set | Ветрило – висулка / обеци / пръстен |
 | 33 | wave ring | Вълна |
+| 60–63 | 2026-12-21, silver with patina except the cross | 60 **Слънчоглед** – пръстен / висулка / обеци / гривна (earrings mirrored), 61 **Трилистник** (leaf brooch) and **Камбанка** (pearl brooch), 62 **Вероника** (cross, yellow / white / rose gold, silver, silver with rhodium; a fifth to Вяра, Надежда, Любов, София), 63 **Перла** (big flower ring with a pearl) |
 
 ## Earlier names (owner, 2026-10-28; kept for finding pieces)
 

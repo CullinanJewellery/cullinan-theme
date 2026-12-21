@@ -78,4 +78,5 @@ owner's OK. Details: `photography/log/60-63-dec21.jsonl`. Next: worn photos (siz
 - **Owner, 2026-12-21: all approved** (main photos, worn photos, the cross in every metal). Saved in each piece's metal
   folders and in `_за качване`: pieces 60, 61, 63 in сребро с патина (01 and 03-noseno); cross 62 in жълто злато
   (01, 03-noseno), бяло / розово злато, сребро, сребро с родий (01; silver and silver with rhodium use the white photo).
-- Still open: earrings mirrored or the same way; weights of the cross and the pearl ring; names.
+- Owner, 2026-12-21: **the earrings are mirrored**; names approved: Слънчоглед, Трилистник, Камбанка, Вероника, Перла.
+- Still open: weights of the cross and the pearl ring.
