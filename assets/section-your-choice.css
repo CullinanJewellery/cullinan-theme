@@ -233,6 +233,13 @@ html body .your-choice__configure-link.button {
   min-width: min(34.5rem, 100%);
 }
 
+@media screen and (max-width: 749px) {
+  /* Phones: the paragraph is the grid item; the button fills it. */
+  html body .your-choice__configure-link.button {
+    width: 100%;
+  }
+}
+
 .your-choice__configure-link:focus-visible {
   outline: 0.2rem solid rgb(42 30 26);
   outline-offset: 0.4rem;
@@ -398,6 +405,7 @@ html body .your-choice__configure-link.button {
   /* The result box is display: contents here, so the configurator link is its own grid item under the button. */
   .your-choice__configure {
     order: 7;
+    width: min(34.5rem, 100%);
     justify-self: center;
     margin-top: 0;
   }
