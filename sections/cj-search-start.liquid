@@ -13,7 +13,7 @@
   {%- comment -%}
     2026-12-21 (owner: "the search … do what you want there"): the pieces were the first eight of „all“ in A–Z
     order, so a spoon came first. Now the good pieces lead (CLAUDE.md, the goal): the dearest ring, earrings,
-    pendant, bracelet and cross, then the next dearest pieces of any kind; chains, spoons and forks left out.
+    pendant, bracelet and cross, then the next dearest pieces of any kind; chains, spoons, forks and the tie clip left out.
     Way back: the loop over cj_best.products limit: 8 (changelog 2026-12-21).
   {%- endcomment -%}
   {%- assign cj_best = collections['all'] -%}
@@ -21,7 +21,7 @@
     {%- paginate cj_best.products by 250 -%}
       {%- liquid
         assign cj_sorted = cj_best.products | sort: 'price' | reverse
-        assign cj_skip = '|Верижка|Лъжичка|Вилица|'
+        assign cj_skip = '|Верижка|Лъжичка|Вилица|Щипка за вратовръзка|'
         assign cj_picked = '|'
         assign cj_count = 0
         assign cj_kinds = 'Пръстен,Обеци,Висулка,Гривна,Кръст' | split: ','
