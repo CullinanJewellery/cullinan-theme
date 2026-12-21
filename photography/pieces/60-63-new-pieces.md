@@ -75,3 +75,7 @@ owner's OK. Details: `photography/log/60-63-dec21.jsonl`. Next: worn photos (siz
 - Real sizes read from the raw photos: brooches about 4.5-5 cm (0.4 of the neck's width), cross with bail about 5-6 cm,
   pendant drop about 4.4 cm, earring drop about 0.6 of the pendant's, ring head about 1.5 fingers wide.
 - Eight worn photos and the cross in white, rose and silver saved in `чернови`, waiting for the owner's OK.
+- **Owner, 2026-12-21: all approved** (main photos, worn photos, the cross in every metal). Saved in each piece's metal
+  folders and in `_за качване`: pieces 60, 61, 63 in сребро с патина (01 and 03-noseno); cross 62 in жълто злато
+  (01, 03-noseno), бяло / розово злато, сребро, сребро с родий (01; silver and silver with rhodium use the white photo).
+- Still open: earrings mirrored or the same way; weights of the cross and the pearl ring; names.
