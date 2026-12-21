@@ -91,11 +91,135 @@ if (!customElements.get('cj-configurator')) {
           if (first) {
             const img = first.cloneNode();
             img.className = 'cj-config__photo is-on';
-            img.sizes = '(min-width: 990px) 55vw, 100vw';
+            img.sizes = '(min-width: 990px) 45vw, 100vw';
             this.photos.appendChild(img);
           }
         }
         this.update(false);
+        if (fresh) this.findParts();
+      }
+
+      // Lines from the part each choice changes to its heading (computers). The variant photos of a piece are made
+      // from one photo, so the pixels that differ between two variants that differ only in one option are that part.
+      findParts() {
+        this.anchors = [];
+        this.drawLines();
+        const token = (this.partsToken = {});
+        const base = this.variant;
+        if (!base || !base.img) return;
+        const hidden = this.groups().map((g) => g.hidden);
+        const jobs = this.groups().map((group, i) => {
+          if (group.hidden || group.hasAttribute('data-cj-noline') || group.querySelectorAll('input').length < 2) return null;
+          const other = this.variants.find(
+            (v) => v.img && v.img !== base.img && v.options[i] !== base.options[i] && v.options.every((value, k) => k === i || hidden[k] || value === base.options[k])
+          );
+          if (!other) return null;
+          return Promise.all([this.pixels(base.img), this.pixels(other.img)])
+            .then(([a, b]) => ({ group, point: this.difference(a, b) }))
+            .catch(() => null);
+        });
+        Promise.all(jobs).then((found) => {
+          if (token !== this.partsToken) return;
+          this.anchors = found.filter((f) => f && f.point);
+          this.drawLines(true);
+        });
+      }
+
+      pixels(src) {
+        const size = 96;
+        const url = src.replace(/([?&])width=\d+/, `$1width=${size * 2}`);
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d', { willReadFrequently: true });
+              ctx.drawImage(img, 0, 0, size, size);
+              resolve(ctx.getImageData(0, 0, size, size).data);
+            } catch (e) {
+              reject(e);
+            }
+          };
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+
+      // The changed pixel nearest the middle of all changed pixels, in % of the photo.
+      difference(a, b) {
+        const size = 96;
+        const changed = [];
+        for (let i = 0; i < a.length; i += 4) {
+          const d = Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+          if (d > 70) changed.push([(i / 4) % size, Math.floor(i / 4 / size)]);
+        }
+        if (changed.length < 4) return null;
+        const cx = changed.reduce((t, p) => t + p[0], 0) / changed.length;
+        const cy = changed.reduce((t, p) => t + p[1], 0) / changed.length;
+        let best = changed[0];
+        let bestD = Infinity;
+        changed.forEach((p) => {
+          const d = (p[0] - cx) ** 2 + (p[1] - cy) ** 2;
+          if (d < bestD) {
+            bestD = d;
+            best = p;
+          }
+        });
+        return { x: ((best[0] + 0.5) / size) * 100, y: ((best[1] + 0.5) / size) * 100 };
+      }
+
+      drawLines(animate) {
+        const svg = this.querySelector('[data-cj-lines]');
+        const main = this.querySelector('[data-cj-main]');
+        if (!svg || !main) return;
+        if (!this.watching && 'ResizeObserver' in window) {
+          this.watching = new ResizeObserver(() => this.drawLines(false));
+          this.watching.observe(main);
+        }
+        svg.innerHTML = '';
+        if (!this.anchors || !this.anchors.length || window.innerWidth < 990) return;
+        const box = main.getBoundingClientRect();
+        const photo = this.photos.getBoundingClientRect();
+        svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+        svg.setAttribute('width', box.width);
+        svg.setAttribute('height', box.height);
+        const ns = 'http://www.w3.org/2000/svg';
+        this.anchors.forEach(({ group, point }, n) => {
+          const legend = group.querySelector('.cj-config__label');
+          if (!legend || group.hidden) return;
+          const l = legend.getBoundingClientRect();
+          const ax = photo.left - box.left + (photo.width * point.x) / 100;
+          const ay = photo.top - box.top + (photo.height * point.y) / 100;
+          const ex = l.left - box.left - 12;
+          const ey = l.top - box.top + l.height / 2;
+          const bend = Math.max(ax + 24, photo.right - box.left + 20 + n * 10);
+          const path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', `M${ax} ${ay} H${bend} L${ex - 16} ${ey} H${ex}`);
+          path.setAttribute('class', 'cj-config__line');
+          const dot = document.createElementNS(ns, 'circle');
+          dot.setAttribute('cx', ax);
+          dot.setAttribute('cy', ay);
+          dot.setAttribute('r', 4.5);
+          dot.setAttribute('class', 'cj-config__dot');
+          svg.append(path, dot);
+          if (animate && !this.reduce) {
+            const length = path.getTotalLength();
+            path.style.strokeDasharray = length;
+            path.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
+              duration: 900,
+              delay: 120 * n,
+              easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+              fill: 'backwards',
+            });
+            dot.animate([{ opacity: 0, transform: 'scale(0.2)' }, { opacity: 1, transform: 'scale(1)' }], {
+              duration: 400,
+              delay: 120 * n,
+              fill: 'backwards',
+            });
+          }
+        });
       }
 
       groups() {
@@ -193,6 +317,7 @@ if (!customElements.get('cj-configurator')) {
         add.textContent = variant.available ? 'Добавете в количката' : 'Изчерпано';
 
         this.photo(variant, animate);
+        if (this.anchors) requestAnimationFrame(() => this.drawLines(false));
       }
 
       photo(variant, animate) {
@@ -203,7 +328,7 @@ if (!customElements.get('cj-configurator')) {
         next.className = 'cj-config__photo';
         next.src = variant.img;
         next.srcset = variant.srcset;
-        next.sizes = '(min-width: 990px) 55vw, 100vw';
+        next.sizes = '(min-width: 990px) 45vw, 100vw';
         next.width = 1300;
         next.height = 1300;
         next.alt = `${this.piece.querySelector('.cj-config__title').textContent.trim()}, ${variant.options.join(', ')}`;

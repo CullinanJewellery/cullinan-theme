@@ -7,6 +7,14 @@
   that collection can be chosen, /collections/all for all of them; ?piece=<handle> opens one piece.
 
   Specification
+  - Version 2 (2026-12-21, owner: "more like the design in the home page … the lines … for the color and the stones
+    … a line for the rhodium … the background color like in the homepage section … the name of the page … very cool
+    design"): the whole page on the photos' own off-white (251, 251, 253), so no square shows round any piece; a
+    header with a small line, the name, one sentence and three numbered steps; computers (990px up) three columns as
+    the home band: the piece's name, choice, price and button | the photo | the choices, with a fine line from the
+    part each choice changes (gold, stone, rhodium/Обков, any option that changes the photo) to its heading. Where
+    the part is, is read from the piece's own photos: the variant photos are made from one photo, so the pixels
+    that differ between two of them are that part (no setting per piece). Size changes no photo and gets no line.
   - Top: heading, one line, then „1. Изберете бижу“: one chip per kind of piece (Пръстени, Обеци …) and a row of
     the pieces (photo, name, „от“ price). Chains are not offered as pieces: they are added to a pendant.
   - Under it, computers (990px up): the piece's photo large on the left (stays in view while the choices scroll),
@@ -28,10 +36,16 @@
 
 <cj-configurator class="cj-config" data-section="{{ section.id }}" data-money="{{ 123456 | money | strip_html | escape }}">
   <div class="page-width cj-config__top">
+    <p class="cj-config__eyebrow">{{ section.settings.eyebrow | escape }}</p>
     <h1 class="cj-config__heading">{{ section.settings.heading | escape }}</h1>
     {%- if section.settings.text != blank -%}
       <p class="cj-config__intro">{{ section.settings.text | escape }}</p>
     {%- endif -%}
+    <ol class="cj-config__steps" role="list">
+      <li><span class="cj-config__step-no">01</span>Изберете бижу</li>
+      <li><span class="cj-config__step-no">02</span>Злато, камък и размер</li>
+      <li><span class="cj-config__step-no">03</span>Добавете в количката</li>
+    </ol>
   </div>
 
   {%- paginate collection.products by 120 -%}
@@ -97,7 +111,7 @@
       endif
     -%}
     <div class="page-width cj-config__pick" data-cj-first="{{ cj_first.handle }}">
-      <h2 class="cj-config__step">1. Изберете бижу</h2>
+      <h2 class="cj-config__step"><span class="cj-config__step-no">01</span>Изберете бижу</h2>
       <div class="cj-config__chips" role="group" aria-label="Вид бижу" data-cj-start="{{ cj_start | escape }}">
         {%- for t in cj_order -%}
           {%- assign t_key = '|' | append: t | append: '|' -%}
@@ -122,14 +136,15 @@
       <ul class="cj-config__cards" role="list">{{ cj_cards }}</ul>
     </div>
 
-    <div class="page-width cj-config__main">
+    <div class="page-width cj-config__main" data-cj-main>
+      <h2 class="cj-config__step cj-config__step--two"><span class="cj-config__step-no">02</span>Вашето бижу</h2>
       <div class="cj-config__stage">
         <div class="cj-config__photos" data-cj-photos></div>
       </div>
       <div class="cj-config__panel" data-cj-panel>
-        <h2 class="cj-config__step">2. Изберете как да бъде</h2>
-        <div data-cj-panel-body>{%- render 'cj-config-panel', p: cj_first -%}</div>
+        <div class="cj-config__panel-body" data-cj-panel-body>{%- render 'cj-config-panel', p: cj_first -%}</div>
       </div>
+      <svg class="cj-config__lines" data-cj-lines aria-hidden="true" focusable="false"></svg>
     </div>
   {%- endif -%}
 </cj-configurator>
@@ -141,6 +156,12 @@
   "tag": "section",
   "class": "section section-cj-configurator",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading",
+      "default": "Ателие Кулинан"
+    },
     {
       "type": "text",
       "id": "heading",

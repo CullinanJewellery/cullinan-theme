@@ -73,6 +73,7 @@
     <h2 class="cj-config__title">{{ p.title | escape }}</h2>
   </div>
 
+  <div class="cj-config__choices">
   {%- for o in p.options_with_values -%}
     {%- liquid
       assign o_down = o.name | downcase
@@ -80,7 +81,12 @@
       assign o_label = o.name
       if o_down contains 'material' or o_down contains 'материал' or o_down contains 'метал'
         assign o_kind = 'metal'
-        assign o_label = 'Материал'
+        assign o_label = 'Злато'
+        for value in o.values
+          unless value contains 'злато'
+            assign o_label = 'Метал'
+          endunless
+        endfor
       elsif o_down contains 'камък' or o_down contains 'камъни'
         assign o_kind = 'stone'
         assign o_label = o.name
@@ -101,10 +107,12 @@
     <fieldset
       class="cj-config__group cj-config__group--{{ o_kind }}"
       data-cj-option="{{ forloop.index0 }}"
+      {% if o_label == 'Размер' %}data-cj-noline{% endif %}
       {% if o_kind == 'hidden' %}hidden{% endif %}
     >
       <legend class="cj-config__legend">
-        {{ o_label | escape }}: <span class="cj-config__chosen" data-cj-chosen>{{ cj_v.options[forloop.index0] | escape }}</span>
+        <span class="cj-config__label">{{ o_label | escape }}</span>
+        <span class="cj-config__chosen" data-cj-chosen>{{ cj_v.options[forloop.index0] | escape }}</span>
       </legend>
       <div class="cj-config__options">
         {%- assign o_index = forloop.index0 -%}
@@ -145,7 +153,8 @@
   {%- if cj_sizes.size > 0 -%}
     <fieldset class="cj-config__group cj-config__group--size" data-cj-size>
       <legend class="cj-config__legend">
-        Размер: <span class="cj-config__chosen" data-cj-chosen>изберете</span>
+        <span class="cj-config__label">Размер</span>
+        <span class="cj-config__chosen" data-cj-chosen>изберете</span>
       </legend>
       <div class="cj-config__options">
         {%- for cj_size in cj_sizes -%}
@@ -161,7 +170,7 @@
   {%- if cj_chain != blank and cj_chain.selected_or_first_available_variant.available -%}
     {%- assign chain_v = cj_chain.selected_or_first_available_variant -%}
     <div class="cj-config__group cj-config__chain" data-cj-chain="{{ chain_v.id }}" data-cj-chain-price="{{ chain_v.price }}">
-      <p class="cj-config__legend">Верижка</p>
+      <p class="cj-config__legend"><span class="cj-config__label">Верижка</span></p>
       <label class="cj-config__chain-row">
         <input type="checkbox" name="cj-chain-{{ p.id }}">
         {%- if cj_chain.featured_media -%}
@@ -182,6 +191,8 @@
       <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">Вижте верижката</a>
     </div>
   {%- endif -%}
+
+  </div>
 
   <div class="cj-config__sum" aria-live="polite">
     <p class="cj-config__now" data-cj-now></p>
