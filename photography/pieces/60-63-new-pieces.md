@@ -47,3 +47,9 @@ count to ask) at the edge; the band splits in two under the head. Lying diameter
 ## Status
 
 - 2026-12-21: sorted, examined, questions asked.
+
+## Weights (owner, 2026-12-21, from the atelier's chat; each number stands above its photo)
+
+Bracelet 19.20 g; three-leaf brooch 3.47 g; pearl brooch 4.30 g; sunflower ring 9.5 g; sunflower pendant 5.93 g;
+sunflower earrings 9.1 g (read as the pair: one drop is smaller than the pendant; to confirm). Weighed in the metal of the
+photographed pieces (metal still to confirm). Missing: cross (62) and pearl flower ring (63).
