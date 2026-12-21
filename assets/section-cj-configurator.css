@@ -300,7 +300,11 @@
   padding-bottom: 8rem;
 }
 
-.cj-config__main > * {
+.cj-config__main > *,
+.cj-config__head,
+.cj-config__choices,
+.cj-config__sum,
+.cj-config__group {
   min-width: 0;
 }
 
