@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-21: configurator page, version 2 (experiments theme) **(owner)**
+
+Owner: "more like the design in the home page … the lines … for the color and the stones … a line for the rhodium …
+the background color like in the homepage section … where is the name of the page … make it cooler". On `fluid-sizes`:
+- The whole page on the photos' off-white; the script reads each piece's photo corners and takes that exact colour,
+  so no square shows round any photo (Дъга's photo is 252, 252, 254).
+- Header: „Ателие Кулинан“ between two hairlines, the name large, one sentence, three numbered steps; tab title
+  „Създайте своето бижу“ (layout/theme.liquid). Kinds as underlined words, the chosen piece underlined.
+- Computers: three columns as the home band (name, choice, price, button | photo | choices). A fine line with a dot
+  runs from the part each choice changes to its heading: Злато/Метал, Камък, Обков (rhodium, e.g. Дъга), and any
+  other option whose photos differ; size has none. The part is found by comparing two of the piece's own variant
+  photos (they are made from one photo), so no setting per piece; dots are kept apart and the lines never cross.
+  Lines draw themselves in; none with „reduce motion“, none on phones (as the home band).
+- Silver „925 сребро с родий“ is a value of the material, so it shares the material's line.
+Way back: `git revert` the v2 commits on `fluid-sizes` (c55447e4 … 9f2c9631).
+
 ## 2026-12-21: configurator page, experiments theme only **(owner)**
 
 Owner: "a page where you can configurate a jewelry like the one in the home page … all the things for the product we
