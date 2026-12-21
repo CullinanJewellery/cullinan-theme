@@ -150,6 +150,7 @@
       <legend class="cj-config__legend">
         <span class="cj-config__label">{{ o_label | escape }}</span>
         <span class="cj-config__chosen" data-cj-chosen>{{ cj_v.options[forloop.index0] | escape }}</span>
+        {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}{%- endif -%}
       </legend>
       <div class="cj-config__options">
         {%- assign o_index = forloop.index0 -%}
@@ -192,6 +193,7 @@
       <legend class="cj-config__legend">
         <span class="cj-config__label">Размер</span>
         <span class="cj-config__chosen" data-cj-chosen>изберете</span>
+        {%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}
       </legend>
       <div class="cj-config__options">
         {%- for cj_size in cj_sizes -%}
@@ -239,6 +241,11 @@
     </p>
     <p class="cj-config__error" data-cj-error hidden></p>
     <button type="button" class="button cj-config__add" data-cj-add>Добавете в количката</button>
+    {%- comment -%} The product pages' delivery line, same words (product.json delivery_note; owner 2026-12-12: every line 3–5). {%- endcomment -%}
+    <p class="cj-config__delivery" data-cj-delivery>
+      <span class="cj-config__delivery-icon" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
+      <span><strong>Доставка:</strong> 3–5 работни дни</span>
+    </p>
     <a class="cj-config__more link" href="{{ cj_v.url }}" data-cj-link>Вижте бижуто</a>
   </div>
 </div>

@@ -27,6 +27,15 @@ if (!customElements.get('cj-configurator')) {
         this.querySelectorAll('.cj-config__card-button').forEach((c) =>
           c.setAttribute('aria-pressed', String(c.dataset.handle === firstHandle))
         );
+        // „Таблица с размери“: the size guide dialog; a click on its backdrop closes it.
+        this.addEventListener('click', (event) => {
+          const opener = event.target.closest('[data-size-guide-open]');
+          const guide = this.querySelector('#SizeGuide-cj');
+          if (opener && guide && typeof guide.showModal === 'function') {
+            event.preventDefault();
+            guide.showModal();
+          } else if (guide && event.target === guide) guide.close();
+        });
         this.sheet = this.querySelector('[data-cj-sheet]');
         if (this.sheet) {
           this.sheet.addEventListener('click', (event) => {
@@ -152,7 +161,8 @@ if (!customElements.get('cj-configurator')) {
       toPhoto() {
         const header = document.querySelector('.section-header');
         const top = header && header.getBoundingClientRect().bottom > 0 ? header.getBoundingClientRect().bottom : 0;
-        const bar = this.piece.querySelector('.cj-config__sum');
+        // Phones: the price bar is fixed at the bottom; computers: the window's bottom.
+        const bar = window.innerWidth < 990 && this.piece.querySelector('.cj-config__sum');
         const bottom = bar ? bar.getBoundingClientRect().top : window.innerHeight;
         const box = this.photos.getBoundingClientRect();
         if (box.top >= top - 4 && box.bottom <= bottom + 4) return;
@@ -480,8 +490,8 @@ if (!customElements.get('cj-configurator')) {
             if (near) this.check(near.options);
           }
           this.update(true);
-          // Phones: a choice that changes the photo brings the photo into view, so the change is seen.
-          if (window.innerWidth < 990 && !group.hasAttribute('data-cj-noline')) this.toPhoto();
+          // A choice that changes the photo brings the photo into view (phones and computers), so the change is seen.
+          if (!group.hasAttribute('data-cj-noline')) this.toPhoto();
           return;
         }
         if (input.closest('[data-cj-size]')) {
@@ -549,6 +559,8 @@ if (!customElements.get('cj-configurator')) {
         const add = this.piece.querySelector('[data-cj-add]');
         add.disabled = !variant.available;
         add.textContent = variant.available ? 'Добавете в количката' : 'Изчерпано';
+        const delivery = this.piece.querySelector('[data-cj-delivery]');
+        if (delivery) delivery.hidden = !variant.available;
 
         this.photo(variant, animate);
         if (this.anchors) requestAnimationFrame(() => this.drawLines(false));
@@ -676,6 +688,9 @@ if (!customElements.get('cj-configurator')) {
             <ul class="cj-sheet__set-list" role="list">${cards}</ul></div>`;
         }
 
+        if (this.variant.available) {
+          html += `<p class="cj-sheet__delivery"><strong>Доставка:</strong> 3–5 работни дни</p>`;
+        }
         this.sheet.querySelector('[data-cj-sheet-body]').innerHTML = html;
         this.sheetError('');
         this.sheetTotal();

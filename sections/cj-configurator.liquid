@@ -183,6 +183,48 @@
       </div>
     </div>
   </div>
+  {%- comment -%}
+    The product pages' ring size guide (main-product.liquid, „Таблица с размери“), same words and table (the block's
+    defaults, which product.json keeps), opened from „Размер“ on rings. Closes on ✕, Escape or the backdrop.
+  {%- endcomment -%}
+  <dialog id="SizeGuide-cj" class="size-guide" aria-labelledby="SizeGuide-cj-title">
+    <div class="size-guide__inner">
+      <form method="dialog" class="size-guide__close-form">
+        <button type="submit" class="size-guide__close">
+          <span class="visually-hidden">Затвори</span>
+          <span class="size-guide__cross" aria-hidden="true"></span>
+        </button>
+      </form>
+      <h2 id="SizeGuide-cj-title" class="size-guide__title h3">Как да определите размера</h2>
+      <p class="size-guide__intro">Европейският размер е вътрешната обиколка на пръстена в милиметри.</p>
+      <table class="size-guide__table">
+        <caption class="visually-hidden">Европейски размери на пръстени</caption>
+        <thead>
+          <tr>
+            <th scope="col">Размер (EU)</th>
+            <th scope="col">Вътрешен диаметър (мм)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for ring_size in (48..64) -%}
+            {%- assign ring_diameter = ring_size | times: 1.0 | divided_by: 3.14159 | round: 1 -%}
+            <tr>
+              <th scope="row">{{ ring_size }}</th>
+              <td>{{ ring_diameter | replace: '.', ',' }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <p class="size-guide__note">Диаметърът е изчислен от обиколката и е ориентировъчен.</p>
+      <p class="size-guide__tip">За най-точен размер използвайте пръстеномер.</p>
+      <details class="size-guide__details">
+        <summary class="size-guide__summary">Как да определите размера си</summary>
+        <div class="size-guide__body rte">
+          <p><strong>Най-точно:</strong> пробвайте с пръстеномер — комплект номерирани пробни пръстени, какъвто има всеки бижутер. Пробвайте на пръста, на който ще носите бижуто.</p><ul><li>Подходящият размер минава през кокалчето с леко съпротивление и не се върти свободно.</li><li>Широката халка стои по-стегнато. Ако сте между два размера, изберете по-големия.</li><li>Мерете в края на деня, когато пръстите не са студени.</li></ul><p>Измерването с конец или хартиена лента е неточно и не го препоръчваме. Ако не сте сигурни, <a href="/pages/contact">пишете ни</a> преди да поръчате.</p>
+        </div>
+      </details>
+    </div>
+  </dialog>
 </cj-configurator>
 <script src="{{ 'cj-configurator.js' | asset_url }}" defer="defer"></script>
 

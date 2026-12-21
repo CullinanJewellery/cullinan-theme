@@ -1321,3 +1321,62 @@ html.cj-sheet-open {
     padding-right: 5rem;
   }
 }
+
+/* „Таблица с размери“ beside „Размер“ (opens the product pages' size guide). */
+.cj-config__guide {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cj-ink);
+  font: inherit;
+  font-size: 1.3rem;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-transform: none;
+  text-underline-offset: 0.3rem;
+  cursor: pointer;
+}
+
+/* The product pages' delivery line under the button (computers; phones see it in the finishing box). */
+.cj-config__delivery {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: var(--cj-soft);
+}
+
+.cj-config__delivery strong {
+  color: var(--cj-ink);
+  font-weight: 600;
+}
+
+.cj-config__delivery-icon svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+
+.cj-sheet__delivery {
+  margin: 2.4rem 0 0;
+  padding-top: 2rem;
+  border-top: 0.1rem solid rgba(42, 30, 26, 0.12);
+  font-size: 1.4rem;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__delivery {
+    display: none;
+  }
+
+  .cj-config__guide {
+    margin-left: 1.2rem;
+  }
+}
+
+.cj-config__delivery[hidden] {
+  display: none;
+}
