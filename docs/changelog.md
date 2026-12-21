@@ -8,6 +8,38 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-21: configurator page, full check and fixes (experiments theme) **(owner: "there are bugs … check everything in the page")**
+
+Every piece (116) opened one by one on the store preview, plus computer 1920 / 1024, tablet 768 and phone 390. Fixed
+on `fluid-sizes`:
+- Loading a piece: one failed request sent the customer to the product page, and two quick taps could show the
+  first piece instead of the second. Now two retries, and only the last piece tapped is shown.
+- Lines: the gold and stone lines crossed (a ring's stone sits on top, but „Камък“ was listed under „Злато“). On
+  computers the choices with a line are now listed in the order of their parts top to bottom, and a dot never sits by
+  another dot or with its line across another part's stone. Silver pieces had no line (silver against white barely
+  differs): up to four photos are compared and the clearest one used. Checked: no crossing lines on any piece.
+- „Добавете в количката“ was cut off at 1024 px (one line, large letters, narrow column): normal size, may wrap.
+- Tablets: the photo no taller than half the screen, size boxes no wider than 6.4rem, the rows and bottom bar edge to
+  edge.
+- Phones: no scrollbar under the cards; the chain's price lines up with its words.
+- Titles keep „–“ with the word before it („Ветрило –“ / „висулка“).
+- Finishing box: set cards' buttons in one line; a missing size is outlined; choosing a size ticks the piece.
+- Cart drawer: the set's pieces are no longer repeated in „Може да ви харесат и“.
+Then (owner, same day):
+- The trust strip (delivery over €500, handmade since 1991, certificate) at the end of the configurator page, as on
+  every page.
+- Photo blink: when the circle opening finished, the class change restarted the plain fade-in from nothing, so the
+  photo vanished for a moment. The opened photo now keeps its state (measured: never below full opacity).
+- Phones: tapping a piece scrolls at once to „02 — name“ just under the header bar, while it loads.
+- Phones: the three steps in the header are a step bar (three ruby numbers in a row joined by a line, label under
+  each) instead of three centred lines.
+- The chosen circle's black ring was cut at the top of its sliding row on phones: more room above and below; the
+  hover zoom only with a mouse.
+- Homepage „Вие избирате златото и камъка“ (experiments only): „Създайте своето бижу“ under „Вижте бижуто“, opening
+  the configurator on the same ring (done by a helper, checked on the store).
+Not changed: the light circle of „925 сребро с родий“ (the owner's choice of 2026-12-06), the low silver prices in
+„от €18“ (real silver prices). Not checked on a real phone. Way back: revert 9ba943cf … 8c09ecbc on `fluid-sizes`.
+
 ## 2026-12-21: configurator page, version 3, and the set in the cart drawer (experiments theme) **(owner)**
 
 Owner (phones first): the piece's name where „Вашето бижу“ is, at the right; the choices moved up, each in one centred
