@@ -80,3 +80,10 @@ owner's OK. Details: `photography/log/60-63-dec21.jsonl`. Next: worn photos (siz
   (01, 03-noseno), бяло / розово злато, сребро, сребро с родий (01; silver and silver with rhodium use the white photo).
 - Owner, 2026-12-21: **the earrings are mirrored**; names approved: Слънчоглед, Трилистник, Камбанка, Вероника, Перла.
 - Still open: weights of the cross and the pearl ring.
+- **Owner, 2026-12-21: "make the gold versions"** of the silver pieces (60 set, both brooches, 63). Made free from the
+  approved silver main photos: BiRefNet outline, each pixel's brightness lifted (gamma 0.6, gold without the black
+  patina, as sets 32/33) and given the gold colour; pearls and every stone kept byte for byte (measured circles; pearls
+  only their bright part); then `gold-standard.cjs --keep-sat --metal yellow|rose|white` from the yellow version.
+  check-photo: all pass on colour (yellow about 214,181,124; rose about 214,157,124; white neutral); the leaf brooch's
+  background band and the earrings' pale-shadow note are in the approved silver photo too. Main photos (01) only;
+  worn photos stay silver. Saved in жълто / бяло / розово злато and `_за качване`.
