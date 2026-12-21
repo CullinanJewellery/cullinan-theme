@@ -976,42 +976,65 @@
     text-align: left;
   }
 
-  /* In its place under the choices, no longer floating over them (2026-12-22, owner: it hid the metals). */
+  /* In its place under the choices, no longer floating over them (2026-12-22, owner: it hid the metals). Then (same
+     day, owner: "i don't like for phone how the ad to cart place look make it better"): a centred band on the soft
+     blush of the footer family — a small ruby heading „Вашият избор“, the choice in words, the price large, the ruby
+     button across the width, „Вижте бижуто“ under it. */
   .cj-config__sum {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.4rem 1.2rem;
-    margin: 0 -1.5rem;
-    padding: 1.6rem 1.5rem;
-    background: rgb(255 255 255);
-    border-top: 0.1rem solid var(--cj-hair);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1rem;
+    margin: 3.2rem -1.5rem 0;
+    padding: 2.8rem 2rem 3.2rem;
+    background: rgb(248 240 237);
+    text-align: center;
   }
 
-  .cj-config__now,
-  .cj-config__error {
-    grid-column: 1 / -1;
+  .cj-config__sum-label {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(214 34 70);
+  }
+
+  .cj-config__sum-label::before,
+  .cj-config__sum-label::after {
+    content: '';
+    width: 2.4rem;
+    height: 0.1rem;
+    background: rgba(214, 34, 70, 0.45);
   }
 
   .cj-config__now {
-    font-size: 1.3rem;
+    max-width: 30rem;
+    font-size: 1.4rem;
+    text-wrap: balance;
   }
 
   .cj-config__price {
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 0 0.8rem;
-    font-size: 2rem;
+    gap: 0 1rem;
+    margin-top: 0.2rem;
+    font-size: 3rem;
   }
 
   .cj-config__add {
-    width: auto;
-    min-width: 0;
-    margin-top: 0;
+    width: 100%;
+    min-height: 5.6rem;
+    margin-top: 0.8rem;
     padding: 0 1.6rem;
+    font-size: 1.6rem;
   }
 
   .cj-config__more {
-    grid-column: 1 / -1;
     justify-self: center;
+    margin-top: 0.4rem;
   }
 }
 
@@ -1413,7 +1436,7 @@ html.cj-sheet-open {
   }
 
   .cj-config__sum {
-    margin: 0 -5rem;
+    margin: 3.2rem -5rem 0;
     padding-left: 5rem;
     padding-right: 5rem;
   }
@@ -1476,4 +1499,56 @@ html.cj-sheet-open {
 
 .cj-config__delivery[hidden] {
   display: none;
+}
+
+/* „Вашият избор“ is the phones' heading only; computers have the name and type beside the photo. */
+.cj-config__sum-label {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__sum-label {
+    display: flex;
+  }
+}
+
+/* The add-to-cart buttons stand out (2026-12-22, owner: "make the buttons stand out"): the hero button's ruby with a
+   white label, a soft ruby shadow, darker on hover — on the page and in the finishing box, phones and computers.
+   Literal colours: the finishing box is outside the section's variables. See docs/design-system.md §8. */
+html body .cj-config__add.button,
+html body .cj-sheet__add.button {
+  --color-button: 214, 34, 70;
+  --color-button-text: 255, 255, 255;
+  background-color: #d62246;
+  border-color: #d62246;
+  color: #fff;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0.6rem 1.8rem rgba(214, 34, 70, 0.28);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+html body .cj-config__add.button:hover,
+html body .cj-sheet__add.button:hover {
+  background-color: #b81c3c;
+  border-color: #b81c3c;
+  color: #fff;
+  box-shadow: 0 0.8rem 2.2rem rgba(184, 28, 60, 0.36);
+}
+
+html body .cj-config__add.button:active,
+html body .cj-sheet__add.button:active {
+  transform: translateY(0.1rem);
+}
+
+.cj-config__add:focus-visible,
+.cj-sheet__add:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .cj-config__add.button,
+  html body .cj-sheet__add.button {
+    transition: none;
+  }
 }

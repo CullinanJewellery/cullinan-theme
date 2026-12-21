@@ -8,6 +8,19 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: phone price block redesigned; ruby add-to-cart buttons
+
+Owner: "i don't like for phone how the ad to cart place look make it better and make the buttons stand out for
+computer you can make it stand out to".
+- Phones (`assets/section-cj-configurator.css`, `snippets/cj-config-panel.liquid`): the block under the choices is a
+  centred band on soft blush rgb(248 240 237): a small ruby heading „Вашият избор“ between two short lines (new
+  `.cj-config__sum-label`, hidden on computers), the choice in words, the price at 3rem, the button across the width
+  (5.6rem high), „Вижте бижуто“ under it. Before: a white row with the price left and a small black button right.
+- Phones and computers: „Добавете в количката“ on the page and in the finishing box are ruby #D62246 with a white
+  label, a soft ruby shadow and #B81C3C on hover (docs/design-system.md §8 updated).
+- Way back: revert this commit.
+
+
 ## 2026-12-22 — Configurator: phone price bar in its place; gentle reminder for untouched choices
 
 Owner: "when i click to choose the jewelry the thing for add to cart is up and it is blocking the metals … make it go

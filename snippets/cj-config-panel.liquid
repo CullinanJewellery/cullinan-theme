@@ -234,6 +234,8 @@
   </div>
 
   <div class="cj-config__sum" aria-live="polite">
+    {%- comment -%} Phones only (2026-12-22): a small heading over the choice in words, price and button. {%- endcomment -%}
+    <p class="cj-config__sum-label">Вашият избор</p>
     <p class="cj-config__now" data-cj-now></p>
     <p class="cj-config__price">
       <span data-cj-price>{{ cj_v.price | money_without_trailing_zeros }}</span>
