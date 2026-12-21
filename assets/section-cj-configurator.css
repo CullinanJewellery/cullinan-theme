@@ -1204,7 +1204,7 @@ html.cj-sheet-open {
   height: 0.6rem;
   margin-left: 0.6rem;
   border-radius: 50%;
-  background: var(--cj-ruby);
+  background: rgb(214 34 70);
   vertical-align: middle;
 }
 
@@ -1212,7 +1212,7 @@ html.cj-sheet-open {
   margin: 0.8rem 0 0;
   font-size: 1.25rem;
   line-height: 1.45;
-  color: var(--cj-soft);
+  color: rgba(42, 30, 26, 0.62);
 }
 
 .cj-sheet__check .cj-sheet__dot {
