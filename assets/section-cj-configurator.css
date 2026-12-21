@@ -1195,7 +1195,8 @@ html.cj-sheet-open {
   margin: 0;
 }
 
-/* Choices the customer never touched: a small ruby dot after the value, explained in one line. */
+/* Choices the customer never touched: a small ruby dot after the value, explained in one line (literal colours:
+   the box is outside the variables' scope). */
 .cj-sheet__choices .is-auto dd::after,
 .cj-sheet__dot {
   content: '';
