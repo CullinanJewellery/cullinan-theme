@@ -793,7 +793,7 @@ if (!customElements.get('cj-configurator')) {
             if (!select || !select.value) {
               if (!missing && select) {
                 select.setAttribute('aria-invalid', 'true');
-                // Centre, not nearest: the error line then appears above the button and would cover a box at the edge.
+                // Centre, not nearest: the error line then appears above the button and would cover a box at the edge. 
                 select.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
                 select.focus({ preventScroll: true });
               }

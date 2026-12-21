@@ -227,6 +227,12 @@ html body .your-choice__configure-link.button:hover {
   color: #fff;
 }
 
+/* The two buttons one width, so they read as a pair. */
+html body .your-choice__button,
+html body .your-choice__configure-link.button {
+  min-width: min(34.5rem, 100%);
+}
+
 .your-choice__configure-link:focus-visible {
   outline: 0.2rem solid rgb(42 30 26);
   outline-offset: 0.4rem;
