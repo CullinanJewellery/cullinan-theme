@@ -16,6 +16,8 @@ chain) reached the cart and was taken back. Two fixes in `assets/cj-configurator
 - A slow piece could replace a quick one tapped after it (the ticket moved only for pieces not yet loaded); the
   ticket now moves before the cache.
 - Escape closed the finishing box only while the focus was inside it; now from anywhere while it is open.
+- Phones: 11 long names on the „02“ line were cut with „…“ (Богородица – голям медальон, Коледна звезда – обеци,
+  Послание …); `.cj-config__step-piece` now wraps onto two balanced lines (max 75% of the width).
 Way back: revert this commit.
 
 

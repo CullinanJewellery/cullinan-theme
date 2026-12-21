@@ -894,8 +894,8 @@
   .cj-config__step-piece {
     display: block;
     order: 2;
-    max-width: 65%;
-    overflow: hidden;
+    /* Long names („Богородица – голям медальон“) wrap onto a second line instead of being cut (2026-12-22). */
+    max-width: 75%;
     color: rgb(0 0 0);
     font-family: var(--font-heading-family);
     font-size: 2.4rem;
@@ -903,9 +903,8 @@
     letter-spacing: 0;
     line-height: 1.15;
     text-align: right;
-    text-overflow: ellipsis;
     text-transform: none;
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   /* Every choice one centred row that slides; 4½ circles show, so the cut one says there are more. */
