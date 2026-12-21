@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: the step circles breathe on computers too
+
+Owner: "i like how you make it for phone do it for computer to". `assets/section-cj-configurator.css`: the breathing
+of the three ruby circles (114% and back, soft ring, 1.2 s apart) moved out of the phone rules, so it runs at every
+width; the step link is a flex row on computers (same look as before), a column on phones. Still none with „reduce
+motion“. Way back: put the animation rules back inside `@media screen and (max-width: 989px)`.
+
+
 ## 2026-12-22 — Configurator: the three header steps are tappable and gently move
 
 Owner: "for phone the page with the configuration i want the three steps that are in red for if you click on them to go
