@@ -53,3 +53,16 @@ count to ask) at the edge; the band splits in two under the head. Lying diameter
 Bracelet 19.20 g; three-leaf brooch 3.47 g; pearl brooch 4.30 g; sunflower ring 9.5 g; sunflower pendant 5.93 g;
 sunflower earrings 9.1 g (read as the pair: one drop is smaller than the pendant; to confirm). Weighed in the metal of the
 photographed pieces (metal still to confirm). Missing: cross (62) and pearl flower ring (63).
+
+## Owner's answers (2026-12-21)
+
+- **No black stones anywhere**: the sunflower centres are open holes on every piece, the ring too (corrects „small black
+  stones" above). The ring has **one** white zircon, on the side seen in the photos only.
+- All are **silver with patina** only (no gold, no plain or rhodium silver); only the cross is gold.
+- The strip on the pearl ring has **5** stones. All clear stones are white zircons; the pearls are cultured.
+- The worn and near-the-body photos are there to show the real size.
+
+## Main photos (2026-12-21)
+
+All eight 01 photos made (24 credits, one try each), finished locally, saved in each piece's `чернови`; waiting for the
+owner's OK. Details: `photography/log/60-63-dec21.jsonl`. Next: worn photos (sizes from the raw worn photos).
