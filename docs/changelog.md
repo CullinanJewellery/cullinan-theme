@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: phone price bar in its place; gentle reminder for untouched choices
+
+Owner: "when i click to choose the jewelry the thing for add to cart is up and it is blocking the metals … make it go
+down how it is when i scroll down" and "people might choose just the metal … make them choose a stone if there is or
+size … not annoying … something like reminder".
+- `assets/section-cj-configurator.css`: on phones `.cj-config__sum` (price + „Добавете в количката“) is no longer
+  `position: sticky` at the bottom; it sits under the choices with a hairline on top. Way back: put back
+  `position: sticky; bottom: 0; z-index: 3`, the bottom safe-area padding and the shadow.
+- `assets/cj-configurator.js`: each choice group the customer changes is marked; in the finishing box every choice
+  they never touched gets a small ruby dot and one line: „Отбелязаният избор е по подразбиране. Ако искате друг,
+  натиснете „Промени избора““ (plural when several). Nothing is blocked (size was already required in the box).
+  „Промени избора“ now goes to the first untouched choice. `toPhoto` uses the window's bottom on phones too.
+
+
 ## 2026-12-22 — Configurator: picking a piece goes to „02“ on computers too
 
 Owner: "when you pick the jewelry i want it to go to the second point where you start configarating it". Phones

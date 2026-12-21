@@ -75,7 +75,8 @@ if (!customElements.get('cj-configurator')) {
             const change = event.target.closest('[data-cj-change]');
             if (change) {
               this.closeSheet();
-              const group = this.piece.querySelector('.cj-config__choices');
+              const auto = this.groups().find((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched);
+              const group = auto || this.piece.querySelector('.cj-config__choices');
               if (group) group.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'start' });
             }
             const pick = event.target.closest('[data-cj-set-pick]');
@@ -194,9 +195,8 @@ if (!customElements.get('cj-configurator')) {
       toPhoto() {
         const header = document.querySelector('.section-header');
         const top = header && header.getBoundingClientRect().bottom > 0 ? header.getBoundingClientRect().bottom : 0;
-        // Phones: the price bar is fixed at the bottom; computers: the window's bottom.
-        const bar = window.innerWidth < 990 && this.piece.querySelector('.cj-config__sum');
-        const bottom = bar ? bar.getBoundingClientRect().top : window.innerHeight;
+        // The price bar no longer floats on phones (2026-12-22), so the window's bottom everywhere.
+        const bottom = window.innerHeight;
         const box = this.photos.getBoundingClientRect();
         if (box.top >= top - 4 && box.bottom <= bottom + 4) return;
         this.toPiece();
@@ -515,6 +515,7 @@ if (!customElements.get('cj-configurator')) {
         const input = event.target;
         const group = input.closest('[data-cj-option]');
         if (group) {
+          group.dataset.cjTouched = '1';
           // A combination that does not exist: keep the value just chosen and take the nearest variant that has it.
           const index = Number(group.dataset.cjOption);
           const wanted = this.selected();
@@ -664,8 +665,22 @@ if (!customElements.get('cj-configurator')) {
         const rows = this.groups()
           .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1)
           .sort((a, b) => rank(a) - rank(b))
-          .map((g) => `<div><dt>${esc(g.querySelector('.cj-config__label').textContent)}</dt><dd>${esc(g.querySelector('input:checked').value)}</dd></div>`)
+          .map((g) => {
+            const auto = !g.dataset.cjTouched;
+            return `<div${auto ? ' class="is-auto"' : ''}><dt>${esc(g.querySelector('.cj-config__label').textContent)}</dt><dd>${esc(
+              g.querySelector('input:checked').value
+            )}</dd></div>`;
+          })
           .join('');
+        // A gentle reminder (2026-12-22, owner: "people might choose just the metal … make them choose a stone … not
+        // annoying"): choices the customer never touched are marked with a ruby dot and named in one line; nothing is
+        // blocked, „Промени избора“ goes straight to the first of them.
+        const autoGroups = this.groups().filter((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched);
+        const reminder = autoGroups.length
+          ? `<p class="cj-sheet__check"><span class="cj-sheet__dot" aria-hidden="true"></span>${
+              autoGroups.length === 1 ? 'Отбелязаният избор е' : 'Отбелязаните избори са'
+            } по подразбиране. Ако искате друг, натиснете „Промени избора“.</p>`
+          : '';
         let html = `
           <div class="cj-sheet__piece">
             <img src="${esc(this.variant.img.replace(/([?&])width=\d+/, '$1width=300'))}" alt="" width="96" height="96">
@@ -673,6 +688,7 @@ if (!customElements.get('cj-configurator')) {
               <p class="cj-sheet__type">${esc(type)}</p>
               <p class="cj-sheet__name">${esc(title)}</p>
               <dl class="cj-sheet__choices">${rows}</dl>
+              ${reminder}
               <button type="button" class="cj-sheet__change link" data-cj-change>Промени избора</button>
             </div>
           </div>`;

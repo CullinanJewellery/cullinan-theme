@@ -976,17 +976,15 @@
     text-align: left;
   }
 
+  /* In its place under the choices, no longer floating over them (2026-12-22, owner: it hid the metals). */
   .cj-config__sum {
-    position: sticky;
-    bottom: 0;
-    z-index: 3;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 0.4rem 1.2rem;
     margin: 0 -1.5rem;
-    padding: 1.2rem 1.5rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    padding: 1.6rem 1.5rem;
     background: rgb(255 255 255);
-    box-shadow: 0 -0.4rem 1.6rem rgba(42, 30, 26, 0.08);
+    border-top: 0.1rem solid var(--cj-hair);
   }
 
   .cj-config__now,
@@ -1195,6 +1193,30 @@ html.cj-sheet-open {
 
 .cj-sheet__choices dd {
   margin: 0;
+}
+
+/* Choices the customer never touched: a small ruby dot after the value, explained in one line. */
+.cj-sheet__choices .is-auto dd::after,
+.cj-sheet__dot {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.6rem;
+  border-radius: 50%;
+  background: var(--cj-ruby);
+  vertical-align: middle;
+}
+
+.cj-sheet__check {
+  margin: 0.8rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--cj-soft);
+}
+
+.cj-sheet__check .cj-sheet__dot {
+  margin: 0 0.6rem 0 0;
 }
 
 .cj-sheet__change {
