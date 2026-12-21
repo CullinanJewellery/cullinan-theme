@@ -66,3 +66,12 @@ photographed pieces (metal still to confirm). Missing: cross (62) and pearl flow
 
 All eight 01 photos made (24 credits, one try each), finished locally, saved in each piece's `чернови`; waiting for the
 owner's OK. Details: `photography/log/60-63-dec21.jsonl`. Next: worn photos (sizes from the raw worn photos).
+
+## Worn photos and the cross's metals (2026-12-21)
+
+- Owner: all main photos good. **The cross is also made in silver and in silver with rhodium** (with yellow, white and rose gold).
+- **The owner's chest and ear photos are selfies and mirrored**: use them for size only. The brooches' real direction is
+  the table photo's (corrects „turned 180 degrees" above: the pearl brooch lies flower left, bar end right).
+- Real sizes read from the raw photos: brooches about 4.5-5 cm (0.4 of the neck's width), cross with bail about 5-6 cm,
+  pendant drop about 4.4 cm, earring drop about 0.6 of the pendant's, ring head about 1.5 fingers wide.
+- Eight worn photos and the cross in white, rose and silver saved in `чернови`, waiting for the owner's OK.
