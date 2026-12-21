@@ -117,19 +117,28 @@ if (!customElements.get('cj-configurator')) {
           if (!quiet && window.innerWidth < 990) this.photos.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'start' });
         };
         if (this.cache[handle]) return done(this.cache[handle]);
-        fetch(`${card.dataset.url}?section_id=cj-config-panel`)
-          .then((response) => response.text())
-          .then((text) => {
-            const doc = new DOMParser().parseFromString(text, 'text/html');
-            const piece = doc.querySelector('.cj-config__piece');
-            if (!piece) throw new Error('no piece');
-            this.cache[handle] = piece.outerHTML;
-            done(this.cache[handle]);
-          })
-          .catch(() => {
-            // The piece's own page always works.
-            location.href = card.dataset.url;
-          });
+        // Only the last piece tapped is shown; a slow answer for an earlier one is dropped.
+        const ticket = (this.ticket = (this.ticket || 0) + 1);
+        const load = (tries) =>
+          fetch(`${card.dataset.url}?section_id=cj-config-panel`)
+            .then((response) => {
+              if (!response.ok) throw new Error(response.status);
+              return response.text();
+            })
+            .then((text) => {
+              const doc = new DOMParser().parseFromString(text, 'text/html');
+              const piece = doc.querySelector('.cj-config__piece');
+              if (!piece) throw new Error('no piece');
+              this.cache[handle] = piece.outerHTML;
+              if (ticket === this.ticket) done(this.cache[handle]);
+            })
+            .catch(() => {
+              if (ticket !== this.ticket) return;
+              // Two more tries, then the piece's own page, which always works.
+              if (tries > 0) setTimeout(() => load(tries - 1), 900);
+              else location.href = card.dataset.url;
+            });
+        load(2);
       }
 
       // A new piece in the panel: read its variants and show its first photo.
@@ -194,8 +203,11 @@ if (!customElements.get('cj-configurator')) {
         Promise.all(jobs).then((found) => {
           if (token !== this.partsToken) return;
           const chosen = [];
+          // Top label first: each next dot sits lower on the photo, so the lines never pass each other.
+          const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
           this.anchors = found
             .filter((f) => f && f.changed)
+            .sort((a, b) => rank(a.group) - rank(b.group))
             .map(({ group, changed }) => {
               const point = this.pick(changed, chosen);
               if (point) chosen.push(point);
@@ -270,7 +282,9 @@ if (!customElements.get('cj-configurator')) {
             const near = taken.reduce((m, t) => Math.min(m, Math.hypot(t.x - px, t.y - py)), Infinity);
             // Lines run level to the right, so their heights stay apart too.
             const level = taken.reduce((m, t) => Math.min(m, Math.abs(t.y - py)), Infinity);
-            const score = dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0) - (level < 7 ? 60 : 0);
+            const lowest = taken.reduce((m, t) => Math.max(m, t.y), -Infinity);
+            const score =
+              dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0) - (level < 7 ? 60 : 0) - (py < lowest + 4 ? 150 : 0);
             if (score > bestScore) {
               bestScore = score;
               best = { x: px, y: py };

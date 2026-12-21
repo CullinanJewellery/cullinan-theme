@@ -107,7 +107,7 @@
 
   <div class="cj-config__head">
     <p class="cj-config__type">{{ p.type | escape }}</p>
-    <h2 class="cj-config__title">{{ p.title | escape }}</h2>
+    <h2 class="cj-config__title">{{ p.title | escape | replace: ' – ', '&nbsp;– ' }}</h2>
   </div>
 
   <div class="cj-config__choices">
