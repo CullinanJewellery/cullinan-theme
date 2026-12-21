@@ -313,9 +313,9 @@ if (!customElements.get('cj-configurator')) {
               x * 0.12 -
               (near < 13 ? 200 : 0) -
               (level < 7 ? 60 : 0) -
-              (across ? 160 : 0) -
+              (across ? 200 : 0) -
               (over > 2 ? 120 : 0) -
-              (wrong ? 120 : 0);
+              (wrong ? 150 : 0);
             if (score > bestScore) {
               bestScore = score;
               best = { x: px, y: py, rank };
