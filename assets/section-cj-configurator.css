@@ -608,6 +608,8 @@
 .cj-config__add {
   width: 100%;
   margin-top: 0.6rem;
+  padding: 0 2rem;
+  white-space: nowrap;
 }
 
 .cj-config__add[aria-busy='true'] {
@@ -626,7 +628,7 @@
       'step step step'
       'head stage choices'
       'sum stage choices';
-    grid-template-columns: minmax(22rem, 0.75fr) minmax(0, 1.5fr) minmax(26rem, 1fr);
+    grid-template-columns: minmax(25rem, 0.8fr) minmax(0, 1.5fr) minmax(26rem, 1fr);
     grid-template-rows: auto auto 1fr;
     gap: 0 6.4rem;
     align-items: start;

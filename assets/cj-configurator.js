@@ -186,21 +186,50 @@ if (!customElements.get('cj-configurator')) {
         svg.setAttribute('width', box.width);
         svg.setAttribute('height', box.height);
         const ns = 'http://www.w3.org/2000/svg';
-        this.anchors.forEach(({ group, point }, n) => {
-          const legend = group.querySelector('.cj-config__label');
-          if (!legend || group.hidden) return;
-          const l = legend.getBoundingClientRect();
-          const ax = photo.left - box.left + (photo.width * point.x) / 100;
-          const ay = photo.top - box.top + (photo.height * point.y) / 100;
-          const ex = l.left - box.left - 12;
-          const ey = l.top - box.top + l.height / 2;
-          const bend = Math.max(ax + 24, photo.right - box.left + 20 + n * 10);
+        // Where each line starts and ends; the bends are placed so that no two lines cross.
+        const lines = this.anchors
+          .filter(({ group }) => !group.hidden && group.querySelector('.cj-config__label'))
+          .map(({ group, point }) => {
+            const l = group.querySelector('.cj-config__label').getBoundingClientRect();
+            return {
+              ax: photo.left - box.left + (photo.width * point.x) / 100,
+              ay: photo.top - box.top + (photo.height * point.y) / 100,
+              ex: l.left - box.left - 12,
+              ey: l.top - box.top + l.height / 2,
+            };
+          });
+        const edge = photo.right - box.left + 16;
+        const segments = (line, bend) => [
+          [line.ax, line.ay, bend, line.ay],
+          [bend, line.ay, line.ex - 16, line.ey],
+          [line.ex - 16, line.ey, line.ex, line.ey],
+        ];
+        const cross = (p, q) => {
+          const side = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+          const [a, b, c, d] = [[p[0], p[1]], [p[2], p[3]], [q[0], q[1]], [q[2], q[3]]];
+          return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+        };
+        const orders = (list) => (list.length <= 1 ? [list] : list.flatMap((x, i) => orders(list.filter((_, k) => k !== i)).map((rest) => [x, ...rest])));
+        let best = null;
+        orders(lines.map((_, i) => i)).forEach((order) => {
+          const bends = order.map((k) => Math.max(edge + k * 14, 0));
+          let count = 0;
+          lines.forEach((li, i) =>
+            lines.forEach((lj, j) => {
+              if (j <= i) return;
+              segments(li, bends[i]).forEach((si) => segments(lj, bends[j]).forEach((sj) => (count += cross(si, sj) ? 1 : 0)));
+            })
+          );
+          if (!best || count < best.count) best = { count, bends };
+        });
+        lines.forEach((line, n) => {
+          const bend = Math.max(line.ax + 24, best.bends[n]);
           const path = document.createElementNS(ns, 'path');
-          path.setAttribute('d', `M${ax} ${ay} H${bend} L${ex - 16} ${ey} H${ex}`);
+          path.setAttribute('d', `M${line.ax} ${line.ay} H${bend} L${line.ex - 16} ${line.ey} H${line.ex}`);
           path.setAttribute('class', 'cj-config__line');
           const dot = document.createElementNS(ns, 'circle');
-          dot.setAttribute('cx', ax);
-          dot.setAttribute('cy', ay);
+          dot.setAttribute('cx', line.ax);
+          dot.setAttribute('cy', line.ay);
           dot.setAttribute('r', 4.5);
           dot.setAttribute('class', 'cj-config__dot');
           svg.append(path, dot);
