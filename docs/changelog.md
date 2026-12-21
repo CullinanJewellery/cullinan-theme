@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-21: configurator page, version 3, and the set in the cart drawer (experiments theme) **(owner)**
+
+Owner (phones first): the piece's name where „Вашето бижу“ is, at the right; the choices moved up, each in one centred
+row that slides with the last one cut in half; „add to cart“ opens a box "like in moon magic" to finish the whole
+choice; the set's other pieces offered there; on product pages the set "can pop" in the cart; the title and text in
+other colours and background so they stand out. On `fluid-sizes`:
+- Phones: „02 ──── Жар – пръстен“; the big name block hidden; legends centred; each row 4½ circles wide (5½ pills).
+- Finishing box (`cj-sheet`, bottom sheet on phones, panel from the right from 750px): the piece with its choices
+  („Промени избора“ closes it), size when kept as a note, chain, „Допълнете комплекта“ (custom.komplekt; each other
+  piece in the same metal, or the same colour of gold, and stone; size asked there when needed), total, one button
+  that adds everything and opens the cart drawer.
+- Cart drawer: `snippets/cj-cart-set.liquid` above „Може да ви харесат и“, on every page: the newest piece's set,
+  pieces not yet in the cart, in its metal and stone; „Добавете“ adds at once, „Изберете размер“ opens the page.
+  Ruby wash and ruby line (the trust row's colours) so it is seen.
+- Header on espresso with light words, ruby eyebrow and ruby number circles; the shop's own colours.
+Checked on the store preview: computer (box, set added, drawer set added) and a 390px frame (no overflow, rows,
+box); the test items were removed from the cart. Not on a real phone. Way back: revert 1a6b8765 … on `fluid-sizes`.
+
 ## 2026-12-21: configurator page, version 2 (experiments theme) **(owner)**
 
 Owner: "more like the design in the home page … the lines … for the color and the stones … a line for the rhodium …
