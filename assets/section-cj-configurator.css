@@ -914,6 +914,7 @@ html.cj-sheet-open {
 }
 
 .cj-sheet__shade {
+  display: block; /* the theme hides empty boxes */
   position: absolute;
   inset: 0;
   background: rgba(20, 12, 9, 0.5);

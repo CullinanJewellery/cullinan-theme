@@ -85,6 +85,12 @@ if (!customElements.get('cj-configurator')) {
           if (chip) this.filter(chip);
           this.choosePiece(card, true);
         }
+        // The chosen piece in view in its row.
+        const pressed = this.querySelector('.cj-config__card-button[aria-pressed="true"]');
+        if (pressed) {
+          const row = pressed.closest('.cj-config__cards');
+          row.scrollLeft = pressed.parentElement.offsetLeft - row.offsetLeft - 16;
+        }
       }
 
       // Kinds of piece: only that kind's cards stay.
@@ -509,8 +515,10 @@ if (!customElements.get('cj-configurator')) {
         const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
         const title = this.piece.querySelector('.cj-config__title').textContent.trim();
         const type = this.piece.querySelector('.cj-config__type').textContent.trim();
+        const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
         const rows = this.groups()
           .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1)
+          .sort((a, b) => rank(a) - rank(b))
           .map((g) => `<div><dt>${esc(g.querySelector('.cj-config__label').textContent)}</dt><dd>${esc(g.querySelector('input:checked').value)}</dd></div>`)
           .join('');
         let html = `
