@@ -1648,3 +1648,48 @@ html body .cj-config__more.link:hover {
 .cj-sheet__free {
   margin: -0.2rem 0 0 auto;
 }
+
+/* Pieces with very many choices (2026-12-22, owner: „Лъвско сърце“'s 36 stones "take too much space"; every other
+   piece keeps its look). A stone option made of pairs is shown as its two rows („Очи“, „Камък“): the option itself
+   is not shown, its rows are ordinary stone rows. */
+.cj-config__group--split {
+  display: none;
+}
+
+.cj-config__split {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+  min-width: 0;
+}
+
+/* Sizes beyond ten: computers show the first nine and „Още размери (N)“; phones keep their one sliding row. */
+.cj-config__all-sizes {
+  display: none;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-config__group--many:not(.is-open) .cj-config__option:nth-child(n + 10) {
+    display: none;
+  }
+
+  .cj-config__group--many:not(.is-open) .cj-config__all-sizes {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(42 30 26);
+    font: inherit;
+    font-size: 1.4rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    cursor: pointer;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__split {
+    gap: 2rem;
+  }
+}

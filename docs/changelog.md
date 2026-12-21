@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: pieces with very many choices
+
+Owner: „Лъвско сърце“ has too many stone circles ("too much space"); "if there are so many options on some other
+jewelry do the same … keep the style for everything the same, just for these ones with that much choice to be
+different". A check of all pieces found one huge stone option (Лъвско сърце, 36 pairs „Очи X, камък Y“) and three
+rings with 16–18 sizes (Вълна, Граф, Лъвско сърце).
+- `snippets/cj-config-panel.liquid`: a stone option of more than 12 values that are all pairs („A, B“) is rendered as
+  two ordinary stone rows, one per part („Очи“ 6, „Камък“ 6), in `.cj-config__split`; the option itself stays in the
+  page, hidden (`.cj-config__group--split`). A size option (or the extra size list) of more than 10 values gets
+  `.cj-config__group--many` and „Още размери (N)“.
+- `assets/cj-configurator.js`: a tap in either row picks the matching pair in the real option (the variant, photo,
+  price, words and reminder work as before); `update` puts the rows back in step; the line from the photo goes to
+  the rows (`shown`); „Още размери“ opens the list (opened by itself when the chosen size is past the ninth).
+- `assets/section-cj-configurator.css`: computers show the first nine sizes and the link; phones keep the one sliding
+  row. `snippets/cj-stone-picture.liquid`: „бял / бели“ → white stone, „черни“ → black (the pairs' words).
+Way back: revert this commit.
+
+
 ## 2026-12-22 — Configurator: free delivery label seen better
 
 Owner: "make the free delivery seen better don't over do it". `.cj-config__free` became a small square-cornered label:

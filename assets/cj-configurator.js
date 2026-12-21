@@ -19,6 +19,14 @@ if (!customElements.get('cj-configurator')) {
         this.body.addEventListener('change', (event) => this.onChange(event));
         this.body.addEventListener('click', (event) => {
           if (event.target.closest('[data-cj-add]')) this.openSheet();
+          const more = event.target.closest('[data-cj-all-sizes]');
+          if (more) {
+            const group = more.closest('.cj-config__group--many');
+            group.classList.add('is-open');
+            const next = group.querySelectorAll('input')[9];
+            if (next) next.focus({ preventScroll: true });
+            if (this.anchors) requestAnimationFrame(() => this.drawLines(false));
+          }
         });
 
         // The header's three steps (version 5): 01 the pieces, 02 the piece, 03 the price and the button.
@@ -79,7 +87,7 @@ if (!customElements.get('cj-configurator')) {
               const auto = this.groups()
                 .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched)
                 .sort((a, b) => rank(a) - rank(b))[0];
-              const group = auto || this.piece.querySelector('.cj-config__choices');
+              const group = this.shown(auto) || this.piece.querySelector('.cj-config__choices');
               // Below the sticky header bar, so the row's heading shows.
               this.scrollToStep(group);
             }
@@ -326,7 +334,7 @@ if (!customElements.get('cj-configurator')) {
               const point = this.pick(changed, chosen, rank(group), placed);
               if (point) chosen.push(point);
               placed.push(changed);
-              return { group, point };
+              return { group: this.shown(group), point };
             })
             .filter((f) => f.point);
           this.drawLines(true);
@@ -432,6 +440,7 @@ if (!customElements.get('cj-configurator')) {
         // another (a ring's stone on top puts „Камък“ first). Phones keep the usual order.
         const wide = window.innerWidth >= 990;
         this.groups().forEach((g) => g.style.removeProperty('order'));
+        this.piece.querySelectorAll('[data-cj-part-of]').forEach((g) => g.style.removeProperty('order'));
         if (wide && this.anchors && this.anchors.length > 1) {
           const slots = this.anchors.map((a) => Number(getComputedStyle(a.group).order) || 0).sort((x, y) => x - y);
           [...this.anchors].sort((a, b) => a.point.y - b.point.y).forEach((a, n) => a.group.style.setProperty('order', slots[n]));
@@ -512,6 +521,12 @@ if (!customElements.get('cj-configurator')) {
         return Array.from(this.piece.querySelectorAll('[data-cj-option]'));
       }
 
+      // The element a group is seen as: a split option is seen as its two rows.
+      shown(group) {
+        if (!group || !group.classList.contains('cj-config__group--split')) return group;
+        return this.piece.querySelector(`[data-cj-part-of="${group.dataset.cjOption}"]`) || group;
+      }
+
       selected() {
         return this.groups().map((group) => {
           const input = group.querySelector('input:checked');
@@ -521,6 +536,24 @@ if (!customElements.get('cj-configurator')) {
 
       onChange(event) {
         const input = event.target;
+        // A row of a split option („Очи“ / „Камък“): the pair of the two rows chooses the real option value.
+        const wrap = input.closest('[data-cj-part-of]');
+        if (wrap) {
+          const source = this.groups()[Number(wrap.dataset.cjPartOf)];
+          const parts = Array.from(wrap.querySelectorAll('[data-cj-part]')).map((f) => {
+            const on = f.querySelector('input:checked');
+            return on ? on.value : '';
+          });
+          const values = Array.from(source.querySelectorAll('input'));
+          const real =
+            values.find((x) => x.value === parts.join(', ')) ||
+            values.find((x) => x.value.split(', ').includes(input.value));
+          if (real) {
+            real.checked = true;
+            this.onChange({ target: real });
+          }
+          return;
+        }
         const group = input.closest('[data-cj-option]');
         if (group) {
           group.dataset.cjTouched = '1';
@@ -573,6 +606,20 @@ if (!customElements.get('cj-configurator')) {
         this.groups().forEach((group, i) => {
           const chosen = group.querySelector('[data-cj-chosen]');
           if (chosen) chosen.textContent = variant.options[i];
+        });
+        // The split rows follow the real option; a size further than the first nine opens the whole list.
+        this.piece.querySelectorAll('[data-cj-part-of]').forEach((wrap) => {
+          const parts = String(variant.options[Number(wrap.dataset.cjPartOf)] || '').split(', ');
+          wrap.querySelectorAll('[data-cj-part]').forEach((f, n) => {
+            const on = Array.from(f.querySelectorAll('input')).find((x) => x.value === parts[n]);
+            if (on) on.checked = true;
+            const chosen = f.querySelector('[data-cj-chosen]');
+            if (chosen && parts[n]) chosen.textContent = parts[n].split(' ').slice(1).join(' ');
+          });
+        });
+        this.piece.querySelectorAll('.cj-config__group--many').forEach((g) => {
+          const all = Array.from(g.querySelectorAll('input'));
+          if (all.findIndex((x) => x.checked) > 8) g.classList.add('is-open');
         });
 
         // The gold chain waits while a silver material is chosen.

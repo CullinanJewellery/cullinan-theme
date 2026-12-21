@@ -140,9 +140,29 @@
       if o.values.size < 2 and o_kind != 'hidden'
         assign o_kind = 'single'
       endif
+      comment
+        2026-12-22 (owner: „Лъвско сърце“'s 36 stone circles take too much space; "keep the style for everything the
+        same, just for these ones with that much choice to be different"). A stone option of more than 12 values that
+        are all pairs („Очи червени, камък бял“) is shown as two short rows, one per part („Очи“, „Камък“); the
+        option itself stays (hidden) and the script keeps the two rows and it in step. A size option of more than 10
+        values shows the first 9 and „Още размери“ on computers.
+      endcomment
+      assign cj_split = false
+      if o_kind == 'stone' and o.values.size > 12
+        assign cj_split = true
+        for value in o.values
+          unless value contains ', '
+            assign cj_split = false
+          endunless
+        endfor
+      endif
+      assign cj_many = false
+      if o_label == 'Размер' and o.values.size > 10
+        assign cj_many = true
+      endif
     -%}
     <fieldset
-      class="cj-config__group cj-config__group--{{ o_kind }}"
+      class="cj-config__group cj-config__group--{{ o_kind }}{% if cj_split %} cj-config__group--split{% endif %}{% if cj_many %} cj-config__group--many{% endif %}"
       data-cj-option="{{ forloop.index0 }}"
       {% if o_label == 'Размер' %}data-cj-noline{% endif %}
       {% if o_kind == 'hidden' %}hidden{% endif %}
@@ -185,11 +205,64 @@
           </label>
         {%- endfor -%}
       </div>
+      {%- if cj_many -%}
+        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ o.values.size | minus: 9 }})</button>
+      {%- endif -%}
     </fieldset>
+    {%- if cj_split -%}
+      {%- liquid
+        assign cj_a = '¦'
+        assign cj_b = '¦'
+        for value in o.values
+          assign cj_pp = value | split: ', '
+          assign cj_key = cj_pp[0] | append: '¦'
+          assign cj_find = '¦' | append: cj_key
+          unless cj_a contains cj_find
+            assign cj_a = cj_a | append: cj_key
+          endunless
+          assign cj_key = cj_pp[1] | append: '¦'
+          assign cj_find = '¦' | append: cj_key
+          unless cj_b contains cj_find
+            assign cj_b = cj_b | append: cj_key
+          endunless
+        endfor
+        assign cj_now = cj_v.options[o_index] | split: ', '
+      -%}
+      <div class="cj-config__split" data-cj-part-of="{{ o_index }}">
+        {%- for cj_list in (0..1) -%}
+          {%- if cj_list == 0 -%}{%- assign cj_vals = cj_a | split: '¦' -%}{%- else -%}{%- assign cj_vals = cj_b | split: '¦' -%}{%- endif -%}
+          {%- assign cj_first = cj_vals | first -%}
+          {%- if cj_first == blank -%}{%- assign cj_first = cj_vals[1] -%}{%- endif -%}
+          {%- assign cj_part_label = cj_first | split: ' ' | first | capitalize -%}
+          <fieldset class="cj-config__group cj-config__group--stone cj-config__group--part" data-cj-part="{{ cj_list }}">
+            <legend class="cj-config__legend">
+              <span class="cj-config__label">{{ cj_part_label | escape }}</span>
+              {%- assign cj_now_words = cj_now[cj_list] | split: ' ' -%}
+              <span class="cj-config__chosen" data-cj-chosen>{%- for w in cj_now_words offset: 1 -%}{{ w | escape }}{% unless forloop.last %} {% endunless %}{%- endfor -%}</span>
+            </legend>
+            <div class="cj-config__options">
+              {%- for cj_val in cj_vals -%}
+                {%- if cj_val == blank -%}{%- continue -%}{%- endif -%}
+                {%- assign cj_words = cj_val | split: ' ' -%}
+                {%- assign cj_short = '' -%}
+                {%- for w in cj_words offset: 1 -%}{%- assign cj_short = cj_short | append: ' ' | append: w -%}{%- endfor -%}
+                <label class="cj-config__option cj-config__option--stone">
+                  <input type="radio" name="cj-part-{{ p.id }}-{{ o_index }}-{{ cj_list }}" value="{{ cj_val | escape }}"{% if cj_now[cj_list] == cj_val %} checked{% endif %}>
+                  <span class="cj-config__circle cj-config__circle--stone" aria-hidden="true">
+                    {%- render 'cj-stone-picture', name: cj_val -%}
+                  </span>
+                  <span class="cj-config__name">{{ cj_short | strip | capitalize | escape }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   {%- endfor -%}
 
   {%- if cj_sizes.size > 0 -%}
-    <fieldset class="cj-config__group cj-config__group--size" data-cj-size>
+    <fieldset class="cj-config__group cj-config__group--size{% if cj_sizes.size > 10 %} cj-config__group--many{% endif %}" data-cj-size>
       <legend class="cj-config__legend">
         <span class="cj-config__label">Размер</span>
         <span class="cj-config__chosen" data-cj-chosen>изберете</span>
@@ -203,6 +276,9 @@
           </label>
         {%- endfor -%}
       </div>
+      {%- if cj_sizes.size > 10 -%}
+        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ cj_sizes.size | minus: 9 }})</button>
+      {%- endif -%}
     </fieldset>
   {%- endif -%}
 
