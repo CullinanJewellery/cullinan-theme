@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: „Вижте бижуто“ as an outlined button
+
+Owner: "make see the jewelry stand out to but not that much as the others". `assets/section-cj-configurator.css`
+(end): the underlined link became an outlined espresso button (1px border, no fill, 4.8rem high, the ruby button's
+width), filled espresso with white text on hover; phones and computers. Way back: delete that block.
+
+
 ## 2026-12-22 — Configurator bug check (owner: "see if there are any bugs")
 
 Checked on the store, all 116 pieces: each loads with photo, price and words; every choice keeps a variant; the
