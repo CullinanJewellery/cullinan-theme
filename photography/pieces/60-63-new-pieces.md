@@ -87,3 +87,4 @@ owner's OK. Details: `photography/log/60-63-dec21.jsonl`. Next: worn photos (siz
   check-photo: all pass on colour (yellow about 214,181,124; rose about 214,157,124; white neutral); the leaf brooch's
   background band and the earrings' pale-shadow note are in the approved silver photo too. Main photos (01) only;
   worn photos stay silver. Saved in жълто / бяло / розово злато and `_за качване`.
+- **Owner, 2026-12-22:** worn photos in gold too (first try "too bright, not real"; redone keeping the scene's light, lessons). Approved and saved as „03 на модел“ in the gold folders and `_за качване`. Every piece now has silver with patina plus yellow, white and rose gold, main and worn.
