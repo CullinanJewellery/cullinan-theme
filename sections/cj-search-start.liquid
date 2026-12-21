@@ -10,25 +10,63 @@
 <div class="cj-search__panel">
   {%- render 'cj-search-popular' -%}
 
+  {%- comment -%}
+    2026-12-21 (owner: "the search … do what you want there"): the pieces were the first eight of „all“ in A–Z
+    order, so a spoon came first. Now the good pieces lead (CLAUDE.md, the goal): the dearest ring, earrings,
+    pendant, bracelet and cross, then the next dearest pieces of any kind; chains, spoons and forks left out.
+    Way back: the loop over cj_best.products limit: 8 (changelog 2026-12-21).
+  {%- endcomment -%}
   {%- assign cj_best = collections['all'] -%}
   {%- if cj_best.products_count > 0 -%}
-    <div class="cj-search__products collection">
-      <h2 class="cj-search__label">Избрани бижута</h2>
-      <ul class="cj-search__grid list-unstyled" role="list">
-        {%- for product in cj_best.products limit: 8 -%}
-          <li class="cj-search__card">
-            {% render 'card-product',
-              card_product: product,
-              media_aspect_ratio: 'square',
-              lazy_load: true,
-              show_secondary_image: true,
-              section_id: section.id,
-              product_view_context: 'search'
-            %}
-          </li>
-        {%- endfor -%}
-      </ul>
-    </div>
+    {%- paginate cj_best.products by 250 -%}
+      {%- liquid
+        assign cj_sorted = cj_best.products | sort: 'price' | reverse
+        assign cj_skip = '|Верижка|Лъжичка|Вилица|'
+        assign cj_picked = '|'
+        assign cj_count = 0
+        assign cj_kinds = 'Пръстен,Обеци,Висулка,Гривна,Кръст' | split: ','
+        for cj_kind in cj_kinds
+          for p in cj_sorted
+            if p.type == cj_kind and p.available
+              assign cj_picked = cj_picked | append: p.handle | append: '|'
+              assign cj_count = cj_count | plus: 1
+              break
+            endif
+          endfor
+        endfor
+        for p in cj_sorted
+          if cj_count >= 8
+            break
+          endif
+          assign cj_key = '|' | append: p.handle | append: '|'
+          assign cj_type_key = '|' | append: p.type | append: '|'
+          if cj_picked contains cj_key or cj_skip contains cj_type_key or p.available == false
+            continue
+          endif
+          assign cj_picked = cj_picked | append: p.handle | append: '|'
+          assign cj_count = cj_count | plus: 1
+        endfor
+      -%}
+      <div class="cj-search__products collection">
+        <h2 class="cj-search__label">Избрани бижута</h2>
+        <ul class="cj-search__grid list-unstyled" role="list">
+          {%- for product in cj_sorted -%}
+            {%- assign cj_key = '|' | append: product.handle | append: '|' -%}
+            {%- unless cj_picked contains cj_key -%}{%- continue -%}{%- endunless -%}
+            <li class="cj-search__card">
+              {% render 'card-product',
+                card_product: product,
+                media_aspect_ratio: 'square',
+                lazy_load: true,
+                show_secondary_image: true,
+                section_id: section.id,
+                product_view_context: 'search'
+              %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endpaginate -%}
   {%- endif -%}
 </div>
 

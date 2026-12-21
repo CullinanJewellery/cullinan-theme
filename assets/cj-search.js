@@ -53,6 +53,19 @@
     true
   );
 
+  // „Вижте всички“ under the popular searches (2026-12-21): shows the folded rest. The lists are put in by innerHTML,
+  // so the click is caught on the document.
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('[data-cj-popular-more]');
+    if (!button) return;
+    var list = button.previousElementSibling;
+    if (!list) return;
+    list.classList.add('is-all');
+    button.setAttribute('aria-expanded', 'true');
+    var next = list.children[11] && list.children[11].querySelector('a');
+    if (next) next.focus({ preventScroll: true });
+  });
+
   // Start loading on the first hover or touch of a search icon, so the panel is usually ready when it opens.
   document.addEventListener(
     'pointerover',
