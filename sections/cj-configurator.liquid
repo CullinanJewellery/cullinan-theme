@@ -49,9 +49,15 @@
       <p class="cj-config__intro">{{ section.settings.text | escape }}</p>
     {%- endif -%}
     <ol class="cj-config__steps" role="list">
-      <li><span class="cj-config__step-no">01</span><span class="cj-config__step-text">Изберете бижу</span></li>
-      <li><span class="cj-config__step-no">02</span><span class="cj-config__step-text">Злато, камък и размер</span></li>
-      <li><span class="cj-config__step-no">03</span><span class="cj-config__step-text">Добавете в количката</span></li>
+      {%- comment -%}
+        Version 5 (2026-12-22, owner: "the three steps that are in red … if you click on them to go to the steps and
+        i want them to get big and small … just to be moving a little bit"): each step is a link to its part of the
+        page (01 the pieces, 02 the piece and its choices, 03 the price and the button); on phones the ruby circles
+        grow and shrink a little, one after another (none with „reduce motion“).
+      {%- endcomment -%}
+      <li><a class="cj-config__step-link" href="#CjPick-{{ section.id }}" data-cj-goto="pick"><span class="cj-config__step-no">01</span><span class="cj-config__step-text">Изберете бижу</span></a></li>
+      <li><a class="cj-config__step-link" href="#CjMain-{{ section.id }}" data-cj-goto="main"><span class="cj-config__step-no">02</span><span class="cj-config__step-text">Злато, камък и размер</span></a></li>
+      <li><a class="cj-config__step-link" href="#CjMain-{{ section.id }}" data-cj-goto="add"><span class="cj-config__step-no">03</span><span class="cj-config__step-text">Добавете в количката</span></a></li>
     </ol>
   </div>
   </div>
@@ -118,7 +124,7 @@
         assign cj_start = cj_first.type | strip
       endif
     -%}
-    <div class="page-width cj-config__pick" data-cj-first="{{ cj_first.handle }}">
+    <div class="page-width cj-config__pick" id="CjPick-{{ section.id }}" data-cj-first="{{ cj_first.handle }}">
       <h2 class="cj-config__step"><span class="cj-config__step-no">01</span>Изберете бижу</h2>
       <div class="cj-config__chips" role="group" aria-label="Вид бижу" data-cj-start="{{ cj_start | escape }}">
         {%- for t in cj_order -%}
@@ -144,7 +150,7 @@
       <ul class="cj-config__cards" role="list">{{ cj_cards }}</ul>
     </div>
 
-    <div class="page-width cj-config__main" data-cj-main>
+    <div class="page-width cj-config__main" id="CjMain-{{ section.id }}" data-cj-main>
       <h2 class="cj-config__step cj-config__step--two">
         <span class="cj-config__step-no">02</span>
         <span class="cj-config__step-label">Вашето бижу</span>

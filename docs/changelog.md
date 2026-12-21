@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator: the three header steps are tappable and gently move
+
+Owner: "for phone the page with the configuration i want the three steps that are in red for if you click on them to go
+to the steps and i want them to get big and small … i like the design just to be moving a little bit".
+- `sections/cj-configurator.liquid`: each step is a link: 01 → the pieces (`#CjPick-…`), 02 → „Вашето бижу“ and the
+  choices (`#CjMain-…`), 03 → the price and „Добавете в количката“, which glows once. Works on computers too (same
+  markup); design unchanged.
+- `assets/section-cj-configurator.css`: phones only (under 990px), the ruby circles grow to 114% and back with a soft
+  ruby ring, one after another every 1.2 s (3.6 s cycle), and shrink a little when tapped; none with „reduce motion“.
+- `assets/cj-configurator.js`: scrolls to each part below the sticky header; on phones 03 scrolls to the end of the
+  choices, where the sticky price bar rests.
+- Way back: revert this commit (the steps become plain text again).
+
+
 ## 2026-12-21: search checked and improved (owner: "the search … if not change it do what you want there")
 
 - Bug: typing stopped updating after the first letter. Dawn's updateSearchForTerm read the „Вижте всички резултати“

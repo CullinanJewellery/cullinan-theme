@@ -118,6 +118,36 @@
   border-left: 0.1rem solid var(--cj-hair);
 }
 
+/* The three header steps are links to their part of the page (version 5). */
+.cj-config__step-link {
+  display: contents;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cj-config__step-link:focus-visible .cj-config__step-no {
+  outline: 0.2rem solid rgb(255 255 255);
+  outline-offset: 0.3rem;
+}
+
+@media (hover: hover) {
+  .cj-config__step-link:hover .cj-config__step-text {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+}
+
+/* 03 called from the header: the button glows once. */
+.cj-config__add.is-called {
+  animation: cj-config-call 1.2s ease-out;
+}
+
+@keyframes cj-config-call {
+  0% { box-shadow: 0 0 0 0 rgba(214, 34, 70, 0.55); }
+  100% { box-shadow: 0 0 0 1.4rem rgba(214, 34, 70, 0); }
+}
+
 .cj-config__step-no {
   font-size: 1.1rem;
   font-weight: 600;
@@ -782,6 +812,33 @@
     text-wrap: balance;
   }
 
+  /* Phones: the step is a column (number over words), tappable as a whole; the ruby circles breathe one after
+     another, a little bigger and back, with a soft ring, so the bar reads as something to tap. */
+  .cj-config__step-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cj-config__hero .cj-config__step-no {
+    animation: cj-config-breathe 3.6s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+
+  .cj-config__steps li:nth-child(2) .cj-config__step-no {
+    animation-delay: 1.2s;
+  }
+
+  .cj-config__steps li:nth-child(3) .cj-config__step-no {
+    animation-delay: 2.4s;
+  }
+
+  .cj-config__step-link:active .cj-config__step-no {
+    transform: scale(0.9);
+  }
+
   .cj-config__pick {
     padding-top: 3.2rem;
   }
@@ -959,7 +1016,23 @@
   }
 }
 
+@keyframes cj-config-breathe {
+  0%, 40%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(214, 34, 70, 0);
+  }
+  18% {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 0.6rem rgba(214, 34, 70, 0.22);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cj-config__hero .cj-config__step-no,
+  .cj-config__add.is-called {
+    animation: none;
+  }
+
   .cj-config__photo,
   .cj-config__photo.is-coming {
     animation-duration: 0.01s;
