@@ -471,3 +471,8 @@ the product photos as detail references. The AI still makes the whole picture (n
     Gold at 14–18° against skin at 10–22°: metal-swap --hand, GrabCut and hand-drawn outlines each left gold band ends
     or grey patches on the skin. Check the hue of the gold against the skin in the yellow worn photo before promising
     three metals; when they overlap, ask the owner how to proceed rather than spend hours on outlines.
+
+- **Worn photos in another metal: keep the scene's light (owner, 2026-12-22: "too bright, not real").** Recolouring a
+  worn silver photo to the studio main photo's gold brightness makes the piece glow as if pasted on. Keep each pixel's
+  own brightness (only a slight lift of the patina, 0.8; white 0.68) and take only the colour (hue and saturation) from
+  the approved main photo's gold at the same brightness.
