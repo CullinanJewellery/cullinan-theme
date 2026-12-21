@@ -41,6 +41,11 @@ Then (owner, same day):
   to the photo when it is not fully in view (sizes do not, they do not change the photo); a row with more choices off
   the edge fades softly on that side (right at first, both sides once slid), owner: "blur … to make you think what
   is there". Checked in a 390px frame on the store: picked blue from below, the ring came into view blue.
+- Owner ("do the same slide to the photo on computer too, also if something can be helpful add it"): computers slide to
+  the photo too when it is not fully in view. Added from the product pages, same words: „Таблица с размери“ beside
+  „Размер“ on rings (the same guide, table 48–64 and advice; the block defaults product.json keeps), and the delivery
+  line „Доставка: 3–5 работни дни“ under the button on computers and in the finishing box (not in the phone's price
+  bar, already full). Checked on the store at 1920 and in a 390px frame.
 Not changed: the light circle of „925 сребро с родий“ (the owner's choice of 2026-12-06), the low silver prices in
 „от €18“ (real silver prices). Not checked on a real phone. Way back: revert 9ba943cf … 8c09ecbc on `fluid-sizes`.
 
