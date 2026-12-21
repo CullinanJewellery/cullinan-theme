@@ -37,6 +37,10 @@ Then (owner, same day):
   hover zoom only with a mouse.
 - Homepage „Вие избирате златото и камъка“ (experiments only): „Създайте своето бижу“ under „Вижте бижуто“, opening
   the configurator on the same ring (done by a helper, checked on the store).
+- Phones (owner: "when i choose a stone … to slide to the jewelry"): choosing a stone, gold or setting slides the page
+  to the photo when it is not fully in view (sizes do not, they do not change the photo); a row with more choices off
+  the edge fades softly on that side (right at first, both sides once slid), owner: "blur … to make you think what
+  is there". Checked in a 390px frame on the store: picked blue from below, the ring came into view blue.
 Not changed: the light circle of „925 сребро с родий“ (the owner's choice of 2026-12-06), the low silver prices in
 „от €18“ (real silver prices). Not checked on a real phone. Way back: revert 9ba943cf … 8c09ecbc on `fluid-sizes`.
 
