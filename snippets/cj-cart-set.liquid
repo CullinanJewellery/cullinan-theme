@@ -1,0 +1,185 @@
+{%- comment -%}
+  „Допълнете комплекта“ in the cart drawer (2026-12-21, experiments theme; owner: "in the product page … when you
+  add something the set can pop to add").
+  - The newest piece in the cart (cart.items.first); when it belongs to a set (product metafield custom.komplekt),
+    the set's other pieces that are not in the cart yet, at most 6, chains left out.
+  - Each in the metal of the piece in the cart (same value, or the same colour of gold), and in its stone when the
+    piece has the same stone. A piece with no such metal is left out.
+  - „Добавете“ puts it straight in the cart and the drawer redraws; a piece that needs a size opens its page in
+    that metal instead („Изберете размер“).
+  - Sits above „Може да ви харесат и“, inside the scrolling list, so the total and „Към плащане“ keep their place.
+{%- endcomment -%}
+{%- liquid
+  assign cj_item = cart.items.first
+  assign cj_set = cj_item.product.metafields.custom.komplekt.value
+  assign cj_in_cart = cart.items | map: 'product_id' | join: ','
+  assign cj_in_cart = ',' | append: cj_in_cart | append: ','
+  assign cj_metal = ''
+  assign cj_stone = ''
+  for o in cj_item.product.options_with_values
+    assign o_down = o.name | downcase
+    if o_down contains 'материал' or o_down contains 'метал' or o_down contains 'material'
+      assign cj_metal = cj_item.variant.options[forloop.index0]
+    elsif o_down contains 'камък'
+      assign cj_stone = cj_item.variant.options[forloop.index0]
+    endif
+  endfor
+  assign cj_colour = ''
+  assign cj_metal_down = cj_metal | downcase
+  if cj_metal_down contains 'жълто и бяло'
+    assign cj_colour = 'жълто и бяло'
+  elsif cj_metal_down contains 'розово и бяло'
+    assign cj_colour = 'розово и бяло'
+  elsif cj_metal_down contains 'жълто'
+    assign cj_colour = 'жълто'
+  elsif cj_metal_down contains 'розово'
+    assign cj_colour = 'розово'
+  elsif cj_metal_down contains 'бяло'
+    assign cj_colour = 'бяло'
+  elsif cj_metal_down contains 'сребро'
+    assign cj_colour = 'сребро'
+  endif
+-%}
+{%- if cj_set != blank -%}
+  {%- capture cj_cards -%}
+    {%- assign cj_count = 0 -%}
+    {%- for sp in cj_set.products limit: 12 -%}
+      {%- liquid
+        if cj_count >= 6 or sp.type == 'Верижка' or sp.available == false
+          continue
+        endif
+        assign sp_key = ',' | append: sp.id | append: ','
+        if cj_in_cart contains sp_key
+          continue
+        endif
+        assign sp_mi = -1
+        assign sp_si = -1
+        assign sp_needs_size = false
+        for o in sp.options_with_values
+          assign o_down = o.name | downcase
+          if o_down contains 'материал' or o_down contains 'метал' or o_down contains 'material'
+            assign sp_mi = forloop.index0
+          elsif o_down contains 'камък'
+            assign sp_si = forloop.index0
+          elsif o_down contains 'size' or o_down contains 'размер'
+            if o.values.size > 1
+              assign sp_needs_size = true
+            endif
+          endif
+        endfor
+        if sp.metafields.custom.ring_sizes.value.size > 0
+          assign sp_needs_size = true
+        endif
+        comment
+          Two rounds: first the very same metal, then the same colour of gold.
+        endcomment
+        assign sp_v = nil
+        for round in (1..2)
+          for v in sp.variants
+            unless v.available
+              continue
+            endunless
+            if sp_mi >= 0 and cj_metal != ''
+              assign v_metal = v.options[sp_mi] | downcase
+              if v_metal != cj_metal_down
+                if round == 1 or cj_colour == ''
+                  continue
+                endif
+                unless v_metal contains cj_colour
+                  continue
+                endunless
+                if cj_colour == 'бяло' and v_metal contains ' и бяло'
+                  continue
+                endif
+              endif
+            endif
+            if sp_si >= 0 and cj_stone != ''
+              assign has_stone = false
+              for sv in sp.variants
+                if sv.options[sp_si] == cj_stone
+                  assign has_stone = true
+                  break
+                endif
+              endfor
+              if has_stone and v.options[sp_si] != cj_stone
+                continue
+              endif
+            endif
+            assign sp_v = v
+            break
+          endfor
+          if sp_v != nil
+            break
+          endif
+        endfor
+        if sp_v == nil
+          continue
+        endif
+        assign cj_count = cj_count | plus: 1
+        assign sp_media = sp_v.featured_media | default: sp.featured_media
+      -%}
+      <li class="cj-cart-set__card">
+        <a class="cj-cart-set__photo" href="{{ sp_v.url }}" tabindex="-1" aria-hidden="true">
+          {%- if sp_media -%}
+            <img src="{{ sp_media | image_url: width: 240 }}" alt="" width="120" height="120" loading="lazy">
+          {%- endif -%}
+        </a>
+        <div class="cj-cart-set__words">
+          <a class="cj-cart-set__name" href="{{ sp_v.url }}">{{ sp.title | escape }}</a>
+          <span class="cj-cart-set__price">{{ sp_v.price | money_without_trailing_zeros }}</span>
+          {%- if sp_needs_size -%}
+            <a class="cj-cart-set__button" href="{{ sp_v.url }}">Изберете размер</a>
+          {%- else -%}
+            <button type="button" class="cj-cart-set__button" data-cj-cart-set-add="{{ sp_v.id }}">Добавете</button>
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if cj_count > 0 -%}
+    <cj-cart-set class="cj-cart-set">
+      <p class="cj-cart-set__heading">Допълнете комплекта</p>
+      <p class="cj-cart-set__hint">„{{ cj_item.product.title | escape }}“ е част от комплект. Ето останалите бижута в същото злато.</p>
+      <ul class="cj-cart-set__list" role="list">{{ cj_cards }}</ul>
+    </cj-cart-set>
+  {%- endif -%}
+{%- endif -%}
+<script>
+  if (!customElements.get('cj-cart-set')) {
+    customElements.define(
+      'cj-cart-set',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-cj-cart-set-add]');
+            if (!button || button.disabled) return;
+            const drawer = document.querySelector('cart-drawer');
+            button.disabled = true;
+            button.setAttribute('aria-busy', 'true');
+            const body = { items: [{ id: Number(button.dataset.cjCartSetAdd), quantity: 1 }] };
+            if (drawer) {
+              body.sections = drawer.getSectionsToRender().map((s) => s.id);
+              body.sections_url = location.pathname;
+            }
+            fetch(`${window.routes ? window.routes.cart_add_url : '/cart/add'}.js`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(body),
+            })
+              .then((response) => response.json())
+              .then((response) => {
+                if (response.status) throw new Error(response.description);
+                if (drawer) drawer.renderContents(response);
+                else location.reload();
+              })
+              .catch(() => {
+                button.disabled = false;
+                button.removeAttribute('aria-busy');
+                button.textContent = 'Опитайте отново';
+              });
+          });
+        }
+      }
+    );
+  }
+</script>

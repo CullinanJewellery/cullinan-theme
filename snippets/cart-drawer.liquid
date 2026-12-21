@@ -496,6 +496,7 @@
               assign cj_cart_ids = cart.items | map: 'product_id' | join: ','
               assign cj_recs_from = cart.items.first.product_id
             -%}
+            {%- render 'cj-cart-set' -%}
             {%- render 'cj-cart-recs', product_id: cj_recs_from, exclude: cj_cart_ids -%}
             <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
             <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">

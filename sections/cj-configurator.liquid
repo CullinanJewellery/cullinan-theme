@@ -15,6 +15,12 @@
     part each choice changes (gold, stone, rhodium/Обков, any option that changes the photo) to its heading. Where
     the part is, is read from the piece's own photos: the variant photos are made from one photo, so the pixels
     that differ between two of them are that part (no setting per piece). Size changes no photo and gets no line.
+  - Version 3 (2026-12-21, owner, phones first): the piece's name on the „02“ line at the right and the choices
+    right under the photo; each choice one centred row that slides, the last circle cut in half so more show;
+    „Добавете в количката“ opens a finishing box (bottom sheet on phones, side panel on computers): the piece and
+    its choices, the size, the chain, „Допълнете комплекта“ (the set's other pieces in the same metal and stone,
+    each added with one tap) and the total; its button puts everything in the cart. The header on espresso with
+    ruby numbers, so it stands out.
   - Top: heading, one line, then „1. Изберете бижу“: one chip per kind of piece (Пръстени, Обеци …) and a row of
     the pieces (photo, name, „от“ price). Chains are not offered as pieces: they are added to a pendant.
   - Under it, computers (990px up): the piece's photo large on the left (stays in view while the choices scroll),
@@ -35,6 +41,7 @@
 -%}
 
 <cj-configurator class="cj-config" data-section="{{ section.id }}" data-money="{{ 123456 | money | strip_html | escape }}">
+  <div class="cj-config__hero">
   <div class="page-width cj-config__top">
     <p class="cj-config__eyebrow">{{ section.settings.eyebrow | escape }}</p>
     <h1 class="cj-config__heading">{{ section.settings.heading | escape }}</h1>
@@ -46,6 +53,7 @@
       <li><span class="cj-config__step-no">02</span>Злато, камък и размер</li>
       <li><span class="cj-config__step-no">03</span>Добавете в количката</li>
     </ol>
+  </div>
   </div>
 
   {%- paginate collection.products by 120 -%}
@@ -137,7 +145,11 @@
     </div>
 
     <div class="page-width cj-config__main" data-cj-main>
-      <h2 class="cj-config__step cj-config__step--two"><span class="cj-config__step-no">02</span>Вашето бижу</h2>
+      <h2 class="cj-config__step cj-config__step--two">
+        <span class="cj-config__step-no">02</span>
+        <span class="cj-config__step-label">Вашето бижу</span>
+        <span class="cj-config__step-piece" data-cj-step-piece>{{ cj_first.title | escape }}</span>
+      </h2>
       <div class="cj-config__stage">
         <div class="cj-config__photos" data-cj-photos></div>
       </div>
@@ -147,6 +159,30 @@
       <svg class="cj-config__lines" data-cj-lines aria-hidden="true" focusable="false"></svg>
     </div>
   {%- endif -%}
+  {%- comment -%}
+    The finishing box (version 3, owner: "when you click add in the cart … open another box … so you can finish …
+    the whole configuration"). Filled by the script from the choices on the page.
+  {%- endcomment -%}
+  <div class="cj-sheet" data-cj-sheet hidden>
+    <div class="cj-sheet__shade" data-cj-close></div>
+    <div class="cj-sheet__box" role="dialog" aria-modal="true" aria-labelledby="CjSheetTitle-{{ section.id }}" tabindex="-1">
+      <div class="cj-sheet__top">
+        <p class="cj-sheet__title" id="CjSheetTitle-{{ section.id }}">Завършете вашето бижу</p>
+        <button type="button" class="cj-sheet__close" data-cj-close aria-label="Затворете">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="cj-sheet__body" data-cj-sheet-body></div>
+      <div class="cj-sheet__foot">
+        <p class="cj-sheet__error" data-cj-sheet-error role="alert" hidden></p>
+        <div class="cj-sheet__total">
+          <span>Общо</span>
+          <span class="cj-sheet__sum" data-cj-sheet-total></span>
+        </div>
+        <button type="button" class="button cj-sheet__add" data-cj-sheet-add>Добавете в количката</button>
+      </div>
+    </div>
+  </div>
 </cj-configurator>
 <script src="{{ 'cj-configurator.js' | asset_url }}" defer="defer"></script>
 

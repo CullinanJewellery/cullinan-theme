@@ -55,6 +55,43 @@
     ]
   </script>
 
+  {%- comment -%}
+    The other pieces of the piece's set (custom.komplekt), for „Допълнете комплекта“ in the finishing box. Each is
+    added in the metal and stone chosen here when it has them; a piece with a size asks for its size there.
+  {%- endcomment -%}
+  {%- assign cj_set = p.metafields.custom.komplekt.value -%}
+  <script type="application/json" data-cj-set>
+    [
+      {%- if cj_set != blank -%}
+        {%- assign cj_set_first = true -%}
+        {%- for sp in cj_set.products limit: 8 -%}
+          {%- if sp.id == p.id or sp.available == false or sp.type == 'Верижка' -%}{%- continue -%}{%- endif -%}
+          {%- unless cj_set_first -%},{%- endunless -%}
+          {%- assign cj_set_first = false -%}
+          {
+            "title": {{ sp.title | json }},
+            "type": {{ sp.type | json }},
+            "url": {{ sp.url | json }},
+            "names": {{ sp.options | json }},
+            "sizes": {{ sp.metafields.custom.ring_sizes.value | default: '' | json }},
+            "variants": [
+              {%- for v in sp.variants -%}
+                {%- assign v_media = v.featured_media | default: sp.featured_media -%}
+                {
+                  "id": {{ v.id }},
+                  "options": {{ v.options | json }},
+                  "price": {{ v.price }},
+                  "available": {{ v.available | json }},
+                  "img": {% if v_media %}{{ v_media | image_url: width: 300 | json }}{% else %}""{% endif %}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        {%- endfor -%}
+      {%- endif -%}
+    ]
+  </script>
+
   <div class="cj-config__photo-src" hidden>
     {%- assign first_media = cj_v.featured_media | default: p.featured_media -%}
     {%- if first_media -%}

@@ -11,11 +11,50 @@
   transition: background-color 0.6s ease;
 }
 
-/* Header */
+/* Header: espresso band, light words, ruby numbers (version 3, owner: "the title the description … in other colors
+   and the background … they are standing out"). Espresso, its light text and the ruby are the shop's own colours. */
+.cj-config__hero {
+  --cj-ruby: rgb(214 34 70);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 30rem at 50% 120%, rgba(214, 34, 70, 0.22), transparent 70%),
+    radial-gradient(40rem 24rem at 10% -10%, rgba(243, 234, 229, 0.08), transparent 70%),
+    rgb(42 30 26);
+  color: rgb(243 234 229);
+}
+
 .cj-config__top {
   padding-top: 6.4rem;
-  padding-bottom: 1.6rem;
+  padding-bottom: 5.6rem;
   text-align: center;
+}
+
+.cj-config__hero .cj-config__eyebrow {
+  color: rgb(239 163 178);
+}
+
+.cj-config__hero .cj-config__heading {
+  color: rgb(255 255 255);
+}
+
+.cj-config__hero .cj-config__intro {
+  color: rgba(243, 234, 229, 0.82);
+}
+
+.cj-config__hero .cj-config__steps li + li {
+  border-left-color: rgba(243, 234, 229, 0.22);
+}
+
+.cj-config__hero .cj-config__step-no {
+  display: inline-grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--cj-ruby);
+  color: rgb(255 255 255);
+  letter-spacing: 0.04em;
 }
 
 .cj-config__eyebrow {
@@ -105,6 +144,15 @@
   height: 0.1rem;
   align-self: center;
   background: var(--cj-hair);
+}
+
+.cj-config__step > .cj-config__step-no {
+  color: rgb(214 34 70);
+}
+
+/* The piece's name on the „02“ line: phones only (computers show it large beside the photo). */
+.cj-config__step-piece {
+  display: none;
 }
 
 /* 01 The pieces */
@@ -714,12 +762,90 @@
   }
 
   .cj-config__main {
-    gap: 2rem;
+    gap: 1.2rem;
+    padding-top: 2.4rem;
     padding-bottom: 4rem;
   }
 
   .cj-config__stage {
     margin: 0 -1.5rem;
+  }
+
+  /* „02 ──── Арабеска“: the name takes the place of „Вашето бижу“, at the right; the big name block goes. */
+  .cj-config__step--two {
+    align-items: center;
+  }
+
+  .cj-config__step--two .cj-config__step-label,
+  .cj-config__head {
+    display: none;
+  }
+
+  .cj-config__step--two::after {
+    order: 1;
+  }
+
+  .cj-config__step-piece {
+    display: block;
+    order: 2;
+    max-width: 65%;
+    overflow: hidden;
+    color: rgb(0 0 0);
+    font-family: var(--font-heading-family);
+    font-size: 2.4rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.15;
+    text-align: right;
+    text-overflow: ellipsis;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  /* Every choice one centred row that slides; 4½ circles show, so the cut one says there are more. */
+  .cj-config__choices {
+    gap: 2rem;
+  }
+
+  .cj-config__legend {
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .cj-config__options {
+    --cj-gap: 1.2rem;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: var(--cj-gap);
+    margin: 0 -1.5rem;
+    padding: 0.4rem 1.5rem 0.6rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .cj-config__options::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cj-config__option {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .cj-config__option--metal,
+  .cj-config__option--stone {
+    width: calc((100vw - 3rem - 4 * var(--cj-gap)) / 4.5);
+    max-width: 8rem;
+  }
+
+  .cj-config__option--pill .cj-config__pill {
+    min-width: calc((100vw - 3rem - 5 * var(--cj-gap)) / 5.5);
+  }
+
+  .cj-config__chain {
+    text-align: center;
   }
 
   .cj-config__sum {
@@ -771,6 +897,329 @@
 
   .cj-config__card-button img,
   .cj-config__circle {
+    transition: none;
+  }
+}
+
+/* The finishing box: a sheet from the bottom on phones, a panel from the right on computers. */
+html.cj-sheet-open {
+  overflow: hidden;
+}
+
+.cj-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  color: rgb(42 30 26);
+}
+
+.cj-sheet__shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 12, 9, 0.5);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.cj-sheet__box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+  max-height: 88dvh;
+  background: rgb(255 255 255);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cj-sheet__box:focus {
+  outline: none;
+}
+
+.cj-sheet.is-open .cj-sheet__shade {
+  opacity: 1;
+}
+
+.cj-sheet.is-open .cj-sheet__box {
+  transform: none;
+}
+
+.cj-sheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 1.6rem 2rem;
+  border-bottom: 0.1rem solid rgba(42, 30, 26, 0.12);
+}
+
+.cj-sheet__title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cj-sheet__close {
+  position: relative;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-right: -1rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cj-sheet__close span::before,
+.cj-sheet__close span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.8rem;
+  height: 0.15rem;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cj-sheet__close span::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.cj-sheet__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem;
+}
+
+.cj-sheet__piece {
+  display: grid;
+  grid-template-columns: 9.6rem minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.cj-sheet__piece img {
+  width: 9.6rem;
+  height: 9.6rem;
+  object-fit: cover;
+  background: rgb(251 251 253);
+}
+
+.cj-sheet__type {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(42, 30, 26, 0.62);
+}
+
+.cj-sheet__name {
+  margin: 0.2rem 0 0.8rem;
+  color: rgb(0 0 0);
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.cj-sheet__choices {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.cj-sheet__choices div {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cj-sheet__choices dt {
+  font-weight: 600;
+}
+
+.cj-sheet__choices dt::after {
+  content: ':';
+}
+
+.cj-sheet__choices dd {
+  margin: 0;
+}
+
+.cj-sheet__change {
+  margin-top: 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.3rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cj-sheet__block {
+  margin: 2.4rem 0 0;
+  padding: 2.4rem 0 0;
+  border: 0;
+  border-top: 0.1rem solid rgba(42, 30, 26, 0.12);
+}
+
+.cj-sheet__label {
+  margin: 0 0 1.2rem;
+  padding: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cj-sheet__hint {
+  margin: -0.6rem 0 1.2rem;
+  font-size: 1.3rem;
+  color: rgba(42, 30, 26, 0.62);
+}
+
+.cj-sheet__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.cj-sheet__set-list {
+  display: flex;
+  gap: 1.2rem;
+  margin: 0 -2rem;
+  padding: 0 2rem 0.4rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.cj-sheet__set-card {
+  display: grid;
+  flex: 0 0 15rem;
+  gap: 0.6rem;
+  align-content: start;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.cj-sheet__set-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: rgb(251 251 253);
+}
+
+.cj-sheet__set-name {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cj-sheet__set-price {
+  margin: 0;
+  font-size: 1.3rem;
+  color: rgba(42, 30, 26, 0.62);
+}
+
+.cj-sheet__select {
+  min-height: 4rem;
+  padding: 0 1rem;
+  border: 0.1rem solid rgba(42, 30, 26, 0.25);
+  background: rgb(255 255 255);
+  color: inherit;
+  font: inherit;
+  font-size: 1.4rem;
+}
+
+.cj-sheet__set-add {
+  min-height: 4rem;
+  border: 0.1rem solid rgb(0 0 0);
+  background: rgb(255 255 255);
+  color: rgb(0 0 0);
+  font: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.cj-sheet__set-add[aria-pressed='true'] {
+  background: rgb(0 0 0);
+  color: rgb(255 255 255);
+}
+
+.cj-sheet__foot {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.6rem 2rem calc(1.6rem + env(safe-area-inset-bottom, 0px));
+  border-top: 0.1rem solid rgba(42, 30, 26, 0.12);
+  background: rgb(255 255 255);
+}
+
+.cj-sheet__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1.5rem;
+}
+
+.cj-sheet__sum {
+  color: rgb(0 0 0);
+  font-size: 2.4rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.cj-sheet__error {
+  margin: 0;
+  color: rgb(142 32 32);
+  font-size: 1.4rem;
+}
+
+.cj-sheet__add {
+  width: 100%;
+}
+
+.cj-sheet__add[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+@media screen and (min-width: 750px) {
+  .cj-sheet__box {
+    top: 0;
+    left: auto;
+    width: 48rem;
+    max-height: none;
+    transform: translateX(100%);
+  }
+
+  .cj-sheet__top,
+  .cj-sheet__body,
+  .cj-sheet__foot {
+    padding-left: 3.2rem;
+    padding-right: 3.2rem;
+  }
+
+  .cj-sheet__set-list {
+    margin: 0 -3.2rem;
+    padding: 0 3.2rem 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cj-sheet__box,
+  .cj-sheet__shade {
     transition: none;
   }
 }
