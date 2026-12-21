@@ -8,6 +8,25 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-21: configurator page on main; menu link first in ruby; ruby button on the homepage
+
+- Owner: "add it in the main see if there are bugs". The configurator page, the finishing box, „Допълнете комплекта“ in
+  the cart, the menu link and the homepage link came from fluid-sizes (my commits bd12b500..9ae3c3b5, applied as one
+  patch, commits 90da8577 and 08dafa56 for the template). The experiments theme keeps its copy; main is not merged
+  into it. Way back: revert those two commits.
+- Owner: "move the collection to be first in menu and change the color to stand out": „Създайте своето бижу“ is first
+  in the phone drawer and the computer „Меню“ panel, ruby #D62246 at weight 600 (crown.css, end; design-system §8).
+  Way back: revert 1132fa40.
+- Full walk on main (computer 1920, phone frame 390): choosing, slide to the photo, size table, finishing box, chain,
+  set, cart. One fix: a set piece's missing size box scrolled only to its edge and the error line then covered it;
+  it now scrolls to the middle and takes the cursor (808a098e, re-sent in 8bda511f).
+- Owner: "Вие избирате златото и камъка: създайте своето бижу i want a button like вижте бижуто … make it stand out":
+  a ruby button under the black one, both the same width (computer and phone). Way back: revert e0bc7080, 8bda511f's
+  CSS and 95e5bed1.
+- Collections and products checked (read only): every collection has its own title and a description; no active
+  product sits outside the collections. Findings reported to the owner, nothing changed in the store.
+
+
 ## 2026-12-21: configurator page, full check and fixes (experiments theme) **(owner: "there are bugs … check everything in the page")**
 
 Every piece (116) opened one by one on the store preview, plus computer 1920 / 1024, tablet 768 and phone 390. Fixed
