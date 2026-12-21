@@ -1,0 +1,49 @@
+# Pieces 60-63 (owner, 2026-12-21): sunflower set, two brooches, bevelled cross, pearl flower ring
+
+Raw photos in each folder's `сурови снимки`, named by upload id. Examined zoomed in on 2026-12-21. No credits spent.
+The metal of 60, 61 and 63 looks like silver with patina in the photos: **not confirmed, ask**.
+
+## 60 Слънчоглед (ring, pendant, earrings, bracelet)
+
+Shared design: a paisley drop (round body, curled pointed tip) with a thin smooth side wall; one row of small beads all
+round the rim; a sunflower of pointed petals with a centre groove and smaller petal tips between; a domed centre of
+round stone seats in rows with bead claws; long smooth leaves filling the tip. Patina in the recesses.
+
+- **Ring** (5ac9f8d3, fea02396, 8467741d; worn 1cf75801): seats hold **small black stones** (a few white reflections).
+  Sides: relief with a spiral and leaves and one small clear-looking stone in a flower. Inside: hollow head with the
+  stones' backs visible, signature „Cullinan“. Plain smooth band. Worn on the ring finger, tip towards the little finger.
+- **Pendant** (8cc60d9c hanging, 41da4fee held): the seats are **empty, light comes through**. Larger than the
+  earring; long narrow beaded bail (one row of beads), round jump ring.
+- **Earring** (3f92a57c hanging, 8afa649b at the ear): seats **empty**; plain tapered English-lock hook, jump ring.
+- **Bracelet** (76b1b1c0, worn 3d8a309d): **six** drops, round jump rings between them, lobster clasp and a short
+  extension of links; seats **empty** (grey table visible through them).
+
+## 61 Брошки
+
+- **Three leaves** (94959774; worn 45b5f8ba, b267b1af): three heart-shaped leaves, polished outline and midrib,
+  filigree scrolls of twisted wire inside; one round clear stone in claws at the base of each; three stems twist into one,
+  ending in a flat flared tip. Pin behind. Worn slanted, leaves to the left and up, stem down to the right.
+- **Pearl flower** (28297bf1; worn da8d29e8): a bell flower with wavy petal edges holding one white pearl, two small
+  leaves under it, two scrolls, two long ribbons curving over it, a stem winding twice round a straight flared bar.
+  Worn horizontally (turned 180 degrees from the table photo).
+
+## 62 Bevelled cross (1d29dee4; worn 07c376a8)
+
+Yellow gold. Straight arms, flat mirror face, an even **bevel along every edge** (Любов, 08, has its bevels at the ends
+only and is shorter: a different piece). Rectangular open loop on top, tapered bail straight through it. Small nick in the
+bail top and a mark on the lower right edge: leave out. Large: about 4.5-5 cm with the bail against the fingers (estimate).
+
+## 63 Pearl flower ring (bdbc42d4; worn e50cc946)
+
+A large open flower: two wavy petals with a polished rim, the inner one with fine radiating lines and patina, the outer
+smooth and dark; one large white pearl off centre; openings under it; a curved strip of small clear stones (about 6-7,
+count to ask) at the edge; the band splits in two under the head. Lying diameter a little over a finger and a half.
+
+## Not new
+
+- 55e24e32: the same model as **Коледна звезда** pendant with a clear stone (piece 25). Put in its raw folder; ask whether
+  it was meant as something new.
+
+## Status
+
+- 2026-12-21: sorted, examined, questions asked.
