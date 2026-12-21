@@ -217,13 +217,15 @@ if (!customElements.get('cj-configurator')) {
         Promise.all(jobs).then((found) => {
           if (token !== this.partsToken) return;
           const chosen = [];
-          // Top label first: each next dot sits lower on the photo, so the lines never pass each other.
+          // Dots in the same top-to-bottom order as their labels, so the lines never pass each other. The smallest
+          // part (a stone) is placed first, as it has the fewest places; the bigger parts then fit round it.
           const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
+          const area = (on) => on.reduce((t, x) => t + x, 0);
           this.anchors = found
             .filter((f) => f && f.changed)
-            .sort((a, b) => rank(a.group) - rank(b.group))
+            .sort((a, b) => area(a.changed) - area(b.changed))
             .map(({ group, changed }) => {
-              const point = this.pick(changed, chosen);
+              const point = this.pick(changed, chosen, rank(group));
               if (point) chosen.push(point);
               return { group, point };
             })
@@ -271,7 +273,7 @@ if (!customElements.get('cj-configurator')) {
 
       // One point on the part, in % of the photo: inside the part (most changed neighbours), near its middle, a little
       // towards the choices on the right, and never on top of a point already taken by another line.
-      pick(on, taken) {
+      pick(on, taken, rank = 0) {
         const size = 96;
         let cx = 0;
         let cy = 0;
@@ -296,12 +298,13 @@ if (!customElements.get('cj-configurator')) {
             const near = taken.reduce((m, t) => Math.min(m, Math.hypot(t.x - px, t.y - py)), Infinity);
             // Lines run level to the right, so their heights stay apart too.
             const level = taken.reduce((m, t) => Math.min(m, Math.abs(t.y - py)), Infinity);
-            const lowest = taken.reduce((m, t) => Math.max(m, t.y), -Infinity);
+            // A label higher up needs its dot higher up, and the other way round.
+            const wrong = taken.some((t) => (t.rank < rank && py < t.y + 4) || (t.rank > rank && py > t.y - 4));
             const score =
-              dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0) - (level < 7 ? 60 : 0) - (py < lowest + 4 ? 150 : 0);
+              dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0) - (level < 7 ? 60 : 0) - (wrong ? 150 : 0);
             if (score > bestScore) {
               bestScore = score;
-              best = { x: px, y: py };
+              best = { x: px, y: py, rank };
             }
           }
         }
