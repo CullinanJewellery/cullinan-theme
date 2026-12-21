@@ -221,12 +221,14 @@ if (!customElements.get('cj-configurator')) {
           // part (a stone) is placed first, as it has the fewest places; the bigger parts then fit round it.
           const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
           const area = (on) => on.reduce((t, x) => t + x, 0);
+          const placed = [];
           this.anchors = found
             .filter((f) => f && f.changed)
             .sort((a, b) => area(a.changed) - area(b.changed))
             .map(({ group, changed }) => {
-              const point = this.pick(changed, chosen, rank(group));
+              const point = this.pick(changed, chosen, rank(group), placed);
               if (point) chosen.push(point);
+              placed.push(changed);
               return { group, point };
             })
             .filter((f) => f.point);
@@ -273,7 +275,7 @@ if (!customElements.get('cj-configurator')) {
 
       // One point on the part, in % of the photo: inside the part (most changed neighbours), near its middle, a little
       // towards the choices on the right, and never on top of a point already taken by another line.
-      pick(on, taken, rank = 0) {
+      pick(on, taken, rank = 0, placed = []) {
         const size = 96;
         let cx = 0;
         let cy = 0;
@@ -298,10 +300,22 @@ if (!customElements.get('cj-configurator')) {
             const near = taken.reduce((m, t) => Math.min(m, Math.hypot(t.x - px, t.y - py)), Infinity);
             // Lines run level to the right, so their heights stay apart too.
             const level = taken.reduce((m, t) => Math.min(m, Math.abs(t.y - py)), Infinity);
-            // A label higher up needs its dot higher up, and the other way round.
+            // A label higher up should have its dot higher up (lines then never cross), but it matters less than a
+            // clear dot: never crowding another dot, and never with its line running right across another part.
             const wrong = taken.some((t) => (t.rank < rank && py < t.y + 4) || (t.rank > rank && py > t.y - 4));
+            const across = taken.some((t) => t.x > px - 2 && Math.abs(t.y - py) < 9);
+            // Its line, level to the right, would run over a smaller part that has a line of its own (a stone).
+            let over = 0;
+            for (const mask of placed) for (let xx = x + 3; xx < size - 1; xx++) over += mask[y * size + xx];
             const score =
-              dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0) - (level < 7 ? 60 : 0) - (wrong ? 150 : 0);
+              dense * 2 -
+              Math.hypot(x - cx, y - cy) * 0.6 +
+              x * 0.12 -
+              (near < 13 ? 200 : 0) -
+              (level < 7 ? 60 : 0) -
+              (across ? 160 : 0) -
+              (over > 2 ? 120 : 0) -
+              (wrong ? 40 : 0);
             if (score > bestScore) {
               bestScore = score;
               best = { x: px, y: py, rank };
