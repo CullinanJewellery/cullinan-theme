@@ -188,12 +188,20 @@ if (!customElements.get('cj-configurator')) {
         const hidden = this.groups().map((g) => g.hidden);
         const jobs = this.groups().map((group, i) => {
           if (group.hidden || group.hasAttribute('data-cj-noline') || group.querySelectorAll('input').length < 2) return null;
-          const other = this.variants.find(
-            (v) => v.img && v.img !== base.img && v.options[i] !== base.options[i] && v.options.every((value, k) => k === i || hidden[k] || value === base.options[k])
-          );
-          if (!other) return null;
-          return Promise.all([this.pixels(base.img), this.pixels(other.img)])
-            .then(([a, b]) => ({ group, changed: this.changed(a, b) }))
+          // Up to four other photos; the one that differs most shows the part best (silver against white barely differs).
+          const seen = new Set([base.img]);
+          const others = this.variants
+            .filter((v) => v.img && v.options[i] !== base.options[i] && v.options.every((value, k) => k === i || hidden[k] || value === base.options[k]))
+            .filter((v) => !seen.has(v.img) && seen.add(v.img))
+            .slice(0, 4);
+          if (!others.length) return null;
+          return Promise.all([this.pixels(base.img), ...others.map((v) => this.pixels(v.img).catch(() => null))])
+            .then(([a, ...rest]) => {
+              const all = rest.filter(Boolean).map((b) => this.changed(a, b)).filter(Boolean);
+              const sum = (on) => on.reduce((t, x) => t + x, 0);
+              const best = all.sort((x, y) => sum(y) - sum(x))[0] || null;
+              return { group, changed: best };
+            })
             .catch(() => null);
         });
         // The page takes the photo's own paper colour, so no square shows round any photo.
