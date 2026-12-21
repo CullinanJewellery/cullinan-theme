@@ -116,11 +116,12 @@ if (!customElements.get('cj-configurator')) {
         history.replaceState(null, '', url);
 
         this.body.setAttribute('aria-busy', 'true');
+        // Phones: straight to the piece (its name line and photo), just under the header bar, while it loads.
+        if (!quiet && window.innerWidth < 990) this.toPiece();
         const done = (html) => {
           this.body.innerHTML = html;
           this.body.removeAttribute('aria-busy');
           this.setup(true);
-          if (!quiet && window.innerWidth < 990) this.photos.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'start' });
         };
         if (this.cache[handle]) return done(this.cache[handle]);
         // Only the last piece tapped is shown; a slow answer for an earlier one is dropped.
@@ -145,6 +146,16 @@ if (!customElements.get('cj-configurator')) {
               else location.href = card.dataset.url;
             });
         load(2);
+      }
+
+      toPiece() {
+        const step = this.querySelector('.cj-config__step--two');
+        if (!step) return;
+        const header = document.querySelector('.section-header');
+        const sticky = header && getComputedStyle(header).position === 'sticky';
+        const offset = sticky ? header.getBoundingClientRect().height : 0;
+        const top = step.getBoundingClientRect().top + window.scrollY - offset - 8;
+        window.scrollTo({ top, behavior: this.reduce ? 'auto' : 'smooth' });
       }
 
       // A new piece in the panel: read its variants and show its first photo.
@@ -527,6 +538,8 @@ if (!customElements.get('cj-configurator')) {
           this.photos.appendChild(next);
           const settle = () => {
             this.photos.querySelectorAll('.cj-config__photo').forEach((p) => p !== next && p.remove());
+            // Opened: no animation may start again (the plain fade-in restarted from nothing and made it blink).
+            if (next.classList.contains('is-coming')) next.style.animation = 'none';
             next.classList.remove('is-coming');
             next.classList.add('is-on');
           };

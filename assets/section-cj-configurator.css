@@ -741,15 +741,42 @@
     font-size: 1.5rem;
   }
 
+  /* Phones: a step bar — three ruby numbers side by side joined by a thin line, each short label centred under its
+     number (version 4; a centred list of three lines of different lengths did not line up). */
   .cj-config__steps {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-    margin-top: 2.8rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 38rem;
+    margin-top: 3.2rem;
   }
 
-  .cj-config__steps li + li {
+  .cj-config__steps li {
+    position: relative;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 0 0.4rem;
+    text-align: center;
+  }
+
+  .cj-config__steps li + li,
+  .cj-config__hero .cj-config__steps li + li {
     border-left: 0;
+  }
+
+  .cj-config__steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 1.4rem;
+    left: calc(50% + 2.2rem);
+    right: calc(-50% + 2.2rem);
+    height: 0.1rem;
+    background: rgba(243, 234, 229, 0.35);
+  }
+
+  .cj-config__step-text {
+    font-size: 1.3rem;
+    line-height: 1.35;
+    text-wrap: balance;
   }
 
   .cj-config__pick {
