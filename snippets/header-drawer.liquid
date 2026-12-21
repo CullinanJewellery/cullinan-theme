@@ -27,6 +27,20 @@
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {%- capture cj_order -%}{%- render 'cj-menu-order', menu: section.settings.menu -%}{%- endcapture -%}
               {%- assign cj_order = cj_order | strip | split: ',' -%}
+              {%- comment -%}
+                The configurator page (2026-12-21; first and in ruby since the same day, owner: "move … to be first in menu and change the color to stand out", owner: "put this in the menu so i can open it"; experiments theme
+                first, main the same day). Written here, not in the Admin menu: that menu is shared by both themes, and
+                the experiments theme has this link in its code too, so an Admin entry would show it twice there.
+              {%- endcomment -%}
+              <li>
+                <a
+                  id="HeaderDrawer-configurator"
+                  href="{{ routes.all_products_collection_url }}?view=configurator"
+                  class="menu-drawer__menu-item cj-menu-create list-menu__item link link--text focus-inset"
+                >
+                  Създайте своето бижу
+                </a>
+              </li>
               {%- for cj_pos in cj_order -%}
                 {%- liquid
                   assign cj_n = cj_pos | plus: 0
@@ -175,20 +189,6 @@
                   {%- endif -%}
                 </li>
               {%- endfor -%}
-              {%- comment -%}
-                The configurator page (2026-12-21, owner: "put this in the menu so i can open it"; experiments theme
-                first, main the same day). Written here, not in the Admin menu: that menu is shared by both themes, and
-                the experiments theme has this link in its code too, so an Admin entry would show it twice there.
-              {%- endcomment -%}
-              <li>
-                <a
-                  id="HeaderDrawer-configurator"
-                  href="{{ routes.all_products_collection_url }}?view=configurator"
-                  class="menu-drawer__menu-item list-menu__item link link--text focus-inset"
-                >
-                  Създайте своето бижу
-                </a>
-              </li>
             </ul>
             {%- comment -%}
               The top bar's links. The bar hides them below 990px, where it has

@@ -7,6 +7,16 @@
 
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
+    {%- comment -%} The configurator page (2026-12-21; first and in ruby since the same day, owner: "move … to be first in menu and change the color to stand out"); see header-drawer.liquid. {%- endcomment -%}
+    <li>
+      <a
+        id="HeaderMenu-configurator"
+        href="{{ routes.all_products_collection_url }}?view=configurator"
+        class="header__menu-item cj-menu-create list-menu__item link link--text focus-inset"
+      >
+        <span>Създайте своето бижу</span>
+      </a>
+    </li>
     {%- for link in section.settings.menu.links -%}
       {%- liquid
         assign menu_key = link.title | strip | downcase
@@ -144,16 +154,6 @@
         {%- endif -%}
       </li>
     {%- endfor -%}
-    {%- comment -%} The configurator page (2026-12-21); see header-drawer.liquid. {%- endcomment -%}
-    <li>
-      <a
-        id="HeaderMenu-configurator"
-        href="{{ routes.all_products_collection_url }}?view=configurator"
-        class="header__menu-item list-menu__item link link--text focus-inset"
-      >
-        <span>Създайте своето бижу</span>
-      </a>
-    </li>
   </ul>
 </nav>
 {%- comment -%}

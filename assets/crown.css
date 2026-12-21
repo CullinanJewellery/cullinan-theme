@@ -12865,3 +12865,19 @@ html body .cj-set-card__tile.is-touched .cj-set-card__second {
     opacity: 0;
   }
 }
+
+/* „Създайте своето бижу“ first in the menus and in ruby (2026-12-21, owner: "move … to be first in menu and change the
+   color to stand out"). The ruby is the hero button's (docs/design-system.md §8). Phones: drawer; computers: the
+   „Меню“ panel and the inline menu. */
+html body .cj-menu-create,
+html body .cj-menu-create .cj-dmenu__item-label,
+html body .cj-menu-create span {
+  color: #d62246;
+  font-weight: 600;
+}
+
+html body .cj-menu-create:hover,
+html body .cj-menu-create:hover .cj-dmenu__item-label,
+html body .cj-menu-create:hover span {
+  color: #a8183a;
+}
