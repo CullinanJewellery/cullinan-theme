@@ -205,7 +205,9 @@ if (!customElements.get('cj-configurator')) {
             const px = ((x + 0.5) / size) * 100;
             const py = ((y + 0.5) / size) * 100;
             const near = taken.reduce((m, t) => Math.min(m, Math.hypot(t.x - px, t.y - py)), Infinity);
-            const score = dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0);
+            // Lines run level to the right, so their heights stay apart too.
+            const level = taken.reduce((m, t) => Math.min(m, Math.abs(t.y - py)), Infinity);
+            const score = dense * 2 - Math.hypot(x - cx, y - cy) * 0.6 + x * 0.12 - (near < 9 ? 200 : 0) - (level < 7 ? 60 : 0);
             if (score > bestScore) {
               bestScore = score;
               best = { x: px, y: py };
