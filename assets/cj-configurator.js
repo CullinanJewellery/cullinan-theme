@@ -75,7 +75,10 @@ if (!customElements.get('cj-configurator')) {
             const change = event.target.closest('[data-cj-change]');
             if (change) {
               this.closeSheet();
-              const auto = this.groups().find((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched);
+              const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
+              const auto = this.groups()
+                .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched)
+                .sort((a, b) => rank(a) - rank(b))[0];
               const group = auto || this.piece.querySelector('.cj-config__choices');
               // Below the sticky header bar, so the row's heading shows.
               this.scrollToStep(group);
