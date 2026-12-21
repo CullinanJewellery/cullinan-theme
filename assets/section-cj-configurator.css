@@ -524,9 +524,12 @@
   object-fit: cover;
 }
 
-.cj-config__option:hover .cj-config__circle {
-  outline-color: rgba(42, 30, 26, 0.55);
-  transform: scale(1.06);
+/* Only with a mouse: on a phone the hover stayed after a tap and the enlarged circle was cut by its row. */
+@media (hover: hover) {
+  .cj-config__option:hover .cj-config__circle {
+    outline-color: rgba(42, 30, 26, 0.55);
+    transform: scale(1.06);
+  }
 }
 
 .cj-config__option input:checked ~ .cj-config__circle {
@@ -862,8 +865,9 @@
     flex-wrap: nowrap;
     justify-content: safe center;
     gap: var(--cj-gap);
-    margin: 0 -1.5rem;
-    padding: 0.4rem 1.5rem 0.6rem;
+    margin: -0.6rem -1.5rem 0;
+    /* Room above and below for the chosen circle's black ring (it sits 0.5rem outside the circle). */
+    padding: 1rem 1.5rem 0.8rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
