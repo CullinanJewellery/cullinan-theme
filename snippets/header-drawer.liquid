@@ -175,6 +175,20 @@
                   {%- endif -%}
                 </li>
               {%- endfor -%}
+              {%- comment -%}
+                The configurator page (2026-12-21, owner: "put this in the menu so i can open it"; experiments theme
+                first, main the same day). Written here, not in the Admin menu: that menu is shared by both themes, and
+                the experiments theme has this link in its code too, so an Admin entry would show it twice there.
+              {%- endcomment -%}
+              <li>
+                <a
+                  id="HeaderDrawer-configurator"
+                  href="{{ routes.all_products_collection_url }}?view=configurator"
+                  class="menu-drawer__menu-item list-menu__item link link--text focus-inset"
+                >
+                  Създайте своето бижу
+                </a>
+              </li>
             </ul>
             {%- comment -%}
               The top bar's links. The bar hides them below 990px, where it has

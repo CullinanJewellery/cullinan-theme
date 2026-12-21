@@ -1,0 +1,251 @@
+{%- comment -%}
+  One piece in the configurator (sections/cj-configurator.liquid, 2026-12-21): its photo and every choice it has.
+  Rendered inline for the first piece and fetched for the others through sections/cj-config-panel.liquid
+  (/products/<handle>?section_id=cj-config-panel), so the choices always come from the product itself.
+
+  - Every option of the product, in its own order. „Color“ is not shown when a material option exists: it only
+    repeats the material, and the variant that matches the material is taken.
+  - Material: the metal circles of the product page (cj-metal-swatch); stones: the stone pictures (cj-stone-picture);
+    every other option (size, Големина, Плочка, Обков …): pills.
+  - Ring sizes kept as a note on the order (product metafield custom.ring_sizes, as snippets/cj-order-sizes.liquid):
+    pills sent as the line property „Размер“; a size must be chosen before the piece goes in the cart.
+  - Pendants and crosses with a chosen chain (custom.verizhka): „Добавете верижка“, added as its own cart line;
+    hidden while a silver material is chosen (the chain is yellow gold only, owner 2026-12-19).
+  - No engraving field: its terms and price are not confirmed.
+
+  Accepts:
+  - p: {Object} the product
+{%- endcomment -%}
+{%- liquid
+  assign cj_has_material = false
+  for o in p.options_with_values
+    assign o_down = o.name | downcase
+    if o_down contains 'material' or o_down contains 'материал' or o_down contains 'метал'
+      assign cj_has_material = true
+    endif
+  endfor
+  assign cj_sizes = p.metafields.custom.ring_sizes.value
+  assign cj_chain = nil
+  if p.type == 'Висулка' or p.type == 'Кръст'
+    assign cj_chain = p.metafields.custom.verizhka.value
+  endif
+  assign cj_v = p.selected_or_first_available_variant
+-%}
+<div class="cj-config__piece" data-cj-piece="{{ p.handle }}">
+  <script type="application/json" data-cj-variants>
+    [
+      {%- for v in p.variants -%}
+        {%- assign v_media = v.featured_media | default: p.featured_media -%}
+        {
+          "id": {{ v.id }},
+          "options": {{ v.options | json }},
+          "price": {{ v.price }},
+          "compare": {{ v.compare_at_price | default: 0 }},
+          "available": {{ v.available | json }},
+          "url": {{ v.url | json }},
+          {%- if v_media -%}
+          "img": {{ v_media | image_url: width: 1300 | json }},
+          {%- capture v_srcset -%}{{ v_media | image_url: width: 700 }} 700w, {{ v_media | image_url: width: 1300 }} 1300w, {{ v_media | image_url: width: 1800 }} 1800w{%- endcapture -%}
+          "srcset": {{ v_srcset | json }}
+          {%- else -%}
+          "img": "", "srcset": ""
+          {%- endif -%}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+
+  {%- comment -%}
+    The other pieces of the piece's set (custom.komplekt), for „Допълнете комплекта“ in the finishing box. Each is
+    added in the metal and stone chosen here when it has them; a piece with a size asks for its size there.
+  {%- endcomment -%}
+  {%- assign cj_set = p.metafields.custom.komplekt.value -%}
+  <script type="application/json" data-cj-set>
+    [
+      {%- if cj_set != blank -%}
+        {%- assign cj_set_first = true -%}
+        {%- for sp in cj_set.products limit: 8 -%}
+          {%- if sp.id == p.id or sp.available == false or sp.type == 'Верижка' -%}{%- continue -%}{%- endif -%}
+          {%- unless cj_set_first -%},{%- endunless -%}
+          {%- assign cj_set_first = false -%}
+          {
+            "title": {{ sp.title | json }},
+            "type": {{ sp.type | json }},
+            "url": {{ sp.url | json }},
+            "names": {{ sp.options | json }},
+            "sizes": {{ sp.metafields.custom.ring_sizes.value | default: '' | json }},
+            "variants": [
+              {%- for v in sp.variants -%}
+                {%- assign v_media = v.featured_media | default: sp.featured_media -%}
+                {
+                  "id": {{ v.id }},
+                  "options": {{ v.options | json }},
+                  "price": {{ v.price }},
+                  "available": {{ v.available | json }},
+                  "img": {% if v_media %}{{ v_media | image_url: width: 300 | json }}{% else %}""{% endif %}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        {%- endfor -%}
+      {%- endif -%}
+    ]
+  </script>
+
+  <div class="cj-config__photo-src" hidden>
+    {%- assign first_media = cj_v.featured_media | default: p.featured_media -%}
+    {%- if first_media -%}
+      <img
+        src="{{ first_media | image_url: width: 1300 }}"
+        srcset="{{ first_media | image_url: width: 700 }} 700w, {{ first_media | image_url: width: 1300 }} 1300w, {{ first_media | image_url: width: 1800 }} 1800w"
+        alt="{{ p.title | escape }}"
+        width="1300"
+        height="1300"
+      >
+    {%- endif -%}
+  </div>
+
+  <div class="cj-config__head">
+    <p class="cj-config__type">{{ p.type | escape }}</p>
+    <h2 class="cj-config__title">{{ p.title | escape | replace: ' – ', '&nbsp;– ' }}</h2>
+  </div>
+
+  <div class="cj-config__choices">
+  {%- for o in p.options_with_values -%}
+    {%- liquid
+      assign o_down = o.name | downcase
+      assign o_kind = 'pill'
+      assign o_label = o.name
+      if o_down contains 'material' or o_down contains 'материал' or o_down contains 'метал'
+        assign o_kind = 'metal'
+        assign o_label = 'Злато'
+        for value in o.values
+          unless value contains 'злато'
+            assign o_label = 'Метал'
+          endunless
+        endfor
+      elsif o_down contains 'камък' or o_down contains 'камъни'
+        assign o_kind = 'stone'
+        assign o_label = o.name
+      elsif o_down == 'color' or o_down == 'цвят'
+        if cj_has_material
+          assign o_kind = 'hidden'
+        else
+          assign o_kind = 'metal'
+          assign o_label = 'Цвят'
+        endif
+      elsif o_down contains 'size' or o_down contains 'размер'
+        assign o_label = 'Размер'
+      endif
+      if o.values.size < 2 and o_kind != 'hidden'
+        assign o_kind = 'single'
+      endif
+    -%}
+    <fieldset
+      class="cj-config__group cj-config__group--{{ o_kind }}"
+      data-cj-option="{{ forloop.index0 }}"
+      {% if o_label == 'Размер' %}data-cj-noline{% endif %}
+      {% if o_kind == 'hidden' %}hidden{% endif %}
+    >
+      <legend class="cj-config__legend">
+        <span class="cj-config__label">{{ o_label | escape }}</span>
+        <span class="cj-config__chosen" data-cj-chosen>{{ cj_v.options[forloop.index0] | escape }}</span>
+        {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}{%- endif -%}
+      </legend>
+      <div class="cj-config__options">
+        {%- assign o_index = forloop.index0 -%}
+        {%- for value in o.values -%}
+          {%- liquid
+            assign short = value
+            if o_kind == 'metal'
+              assign short = value | remove: '14К ' | remove: '14K ' | remove: '18К ' | remove: '18K ' | remove: ' злато' | remove: '925 ' | capitalize
+            elsif o_kind == 'stone'
+              assign short = value | remove: ' цирконий' | capitalize
+            endif
+          -%}
+          <label class="cj-config__option cj-config__option--{{ o_kind }}">
+            <input
+              type="radio"
+              name="cj-opt-{{ p.id }}-{{ o_index }}"
+              value="{{ value | escape }}"
+              {% if cj_v.options[o_index] == value %}checked{% endif %}
+            >
+            {%- if o_kind == 'metal' -%}
+              {%- capture dot -%}{%- render 'cj-metal-swatch', name: value, width: 120 -%}{%- endcapture -%}
+              <span class="cj-config__circle" style="--cj-dot: {{ dot | strip | default: 'rgb(236 232 228)' }};" aria-hidden="true"></span>
+              <span class="cj-config__name">{{ short | escape }}</span>
+            {%- elsif o_kind == 'stone' -%}
+              <span class="cj-config__circle cj-config__circle--stone" aria-hidden="true">
+                {%- render 'cj-stone-picture', name: value -%}
+              </span>
+              <span class="cj-config__name">{{ short | escape }}</span>
+            {%- else -%}
+              <span class="cj-config__pill">{{ value | escape }}</span>
+            {%- endif -%}
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endfor -%}
+
+  {%- if cj_sizes.size > 0 -%}
+    <fieldset class="cj-config__group cj-config__group--size" data-cj-size>
+      <legend class="cj-config__legend">
+        <span class="cj-config__label">Размер</span>
+        <span class="cj-config__chosen" data-cj-chosen>изберете</span>
+        {%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}
+      </legend>
+      <div class="cj-config__options">
+        {%- for cj_size in cj_sizes -%}
+          <label class="cj-config__option cj-config__option--pill">
+            <input type="radio" name="cj-size-{{ p.id }}" value="{{ cj_size | escape }}">
+            <span class="cj-config__pill">{{ cj_size | escape }}</span>
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+  {%- endif -%}
+
+  {%- if cj_chain != blank and cj_chain.selected_or_first_available_variant.available -%}
+    {%- assign chain_v = cj_chain.selected_or_first_available_variant -%}
+    <div class="cj-config__group cj-config__chain" data-cj-chain="{{ chain_v.id }}" data-cj-chain-price="{{ chain_v.price }}">
+      <p class="cj-config__legend"><span class="cj-config__label">Верижка</span></p>
+      <label class="cj-config__chain-row">
+        <input type="checkbox" name="cj-chain-{{ p.id }}">
+        {%- if cj_chain.featured_media -%}
+          <img
+            class="cj-config__chain-photo"
+            src="{{ cj_chain.featured_media | image_url: width: 160 }}"
+            alt=""
+            width="80"
+            height="80"
+            loading="lazy"
+          >
+        {%- endif -%}
+        <span class="cj-config__chain-words">
+          <span>Добавете верижка</span>
+          <span class="cj-config__chain-price">{{ chain_v.price | money_without_trailing_zeros }}</span>
+        </span>
+      </label>
+      <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">Вижте верижката</a>
+    </div>
+  {%- endif -%}
+
+  </div>
+
+  <div class="cj-config__sum" aria-live="polite">
+    <p class="cj-config__now" data-cj-now></p>
+    <p class="cj-config__price">
+      <span data-cj-price>{{ cj_v.price | money_without_trailing_zeros }}</span>
+      <s class="cj-config__compare" data-cj-compare></s>
+    </p>
+    <p class="cj-config__error" data-cj-error hidden></p>
+    <button type="button" class="button cj-config__add" data-cj-add>Добавете в количката</button>
+    {%- comment -%} The product pages' delivery line, same words (product.json delivery_note; owner 2026-12-12: every line 3–5). {%- endcomment -%}
+    <p class="cj-config__delivery" data-cj-delivery>
+      <span class="cj-config__delivery-icon" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
+      <span><strong>Доставка:</strong> 3–5 работни дни</span>
+    </p>
+    <a class="cj-config__more link" href="{{ cj_v.url }}" data-cj-link>Вижте бижуто</a>
+  </div>
+</div>

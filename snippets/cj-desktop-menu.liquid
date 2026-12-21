@@ -86,6 +86,12 @@
               {%- endif -%}
             </li>
           {%- endfor -%}
+          {%- comment -%} The configurator page (2026-12-21); see header-drawer.liquid. {%- endcomment -%}
+          <li>
+            <a class="cj-dmenu__item" href="{{ routes.all_products_collection_url }}?view=configurator" data-cj-dmenu-plain>
+              <span class="cj-dmenu__item-label">Създайте своето бижу</span>
+            </a>
+          </li>
         </ul>
 
         <ul class="cj-dmenu__extras list-unstyled" role="list">

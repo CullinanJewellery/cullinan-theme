@@ -1,0 +1,264 @@
+{{ 'section-cj-configurator.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Configurator page (2026-12-21, owner: "a page where you can configurate a jewelry like the one in the home page …
+  all the things for the product we choose like the material stones and size … for every jewelry"). Experiments theme
+  first. Address: /collections/<handle>?view=configurator (templates/collection.configurator.json); every piece of
+  that collection can be chosen, /collections/all for all of them; ?piece=<handle> opens one piece.
+
+  Specification
+  - Version 2 (2026-12-21, owner: "more like the design in the home page … the lines … for the color and the stones
+    … a line for the rhodium … the background color like in the homepage section … the name of the page … very cool
+    design"): the whole page on the photos' own off-white (251, 251, 253), so no square shows round any piece; a
+    header with a small line, the name, one sentence and three numbered steps; computers (990px up) three columns as
+    the home band: the piece's name, choice, price and button | the photo | the choices, with a fine line from the
+    part each choice changes (gold, stone, rhodium/Обков, any option that changes the photo) to its heading. Where
+    the part is, is read from the piece's own photos: the variant photos are made from one photo, so the pixels
+    that differ between two of them are that part (no setting per piece). Size changes no photo and gets no line.
+  - Version 3 (2026-12-21, owner, phones first): the piece's name on the „02“ line at the right and the choices
+    right under the photo; each choice one centred row that slides, the last circle cut in half so more show;
+    „Добавете в количката“ opens a finishing box (bottom sheet on phones, side panel on computers): the piece and
+    its choices, the size, the chain, „Допълнете комплекта“ (the set's other pieces in the same metal and stone,
+    each added with one tap) and the total; its button puts everything in the cart. The header on espresso with
+    ruby numbers, so it stands out.
+  - Top: heading, one line, then „1. Изберете бижу“: one chip per kind of piece (Пръстени, Обеци …) and a row of
+    the pieces (photo, name, „от“ price). Chains are not offered as pieces: they are added to a pendant.
+  - Under it, computers (990px up): the piece's photo large on the left (stays in view while the choices scroll),
+    the choices on the right. Phones: the photo across the screen, the choices under it, the price and the button
+    stay at the bottom of the screen while choosing.
+  - Choices are the piece's own (snippets/cj-config-panel.liquid). A tap changes the photo to that variant's own
+    photo, opened in a growing circle from the middle (as the home page band; instant with „reduce motion“).
+  - The result: the choice in words, the price of exactly that variant (plus the chain when added; the old price
+    struck through while the sale lasts), „Добавете в количката“ (opens the cart drawer) and „Вижте бижуто“.
+  - Nothing is invented: no delivery promise, no engraving field, no stock count.
+{%- endcomment -%}
+
+{%- liquid
+  assign cj_pieces_count = 0
+  assign cj_types = ''
+  assign cj_firsts = ''
+  assign cj_order = 'Пръстен,Обеци,Висулка,Гривна,Кръст,Брошка,Щипка за вратовръзка,Лъжичка,Вилица' | split: ','
+-%}
+
+<cj-configurator class="cj-config" data-section="{{ section.id }}" data-money="{{ 123456 | money | strip_html | escape }}">
+  <div class="cj-config__hero">
+  <div class="page-width cj-config__top">
+    <p class="cj-config__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    <h1 class="cj-config__heading">{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.text != blank -%}
+      <p class="cj-config__intro">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    <ol class="cj-config__steps" role="list">
+      <li><span class="cj-config__step-no">01</span><span class="cj-config__step-text">Изберете бижу</span></li>
+      <li><span class="cj-config__step-no">02</span><span class="cj-config__step-text">Злато, камък и размер</span></li>
+      <li><span class="cj-config__step-no">03</span><span class="cj-config__step-text">Добавете в количката</span></li>
+    </ol>
+  </div>
+  </div>
+
+  {%- paginate collection.products by 120 -%}
+    {%- capture cj_cards -%}
+      {%- for p in collection.products -%}
+        {%- if p.type == 'Верижка' or p.variants.size < 2 -%}{%- continue -%}{%- endif -%}
+        {%- assign cj_pieces_count = cj_pieces_count | plus: 1 -%}
+        {%- assign t = p.type | strip -%}
+        {%- assign t_key = '|' | append: t | append: '|' -%}
+        {%- unless cj_types contains t_key -%}
+          {%- assign cj_types = cj_types | append: t_key -%}
+          {%- assign cj_firsts = cj_firsts | append: t | append: '::' | append: p.handle | append: ';;' -%}
+        {%- endunless -%}
+        <li class="cj-config__card" data-type="{{ t | escape }}">
+          <button
+            type="button"
+            class="cj-config__card-button"
+            data-handle="{{ p.handle }}"
+            data-url="{{ p.url }}"
+            aria-pressed="false"
+          >
+            {%- if p.featured_media -%}
+              <img
+                src="{{ p.featured_media | image_url: width: 300 }}"
+                srcset="{{ p.featured_media | image_url: width: 200 }} 200w, {{ p.featured_media | image_url: width: 400 }} 400w"
+                sizes="140px"
+                alt=""
+                width="300"
+                height="300"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <span class="cj-config__card-name">{{ p.title | escape }}</span>
+            <span class="cj-config__card-price">от {{ p.price_min | money_without_trailing_zeros }}</span>
+          </button>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+  {%- endpaginate -%}
+
+  {%- if cj_pieces_count > 0 -%}
+    {%- liquid
+      assign cj_start = ''
+      for t in cj_order
+        assign t_key = '|' | append: t | append: '|'
+        if cj_types contains t_key
+          assign cj_start = t
+          break
+        endif
+      endfor
+      assign cj_first = section.settings.product
+      if cj_first == blank
+        assign cj_pairs = cj_firsts | split: ';;'
+        for pair in cj_pairs
+          assign pair_parts = pair | split: '::'
+          if pair_parts[0] == cj_start
+            assign cj_first = all_products[pair_parts[1]]
+          endif
+        endfor
+      endif
+      if cj_first != blank
+        assign cj_start = cj_first.type | strip
+      endif
+    -%}
+    <div class="page-width cj-config__pick" data-cj-first="{{ cj_first.handle }}">
+      <h2 class="cj-config__step"><span class="cj-config__step-no">01</span>Изберете бижу</h2>
+      <div class="cj-config__chips" role="group" aria-label="Вид бижу" data-cj-start="{{ cj_start | escape }}">
+        {%- for t in cj_order -%}
+          {%- assign t_key = '|' | append: t | append: '|' -%}
+          {%- unless cj_types contains t_key -%}{%- continue -%}{%- endunless -%}
+          {%- case t -%}
+            {%- when 'Пръстен' -%}{%- assign t_label = 'Пръстени' -%}
+            {%- when 'Висулка' -%}{%- assign t_label = 'Висулки' -%}
+            {%- when 'Гривна' -%}{%- assign t_label = 'Гривни' -%}
+            {%- when 'Кръст' -%}{%- assign t_label = 'Кръстове' -%}
+            {%- when 'Брошка' -%}{%- assign t_label = 'Брошки' -%}
+            {%- when 'Лъжичка' -%}{%- assign t_label = 'Лъжички' -%}
+            {%- when 'Вилица' -%}{%- assign t_label = 'Вилици' -%}
+            {%- when 'Щипка за вратовръзка' -%}{%- assign t_label = 'Щипки за вратовръзка' -%}
+            {%- else -%}{%- assign t_label = t -%}
+          {%- endcase -%}
+          <button type="button" class="cj-config__chip" data-type="{{ t | escape }}" aria-pressed="{% if t == cj_start %}true{% else %}false{% endif %}">
+            {{- t_label | escape -}}
+          </button>
+        {%- endfor -%}
+        <button type="button" class="cj-config__chip" data-type="" aria-pressed="false">Всички</button>
+      </div>
+      <ul class="cj-config__cards" role="list">{{ cj_cards }}</ul>
+    </div>
+
+    <div class="page-width cj-config__main" data-cj-main>
+      <h2 class="cj-config__step cj-config__step--two">
+        <span class="cj-config__step-no">02</span>
+        <span class="cj-config__step-label">Вашето бижу</span>
+        <span class="cj-config__step-piece" data-cj-step-piece>{{ cj_first.title | escape }}</span>
+      </h2>
+      <div class="cj-config__stage">
+        <div class="cj-config__photos" data-cj-photos></div>
+      </div>
+      <div class="cj-config__panel" data-cj-panel>
+        <div class="cj-config__panel-body" data-cj-panel-body>{%- render 'cj-config-panel', p: cj_first -%}</div>
+      </div>
+      <svg class="cj-config__lines" data-cj-lines aria-hidden="true" focusable="false"></svg>
+    </div>
+  {%- endif -%}
+  {%- comment -%}
+    The finishing box (version 3, owner: "when you click add in the cart … open another box … so you can finish …
+    the whole configuration"). Filled by the script from the choices on the page.
+  {%- endcomment -%}
+  <div class="cj-sheet" data-cj-sheet hidden>
+    <div class="cj-sheet__shade" data-cj-close></div>
+    <div class="cj-sheet__box" role="dialog" aria-modal="true" aria-labelledby="CjSheetTitle-{{ section.id }}" tabindex="-1">
+      <div class="cj-sheet__top">
+        <p class="cj-sheet__title" id="CjSheetTitle-{{ section.id }}">Завършете вашето бижу</p>
+        <button type="button" class="cj-sheet__close" data-cj-close aria-label="Затворете">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="cj-sheet__body" data-cj-sheet-body></div>
+      <div class="cj-sheet__foot">
+        <p class="cj-sheet__error" data-cj-sheet-error role="alert" hidden></p>
+        <div class="cj-sheet__total">
+          <span>Общо</span>
+          <span class="cj-sheet__sum" data-cj-sheet-total></span>
+        </div>
+        <button type="button" class="button cj-sheet__add" data-cj-sheet-add>Добавете в количката</button>
+      </div>
+    </div>
+  </div>
+  {%- comment -%}
+    The product pages' ring size guide (main-product.liquid, „Таблица с размери“), same words and table (the block's
+    defaults, which product.json keeps), opened from „Размер“ on rings. Closes on ✕, Escape or the backdrop.
+  {%- endcomment -%}
+  <dialog id="SizeGuide-cj" class="size-guide" aria-labelledby="SizeGuide-cj-title">
+    <div class="size-guide__inner">
+      <form method="dialog" class="size-guide__close-form">
+        <button type="submit" class="size-guide__close">
+          <span class="visually-hidden">Затвори</span>
+          <span class="size-guide__cross" aria-hidden="true"></span>
+        </button>
+      </form>
+      <h2 id="SizeGuide-cj-title" class="size-guide__title h3">Как да определите размера</h2>
+      <p class="size-guide__intro">Европейският размер е вътрешната обиколка на пръстена в милиметри.</p>
+      <table class="size-guide__table">
+        <caption class="visually-hidden">Европейски размери на пръстени</caption>
+        <thead>
+          <tr>
+            <th scope="col">Размер (EU)</th>
+            <th scope="col">Вътрешен диаметър (мм)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for ring_size in (48..64) -%}
+            {%- assign ring_diameter = ring_size | times: 1.0 | divided_by: 3.14159 | round: 1 -%}
+            <tr>
+              <th scope="row">{{ ring_size }}</th>
+              <td>{{ ring_diameter | replace: '.', ',' }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <p class="size-guide__note">Диаметърът е изчислен от обиколката и е ориентировъчен.</p>
+      <p class="size-guide__tip">За най-точен размер използвайте пръстеномер.</p>
+      <details class="size-guide__details">
+        <summary class="size-guide__summary">Как да определите размера си</summary>
+        <div class="size-guide__body rte">
+          <p><strong>Най-точно:</strong> пробвайте с пръстеномер — комплект номерирани пробни пръстени, какъвто има всеки бижутер. Пробвайте на пръста, на който ще носите бижуто.</p><ul><li>Подходящият размер минава през кокалчето с леко съпротивление и не се върти свободно.</li><li>Широката халка стои по-стегнато. Ако сте между два размера, изберете по-големия.</li><li>Мерете в края на деня, когато пръстите не са студени.</li></ul><p>Измерването с конец или хартиена лента е неточно и не го препоръчваме. Ако не сте сигурни, <a href="/pages/contact">пишете ни</a> преди да поръчате.</p>
+        </div>
+      </details>
+    </div>
+  </dialog>
+</cj-configurator>
+<script src="{{ 'cj-configurator.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Configurator",
+  "tag": "section",
+  "class": "section section-cj-configurator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading",
+      "default": "Ателие Кулинан"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Създайте своето бижу"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "First piece",
+      "info": "Empty: the first ring."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Изберете бижу, злато, камък и размер. Ще го изработим така, както го изберете."
+    }
+  ],
+  "presets": [{ "name": "Configurator" }]
+}
+{% endschema %}
