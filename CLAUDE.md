@@ -34,9 +34,10 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). **Owner, 2026-12-12 (latest):** every product line says 3–5; made to order is 3–20 working days in the policies, tab and FAQ. The
   product page line follows the variant's Shopify stock (quantity tracked and above 0 = in stock). A piece can be made
   with another stone, metal or size.
-- Delivery with **Econt only** (owner, 2026-12-05: "only with econt not speedy") to an office or address in Bulgaria. Cash on delivery is the **intended** method, but
-  its checkout configuration is unverified and no online payment method is set up yet (`docs/tasks.md` A2): never
-  claim online payments are ready.
+- Delivery with **Econt only** (owner, 2026-12-05: "only with econt not speedy") to an office or address in Bulgaria. **Owner, 2026-12-22:** Shopify
+  Payments is set up and accepting card payments (Visa, Mastercard, Amex, Shop Pay, Apple/Google Pay); payouts to the
+  company's Eurobank (Postbank) account from 26.12, weekly; one address document still to send. Cash on delivery is
+  „Active“ in Admin but untested until the Econt contract (`docs/tasks.md` A2); no test order yet.
 - The atelier cleans and repairs pieces after a sale (terms unknown; **not free**, owner 2026-12-01: never say free).
 - **The shop is not ours (owner, 2026-11-16)**: its address, бул. Васил Левски 21, Велико Търново, stays in the footer;
   no "visit us", nothing in policies. **Owner, 2026-11-24**: the opening hours are back under the address (Пон – Пет

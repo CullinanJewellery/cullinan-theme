@@ -73,9 +73,9 @@ payment-provider or checkout setting is to be changed from here.**
 
 | Method | Status in the Admin | Notes |
 |---|---|---|
-| Shopify Payments | "Complete setup" (not set up) | Needs the registered firm |
+| Shopify Payments | **Accepting payments** (2026-12-22) | Company account added, payouts from 26.12; residential-address document (bank statement from a Postbank branch) still to upload if Shopify asks; test order in test mode still to do |
 | PayPal | "Setup incomplete" | Footer was showing its icon automatically |
-| Cash on delivery (Manual payment methods) | **Not verified** | The intended method; its checkout configuration is unverified |
+| Cash on delivery (Manual payment methods) | „Active“ (seen 2026-12-22), **not tested** | The intended method; its checkout configuration is unverified |
 
 - Footer payment icons hidden (`payment_enable: false` in `sections/footer-group.json`) until the methods are real.
 - **Cash-on-delivery claims already on the site** (written as fact, flagged for the owner, not changed): the homepage
