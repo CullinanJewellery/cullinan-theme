@@ -1708,3 +1708,28 @@ html body .cj-config__more.link:hover {
     text-align: center;
   }
 }
+
+/* Phones: the finishing box is a full screen that slides up (2026-12-22, owner: it opened "not fully up", the page
+   still showing above it). The title and close stay at the top, the total and the ruby button at the foot, the
+   middle scrolls. Above the sticky header. Computers keep the side panel. */
+@media screen and (max-width: 749px) {
+  .cj-sheet {
+    z-index: 1100;
+  }
+
+  .cj-sheet__box {
+    top: 0;
+    height: 100%;
+    max-height: none;
+  }
+
+  .cj-sheet__top {
+    padding-top: calc(1.2rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 1.2rem;
+  }
+
+  .cj-sheet__foot {
+    padding-bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -0.6rem 1.6rem rgba(42, 30, 26, 0.06);
+  }
+}

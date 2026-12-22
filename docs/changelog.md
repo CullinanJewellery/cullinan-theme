@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Configurator (phones): the finishing box opens full screen
+
+Owner: on phones „Добавете в количката“ opened a box "not fully up" (88% high, the page showing above it). Now,
+under 750px, the box fills the screen (top 0, full height, above the sticky header), title and close at the top,
+total and button at the foot with a soft shadow, the middle scrolls; safe areas respected.
+`assets/section-cj-configurator.css`, last block. Way back: delete that block.
+
+
 ## 2026-12-22 — Rings: „Пръстените не могат да се преоразмеряват след изработка.“ under the sizes
 
 Owner: more helpers where they are needed, not overdone, so customers are sure they chose everything as they
