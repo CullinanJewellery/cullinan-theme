@@ -8,6 +8,25 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Engraving €12 on every piece; ring-size line follows the refund policy
+
+Owner: "some can [be resized] some cannot, and if someone made a mistake he can choose another thing for the same
+price … not for everything"; "engraving: 12 euro for everything, make the text box or by clicking on it"; "how is
+the return policy not published yet, we made it". It is published (/policies/refund-policy); `docs/tasks.md` was
+out of date. CLAUDE.md facts updated (resizing, engraving price, policy published).
+- Ring sizes (product page `snippets/cj-buy-helpers.liquid`, configurator `snippets/cj-config-panel.liquid`): the
+  line „Пръстените не могат да се преоразмеряват…“ becomes „Грешен размер? Пръстенът може да се замени до 14 дни,
+  освен ако е с гравиране или по специална поръчка. Условия“ (link to the policy; its own exchange terms).
+- Engraving: `snippets/cj-engraving.liquid` (row „Добавете гравиране +€12“, a tap opens a 25-character text box,
+  hint, „Бижутата с гравиране не могат да бъдат върнати.“), placed above the add button (`snippets/buy-buttons.liquid`)
+  and in the configurator's finishing box (`sections/cj-configurator.liquid` holder, `assets/cj-configurator.js`:
+  total +€12, check, cart items). The €12 is a new hidden product „Гравиране“ (handle gravirane, type Услуга, no
+  shipping, hidden from search), added as its own cart line with „Бижу“ and „Текст“; the piece's line gets
+  „Гравиране: …“. Product page: `addWithEngraving` sends both in one request; empty text → „Моля, напишете текста
+  за гравиране.“. Not for chains. Style `assets/crown.css` „Engraving“.
+Way back: revert these commits and archive the product „Гравиране“.
+
+
 ## 2026-12-22 — Configurator (phones): the finishing box opens full screen
 
 Owner: on phones „Добавете в количката“ opened a box "not fully up" (88% high, the page showing above it). Now,

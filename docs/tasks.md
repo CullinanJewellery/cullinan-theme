@@ -151,7 +151,7 @@ hides it. Computers show all five boxes, phones one box (Christmas: red box; mai
 
 | Decision | Why it matters | Where it would go |
 |---|---|---|
-| **Returns policy**, especially for made-to-order pieces | The site must not promise returns it cannot honour | Trust band, product lines, FAQ, delivery tab, cart line |
+| ~~**Returns policy**~~ — published in Shopify (checked 2026-12-22, /policies/refund-policy); site texts may now follow it | The site must not promise returns it cannot honour | Trust band, product lines, FAQ, delivery tab, cart line |
 | ~~Free delivery~~ answered 2026-11-11: free over €500. Admin → Shipping set to free from €500 on 2026-11-23 (owner's request) | Trust band, FAQ and delivery tab now say it | Done on the site |
 | Delivery price | Delivery tab, cart | |
 | Engraving price, character limit, extra time | Engraving claim exists without terms | Product page, FAQ |

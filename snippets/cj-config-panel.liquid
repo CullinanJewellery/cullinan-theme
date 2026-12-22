@@ -209,7 +209,7 @@
         <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ o.values.size | minus: 9 }})</button>
       {%- endif -%}
       {%- if o_label == 'Размер' and p.type contains 'Пръстен' -%}
-        <p class="cj-config__size-note">Пръстените не могат да се преоразмеряват след изработка.</p>
+        <p class="cj-config__size-note">Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка. <a href="/policies/refund-policy">Условия</a></p>
       {%- endif -%}
     </fieldset>
     {%- if cj_split -%}
@@ -283,7 +283,7 @@
         <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ cj_sizes.size | minus: 9 }})</button>
       {%- endif -%}
       {%- if p.type contains 'Пръстен' -%}
-        <p class="cj-config__size-note">Пръстените не могат да се преоразмеряват след изработка.</p>
+        <p class="cj-config__size-note">Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка. <a href="/policies/refund-policy">Условия</a></p>
       {%- endif -%}
     </fieldset>
   {%- endif -%}

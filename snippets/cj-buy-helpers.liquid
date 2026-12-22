@@ -11,7 +11,8 @@
      disabled) and presses it, so the size check, the natural-stone mode and the cart drawer all work as before. Hidden
      wherever the page's own buy row is hidden.
 
-  4. Rings: „Пръстените не могат да се преоразмеряват след изработка.“ under the sizes (2026-12-22, the owner's rule of 2026-11-16).
+  4. Rings: the exchange rule for a wrong size under the sizes (2026-12-22, from the published refund policy;
+     owner: some rings can be resized, some cannot, so no resizing promise either way).
   3. „Вашият избор“ before adding (2026-12-22, owner: what the configurator shows for choices left as they were, on
      the product page too). When the size is fine but the metal or the stone was never touched, „Добави в
      количката“ opens a small box: the photo, the name, every choice, a ruby dot after the ones left as they were and
@@ -100,14 +101,24 @@
                 this.askForSize();
                 return;
               }
-              if (this.pass) {
-                this.pass = false;
+              const engrave = window.cjEngraving ? window.cjEngraving.read(this.root) : null;
+              if (engrave && engrave.error) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
                 return;
               }
-              if (!this.untouched().length || this.root.dataset.cjNatural) return;
-              event.preventDefault();
-              event.stopImmediatePropagation();
-              this.openRemind();
+              if (this.pass) this.pass = false;
+              else if (this.untouched().length && !this.root.dataset.cjNatural) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                this.openRemind();
+                return;
+              }
+              if (engrave) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                this.addWithEngraving(form, engrave);
+              }
             },
             true
           );
@@ -139,7 +150,7 @@
           if (this.hasAttribute('data-ring') && !row.querySelector('.cj-size-row__rule')) {
             const rule = document.createElement('p');
             rule.className = 'cj-size-row__rule';
-            rule.textContent = 'Пръстените не могат да се преоразмеряват след изработка.';
+            rule.innerHTML = 'Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка. <a href="/policies/refund-policy">Условия</a>';
             row.appendChild(rule);
           }
           row.classList.toggle('cj-size-row--pending', this.root.dataset.cjSizePicked !== 'true');
@@ -198,7 +209,9 @@
             .join('');
           const size = this.sizeRow();
           const sizeOn = size && size.querySelector('input:checked');
-          const sizeRow = sizeOn ? `<div><dt>Размер</dt><dd>${esc(sizeOn.value)}</dd></div>` : '';
+          let sizeRow = sizeOn ? `<div><dt>Размер</dt><dd>${esc(sizeOn.value)}</dd></div>` : '';
+          const engraveBox = this.root.querySelector('[data-cj-engrave].is-on [data-cj-engrave-text]');
+          if (engraveBox && engraveBox.value.trim()) sizeRow += `<div><dt>Гравиране</dt><dd>${esc(engraveBox.value.trim())}</dd></div>`;
           const img = this.root.querySelector('media-gallery .product__media-item.is-active img') || this.root.querySelector('media-gallery img');
           const title = this.root.querySelector('.product__title h1') || this.root.querySelector('h1');
           if (!this.remind) {
@@ -268,6 +281,60 @@
           this.remind.hidden = true;
           document.documentElement.classList.remove('cj-remind-open');
           if (back && this.lastFocus) this.lastFocus.focus({ preventScroll: true });
+        }
+
+        // The piece and the engraving in one request (Dawn's form adds one item only); the drawer opens as usual.
+        addWithEngraving(form, engrave) {
+          const data = new FormData(form);
+          const properties = {};
+          data.forEach((value, key) => {
+            const m = key.match(/^properties\[(.+)\]$/);
+            if (m && value) properties[m[1]] = value;
+          });
+          properties['Гравиране'] = engrave.text;
+          const title = this.root.querySelector('.product__title h1') || this.root.querySelector('h1');
+          const items = [
+            { id: Number(data.get('id')), quantity: Number(data.get('quantity')) || 1, properties },
+            { id: engrave.id, quantity: 1, properties: { 'Бижу': title ? title.textContent.trim() : '', 'Текст': engrave.text } },
+          ];
+          const button = this.mainButton();
+          const drawer = document.querySelector('cart-drawer');
+          const body = { items };
+          if (drawer) {
+            body.sections = drawer.getSectionsToRender().map((section) => section.id);
+            body.sections_url = window.location.pathname;
+          }
+          if (button) {
+            button.setAttribute('aria-disabled', 'true');
+            button.classList.add('loading');
+          }
+          const wrap = this.root.querySelector('.product-form__error-message-wrapper');
+          fetch(`${window.routes ? window.routes.cart_add_url : '/cart/add'}.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(body),
+          })
+            .then((response) => response.json())
+            .then((response) => {
+              if (response.status) throw new Error(response.description || response.message);
+              if (wrap) wrap.hidden = true;
+              if (!drawer) {
+                window.location = window.routes ? window.routes.cart_url : '/cart';
+                return;
+              }
+              drawer.classList.remove('is-empty');
+              drawer.renderContents(response);
+            })
+            .catch((error) => {
+              if (!wrap) return;
+              wrap.hidden = false;
+              wrap.querySelector('.product-form__error-message').textContent = error.message || 'Нещо се обърка. Моля, опитайте отново.';
+            })
+            .finally(() => {
+              if (!button) return;
+              button.removeAttribute('aria-disabled');
+              button.classList.remove('loading');
+            });
         }
 
         mainButton() {

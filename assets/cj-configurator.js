@@ -798,10 +798,23 @@ if (!customElements.get('cj-configurator')) {
             <ul class="cj-sheet__set-list" role="list">${cards}</ul></div>`;
         }
 
+        // Engraving (2026-12-22): its row lives in a hidden holder and is moved into the box, so the text survives.
+        const engrave = this.querySelector('[data-cj-engrave]');
+        const holder = this.querySelector('[data-cj-engrave-holder]');
+        if (engrave && holder) {
+          holder.appendChild(engrave);
+          html += '<div class="cj-sheet__block" data-cj-engrave-slot><p class="cj-sheet__label">Гравиране</p></div>';
+        }
         if (this.variant.available) {
           html += `<p class="cj-sheet__delivery"><strong>Доставка:</strong> 3–5 работни дни</p>`;
         }
         this.sheet.querySelector('[data-cj-sheet-body]').innerHTML = html;
+        const slot = this.sheet.querySelector('[data-cj-engrave-slot]');
+        if (slot && engrave) slot.appendChild(engrave);
+        if (!this.engraveWatch) {
+          this.engraveWatch = true;
+          this.sheet.addEventListener('cj-engrave-change', () => this.sheetTotal());
+        }
         this.sheetError('');
         this.sheetTotal();
         this.lastFocus = document.activeElement;
@@ -872,6 +885,7 @@ if (!customElements.get('cj-configurator')) {
         this.sheet.querySelectorAll('[data-cj-set-pick][aria-pressed="true"]').forEach((b) => {
           total += this.setItems[Number(b.dataset.cjSetPick)].variant.price;
         });
+        if (window.cjEngraving) total += window.cjEngraving.price(this.sheet);
         this.sheet.querySelector('[data-cj-sheet-total]').textContent = this.money(total);
         const free = this.sheet.querySelector('[data-cj-sheet-free]');
         if (free) free.hidden = total < 50000;
@@ -891,8 +905,15 @@ if (!customElements.get('cj-configurator')) {
           this.sheetError('Моля, изберете размер.');
           return;
         }
+        const engrave = window.cjEngraving ? window.cjEngraving.read(this.sheet) : null;
+        if (engrave && engrave.error) return;
         const items = [{ id: this.variant.id, quantity: 1 }];
         if (size) items[0].properties = { Размер: size.value };
+        if (engrave) {
+          items[0].properties = Object.assign(items[0].properties || {}, { Гравиране: engrave.text });
+          const title = this.piece.querySelector('.cj-config__title');
+          items.push({ id: engrave.id, quantity: 1, properties: { Бижу: title ? title.textContent.trim() : '', Текст: engrave.text } });
+        }
         const chain = this.piece.querySelector('[data-cj-chain]');
         if (chain && !chain.hidden && chain.querySelector('input').checked) items.push({ id: Number(chain.dataset.cjChain), quantity: 1 });
 

@@ -11,6 +11,12 @@
 {%- endcomment -%}
 {%- liquid
   assign cj_item = cart.items.first
+  for cj_it in cart.items
+    if cj_it.product.type != 'Услуга'
+      assign cj_item = cj_it
+      break
+    endif
+  endfor
   assign cj_set = cj_item.product.metafields.custom.komplekt.value
   assign cj_in_cart = cart.items | map: 'product_id' | join: ','
   assign cj_in_cart = ',' | append: cj_in_cart | append: ','

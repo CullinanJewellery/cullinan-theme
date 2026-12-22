@@ -60,6 +60,7 @@
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
         {%- endif -%}
 
+        {%- render 'cj-engraving', product: product, id: section_id -%}
         <div class="product-form__buttons cj-buy-row">
           {%- liquid
             assign check_against_inventory = true

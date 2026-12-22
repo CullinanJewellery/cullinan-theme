@@ -1,0 +1,107 @@
+{%- comment -%}
+  Engraving on the product page and in the configurator's finishing box (2026-12-22, owner: "12 euro for everything,
+  make the text box or by clicking on it"). One row „Добавете гравиране +€12“; a tap opens a text box (25 characters,
+  counter), the hint „Име, дата или кратко послание.“ and the returns policy's rule „Бижутата с гравиране не могат да
+  бъдат върнати.“ (published refund policy, „Бижута, които не могат да бъдат върнати“). Tapping the row again removes
+  it. The €12 is the hidden product „Гравиране“ (handle gravirane, type Услуга), added as its own cart line next to
+  the piece, with the piece's name and the text; the piece's line gets „Гравиране: <text>“ too. Adding is done by
+  snippets/cj-buy-helpers.liquid (product page) and assets/cj-configurator.js (finishing box) through
+  window.cjEngraving.read(). Prints nothing until that product exists and can be bought, and nothing for chains.
+  The 25-character limit is ours, to be confirmed by the owner.
+
+  Accepts:
+  - product: {Object} the piece (optional; chains and services get no row)
+  - id: {String} unique suffix for ids
+
+  Usage:
+  {% render 'cj-engraving', product: product, id: section.id %}
+{%- endcomment -%}
+{%- liquid
+  assign cj_eng = all_products['gravirane']
+  assign cj_eng_v = cj_eng.selected_or_first_available_variant
+  assign cj_eng_ok = true
+  if cj_eng == blank or cj_eng_v == blank or cj_eng_v.available == false
+    assign cj_eng_ok = false
+  endif
+  if product.type == 'Верижка' or product.type == 'Услуга'
+    assign cj_eng_ok = false
+  endif
+-%}
+{%- if cj_eng_ok -%}
+  <div class="cj-engrave" data-cj-engrave="{{ cj_eng_v.id }}" data-cj-engrave-price="{{ cj_eng_v.price }}">
+    <button type="button" class="cj-engrave__toggle" aria-expanded="false" aria-controls="CjEngrave-{{ id }}">
+      <span class="cj-engrave__box" aria-hidden="true"></span>
+      <span class="cj-engrave__label">Добавете гравиране</span>
+      <span class="cj-engrave__price">+{{ cj_eng_v.price | money_without_trailing_zeros }}</span>
+    </button>
+    <div class="cj-engrave__panel" id="CjEngrave-{{ id }}" hidden>
+      <label class="cj-engrave__field-label" for="CjEngraveText-{{ id }}">Текст за гравиране</label>
+      <input
+        type="text"
+        class="cj-engrave__input"
+        id="CjEngraveText-{{ id }}"
+        maxlength="25"
+        autocomplete="off"
+        placeholder="Например: Мария 21.12.2026"
+        data-cj-engrave-text
+      >
+      <p class="cj-engrave__meta">
+        <span>Име, дата или кратко послание.</span>
+        <span data-cj-engrave-count>0 / 25</span>
+      </p>
+      <p class="cj-engrave__error" data-cj-engrave-error role="alert" hidden></p>
+      <p class="cj-engrave__note">Бижутата с гравиране не могат да бъдат върнати.</p>
+    </div>
+  </div>
+  <script>
+    if (!window.cjEngraving) {
+      window.cjEngraving = {
+        // { item: {id, text} } when engraving is on and written, { error } when on and empty, null when off.
+        read(scope) {
+          const box = scope && scope.querySelector('[data-cj-engrave]');
+          if (!box || box.querySelector('.cj-engrave__toggle').getAttribute('aria-expanded') !== 'true') return null;
+          const input = box.querySelector('[data-cj-engrave-text]');
+          const text = input.value.trim();
+          const error = box.querySelector('[data-cj-engrave-error]');
+          if (!text) {
+            error.textContent = 'Моля, напишете текста за гравиране.';
+            error.hidden = false;
+            input.setAttribute('aria-invalid', 'true');
+            const top = box.getBoundingClientRect().top + window.scrollY - 120;
+            if (!box.closest('[data-cj-sheet]')) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            else box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            input.focus({ preventScroll: true });
+            return { error: true };
+          }
+          return { id: Number(box.dataset.cjEngrave), price: Number(box.dataset.cjEngravePrice), text };
+        },
+        price(scope) {
+          const box = scope && scope.querySelector('[data-cj-engrave]');
+          return box && box.querySelector('.cj-engrave__toggle').getAttribute('aria-expanded') === 'true' ? Number(box.dataset.cjEngravePrice) : 0;
+        },
+      };
+      document.addEventListener('click', (event) => {
+        const toggle = event.target.closest('.cj-engrave__toggle');
+        if (!toggle) return;
+        const box = toggle.closest('[data-cj-engrave]');
+        const on = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(on));
+        box.classList.toggle('is-on', on);
+        box.querySelector('.cj-engrave__panel').hidden = !on;
+        if (on) box.querySelector('[data-cj-engrave-text]').focus({ preventScroll: true });
+        box.dispatchEvent(new CustomEvent('cj-engrave-change', { bubbles: true }));
+      });
+      document.addEventListener('input', (event) => {
+        const input = event.target.closest('[data-cj-engrave-text]');
+        if (!input) return;
+        const box = input.closest('[data-cj-engrave]');
+        box.querySelector('[data-cj-engrave-count]').textContent = `${input.value.length} / 25`;
+        const error = box.querySelector('[data-cj-engrave-error]');
+        if (input.value.trim()) {
+          error.hidden = true;
+          input.removeAttribute('aria-invalid');
+        }
+      });
+    }
+  </script>
+{%- endif -%}

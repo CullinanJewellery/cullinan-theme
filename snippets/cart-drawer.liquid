@@ -494,11 +494,21 @@
             {%- endcomment -%}
             {%- liquid
               assign cj_cart_ids = cart.items | map: 'product_id' | join: ','
-              assign cj_recs_from = cart.items.first.product_id
+              comment
+                The newest piece, not the engraving line (type Услуга, 2026-12-22).
+              endcomment
+              assign cj_first_item = cart.items.first
+              for cj_it in cart.items
+                if cj_it.product.type != 'Услуга'
+                  assign cj_first_item = cj_it
+                  break
+                endif
+              endfor
+              assign cj_recs_from = cj_first_item.product_id
               comment
                 The set's pieces are offered in „Допълнете комплекта“ just above, so not again here.
               endcomment
-              assign cj_set_ids = cart.items.first.product.metafields.custom.komplekt.value.products | map: 'id' | join: ','
+              assign cj_set_ids = cj_first_item.product.metafields.custom.komplekt.value.products | map: 'id' | join: ','
               if cj_set_ids != blank
                 assign cj_cart_ids = cj_cart_ids | append: ',' | append: cj_set_ids
               endif

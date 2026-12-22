@@ -169,6 +169,8 @@
     The finishing box (version 3, owner: "when you click add in the cart … open another box … so you can finish …
     the whole configuration"). Filled by the script from the choices on the page.
   {%- endcomment -%}
+  {%- comment -%} Engraving (snippets/cj-engraving.liquid): kept here, moved into the finishing box when it opens. {%- endcomment -%}
+  <div hidden data-cj-engrave-holder>{%- render 'cj-engraving', id: 'cj-sheet' -%}</div>
   <div class="cj-sheet" data-cj-sheet hidden>
     <div class="cj-sheet__shade" data-cj-close></div>
     <div class="cj-sheet__box" role="dialog" aria-modal="true" aria-labelledby="CjSheetTitle-{{ section.id }}" tabindex="-1">

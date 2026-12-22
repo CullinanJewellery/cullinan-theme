@@ -60,7 +60,7 @@
         draw(products) {
           const ex = this.dataset.exclude;
           const list = products
-            .filter((p) => p.available && p.price > 0 && ex.indexOf(',' + p.id + ',') === -1)
+            .filter((p) => p.available && p.price > 0 && p.type !== 'Услуга' && ex.indexOf(',' + p.id + ',') === -1)
             .slice(0, 8);
           if (!list.length) {
             this.hidden = true;

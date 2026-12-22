@@ -28,7 +28,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
 - White gold: polished, then rhodium plated as the last step, which makes it shine more; yellow and rose gold are
   polished (owner, 2026-10-12, from the atelier). Material cards may say each gold is „създадено да запазва
   блясъка си“ (owner's own wording, 2026-10-12).
-- Engraving on request (name, date or message); terms unknown.
+- Engraving on request (name, date or message): **€12 for every piece** (owner, 2026-12-22); hidden product „Гравиране“ (handle gravirane); the 25-character limit is ours, not yet confirmed.
 - A chain can be added to a pendant if the customer wants one, chosen like the parts of a set (owner, 2026-11-10); chain price and kinds not yet given, so never say a chain is included. **Owner, 2026-12-19:** four 14K yellow chains for the site (1.5 / 1.35 / 5 / 1.5 g; `photography/pieces/59-chains.md`); they are bought, not made by the atelier, so never call a chain handmade; yellow gold only for now (owner, same day), photos approved, each called simply „Верижка“ (no model names); lengths and prices still open.
 - Some pieces are ready, others are made to order (owner, 2026-11-11, replacing „3–20 работни дни“ of 2026-11-03): pieces in
   stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). **Owner, 2026-12-12 (latest):** every product line says 3–5; made to order is 3–20 working days in the policies, tab and FAQ. The
@@ -49,9 +49,9 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   the customer pays return shipping and a refused parcel, unless it is our mistake; warranty 14 days, covering a
   stone that falls out and a broken clasp; every customer period is 14 calendar days (owner: no more than the law); complaints answered within 2 working days;
   exchange: our mistake, we pay both ways; theirs, a piece of the same price or the same piece in another size (they
-  pay the extra gold), delivery theirs; made-to-size or engraved pieces are not exchanged. State none of this on the site until the policy is published.
+  pay the extra gold), delivery theirs; made-to-size or engraved pieces are not exchanged. The refund policy is **published** in Shopify (/policies/refund-policy, checked 2026-12-22), so its terms may be stated, worded as it words them.
 - **Owner, 2026-11-11**: delivery is free on orders over €500; below that the price depends on the order (no figure
-  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones (owner, 2026-12-14): „we work with all kind of stones“, customers can order whatever stone they want. (2026-11-30): most are synthetic;
+  given). Every piece arrives in a box. Resizing: some rings can be resized, some cannot (owner, 2026-12-22, replacing „cannot“ of 2026-11-16); never promise either; a wrong size is exchanged by the published refund policy. Stones (owner, 2026-12-14): „we work with all kind of stones“, customers can order whatever stone they want. (2026-11-30): most are synthetic;
   the coloured ones are believed to be cubic zirconia, written „цирконий“ („Бял / Червен / Зелен цирконий“, „в цвят рубин“
   only as a colour), never „рубин“ / „изумруд“ in a piece's own name or details. **Owner, 2026-12-13:** the menu and collections are called
   Рубини, Изумруди, Сапфири and hold the pieces with red, green and blue stones (real ones can be ordered); never rename
