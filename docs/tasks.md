@@ -74,6 +74,7 @@ payment-provider or checkout setting is to be changed from here.**
 | Method | Status in the Admin | Notes |
 |---|---|---|
 | Shopify Payments | **Accepting payments** (2026-12-22) | Company account added, payouts from 26.12; residential-address document (bank statement from a Postbank branch) still to upload if Shopify asks; test order in test mode still to do |
+| Shopify billing (2026-12-22) | VAT BG208990435 verified in VIES; billing name CULLINAN JEWELRY Ltd., бул. „Васил Левски“ 21 | Company Visa Business (debit) failed Shopify's card check; owner to call Postbank, or pay via PayPal with that card; then buy cullinanjewellery.com (Settings → Domains, €15 credit) and download the invoice; owner's 2-step login set up |
 | PayPal | "Setup incomplete" | Footer was showing its icon automatically |
 | Cash on delivery (Manual payment methods) | „Active“ (seen 2026-12-22), **not tested** | The intended method; its checkout configuration is unverified |
 
