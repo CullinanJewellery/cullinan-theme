@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — „Синджир“ instead of „Верижка“ everywhere
+
+Owner: "i don't want the name to be верижка no where i want it to be синджири, синджирче, синджир".
+- Theme: every visible word („Добавете синджир“, „Подходящ синджир“, „Вижте синджирите“, „със синджир“, label
+  „Синджир“); type checks accept `Синджир` (and still `Верижка`), the chains link uses collection `синджири`
+  (falls back to `верижки`).
+- Shopify (CLI): titles Синджирче (1, 2, 4) / Синджир (3, the heavier); type Синджир; texts and SEO titles; 53
+  pendant texts „Продава се без синджир“; collection Верижки → Синджири (handle синджири, rule type = Синджир,
+  SEO „Златни синджири“); the Висулки collection text; handles verizhka-N → sindzhirche-…/sindzhir-… with
+  redirects; the admin field custom.verizhka named „Подходящ синджир“ (key kept). Main menu item renamed in Admin.
+  Backup of the old texts: tools/out/chains-rename-before-2026-12-22.json.
+- Way back: restore from that backup with productUpdate; rename collection and menu item back.
+
+
 ## 2026-12-22 — Full site check before launch
 
 Owner: "do the full check of the site". On the real store (draft theme, signed-in preview):
