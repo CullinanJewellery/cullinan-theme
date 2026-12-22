@@ -1693,3 +1693,18 @@ html body .cj-config__more.link:hover {
     gap: 2rem;
   }
 }
+
+/* Ring sizes (2026-12-22, owner: helpers that make customers sure of their choice): one quiet line under the
+   sizes, the owner's rule of 2026-11-16 (rings cannot be resized after they are made). */
+.cj-config__size-note {
+  margin: 1rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: rgba(42, 30, 26, 0.7);
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__size-note {
+    text-align: center;
+  }
+}

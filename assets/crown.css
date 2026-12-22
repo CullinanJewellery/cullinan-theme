@@ -13100,3 +13100,13 @@ html body .cj-remind__shade {
     transition: none;
   }
 }
+
+/* Rings: the rule under the sizes (snippets/cj-buy-helpers.liquid 4, 2026-12-22). */
+html body .cj-size-row__rule {
+  flex-basis: 100%;
+  width: 100%;
+  margin: 1rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: rgba(42, 30, 26, 0.7);
+}

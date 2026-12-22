@@ -208,6 +208,9 @@
       {%- if cj_many -%}
         <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ o.values.size | minus: 9 }})</button>
       {%- endif -%}
+      {%- if o_label == 'Размер' and p.type contains 'Пръстен' -%}
+        <p class="cj-config__size-note">Пръстените не могат да се преоразмеряват след изработка.</p>
+      {%- endif -%}
     </fieldset>
     {%- if cj_split -%}
       {%- liquid
@@ -278,6 +281,9 @@
       </div>
       {%- if cj_sizes.size > 10 -%}
         <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ cj_sizes.size | minus: 9 }})</button>
+      {%- endif -%}
+      {%- if p.type contains 'Пръстен' -%}
+        <p class="cj-config__size-note">Пръстените не могат да се преоразмеряват след изработка.</p>
       {%- endif -%}
     </fieldset>
   {%- endif -%}

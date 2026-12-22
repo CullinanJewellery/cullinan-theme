@@ -11,6 +11,7 @@
      disabled) and presses it, so the size check, the natural-stone mode and the cart drawer all work as before. Hidden
      wherever the page's own buy row is hidden.
 
+  4. Rings: „Пръстените не могат да се преоразмеряват след изработка.“ under the sizes (2026-12-22, the owner's rule of 2026-11-16).
   3. „Вашият избор“ before adding (2026-12-22, owner: what the configurator shows for choices left as they were, on
      the product page too). When the size is fine but the metal or the stone was never touched, „Добави в
      количката“ opens a small box: the photo, the name, every choice, a ruby dot after the ones left as they were and
@@ -26,7 +27,7 @@
   Usage:
   {% render 'cj-buy-helpers', product: product, section_id: section.id %}
 {%- endcomment -%}
-<cj-buy-helpers data-section="{{ section_id }}">
+<cj-buy-helpers data-section="{{ section_id }}"{% if product.type contains 'Пръстен' %} data-ring{% endif %}>
   <div class="cj-sticky-buy" hidden>
     <div class="cj-sticky-buy__copy">
       <p class="cj-sticky-buy__title">{{ product.title | escape }}</p>
@@ -134,6 +135,13 @@
           const row = this.sizeRow();
           if (!row) return;
           row.classList.add('cj-size-row');
+          // Rings: one quiet line under the sizes (2026-12-22; the owner's rule of 2026-11-16).
+          if (this.hasAttribute('data-ring') && !row.querySelector('.cj-size-row__rule')) {
+            const rule = document.createElement('p');
+            rule.className = 'cj-size-row__rule';
+            rule.textContent = 'Пръстените не могат да се преоразмеряват след изработка.';
+            row.appendChild(rule);
+          }
           row.classList.toggle('cj-size-row--pending', this.root.dataset.cjSizePicked !== 'true');
           if (this.root.dataset.cjSizePicked === 'true') {
             const note = row.querySelector('.cj-size-row__note');

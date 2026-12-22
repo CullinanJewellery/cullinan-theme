@@ -8,6 +8,18 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Rings: „Пръстените не могат да се преоразмеряват след изработка.“ under the sizes
+
+Owner: more helpers where they are needed, not overdone, so customers are sure they chose everything as they
+wanted. A look at the buying path: the costliest mistake left is a wrong ring size, and the rule (owner,
+2026-11-16) was only in the FAQ. One quiet grey line under the ring sizes, product page
+(`snippets/cj-buy-helpers.liquid`, added by script into the size row; style `assets/crown.css`) and configurator
+(`snippets/cj-config-panel.liquid`, `.cj-config__size-note` in `assets/section-cj-configurator.css`). Only on
+products whose type contains „Пръстен“. Looked at and not added: engraving and chain choices (terms, lengths and
+prices not given yet), a returns line (policy not published).
+Way back: remove the two note blocks and their styles.
+
+
 ## 2026-12-22 — Product page: only the size is required; „Вашият избор“ for choices left as they were
 
 Owner: "in the product page it gets you back when you didn't pick anything, make it only for the size … and make the
