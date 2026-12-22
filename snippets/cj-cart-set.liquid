@@ -51,7 +51,7 @@
     {%- assign cj_count = 0 -%}
     {%- for sp in cj_set.products limit: 12 -%}
       {%- liquid
-        if cj_count >= 6 or sp.type == 'Верижка' or sp.available == false
+        if cj_count >= 6 or sp.type == 'Синджир' or sp.type == 'Верижка' or sp.available == false
           continue
         endif
         assign sp_key = ',' | append: sp.id | append: ','

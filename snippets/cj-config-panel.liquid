@@ -9,7 +9,7 @@
     every other option (size, Големина, Плочка, Обков …): pills.
   - Ring sizes kept as a note on the order (product metafield custom.ring_sizes, as snippets/cj-order-sizes.liquid):
     pills sent as the line property „Размер“; a size must be chosen before the piece goes in the cart.
-  - Pendants and crosses with a chosen chain (custom.verizhka): „Добавете верижка“, added as its own cart line;
+  - Pendants and crosses with a chosen chain (custom.verizhka): „Добавете синджир“, added as its own cart line;
     hidden while a silver material is chosen (the chain is yellow gold only, owner 2026-12-19).
   - No engraving field: its terms and price are not confirmed.
 
@@ -65,7 +65,7 @@
       {%- if cj_set != blank -%}
         {%- assign cj_set_first = true -%}
         {%- for sp in cj_set.products limit: 8 -%}
-          {%- if sp.id == p.id or sp.available == false or sp.type == 'Верижка' -%}{%- continue -%}{%- endif -%}
+          {%- if sp.id == p.id or sp.available == false or sp.type == 'Синджир' or sp.type == 'Верижка' -%}{%- continue -%}{%- endif -%}
           {%- unless cj_set_first -%},{%- endunless -%}
           {%- assign cj_set_first = false -%}
           {
@@ -291,7 +291,7 @@
   {%- if cj_chain != blank and cj_chain.selected_or_first_available_variant.available -%}
     {%- assign chain_v = cj_chain.selected_or_first_available_variant -%}
     <div class="cj-config__group cj-config__chain" data-cj-chain="{{ chain_v.id }}" data-cj-chain-price="{{ chain_v.price }}">
-      <p class="cj-config__legend"><span class="cj-config__label">Верижка</span></p>
+      <p class="cj-config__legend"><span class="cj-config__label">Синджир</span></p>
       <label class="cj-config__chain-row">
         <input type="checkbox" name="cj-chain-{{ p.id }}">
         {%- if cj_chain.featured_media -%}
@@ -305,11 +305,11 @@
           >
         {%- endif -%}
         <span class="cj-config__chain-words">
-          <span>Добавете верижка</span>
+          <span>Добавете синджир</span>
           <span class="cj-config__chain-price">{{ chain_v.price | money_without_trailing_zeros }}</span>
         </span>
       </label>
-      <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">Вижте верижката</a>
+      <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">Вижте синджира</a>
     </div>
   {%- endif -%}
 

@@ -45,7 +45,7 @@
 {%- endcomment -%}
 {%- liquid
   assign cj_chain = false
-  if product.type == 'Верижка' or collection.handle == 'верижки' and template.name == 'collection'
+  if product.type == 'Синджир' or product.type == 'Верижка' or collection.handle == 'синджири' or collection.handle == 'верижки' and template.name == 'collection'
     assign cj_chain = true
   endif
 -%}

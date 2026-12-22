@@ -639,7 +639,7 @@ if (!customElements.get('cj-configurator')) {
         const size = this.piece.querySelector('[data-cj-size] input:checked');
         if (size) words.push(`размер ${size.value}`);
         words.forEach((w, i) => { if (/^\d+$/.test(w)) words[i] = `размер ${w}`; });
-        if (withChain) words.push('с верижка');
+        if (withChain) words.push('със синджир');
         this.piece.querySelector('[data-cj-now]').textContent = words.join(', ');
 
         const extra = withChain ? Number(chain.dataset.cjChainPrice) : 0;
@@ -767,10 +767,10 @@ if (!customElements.get('cj-configurator')) {
         const chain = this.piece.querySelector('[data-cj-chain]');
         if (chain && !chain.hidden) {
           const photo = chain.querySelector('img');
-          html += `<div class="cj-sheet__block"><p class="cj-sheet__label">Верижка</p><label class="cj-config__chain-row">
+          html += `<div class="cj-sheet__block"><p class="cj-sheet__label">Синджир</p><label class="cj-config__chain-row">
             <input type="checkbox" data-cj-sheet-chain${chain.querySelector('input').checked ? ' checked' : ''}>
             ${photo ? `<img class="cj-config__chain-photo" src="${esc(photo.src)}" alt="" width="80" height="80">` : ''}
-            <span class="cj-config__chain-words"><span>Добавете верижка</span><span class="cj-config__chain-price">${esc(
+            <span class="cj-config__chain-words"><span>Добавете синджир</span><span class="cj-config__chain-price">${esc(
               this.money(Number(chain.dataset.cjChainPrice))
             )}</span></span></label></div>`;
         }

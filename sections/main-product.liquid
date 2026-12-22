@@ -1444,7 +1444,11 @@
                         comment
                           No engraving on a chain (2026-12-19).
                         endcomment
-                        if product.type == 'Верижка' and line_icon == 'engraving-pen'
+                        assign cj_is_chain = false
+                        if product.type == 'Синджир' or product.type == 'Верижка'
+                          assign cj_is_chain = true
+                        endif
+                        if cj_is_chain and line_icon == 'engraving-pen'
                           assign line_text = ''
                         endif
                       -%}

@@ -21,7 +21,7 @@
     {%- paginate cj_best.products by 250 -%}
       {%- liquid
         assign cj_sorted = cj_best.products | sort: 'price' | reverse
-        assign cj_skip = '|Верижка|Лъжичка|Вилица|Щипка за вратовръзка|'
+        assign cj_skip = '|Синджир|Верижка|Лъжичка|Вилица|Щипка за вратовръзка|'
         assign cj_picked = '|'
         assign cj_count = 0
         assign cj_kinds = 'Пръстен,Обеци,Висулка,Гривна,Кръст' | split: ','

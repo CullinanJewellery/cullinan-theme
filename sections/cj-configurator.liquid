@@ -65,7 +65,7 @@
   {%- paginate collection.products by 120 -%}
     {%- capture cj_cards -%}
       {%- for p in collection.products -%}
-        {%- if p.type == 'Верижка' or p.variants.size < 2 -%}{%- continue -%}{%- endif -%}
+        {%- if p.type == 'Синджир' or p.type == 'Верижка' or p.variants.size < 2 -%}{%- continue -%}{%- endif -%}
         {%- assign cj_pieces_count = cj_pieces_count | plus: 1 -%}
         {%- assign t = p.type | strip -%}
         {%- assign t_key = '|' | append: t | append: '|' -%}

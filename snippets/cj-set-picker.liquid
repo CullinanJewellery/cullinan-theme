@@ -16,9 +16,9 @@
 
   Chains (2026-12-19, owner: "when someone is where are the pending to apear like for the sets and if there are
   sets this to apear there"; then: "put one variant for chain supposed on the weight of the jewelry"): on a pendant or
-  a cross the same panel ends with „Подходяща верижка“ and one chain, chosen by the pendant's weight: the product
+  a cross the same panel ends with „Подходящ синджир“ and one chain, chosen by the pendant's weight: the product
   metafield custom.verizhka, filled by tools/assign-chains.mjs and free to change in admin. Empty: no chain. With a set
-  it comes under the set's rows, without one it is the whole panel; „Вижте верижките“ opens all of them. The row tells
+  it comes under the set's rows, without one it is the whole panel; „Вижте синджирите“ opens all of them. The row tells
   the chain's weight (variant custom.weight_g) and is a link, as the set's rows. Hidden while silver is chosen (owner,
   2026-12-19): the chains are gold. The panel is still printed then, empty without a set (crown.css hides it), so
   product-info.js can bring the chain back when a gold is chosen.
@@ -224,8 +224,8 @@
     {%- endif -%}
     {%- if chain_count > 0 -%}
       <div class="cj-set-picker__head{% if set_count > 0 %} cj-set-picker__head--chains{% endif %}">
-        <p class="cj-set-picker__legend" id="CjChainLegend-{{ section_id }}">Подходяща верижка</p>
-        <a class="cj-set-picker__all" href="{{ collections['верижки'].url }}">Вижте верижките</a>
+        <p class="cj-set-picker__legend" id="CjChainLegend-{{ section_id }}">Подходящ синджир</p>
+        {%- assign cj_chains_coll = collections['синджири'] | default: collections['верижки'] -%}<a class="cj-set-picker__all" href="{{ cj_chains_coll.url }}">Вижте синджирите</a>
       </div>
       <ul class="cj-set-picker__list" role="list" aria-labelledby="CjChainLegend-{{ section_id }}">
         {%- liquid
