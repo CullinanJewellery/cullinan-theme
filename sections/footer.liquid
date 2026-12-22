@@ -556,7 +556,9 @@
           <div class="footer__payment">
             <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
             <ul class="list list-payment" role="list">
+              {%- comment -%} PayPal's account is not set up (2026-12-22), so its logo is left out. {%- endcomment -%}
               {%- for type in shop.enabled_payment_types -%}
+                {%- if type == 'paypal' -%}{%- continue -%}{%- endif -%}
                 <li class="list-payment__item">
                   {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
                 </li>
