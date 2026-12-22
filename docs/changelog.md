@@ -8,6 +8,26 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-22 — Full site check before launch
+
+Owner: "do the full check of the site". On the real store (draft theme, signed-in preview):
+- Scan of 397 pages (every product, collection, linked page, policy, cart, search): every page loads, no Liquid
+  errors, no missing translations, no „Спиди“, „хипоалергенно“, nickel, free cleaning/repair, Christmas deadline or
+  €0 price (the one „€0“ hit is the price slider's lower end). 135 products: all priced, all with photos, all with
+  a type; no chain called handmade; no „рубин/изумруд“ in names. Every link works.
+- 15 collections are empty (опал, оникс, топаз, цитрин, диаманти groups); nothing links to them. Left as they are.
+- Google: all 241 products/collections/homepage have a description; the only duplicate title was the four chains →
+  their SEO titles now name the links (Admin, `productUpdate seo.title`): издължени / правоъгълни / преплетени /
+  квадратни брънки. Way back: set them back to „Верижка от 14К жълто злато“.
+- Policies (shipping, terms, privacy, refund, legal notice) match the facts: Econt only, 3–5 / 3–20 days, free over
+  €500, cash on delivery and card.
+- Looked at on computer and phone (390px): homepage, collection, product page, menu, cart, configurator; no sideways
+  overflow.
+Still open for launch (not theme work): Econt contract → cash on delivery in Payments, Econt office delivery, a test
+order; Shopify Payments; domain; „Гравиране“ on the Online Store channel; after 25 December the homepage „Коледа“
+banner is out of season.
+
+
 ## 2026-12-22 — Engraving €12 on every piece; ring-size line follows the refund policy
 
 Owner: "some can [be resized] some cannot, and if someone made a mistake he can choose another thing for the same
