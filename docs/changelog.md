@@ -13,7 +13,7 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 The owner completed Shopify Payments onboarding (company „Кулинан Джулари“ ЕООД, registry extract uploaded, ID
 uploaded; residential-address document not yet). Status: „Accepting payments“; payouts to the company's Eurobank
 Bulgaria (Postbank) EUR account, paused until 26.12 after the new account (normal). CLAUDE.md and tasks A2 updated.
-Not done yet: footer payment icons (still hidden), test order in Shopify Payments test mode, COD test after Econt.
+Footer payment logos shown again (`payment_enable: true`; PayPal skipped in `sections/footer.liquid` while its account is incomplete; way back: set false). Not done yet: test order in Shopify Payments test mode, COD test after Econt.
 
 
 ## 2026-12-22 — „Синджир“ instead of „Верижка“ everywhere
