@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Footer: „Последвайте в shop“ under the card logos **(owner)**
+
+Owner: it "looks ugly where it stands and it is positioned bad". Shopify shows the button since Shopify Payments is on;
+it stood in the newsletter column, touching the social circles. Now centred under the card logos (`sections/footer.liquid`,
+`.footer__follow-on-shop--bottom` in `assets/section-footer.css`). To hide it: theme editor → Footer → Follow on Shop
+off. Way back: revert the commit.
+
 ## 2026-12-25 — Selling check of the main pages: size asked in the configurator, homepage row led by the finer pieces
 
 Owner: "for the others pages can you see if they are good and use more tactics and even for this one". Homepage,

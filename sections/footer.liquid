@@ -129,7 +129,7 @@
       {%- comment -%}
         The newsletter signup is the first item in the row of link columns, next to
         Нека ви помогнем, at the owner's request (2026-09-17). Captured so the row can
-        count it; empty when the signup is off and Follow on Shop does not show.
+        count it; empty when the signup is off.
       {%- endcomment -%}
       {%- capture footer_subscribe -%}
           {%- if section.settings.newsletter_enable -%}
@@ -227,12 +227,6 @@
               {%- if has_social_icons -%}
                 {%- render 'social-icons', class: 'footer-subscribe__social' -%}
               {%- endif -%}
-            </div>
-          {%- endif -%}
-
-          {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
-            <div class="footer__follow-on-shop">
-              {{ shop | login_button: action: 'follow' }}
             </div>
           {%- endif -%}
       {%- endcapture -%}
@@ -564,6 +558,15 @@
                 </li>
               {%- endfor -%}
             </ul>
+          </div>
+        {%- endif -%}
+        {%- comment -%}
+          „Последвайте в shop“ (2026-12-25, owner: "it looks ugly where it stands"): centred under the card logos; it
+          stood in the newsletter column, touching the social circles. Its colour is Shopify's own.
+        {%- endcomment -%}
+        {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
+          <div class="footer__follow-on-shop footer__follow-on-shop--bottom">
+            {{ shop | login_button: action: 'follow' }}
           </div>
         {%- endif -%}
       </div>
