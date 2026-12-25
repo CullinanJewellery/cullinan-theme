@@ -558,7 +558,7 @@
   cursor: default;
 }
 
-/* Size not chosen yet (2026-12-25): the variant's own size does not look chosen, and the button asks for one. */
+/* Size not chosen yet (2026-12-25): the variant's own size does not look chosen, and the button asks for one of them. */
 .cj-config__group.is-pending .cj-config__option input:checked ~ .cj-config__pill {
   border-color: var(--cj-hair);
   background: rgb(255 255 255);
