@@ -45,7 +45,10 @@
                 {%- liquid
                   assign cj_n = cj_pos | plus: 0
                   assign link = section.settings.menu.links[cj_n]
-                  assign menu_key = link.title | strip | downcase
+                  capture menu_key
+                    render 'cj-menu-key', title: link.title
+                  endcapture
+                  assign menu_key = menu_key | strip
                   assign visual_count = 0
                   for block in section.blocks
                     if block.type == 'visual_menu_item'

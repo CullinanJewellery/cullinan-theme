@@ -19,7 +19,10 @@
     </li>
     {%- for link in section.settings.menu.links -%}
       {%- liquid
-        assign menu_key = link.title | strip | downcase
+        capture menu_key
+          render 'cj-menu-key', title: link.title
+        endcapture
+        assign menu_key = menu_key | strip
         assign visual_count = 0
         for block in section.blocks
           if block.type == 'visual_menu_item'

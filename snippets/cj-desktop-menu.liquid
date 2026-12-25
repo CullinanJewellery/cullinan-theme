@@ -176,7 +176,10 @@
                 is left out on computers; the picture is the way there. Phones keep it (header-drawer).
               {%- endcomment -%}
               {%- liquid
-                assign cj_menu_key = link.title | strip | downcase
+                capture cj_menu_key
+                  render 'cj-menu-key', title: link.title
+                endcapture
+                assign cj_menu_key = cj_menu_key | strip
                 assign cj_promo = null
                 for block in section.blocks
                   if block.type == 'mega_menu_promo'
@@ -198,7 +201,7 @@
                 assign cj_label = 'cullinan.ui.all' | t | append: ' ' | append: cj_title_lower
                 assign cj_href = link.url
                 if cj_promo
-                  if cj_promo.settings.label != blank
+                  if cj_promo.settings.label != blank and request.locale.iso_code == 'bg'
                     assign cj_label = cj_promo.settings.label
                   endif
                   if cj_promo.settings.link != blank

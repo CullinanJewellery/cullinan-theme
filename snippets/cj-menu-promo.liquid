@@ -14,10 +14,14 @@
   {% render 'cj-menu-promo', link: link, section: section %}
 {%- endcomment -%}
 {%- liquid
-  assign cj_key = link.title | strip | downcase
+  capture cj_key
+    render 'cj-menu-key', title: link.title
+  endcapture
+  assign cj_key = cj_key | strip
+  assign cj_title_lower = link.title | strip | downcase
   assign cj_img = blank
   assign cj_boxes = blank
-  assign cj_label = 'cullinan.ui.all' | t | append: ' ' | append: cj_key
+  assign cj_label = 'cullinan.ui.all' | t | append: ' ' | append: cj_title_lower
   assign cj_href = link.url
   if link.type == 'collection_link' and link.object.image != blank
     assign cj_img = link.object.image
@@ -29,7 +33,7 @@
         if block.settings.image != blank
           assign cj_img = block.settings.image
         endif
-        if block.settings.label != blank
+        if block.settings.label != blank and request.locale.iso_code == 'bg'
           assign cj_label = block.settings.label
         endif
         if block.settings.link != blank
