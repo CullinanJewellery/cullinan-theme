@@ -320,7 +320,7 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'crown.css' | asset_url | stylesheet_tag }}
-    {%- if request.path contains '/policies/' -%}{{ 'cj-policy.css' | asset_url | stylesheet_tag }}{%- endif -%}
+    {%- if request.path contains '/policies/' or page.handle == 'въпроси-и-отговори' -%}{{ 'cj-policy.css' | asset_url | stylesheet_tag }}{%- endif -%}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}
@@ -416,6 +416,10 @@
                       <li><a href="{{ policy.url }}">{{ policy_label | escape }}</a></li>
                     {%- endif -%}
                   {%- endfor -%}
+                  {%- assign cj_faq_page = pages['въпроси-и-отговори'] -%}
+                  {%- if cj_faq_page.title != blank -%}
+                    <li><a href="{{ cj_faq_page.url }}">{{ cj_faq_page.title | escape }}</a></li>
+                  {%- endif -%}
                 </ul>
               </div>
             </div>

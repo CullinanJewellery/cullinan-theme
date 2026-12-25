@@ -1,0 +1,41 @@
+{%- comment -%}
+  A short buying guide under the pieces of the main collections (2026-12-25, owner's yes): helps the customer choose
+  and gives Google words about the collection. Words: locales, `cullinan.guide` (Bulgarian and English).
+  First page only, never on a filtered list. Look: assets/crown.css „Collection guide“.
+{%- endcomment -%}
+{%- liquid
+  assign guide = ''
+  case collection.handle
+    when 'пръстени'
+      assign guide = 'rings'
+    when 'обеци'
+      assign guide = 'earrings'
+    when 'висулки'
+      assign guide = 'pendants'
+    when 'гривни'
+      assign guide = 'bracelets'
+    when 'комплекти'
+      assign guide = 'sets'
+    when 'кръстове'
+      assign guide = 'crosses'
+    when 'зодии'
+      assign guide = 'zodiac'
+    when 'гривни-с-червен-конец'
+      assign guide = 'thread'
+  endcase
+  assign key = 'cullinan.guide.' | append: guide
+  assign key_title = key | append: '.title'
+  assign key_one = key | append: '.one'
+  assign key_two = key | append: '.two'
+-%}
+{%- if guide != '' and current_page == 1 and template.suffix == blank -%}
+  <section class="cj-guide page-width">
+    <h2 class="cj-guide__title">{{ key_title | t }}</h2>
+    <p>{{ key_one | t }}</p>
+    <p>{{ key_two | t }}</p>
+    {%- assign faq = pages['въпроси-и-отговори'] -%}
+    {%- if faq.title != blank -%}
+      <a class="cj-guide__link" href="{{ faq.url }}">{{ 'cullinan.guide.more' | t }}</a>
+    {%- endif -%}
+  </section>
+{%- endif -%}

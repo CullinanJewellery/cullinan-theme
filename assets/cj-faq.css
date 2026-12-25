@@ -1,0 +1,107 @@
+/* „Въпроси и отговори“ (snippets/cj-faq.liquid), 2026-12-25; the rest of the look is assets/cj-policy.css. */
+.cj-faq [hidden] {
+  display: none !important;
+}
+
+.cj-faq__search {
+  position: relative;
+  max-width: 46rem;
+  margin: 2.4rem auto 0;
+}
+
+.cj-faq__search svg {
+  position: absolute;
+  left: 1.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.cj-faq__search input {
+  width: 100%;
+  height: 4.8rem;
+  padding: 0 1.6rem 0 4.6rem;
+  border: 1px solid rgba(var(--cj-ink), 0.3);
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  font-size: 1.6rem;
+  color: rgb(var(--cj-ink));
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cj-faq__search input::placeholder {
+  color: rgba(var(--cj-ink), 0.65);
+}
+
+.cj-faq__search input:focus-visible {
+  outline: 2px solid rgb(var(--cj-ink));
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.cj-faq .cj-policy__heading {
+  margin-bottom: 0.8rem;
+}
+
+.cj-faq__item {
+  border-bottom: 1px solid rgba(var(--cj-ink), 0.12);
+}
+
+.cj-faq__item:last-child {
+  border-bottom: 0;
+}
+
+.cj-faq__question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.6rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cj-faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.cj-faq__question h3 {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: rgb(var(--cj-ink));
+}
+
+.cj-faq__item[open] .cj-faq__question h3,
+.cj-faq__question:hover h3 {
+  font-weight: 500;
+}
+
+.cj-faq__question::after {
+  content: '';
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.2rem) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.cj-faq__item[open] .cj-faq__question::after {
+  transform: translateY(0.2rem) rotate(-135deg);
+}
+
+.cj-faq__answer {
+  padding: 0 3.2rem 2rem 0;
+}
+
+.cj-faq__none {
+  text-align: center;
+}
