@@ -482,6 +482,9 @@ the product photos as detail references. The AI still makes the whole picture (n
   The shop's own model on ijewel.design (yellow gold, 11th studio light, soft edges, quality Ultra, black background,
   floor hidden) gives the exact design with real reflections, still or turning (turntable MP4, exported at 2160 px on
   the free plan). The AI makes only the scene and its motion; the turning pendant is laid in frame by frame, behind the ribbon.
-- **A piece that moves in a video (owner, 2026-12-25):** it passes in front of the other things, never behind them; one
-  slow eased movement with a gentle sway left and right; it ends straight, facing the camera, and stays still. Kling
-  smears fine openwork while it moves, so take the scene from Kling and the piece from the iJewel turntable.
+- **A piece that moves in a video (owner, 2026-12-25, three rounds):** it must belong to the scene, never slide over a
+  picture. It passes *between* things (behind the loops that are nearer, in front of those farther away), casts its
+  shadow on what is behind it and takes the shadow of what is in front; soft things answer (the ribbon lifts, then
+  springs back); it hangs from its ring and swings with weight. At the end it is in front, straight, facing the camera
+  and still, then it shines. Kling smears fine openwork while it moves, so take the scene from Kling and the piece from
+  the iJewel turntable. Plan each keyframe as "what must be seen now", one change per keyframe; check it on a phone.
