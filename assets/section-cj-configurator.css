@@ -1650,7 +1650,8 @@ html body .cj-config__more.link:hover {
   }
 
   .cj-sheet__foot {
-    padding-bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
+    /* Clear of the screen's edge when the phone hides its toolbar: crown.css „Phone buy bar“. */
+    padding-bottom: calc(1.6rem + clamp(0px, 100dvh - 100svh, 28px));
     box-shadow: 0 -0.6rem 1.6rem rgba(42, 30, 26, 0.06);
   }
 }

@@ -6176,7 +6176,7 @@ html body .facets-wrapper a.active-facets__button:focus-visible .active-facets__
      width), „Изчисти“ under it with a 44px tap height. */
   html body .facets-wrapper .mobile-facets__footer {
     flex-wrap: wrap;
-    padding: 1.6rem 2rem 0.8rem;
+    padding: 1.6rem 2rem calc(0.8rem + clamp(0px, 100dvh - 100svh, 28px)); /* the lift: see the phone buy bar */
   }
 
   html body .facets-wrapper .mobile-facets__footer > * {
@@ -13107,7 +13107,7 @@ html body .cj-remind__shade {
 .cj-remind__foot {
   display: grid;
   gap: 1rem;
-  padding: 0 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
+  padding: 0 2rem calc(2rem + clamp(0px, 100dvh - 100svh, 28px)); /* the lift: see the phone buy bar */
 }
 
 .cj-remind__foot .button {

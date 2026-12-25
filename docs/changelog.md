@@ -15,6 +15,8 @@ the piece's photo (in the chosen metal and stone), the name in ink, the price in
 configurator's ruby button. Same behaviour (shows when the page's own button is off screen, asks for a size).
 Later that day (owner: "when it is down it really bad"): on iPhone, once the browser hides its bottom toolbar, the bar sat on
 the screen's edge; it now lifts its content by up to 28px then (`100dvh - 100svh`).
+The same lift for the other things at a phone's foot: the configurator's finishing box, the reminder box and the filters'
+buttons (`env(safe-area-inset-bottom)` is always 0 on this site: the viewport has no viewport-fit=cover).
 `snippets/cj-buy-helpers.liquid`, `assets/crown.css` „Phone buy bar“. Way back: revert the commit.
 
 ## 2026-12-25 — Footer: „Последвайте в shop“ under the card logos **(owner)**
