@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Full check of the site, phone and computer **(owner)**
+
+Owner: "check everything ... i really meant everything". 242 addresses (every page, collection and product) measured on the
+store at 390 and 1440 px: no sideways scroll, cut or outside texts, broken pictures, dead links or missing translations; the main pages,
+menu, filters, cart panel, search and configurator also looked at. Fixed: `/collections` had the English title
+„Collections“, now „Всички колекции“ (`templates/list-collections.json`; way back: that word). Found, for the owner: the
+sale says −10% on all pieces, but rounded prices make it 5–9% on some variants of 42 pieces.
+
 ## 2026-12-25 — Product page, phones: the buy bar redesigned **(owner)**
 
 Owner, with screenshots of „Венче“: the name, price and button at the bottom "look very bad the design is also ugly". Now
