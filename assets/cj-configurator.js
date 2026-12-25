@@ -525,9 +525,13 @@ if (!customElements.get('cj-configurator')) {
         const box = group.getBoundingClientRect();
         const header = document.querySelector('.section-header');
         const top = header ? Math.max(header.getBoundingClientRect().bottom, 0) : 0;
-        if (box.top < top || box.bottom > window.innerHeight) this.scrollToStep(group);
-        const first = group.querySelector('input');
-        if (first) first.focus({ preventScroll: true });
+        // Only as far as needed, so on computers the photo and the button stay in view.
+        if (box.top < top) this.scrollToStep(group);
+        else if (box.bottom > window.innerHeight)
+          window.scrollBy({ top: box.bottom - window.innerHeight + 24, behavior: this.reduce ? 'auto' : 'smooth' });
+        // The row, not a size: a focus ring round the first size made it look chosen.
+        group.tabIndex = -1;
+        group.focus({ preventScroll: true });
       }
 
       selected() {

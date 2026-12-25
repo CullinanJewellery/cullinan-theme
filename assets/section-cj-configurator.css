@@ -569,6 +569,11 @@
   border-color: var(--cj-ink);
 }
 
+.cj-config__group[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 .cj-config__need {
   margin: 0 0 1rem;
   color: rgb(142 32 32);
