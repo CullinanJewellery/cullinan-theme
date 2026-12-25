@@ -6,8 +6,9 @@
      size row (an option named „Размер“ / „size“) is drawn with nothing chosen and no value after its label, and
      „Добави в количката“ does not add: it scrolls to the sizes and says „Моля, изберете размер.“ Any tap on a size,
      53 included, counts as a choice. The state lives on <product-info>, so Dawn's re-render on a metal change keeps it.
-  2. A buy bar fixed to the bottom of a phone screen (under 750px): name, price and a black „Добави в
-     количката“, shown while the page's own button is off screen. It mirrors that button (its words and whether it is
+  2. A buy bar fixed to the bottom of a phone screen (under 750px): the piece's photo (in
+     the chosen metal and stone), its name, price, old price and a ruby „Добави в количката“ (redesigned 2026-12-25,
+     owner: "they look very bad the design is also ugly"), shown while the page's own button is off screen. It mirrors that button (its words and whether it is
      disabled) and presses it, so the size check, the natural-stone mode and the cart drawer all work as before. Hidden
      wherever the page's own buy row is hidden.
 
@@ -30,9 +31,19 @@
 {%- endcomment -%}
 <cj-buy-helpers data-section="{{ section_id }}"{% if product.type contains 'Пръстен' %} data-ring{% endif %}>
   <div class="cj-sticky-buy" hidden>
+    {%- if product.featured_media -%}
+      <img
+        class="cj-sticky-buy__photo"
+        src="{{ product.featured_media | image_url: width: 160 }}"
+        alt=""
+        width="80"
+        height="80"
+        loading="lazy"
+      >
+    {%- endif -%}
     <div class="cj-sticky-buy__copy">
       <p class="cj-sticky-buy__title">{{ product.title | escape }}</p>
-      <p class="cj-sticky-buy__price"></p>
+      <p class="cj-sticky-buy__prices"><span class="cj-sticky-buy__price"></span><s class="cj-sticky-buy__was" hidden></s></p>
     </div>
     <button type="button" class="cj-sticky-buy__button button button--primary">
       {{- 'products.product.add_to_cart' | t -}}
@@ -52,6 +63,8 @@
           this.bar = this.querySelector('.cj-sticky-buy');
           this.barButton = this.querySelector('.cj-sticky-buy__button');
           this.barPrice = this.querySelector('.cj-sticky-buy__price');
+          this.barWas = this.querySelector('.cj-sticky-buy__was');
+          this.barPhoto = this.querySelector('.cj-sticky-buy__photo');
 
           this.applySize();
           new MutationObserver(() => {
@@ -374,6 +387,14 @@
           const words = main.querySelector('span');
           if (words) this.barButton.textContent = words.textContent.trim();
           this.barButton.disabled = main.disabled;
+          // The gallery's first photo is the chosen variant's own, already loaded.
+          const photo = Array.from(this.root.querySelectorAll('media-gallery .product__media-item img')).find(
+            (img) => img.offsetParent !== null && img.currentSrc
+          );
+          if (this.barPhoto && photo && this.barPhoto.dataset.from !== photo.currentSrc) {
+            this.barPhoto.dataset.from = photo.currentSrc;
+            this.barPhoto.src = photo.currentSrc;
+          }
           const price = this.root.querySelector('#price-' + this.sid + ' .price');
           if (price) {
             const onSale = price.classList.contains('price--on-sale');
@@ -381,6 +402,9 @@
               ? price.querySelector('.price__sale .price-item--last')
               : price.querySelector('.price__regular .price-item--regular');
             if (item) this.barPrice.textContent = item.textContent.trim();
+            const was = onSale ? price.querySelector('.price__sale .price-item--regular') : null;
+            this.barWas.hidden = !was;
+            if (was) this.barWas.textContent = was.textContent.trim();
           }
         }
       }

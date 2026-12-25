@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Product page, phones: the buy bar redesigned **(owner)**
+
+Owner, with screenshots of „Венче“: the name, price and button at the bottom "look very bad the design is also ugly". Now
+the piece's photo (in the chosen metal and stone), the name in ink, the price in bold with the old price beside it, and the
+configurator's ruby button. Same behaviour (shows when the page's own button is off screen, asks for a size).
+`snippets/cj-buy-helpers.liquid`, `assets/crown.css` „Phone buy bar“. Way back: revert the commit.
+
 ## 2026-12-25 — Footer: „Последвайте в shop“ under the card logos **(owner)**
 
 Owner: it "looks ugly where it stands and it is positioned bad". Shopify shows the button since Shopify Payments is on;
