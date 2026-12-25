@@ -696,6 +696,11 @@
     padding: 0.8rem 0;
   }
 
+  /* Six stones on one row on a wide screen, instead of the last one alone under the others. */
+  .cj-config__group--stone .cj-config__options {
+    column-gap: 0.5rem;
+  }
+
   .cj-config__lines {
     position: absolute;
     inset: 0;
