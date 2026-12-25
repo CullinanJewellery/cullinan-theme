@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Google titles in the words people type **(owner)**
+
+Owner wants to be found in Bulgarian, English and шльокавица. Google's suggestions (read live): „златен пръстен“, „златна висулка“,
+„златна зодия овен“, „червен конец със злато“; „zlatni prasteni“ gives the Cyrillic suggestions, so no Latin spelling is needed.
+`cj-seo.liquid`: „Арабеска – златен пръстен 14К“, „Златна зодия Овен – монета, висулка 14К“, „Златни пръстени – дамски и мъжки…“.
+`header.liquid`: the shop's other names (Cullinan Jewellery, Кулинан Джулари) in the data for Google. **No hidden words**: Google's
+spam policy lowers or removes sites for text only it can see. Way back: revert the commit.
+
 ## 2026-12-25 — Google titles and descriptions **(owner)**
 
 Owner: "for the google of everything in the website ... is it good". The admin's search fields are empty on nearly every product and

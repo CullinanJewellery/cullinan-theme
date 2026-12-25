@@ -11,42 +11,107 @@
   if part == 'title'
     case request.page_type
       when 'product'
+        # The words people type (Google's own suggestions, 2026-12-25): „златен пръстен“, „златна зодия овен“,
+        # „червен конец със злато“. Latin letters (zlatni prasteni) Google turns into Cyrillic by itself.
         if page_title == product.title and product.type != blank
           assign names = product.variants | map: 'title' | join: ' ' | downcase
           assign kind = product.type | downcase
           assign lower_title = product.title | downcase
-          assign material = ''
-          if names contains 'злато' and names contains 'сребро'
-            assign material = 'злато и сребро'
-          elsif names contains 'злато'
-            assign material = '14К злато'
-          elsif names contains 'сребро'
-            assign material = 'сребро 925'
-          endif
-          assign out = product.title
-          unless lower_title contains kind
-            assign out = out | append: ' – ' | append: kind
-          endunless
-          if material != ''
-            # A red-thread bracelet is a gold piece on a thread, not a bracelet made of gold.
-            if lower_title contains 'конец'
-              assign out = out | append: ' с ' | append: material
-            else
-              assign out = out | append: ' от ' | append: material
+          assign first_word = product.title | split: ' – ' | first
+          assign signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ','
+          assign gold = 'златна'
+          assign silver = 'сребърна'
+          case product.type
+            when 'Пръстен', 'Кръст', 'Синджир'
+              assign gold = 'златен'
+              assign silver = 'сребърен'
+            when 'Обеци'
+              assign gold = 'златни'
+              assign silver = 'сребърни'
+          endcase
+          assign metal = ''
+          assign carat = ''
+          if names contains 'злато'
+            assign metal = gold
+            if names contains '14' and names contains '18'
+              assign carat = ''
+            elsif names contains '14'
+              assign carat = ' 14К'
             endif
+            if names contains 'сребро'
+              assign metal = gold | append: ' или ' | append: silver
+              assign carat = ''
+            endif
+          elsif names contains 'сребро'
+            assign metal = silver
+          endif
+          assign named = kind
+          if product.type == 'Пръстен'
+            assign groups = product.collections | map: 'title' | join: '|'
+            if groups contains 'Мъжки пръстени'
+              unless groups contains 'Дамски пръстени'
+                assign named = 'мъжки пръстен'
+              endunless
+            endif
+          endif
+          assign phrase = metal | append: ' ' | append: named | strip
+          assign dash_kind = ' – ' | append: kind
+          if metal == ''
+            assign out = ''
+          elsif lower_title contains 'червен конец'
+            assign out = product.title | replace_first: 'Червен конец', 'Червен конец със злато' | append: ', гривна' | append: carat
+          elsif signs contains first_word and product.type == 'Висулка'
+            if names contains 'сребро'
+              assign out = 'Зодия ' | append: product.title | append: ', ' | append: phrase
+            else
+              assign out = 'Златна зодия ' | append: product.title | append: ', висулка' | append: carat
+            endif
+          elsif lower_title contains dash_kind
+            assign with_metal = ' – ' | append: phrase
+            assign out = product.title | replace_first: dash_kind, with_metal | append: carat
+          elsif lower_title contains kind
+            assign out = product.title | append: ' – ' | append: metal | append: carat
+          else
+            assign out = product.title | append: ' – ' | append: phrase | append: carat
           endif
         endif
       when 'collection'
+        assign signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ','
         case collection.title
-          when 'Пръстени', 'Обеци', 'Висулки', 'Гривни', 'Кръстове'
-            assign out = collection.title | append: ' от злато и сребро, ръчна изработка'
+          when 'Пръстени'
+            assign out = 'Златни пръстени – дамски и мъжки, ръчна изработка'
+          when 'Обеци', 'Висулки', 'Гривни', 'Кръстове'
+            assign lower_title = collection.title | downcase
+            assign out = 'Златни и сребърни ' | append: lower_title | append: ', ръчна изработка'
           when 'Комплекти'
-            assign out = 'Комплекти бижута, ръчна изработка'
+            assign out = 'Комплекти златни бижута, ръчна изработка'
+          when 'Дамски пръстени'
+            assign out = 'Дамски златни пръстени'
+          when 'Мъжки пръстени'
+            assign out = 'Мъжки златни пръстени'
+          when 'Твърди гривни'
+            assign out = 'Твърди златни и сребърни гривни'
+          when 'Пръстени с камъни', 'Пръстени без камъни', 'Висулки с камъни', 'Обеци с камъни', 'Обеци с английско закопчаване', 'Обеци на винт', 'Детски обеци', 'Брошки'
+            assign lower_title = collection.title | downcase
+            assign out = 'Златни ' | append: lower_title
+          when 'Богородици'
+            assign out = 'Златни висулки Богородица'
+          when 'Зодии'
+            assign out = 'Златни зодии – висулки, ръчна изработка'
+          when 'Червен конец'
+            assign out = 'Червен конец със злато – гривни'
+          when 'Червен конец с кръст'
+            assign out = 'Червен конец със златен кръст'
+          when 'Подаръци за нея', 'Подаръци за него'
+            assign out = collection.title | append: ' – златни бижута'
+          else
+            if signs contains collection.title
+              assign out = 'Златна зодия ' | append: collection.title | append: ' – висулки'
+            endif
         endcase
         if collection.handle == 'all'
-          assign out = 'Всички бижута от злато и сребро'
-        endif
-        if page_title != collection.title and collection.handle != 'all'
+          assign out = 'Златни и сребърни бижута – всички модели'
+        elsif page_title != collection.title
           assign out = ''
         endif
       when 'list-collections'
