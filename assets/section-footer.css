@@ -511,7 +511,7 @@
    older rules for its first / middle place in the newsletter row. */
 .footer__follow-on-shop.footer__follow-on-shop--bottom:not(:only-of-type),
 .footer__follow-on-shop.footer__follow-on-shop--bottom {
-  flex: 0 0 100%;
+  align-self: center;
   justify-content: center;
   margin: 2rem 0 0;
   text-align: center;
