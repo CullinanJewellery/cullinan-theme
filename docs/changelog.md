@@ -20,7 +20,10 @@ to make it easier to buy.
   phones. Tap targets keep their size (sizes 44px, circles 48px).
 - `assets/cj-configurator.js`: the header steps' scrolling removed with them. Picking a piece still goes to „02“.
 
-Way back: revert this commit.
+- Computers: narrower stone boxes, so six stones stand on one row (no lone sixth stone).
+- Checked on the store, computer and 390px: header 438 → 186px and 388 → 155px; the choices begin 363px and 292px higher.
+
+Way back: revert the four configurator commits of 2026-12-25.
 
 ## 2026-12-22 — Shopify Payments set up (owner, in Admin)
 
