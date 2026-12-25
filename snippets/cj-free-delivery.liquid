@@ -93,9 +93,9 @@
           const left = this.threshold - sum;
           const text = this.querySelector('.cj-free-delivery__text');
           if (left > 0) {
-            text.innerHTML = 'Остават ви <strong>€' + Math.ceil(left / 100) + '</strong> до безплатна доставка';
+            text.innerHTML = window.cjSay('Остават ви') + ' <strong>€' + Math.ceil(left / 100) + '</strong>' + window.cjSay(' до безплатна доставка');
           } else {
-            text.innerHTML = '<strong>Безплатна доставка</strong> за вашата поръчка';
+            text.innerHTML = '<strong>' + window.cjSay('Безплатна доставка') + '</strong>' + window.cjSay(' за вашата поръчка');
           }
           const pct = Math.max(0, Math.min(100, (sum / this.threshold) * 100));
           this.querySelector('.cj-free-delivery__fill').style.width = pct + '%';

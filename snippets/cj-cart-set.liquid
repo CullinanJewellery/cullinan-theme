@@ -181,7 +181,7 @@
               .catch(() => {
                 button.disabled = false;
                 button.removeAttribute('aria-busy');
-                button.textContent = 'Опитайте отново';
+                button.textContent = window.cjSay('Опитайте отново');
               });
           });
         }

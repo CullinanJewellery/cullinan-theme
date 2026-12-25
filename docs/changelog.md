@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — English version, the theme part (hidden)
+
+Owner: "yes do it" (names in Latin letters, continue the hidden English version).
+
+- About 310 words typed in the theme now come from `locales/bg.json` / `locales/en.default.json` (`cullinan.ui.*`).
+- Metals, stones, kinds and option names are translated only where they are shown: `snippets/cj-say.liquid`, and
+  `window.cjSay` for scripts. In Shopify they stay Bulgarian, because the code reads them.
+- English titles and descriptions for Google; the cart's Dawn words were still Bulgarian in the English file.
+- The Bulgarian site is meant to read exactly as before: 257 saved pages compared, word for word.
+- English stays unpublished. What is left: `docs/english.md`.
+- Found, not changed: three unused option values with broken letters on „Червен конец – кръст с широки рамена“ (no
+  variant uses them, customers do not see them).
+- Lesson: two pushes 11 seconds apart, and the second was dropped by the store without an error.
+
+Way back: `git revert` of the commits of this day named „Page words …“, „Metals, stones, kinds …“, „Scripts …“.
+
 ## 2026-12-25 — „Как да изберете бижу“ on the questions page **(owner)**
 
 Owner: "why don't you add it in the question page". First topic of „Въпроси и отговори“: seven questions (ring, earrings, pendant, cross,

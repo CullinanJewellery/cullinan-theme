@@ -9,8 +9,8 @@
   {% render 'cj-menu-link-icon', title: link.title %}
 {%- endcomment -%}
 {%- assign cj_key = title | strip | downcase -%}
-{%- if cj_key contains 'за нас' -%}
+{%- if cj_key contains 'за нас' or cj_key contains 'about' -%}
   <svg class="icon cj-menu-link-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="13" r="5.6"/><path d="M8 1.6h4l1.8 2.2L10 7.4 6.2 3.8zM6.2 3.8h7.6"/></svg>
-{%- elsif cj_key contains 'контакт' -%}
+{%- elsif cj_key contains 'контакт' or cj_key contains 'contact' -%}
   <svg class="icon cj-menu-link-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="1.6" y="4" width="16.8" height="12" rx="0.6"/><path d="m2 4.6 8 6.4 8-6.4"/></svg>
 {%- endif -%}

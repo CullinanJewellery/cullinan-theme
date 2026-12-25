@@ -294,7 +294,7 @@
                     three lines with „Покажи повече“ from 2026-11-22); the button only appears when
                     there is more (assets/cj-description-more.js). Without the script the whole text shows.
                   {%- endcomment -%}
-                  {%- assign cj_desc_intro = product.description | split: '<p><strong>Детайли</strong></p>' | first -%}
+                  {%- assign cj_desc_intro = product.description | replace: '<strong>Details</strong>', '<strong>Детайли</strong>' | split: '<p><strong>Детайли</strong></p>' | first -%}
                   {%- if cj_desc_intro != blank -%}
                     <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                       <cj-description-more class="cj-desc-more">
@@ -541,7 +541,7 @@
                     assign cj_detail_rows = ''
                     assign cj_detail_notes = ''
                     assign cj_desc_weight = ''
-                    assign cj_desc_parts = product.description | split: '<p><strong>Детайли</strong></p>'
+                    assign cj_desc_parts = product.description | replace: '<strong>Details</strong>', '<strong>Детайли</strong>' | split: '<p><strong>Детайли</strong></p>'
                     if cj_desc_parts.size > 1
                       assign cj_items = cj_desc_parts.last | split: '<li>'
                       for cj_item in cj_items
@@ -562,6 +562,9 @@
                             variant (Дантела 3070 in silver) is lighter, so its row is left out rather
                             than show the gold figure.
                           endcomment
+                          if cj_label == 'Weight'
+                            assign cj_label = 'Тегло'
+                          endif
                           if cj_colour == 'silver' and cj_label == 'Тегло'
                             continue
                           endif
@@ -810,7 +813,7 @@
                                     <div class="product-specs__row">
                                       <dt class="product-specs__label">{{ spec_label }}</dt>
                                       <dd class="product-specs__value">
-                                        {{- spec_value | escape -}}
+                                        {%- render 'cj-say', text: spec_value -%}
                                         {%- if key == 'weight_g' %} {{ 'cullinan.ui.g' | t }}{% elsif key == 'stone_weight_ct' %} ct{% endif -%}
                                       </dd>
                                     </div>
@@ -819,7 +822,7 @@
                                 {%- if cj_weight != blank -%}
                                   <div class="product-specs__row">
                                     <dt class="product-specs__label">{{ 'cullinan.ui.approximate_weight' | t }}</dt>
-                                    <dd class="product-specs__value">{{ cj_weight | escape }}</dd>
+                                    <dd class="product-specs__value">{% render 'cj-say', text: cj_weight %}</dd>
                                   </div>
                                 {%- endif -%}
                               {%- endcapture -%}

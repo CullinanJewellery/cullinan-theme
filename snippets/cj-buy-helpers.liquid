@@ -147,7 +147,7 @@
           return Array.from(this.root.querySelectorAll('variant-selects fieldset, [data-cj-order-sizes] fieldset')).find((fieldset) => {
             const legend = fieldset.querySelector('legend');
             const words = legend ? legend.textContent.toLowerCase() : '';
-            return words.includes('размер') && fieldset.querySelectorAll('input[type="radio"]').length > 1;
+            return (words.includes('размер') || words.includes('size')) && fieldset.querySelectorAll('input[type="radio"]').length > 1;
           });
         }
 
@@ -163,7 +163,7 @@
           if (this.hasAttribute('data-ring') && !row.querySelector('.cj-size-row__rule')) {
             const rule = document.createElement('p');
             rule.className = 'cj-size-row__rule';
-            rule.innerHTML = 'Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка. <a href="/policies/refund-policy">Условия</a>';
+            rule.innerHTML = window.cjSay('Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка.') + ' <a href="/policies/refund-policy">' + window.cjSay('Условия') + '</a>';
             row.appendChild(rule);
           }
           row.classList.toggle('cj-size-row--pending', this.root.dataset.cjSizePicked !== 'true');
@@ -181,7 +181,7 @@
             note = document.createElement('p');
             note.className = 'cj-size-row__note';
             note.setAttribute('role', 'alert');
-            note.textContent = 'Моля, изберете размер.';
+            note.textContent = window.cjSay('Моля, изберете размер.');
             const legend = row.querySelector('legend');
             if (legend) legend.after(note);
             else row.prepend(note);
@@ -203,10 +203,10 @@
         }
 
         rowLabel(row) {
-          if (row.classList.contains('product-form__input--metal')) return 'Метал';
-          if (row.classList.contains('product-form__input--stone')) return row.querySelector('[data-cj-pair]') ? 'Камъни' : 'Камък';
+          if (row.classList.contains('product-form__input--metal')) return window.cjSay('Метал');
+          if (row.classList.contains('product-form__input--stone')) return row.querySelector('[data-cj-pair]') ? window.cjSay('Камъни') : window.cjSay('Камък');
           const legend = row.querySelector('legend');
-          const words = (legend ? legend.firstChild.textContent : '').replace(/изберете( вашия| вашата| вашето)?/i, '').replace(':', '').trim();
+          const words = (legend ? legend.firstChild.textContent : '').replace(/изберете( вашия| вашата| вашето)?|choose (your|a|the)/i, '').replace(':', '').trim();
           return words.charAt(0).toUpperCase() + words.slice(1);
         }
 
@@ -217,14 +217,14 @@
             .map((row) => {
               const on = row.querySelector('input:checked');
               if (!on) return '';
-              return `<div${auto.includes(row) ? ' class="is-auto"' : ''}><dt>${esc(this.rowLabel(row))}</dt><dd>${esc(on.value)}</dd></div>`;
+              return `<div${auto.includes(row) ? ' class="is-auto"' : ''}><dt>${esc(this.rowLabel(row))}</dt><dd>${esc(window.cjSay(on.value))}</dd></div>`;
             })
             .join('');
           const size = this.sizeRow();
           const sizeOn = size && size.querySelector('input:checked');
-          let sizeRow = sizeOn ? `<div><dt>Размер</dt><dd>${esc(sizeOn.value)}</dd></div>` : '';
+          let sizeRow = sizeOn ? `<div><dt>${window.cjSay('Размер')}</dt><dd>${esc(sizeOn.value)}</dd></div>` : '';
           const engraveBox = this.root.querySelector('[data-cj-engrave].is-on [data-cj-engrave-text]');
-          if (engraveBox && engraveBox.value.trim()) sizeRow += `<div><dt>Гравиране</dt><dd>${esc(engraveBox.value.trim())}</dd></div>`;
+          if (engraveBox && engraveBox.value.trim()) sizeRow += `<div><dt>${window.cjSay('Гравиране')}</dt><dd>${esc(engraveBox.value.trim())}</dd></div>`;
           const img = this.root.querySelector('media-gallery .product__media-item.is-active img') || this.root.querySelector('media-gallery img');
           const title = this.root.querySelector('.product__title h1') || this.root.querySelector('h1');
           if (!this.remind) {
@@ -233,12 +233,12 @@
             this.remind.hidden = true;
             this.remind.innerHTML = `<div class="cj-remind__shade" data-cj-remind-close></div>
               <div class="cj-remind__box" role="dialog" aria-modal="true" aria-labelledby="CjRemindTitle-${this.sid}" tabindex="-1">
-                <div class="cj-remind__top"><p class="cj-remind__title" id="CjRemindTitle-${this.sid}">Вашият избор</p>
-                <button type="button" class="cj-remind__close" data-cj-remind-close aria-label="Затворете"><span></span></button></div>
+                <div class="cj-remind__top"><p class="cj-remind__title" id="CjRemindTitle-${this.sid}">${window.cjSay('Вашият избор')}</p>
+                <button type="button" class="cj-remind__close" data-cj-remind-close aria-label="${window.cjSay('Затворете')}"><span></span></button></div>
                 <div class="cj-remind__body" data-cj-remind-body></div>
                 <div class="cj-remind__foot">
-                  <button type="button" class="button button--primary cj-remind__add" data-cj-remind-add>Добавете в количката</button>
-                  <button type="button" class="button button--secondary cj-remind__change" data-cj-remind-change>Промени избора</button>
+                  <button type="button" class="button button--primary cj-remind__add" data-cj-remind-add>${window.cjSay('Добавете в количката')}</button>
+                  <button type="button" class="button button--secondary cj-remind__change" data-cj-remind-change>${window.cjSay('Промени избора')}</button>
                 </div>
               </div>`;
             document.body.appendChild(this.remind);
@@ -277,8 +277,8 @@
               </div>
             </div>
             <p class="cj-remind__check"><span class="cj-remind__dot" aria-hidden="true"></span>${
-              auto.length === 1 ? 'Отбелязаният избор е' : 'Отбелязаните избори са'
-            } по подразбиране. Ако искате друг, натиснете „Промени избора“.</p>`;
+              auto.length === 1 ? window.cjSay('Отбелязаният избор е') : window.cjSay('Отбелязаните избори са')
+            }${window.cjSay(' по подразбиране. Ако искате друг, натиснете „Промени избора“.')}</p>`;
           this.lastFocus = document.activeElement;
           this.remind.hidden = false;
           document.documentElement.classList.add('cj-remind-open');
@@ -341,7 +341,7 @@
             .catch((error) => {
               if (!wrap) return;
               wrap.hidden = false;
-              wrap.querySelector('.product-form__error-message').textContent = error.message || 'Нещо се обърка. Моля, опитайте отново.';
+              wrap.querySelector('.product-form__error-message').textContent = error.message || window.cjSay('Нещо се обърка. Моля, опитайте отново.');
             })
             .finally(() => {
               if (!button) return;

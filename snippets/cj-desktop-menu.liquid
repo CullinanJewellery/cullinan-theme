@@ -195,7 +195,7 @@
                   assign cj_img = link.object.image
                 endif
                 assign cj_title_lower = link.title | downcase
-                assign cj_label = 'Всички ' | append: cj_title_lower
+                assign cj_label = 'cullinan.ui.all' | t | append: ' ' | append: cj_title_lower
                 assign cj_href = link.url
                 if cj_promo
                   if cj_promo.settings.label != blank
@@ -212,7 +212,7 @@
                   and link from its „Mega menu image panel“ block (Всички подаръци, all products).
                 endcomment
                 assign cj_boxes_file = blank
-                if cj_menu_key == 'подаръци' or link.title contains 'Подаръци'
+                if cj_menu_key == 'подаръци' or link.title contains 'Подаръци' or link.title contains 'Gifts'
                   assign cj_season = section.settings.menu_boxes_season | default: 'christmas'
                   if cj_season != 'none'
                     assign cj_boxes_file = 'cj-menu-boxes-' | append: cj_season | append: '-desktop.jpg'
@@ -228,7 +228,7 @@
                   2026-11-24 (owner): in a column with the Монети / Ажур panels the twelve sign links are left
                   out on computers ("they can open them through монети or ажур"). Phones keep them.
                 endcomment
-                assign cj_signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ','
+                assign cj_signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби,Aries,Taurus,Gemini,Cancer,Leo,Virgo,Libra,Scorpio,Sagittarius,Capricorn,Aquarius,Pisces' | split: ','
                 assign cj_column_flies = false
                 for childlink in link.links
                   if childlink.type == 'collection_link' and childlink.links == blank
@@ -333,6 +333,7 @@
                   <p class="cj-dmenu__fly-title">{{ childlink.title | escape }}</p>
                   <ul class="cj-dmenu__sublist cj-dmenu__fly-list list-unstyled" role="list">
                     {%- assign cj_signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ',' -%}
+                    {%- if request.locale.iso_code != 'bg' -%}{%- assign cj_signs = 'Aries,Taurus,Gemini,Cancer,Leo,Virgo,Libra,Scorpio,Sagittarius,Capricorn,Aquarius,Pisces' | split: ',' -%}{%- endif -%}
                     {%- for cj_sign in cj_signs -%}
                       {%- assign cj_sign_prefix = cj_sign | append: ' –' -%}
                       {%- for cj_piece in childlink.object.products -%}

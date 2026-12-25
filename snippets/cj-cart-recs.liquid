@@ -74,7 +74,7 @@
               const pic = sized
                 ? '<img src="' + this.esc(sized) + '" alt="" width="120" height="120" loading="lazy">'
                 : '';
-              const from = p.price_varies ? 'от ' : '';
+              const from = p.price_varies ? window.cjSay('от ') : '';
               return (
                 '<li class="cj-cart-recs__item"><a class="cj-cart-recs__card" href="' +
                 this.esc(p.url) +
@@ -85,7 +85,7 @@
                 '</span><span class="cj-cart-recs__price">' +
                 from +
                 this.money(p.price) +
-                '</span><span class="cj-cart-recs__cta" aria-hidden="true">Разгледайте</span></span></a></li>'
+                '</span><span class="cj-cart-recs__cta" aria-hidden="true">' + window.cjSay('Разгледайте') + '</span></span></a></li>'
               );
             })
             .join('');
@@ -97,8 +97,8 @@
           const arrows =
             list.length > 1
               ? '<div class="cj-cart-recs__arrows">' +
-                arrow('-1', 'Предишно', 'M10 3 5 8l5 5') +
-                arrow('1', 'Следващо', 'M6 3l5 5-5 5') +
+                arrow('-1', window.cjSay('Предишно'), 'M10 3 5 8l5 5') +
+                arrow('1', window.cjSay('Следващо'), 'M6 3l5 5-5 5') +
                 '</div>'
               : '';
           this.innerHTML =

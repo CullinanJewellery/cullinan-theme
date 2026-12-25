@@ -8,7 +8,44 @@
   assign out = ''
   assign path = request.path
 
-  if part == 'title'
+  if request.locale.iso_code != 'bg'
+    comment
+      English (2026-12-25): the piece's own translated title and text, with the same facts.
+    endcomment
+    if part == 'title'
+      if request.page_type == 'product' and page_title == product.title and product.type != blank
+        assign names = product.variants | map: 'title' | join: ' ' | downcase
+        assign metal = ''
+        if names contains 'злато'
+          assign metal = 'gold'
+          if names contains '14к'
+            unless names contains '18к'
+              assign metal = '14K gold'
+            endunless
+          endif
+          if names contains 'сребро'
+            assign metal = 'gold or silver'
+          endif
+        elsif names contains 'сребро'
+          assign metal = '925 silver'
+        endif
+        if metal != ''
+          assign out = product.title | append: ', ' | append: metal
+        endif
+      elsif request.page_type == 'collection' and page_title == collection.title
+        assign out = collection.title | append: ' – handmade in Bulgaria'
+      endif
+    elsif request.page_type == 'product' and product.metafields.global.description_tag == blank
+      assign text = product.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: 'Details' | first | strip | split: ' ' | join: ' '
+      assign out = text
+      if text.size < 118 and product.type != 'Синджир' and product.type != 'Услуга'
+        assign out = text | append: ' Handmade in Veliko Tarnovo, Bulgaria.' | strip
+      endif
+    elsif request.page_type == 'collection' and collection.metafields.global.description_tag == blank and collection.description != blank
+      assign out = collection.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: '•' | first | strip | split: ' ' | join: ' '
+    endif
+    assign out = out | replace: ' .', '.' | replace: ' ,', ',' | truncate: 158, '…'
+  elsif part == 'title'
     case request.page_type
       when 'product'
         # The words people type (Google's own suggestions, 2026-12-25): „златен пръстен“, „златна зодия овен“,

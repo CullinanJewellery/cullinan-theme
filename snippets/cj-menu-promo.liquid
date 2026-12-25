@@ -17,7 +17,7 @@
   assign cj_key = link.title | strip | downcase
   assign cj_img = blank
   assign cj_boxes = blank
-  assign cj_label = 'Всички ' | append: cj_key
+  assign cj_label = 'cullinan.ui.all' | t | append: ' ' | append: cj_key
   assign cj_href = link.url
   if link.type == 'collection_link' and link.object.image != blank
     assign cj_img = link.object.image
@@ -39,7 +39,7 @@
       endif
     endif
   endfor
-  if cj_key == 'подаръци'
+  if cj_key == 'подаръци' or cj_key == 'gifts'
     assign cj_season = section.settings.menu_boxes_season | default: 'christmas'
     if cj_season != 'none'
       assign cj_boxes = 'cj-menu-boxes-' | append: cj_season | append: '-desktop.jpg'

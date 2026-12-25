@@ -104,7 +104,7 @@
         </a>
       </li>
       <li>
-        <a class="cj-profile__tile" href="/pages/contact">
+        <a class="cj-profile__tile" href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">
           <span class="cj-profile__icon">{%- render 'icon-benefit', icon: 'envelope' -%}</span>
           <span class="cj-profile__name">{{ 'cullinan.ui.write_to_us_2' | t }}</span>
           <span class="cj-profile__line">{{ 'cullinan.ui.we_will_reply_personally' | t }}</span>

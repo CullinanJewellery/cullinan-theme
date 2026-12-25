@@ -64,7 +64,7 @@
           const text = input.value.trim();
           const error = box.querySelector('[data-cj-engrave-error]');
           if (!text) {
-            error.textContent = 'Моля, напишете текста за гравиране.';
+            error.textContent = window.cjSay('Моля, напишете текста за гравиране.');
             error.hidden = false;
             input.setAttribute('aria-invalid', 'true');
             const top = box.getBoundingClientRect().top + window.scrollY - 120;

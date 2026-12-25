@@ -28,6 +28,9 @@
     {%- liquid
       assign cj_seo_title = cj_seo_title | strip
       assign cj_description = cj_seo_description | strip | default: page_description
+      if cj_description == blank and request.locale.iso_code != 'bg'
+        assign cj_description = '14K and 18K gold and 925 silver jewellery, handmade in an atelier in Veliko Tarnovo, Bulgaria, since 1991. Delivery with Econt in Bulgaria.'
+      endif
       if cj_description == blank
         case request.page_type
           when 'collection'
@@ -77,6 +80,7 @@
       }, { once: true });
     </script>
 
+    {%- render 'cj-say-script' %}
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
@@ -391,7 +395,7 @@
                   <p class="cj-policy__help-title">{{ 'cullinan.ui.do_you_have_a_question' | t }}</p>
                   <p class="cj-policy__help-text">{{ 'cullinan.ui.write_to_us_and_we_will_reply_as_soon_as_we' | t }}</p>
                 </div>
-                <a class="button" href="/pages/contact">{{ 'cullinan.ui.contact_us' | t }}</a>
+                <a class="button" href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">{{ 'cullinan.ui.contact_us' | t }}</a>
               </div>
               <div class="cj-policy__others">
                 <p class="cj-policy__others-label">{{ 'cullinan.ui.more_terms' | t }}</p>
