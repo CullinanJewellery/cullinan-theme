@@ -41,6 +41,47 @@
   color: rgba(243, 234, 229, 0.82);
 }
 
+.cj-config__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--cj-soft);
+}
+
+.cj-config__eyebrow::before,
+.cj-config__eyebrow::after {
+  content: '';
+  width: 3.2rem;
+  height: 0.1rem;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.cj-config__heading {
+  margin: 0;
+  color: rgb(0 0 0);
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.8rem, 3vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.cj-config__intro {
+  max-width: 76rem;
+  margin: 0.8rem auto 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--cj-soft);
+  text-wrap: balance;
+}
+
 .cj-config__step-no {
   font-size: 1.1rem;
   font-weight: 600;
