@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — „Как да изберете бижу“ on the questions page **(owner)**
+
+Owner: "why don't you add it in the question page". First topic of „Въпроси и отговори“: seven questions (ring, earrings, pendant, cross,
+zodiac, bracelet with the red thread, set), each with a link to its collection; 41 questions in 9 topics. The words are in the page's Content (Admin),
+copies in `docs/pages/`. The unused `cullinan.guide` words left the locales. Way back: delete the topic in the page.
+
 ## 2026-12-25 — Buying guides off the collections **(owner)**
 
 Owner: "i don't like that to be there at all ... give me back the things that stay there before". The „Как да изберете …“ texts under

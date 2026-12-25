@@ -534,49 +534,6 @@
       "size": "Размер {{ value }}",
       "each": "{{ price }} за бр."
     },
-    "guide": {
-      "more": "More questions and answers",
-      "rings": {
-        "title": "How to choose a gold ring",
-        "one": "For every day, choose a plain band or a small stone in a low setting. For an occasion, a larger stone or a row of stones works well. We make most designs in 14K yellow, white and rose gold, and some in 925 silver.",
-        "two": "Our sizes are European: the number is the inner circumference of the ring in millimetres, for example 54. If you do not know yours, open the size chart on the ring’s page or write to us."
-      },
-      "earrings": {
-        "title": "How to choose gold earrings",
-        "one": "Hoops and small designs are comfortable every day, while earrings with stones stand out more. Look at the fastening too: a lever back closes with a light click, and a screw back is turned on from behind.",
-        "two": "If you are looking for a gift, many designs have a matching ring or pendant."
-      },
-      "pendants": {
-        "title": "How to choose a gold pendant",
-        "one": "Pendants are often the most personal gifts: a zodiac sign, a cross, the Virgin Mary or a tree of life. We make them by hand in Veliko Tarnovo and can engrave a name, a date or a short message.",
-        "two": "Pendants are sold without a chain. You can add a 14K yellow gold chain."
-      },
-      "bracelets": {
-        "title": "How to choose a bracelet",
-        "one": "A red thread with gold is a small gift with meaning: a cross, a heart, infinity or a tree of life. The openwork bracelets Dantela and Akant are for those who like jewellery that stands out.",
-        "two": "If you are buying a gift and are not sure of the size, write to us before you order."
-      },
-      "sets": {
-        "title": "How to choose a jewellery set",
-        "one": "The pieces of a set share one design and one gold colour. Take them all at once, or start with one and add the others for the next occasion.",
-        "two": "That way a birthday, anniversary or holiday gift grows over time."
-      },
-      "crosses": {
-        "title": "How to choose a gold cross",
-        "one": "A cross is a traditional gift for a christening, a name day or a wedding. Plain designs suit every day, while crosses with stones and ornaments suit a more special occasion.",
-        "two": "We can engrave a name or a date. Crosses are sold without a chain; you can add a 14K yellow gold chain to your order."
-      },
-      "zodiac": {
-        "title": "A gold zodiac sign as a gift",
-        "one": "We make the zodiac signs in two styles: a coin with the sign in relief and an openwork pendant that lets the light through. Both make a birthday gift chosen for exactly that person.",
-        "two": "We can engrave a name or a date. Pendants are sold without a chain."
-      },
-      "thread": {
-        "title": "Red thread with gold",
-        "one": "The red thread is worn for luck and protection, and the small gold piece on it gives it a personal meaning: a cross, a heart, infinity, a tree of life or baby footprints.",
-        "two": "It suits a new baby in the family, a name day, or simply a sign that you are thinking of someone."
-      }
-    },
     "faq": {
       "eyebrow": "Let us help",
       "search": "Search the questions",

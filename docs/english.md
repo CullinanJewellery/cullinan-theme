@@ -28,7 +28,7 @@ Handles stay Bulgarian: the code compares them, and they do not change with the 
 4. Test in English and Bulgarian, phone and computer: circles, photos, sizes, chain, configurator, sets, cart, search, emails.
 5. Owner's yes → publish English, switch the language selector on.
 
-Done: buying guides and the questions page's own words (locales); its text in English (`docs/pages/questions-and-answers.en.html`).
+Done: the questions page's own words (locales); its text in English (`docs/pages/questions-and-answers.en.html`).
 
 ## Fixed words
 
