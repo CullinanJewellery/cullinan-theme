@@ -100,7 +100,7 @@
           assign out = 'Данни за контакт с онлайн магазина на Cullinan Jewelry.'
         endif
     endcase
-    assign out = out | truncate: 158, '…'
+    assign out = out | replace: ' .', '.' | replace: ' ,', ',' | replace: ' :', ':' | replace: ' !', '!' | truncate: 158, '…'
   endif
 -%}
 {{- out -}}
