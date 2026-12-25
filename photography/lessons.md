@@ -495,3 +495,7 @@ the product photos as detail references. The AI still makes the whole picture (n
   screen space (a camera move must not change its speed); the piece on a circle **wider than the object it goes round**
   (radius = half-width + half the piece) so nothing is ever cut; path timed by its length, soft start and end; the
   shadow on satin is a deeper pink, never grey. Measure the speed of the piece and the snow over the whole film.
+  The precision analysis then rejected two fast turns: behind the wide part of the tree the star became dark, soft pieces.
+  Final: **one slow turn** that passes behind only near the narrow top, the piece kept sharp and bright there, really turning
+  (52 degrees on the turntable, so its depth shows), about 14 px a frame, the ribbon tip gives when it lands, and the shine
+  falls on a strong piano note.
