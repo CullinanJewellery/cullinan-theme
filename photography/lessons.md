@@ -488,3 +488,10 @@ the product photos as detail references. The AI still makes the whole picture (n
   springs back); it hangs from its ring and swings with weight. At the end it is in front, straight, facing the camera
   and still, then it shines. Kling smears fine openwork while it moves, so take the scene from Kling and the piece from
   the iJewel turntable. Plan each keyframe as "what must be seen now", one change per keyframe; check it on a phone.
+- **One film, not parts (owner, 2026-12-25, Christmas video 3 rejected: "the whole video is on parts"):** version 3 was two
+  Kling clips and then a still picture, so the snow fell at 4.5, 10 and 1.5 px a frame, the tree froze, and the pendant
+  was cut up behind the loops and moved stop-go. What works: one Kling 4.0 clip for the whole length (3-30 s) with the
+  scene kept alive by keyframes that lean slightly left and right; no snow in the clip; one snow layer over everything in
+  screen space (a camera move must not change its speed); the piece on a circle **wider than the object it goes round**
+  (radius = half-width + half the piece) so nothing is ever cut; path timed by its length, soft start and end; the
+  shadow on satin is a deeper pink, never grey. Measure the speed of the piece and the snow over the whole film.
