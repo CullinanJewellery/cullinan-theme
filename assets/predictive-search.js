@@ -111,7 +111,7 @@ class PredictiveSearch extends SearchForm {
     // whole line rewritten from the new term, never a guess with a regular expression.
     const searchForTextElement = this.querySelector('[data-predictive-search-search-for-text]');
     if (!searchForTextElement || !newTerm) return;
-    searchForTextElement.textContent = `Вижте всички резултати за „${newTerm}“`;
+    searchForTextElement.textContent = `${window.cjSay('Вижте всички резултати за')} „${newTerm}“`;
   }
 
   switchOption(direction) {

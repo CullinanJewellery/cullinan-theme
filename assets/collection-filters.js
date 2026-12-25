@@ -27,7 +27,7 @@
     document.querySelectorAll('[data-cj-filter-count]').forEach(function (badge) {
       badge.hidden = count === 0;
       badge.querySelector('[aria-hidden]').textContent = count;
-      badge.querySelector('.visually-hidden').textContent = 'избрани: ' + count;
+      badge.querySelector('.visually-hidden').textContent = window.cjSay('избрани: ') + count;
     });
 
     var source = document.getElementById('ProductCount');

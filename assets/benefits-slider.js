@@ -26,7 +26,7 @@ if (!customElements.get('benefits-slider')) {
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = 'benefits__dot';
-          dot.setAttribute('aria-label', 'Карта ' + (i + 1) + ' от ' + this.items.length);
+          dot.setAttribute('aria-label', window.cjSay('Карта') + ' ' + (i + 1) + window.cjSay(' от ') + this.items.length);
           dot.addEventListener('click', () => this.goTo(i));
           this.dotsWrap.appendChild(dot);
           return dot;

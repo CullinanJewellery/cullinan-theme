@@ -72,7 +72,7 @@ if (!customElements.get('cj-configurator')) {
             const pick = event.target.closest('[data-cj-set-pick]');
             if (pick) {
               pick.setAttribute('aria-pressed', String(pick.getAttribute('aria-pressed') !== 'true'));
-              pick.textContent = pick.getAttribute('aria-pressed') === 'true' ? 'Добавено ✓' : 'Добавете';
+              pick.textContent = pick.getAttribute('aria-pressed') === 'true' ? window.cjSay('Добавено ✓') : window.cjSay('Добавете');
               this.sheetTotal();
             }
             if (event.target.closest('[data-cj-sheet-add]')) this.add();
@@ -521,7 +521,7 @@ if (!customElements.get('cj-configurator')) {
           note.setAttribute('role', 'alert');
           group.querySelector('.cj-config__options').before(note);
         }
-        note.textContent = 'Моля, изберете размер.';
+        note.textContent = window.cjSay('Моля, изберете размер.');
         const box = group.getBoundingClientRect();
         const header = document.querySelector('.section-header');
         const top = header ? Math.max(header.getBoundingClientRect().bottom, 0) : 0;
@@ -620,7 +620,7 @@ if (!customElements.get('cj-configurator')) {
           const note = group.querySelector('.cj-config__need');
           if (group === pending) {
             const chosen = group.querySelector('[data-cj-chosen]');
-            if (chosen) chosen.textContent = 'изберете';
+            if (chosen) chosen.textContent = window.cjSay('изберете');
           } else if (note) note.remove();
         });
         // The split rows follow the real option; a size further than the first nine opens the whole list.
@@ -651,11 +651,11 @@ if (!customElements.get('cj-configurator')) {
         const words = this.groups()
           .filter((g) => !g.hidden && g !== pending && g.querySelectorAll('input').length > 1)
           .sort((a, b) => rank(a) - rank(b))
-          .map((g) => g.querySelector('input:checked').value);
+          .map((g) => window.cjSay(g.querySelector('input:checked').value));
         const size = this.piece.querySelector('[data-cj-size] input:checked');
-        if (size) words.push(`размер ${size.value}`);
-        words.forEach((w, i) => { if (/^\d+$/.test(w)) words[i] = `размер ${w}`; });
-        if (withChain) words.push('със синджир');
+        if (size) words.push(`${window.cjSay('размер')} ${size.value}`);
+        words.forEach((w, i) => { if (/^\d+$/.test(w)) words[i] = `${window.cjSay('размер')} ${w}`; });
+        if (withChain) words.push(window.cjSay('със синджир'));
         this.piece.querySelector('[data-cj-now]').textContent = words.join(', ');
 
         const extra = withChain ? Number(chain.dataset.cjChainPrice) : 0;
@@ -669,7 +669,7 @@ if (!customElements.get('cj-configurator')) {
 
         const add = this.piece.querySelector('[data-cj-add]');
         add.disabled = !variant.available;
-        add.textContent = variant.available ? 'Добавете в количката' : 'Изчерпано';
+        add.textContent = variant.available ? window.cjSay('Добавете в количката') : window.cjSay('Изчерпано');
         const delivery = this.piece.querySelector('[data-cj-delivery]');
         if (delivery) delivery.hidden = !variant.available;
 
@@ -742,7 +742,7 @@ if (!customElements.get('cj-configurator')) {
           .map((g) => {
             const auto = !g.dataset.cjTouched;
             return `<div${auto ? ' class="is-auto"' : ''}><dt>${esc(g.querySelector('.cj-config__label').textContent)}</dt><dd>${esc(
-              g.querySelector('input:checked').value
+              window.cjSay(g.querySelector('input:checked').value)
             )}</dd></div>`;
           })
           .join('');
@@ -752,8 +752,8 @@ if (!customElements.get('cj-configurator')) {
         const autoGroups = this.groups().filter((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched);
         const reminder = autoGroups.length
           ? `<p class="cj-sheet__check"><span class="cj-sheet__dot" aria-hidden="true"></span>${
-              autoGroups.length === 1 ? 'Отбелязаният избор е' : 'Отбелязаните избори са'
-            } по подразбиране. Ако искате друг, натиснете „Промени избора“.</p>`
+              autoGroups.length === 1 ? window.cjSay('Отбелязаният избор е') : window.cjSay('Отбелязаните избори са')
+            }${window.cjSay(' по подразбиране. Ако искате друг, натиснете „Промени избора“.')}</p>`
           : '';
         let html = `
           <div class="cj-sheet__piece">
@@ -763,7 +763,7 @@ if (!customElements.get('cj-configurator')) {
               <p class="cj-sheet__name">${esc(title)}</p>
               <dl class="cj-sheet__choices">${rows}</dl>
               ${reminder}
-              <button type="button" class="cj-sheet__change link" data-cj-change>Промени избора</button>
+              <button type="button" class="cj-sheet__change link" data-cj-change>${window.cjSay('Промени избора')}</button>
             </div>
           </div>`;
 
@@ -777,16 +777,16 @@ if (!customElements.get('cj-configurator')) {
               }><span class="cj-config__pill">${esc(x.value)}</span></label>`
             )
             .join('');
-          html += `<fieldset class="cj-sheet__block" data-cj-sheet-size><legend class="cj-sheet__label">Размер</legend><div class="cj-sheet__row">${pills}</div></fieldset>`;
+          html += `<fieldset class="cj-sheet__block" data-cj-sheet-size><legend class="cj-sheet__label">${window.cjSay('Размер')}</legend><div class="cj-sheet__row">${pills}</div></fieldset>`;
         }
 
         const chain = this.piece.querySelector('[data-cj-chain]');
         if (chain && !chain.hidden) {
           const photo = chain.querySelector('img');
-          html += `<div class="cj-sheet__block"><p class="cj-sheet__label">Синджир</p><label class="cj-config__chain-row">
+          html += `<div class="cj-sheet__block"><p class="cj-sheet__label">${window.cjSay('Синджир')}</p><label class="cj-config__chain-row">
             <input type="checkbox" data-cj-sheet-chain${chain.querySelector('input').checked ? ' checked' : ''}>
             ${photo ? `<img class="cj-config__chain-photo" src="${esc(photo.src)}" alt="" width="80" height="80">` : ''}
-            <span class="cj-config__chain-words"><span>Добавете синджир</span><span class="cj-config__chain-price">${esc(
+            <span class="cj-config__chain-words"><span>${window.cjSay('Добавете синджир')}</span><span class="cj-config__chain-price">${esc(
               this.money(Number(chain.dataset.cjChainPrice))
             )}</span></span></label></div>`;
         }
@@ -796,7 +796,7 @@ if (!customElements.get('cj-configurator')) {
           const cards = this.setItems
             .map((item, n) => {
               const sizeSelect = item.sizes.length
-                ? `<select class="cj-sheet__select" data-cj-set-size="${n}" aria-label="Размер за ${esc(item.title)}"><option value="">Размер</option>${item.sizes
+                ? `<select class="cj-sheet__select" data-cj-set-size="${n}" aria-label="${window.cjSay('Размер за')} ${esc(item.title)}"><option value="">${window.cjSay('Размер')}</option>${item.sizes
                     .map((v) => `<option value="${esc(v)}">${esc(v)}</option>`)
                     .join('')}</select>`
                 : '';
@@ -805,12 +805,12 @@ if (!customElements.get('cj-configurator')) {
                 <p class="cj-sheet__set-name">${esc(item.title)}</p>
                 <p class="cj-sheet__set-price">${esc(this.money(item.variant.price))}</p>
                 ${sizeSelect}
-                <button type="button" class="cj-sheet__set-add" data-cj-set-pick="${n}" aria-pressed="false">Добавете</button>
+                <button type="button" class="cj-sheet__set-add" data-cj-set-pick="${n}" aria-pressed="false">${window.cjSay('Добавете')}</button>
               </li>`;
             })
             .join('');
-          html += `<div class="cj-sheet__block cj-sheet__set"><p class="cj-sheet__label">Допълнете комплекта</p>
-            <p class="cj-sheet__hint">В същото злато${this.stoneValue() ? ' и камък' : ''} като вашето бижу.</p>
+          html += `<div class="cj-sheet__block cj-sheet__set"><p class="cj-sheet__label">${window.cjSay('Допълнете комплекта')}</p>
+            <p class="cj-sheet__hint">${window.cjSay('В същото злато')}${this.stoneValue() ? window.cjSay(' и камък') : ''}${window.cjSay(' като вашето бижу.')}</p>
             <ul class="cj-sheet__set-list" role="list">${cards}</ul></div>`;
         }
 
@@ -819,10 +819,10 @@ if (!customElements.get('cj-configurator')) {
         const holder = this.querySelector('[data-cj-engrave-holder]');
         if (engrave && holder) {
           holder.appendChild(engrave);
-          html += '<div class="cj-sheet__block" data-cj-engrave-slot><p class="cj-sheet__label">Гравиране</p></div>';
+          html += `<div class="cj-sheet__block" data-cj-engrave-slot><p class="cj-sheet__label">${window.cjSay('Гравиране')}</p></div>`;
         }
         if (this.variant.available) {
-          html += `<p class="cj-sheet__delivery"><strong>Доставка:</strong> 3–5 работни дни</p>`;
+          html += `<p class="cj-sheet__delivery"><strong>${window.cjSay('Доставка:')}</strong> ${window.cjSay('3–5 работни дни')}</p>`;
         }
         this.sheet.querySelector('[data-cj-sheet-body]').innerHTML = html;
         const slot = this.sheet.querySelector('[data-cj-engrave-slot]');
@@ -918,7 +918,7 @@ if (!customElements.get('cj-configurator')) {
         const sizes = this.piece.querySelector('[data-cj-size]');
         const size = sizes && sizes.querySelector('input:checked');
         if (sizes && !size) {
-          this.sheetError('Моля, изберете размер.');
+          this.sheetError(window.cjSay('Моля, изберете размер.'));
           return;
         }
         const engrave = window.cjEngraving ? window.cjEngraving.read(this.sheet) : null;
@@ -946,7 +946,7 @@ if (!customElements.get('cj-configurator')) {
                 select.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
                 select.focus({ preventScroll: true });
               }
-              missing = missing || `Моля, изберете размер за „${item.title}“.`;
+              missing = missing || `${window.cjSay('Моля, изберете размер за')} „${item.title}“.`;
               return;
             }
             if (item.asProperty) items.push({ id: item.variant.id, quantity: 1, properties: { Размер: select.value } });
@@ -987,7 +987,7 @@ if (!customElements.get('cj-configurator')) {
             drawer.classList.remove('is-empty');
             setTimeout(() => drawer.renderContents(response), this.reduce ? 0 : 300);
           })
-          .catch((e) => this.sheetError(e.message || 'Нещо се обърка. Моля, опитайте отново.'))
+          .catch((e) => this.sheetError(e.message || window.cjSay('Нещо се обърка. Моля, опитайте отново.')))
           .finally(() => {
             button.removeAttribute('aria-busy');
             button.disabled = false;

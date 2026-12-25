@@ -129,8 +129,8 @@
 
   var toc = '';
   if (withToc) {
-    toc = '<nav class="cj-policy__toc" aria-label="Съдържание"><details class="cj-policy__toc-details">' +
-      '<summary class="cj-policy__toc-label">Съдържание</summary><ol class="cj-policy__toc-list">';
+    toc = '<nav class="cj-policy__toc" aria-label="' + window.cjSay('Съдържание') + '"><details class="cj-policy__toc-details">' +
+      '<summary class="cj-policy__toc-label">' + window.cjSay('Съдържание') + '</summary><ol class="cj-policy__toc-list">';
     sections.forEach(function (s, i) {
       if (s.heading) toc += '<li><a href="#' + slug(i) + '">' + esc(s.heading) + '</a></li>';
     });
@@ -144,7 +144,7 @@
   page.className = 'cj-policy' + (withToc ? ' cj-policy--toc' : '');
   page.innerHTML =
     '<header class="cj-policy__hero color-scheme-2 gradient"><div class="page-width">' +
-      '<p class="cj-policy__eyebrow">Поръчки и условия</p>' +
+      '<p class="cj-policy__eyebrow">' + window.cjSay('Поръчки и условия') + '</p>' +
       '<h1 class="cj-policy__title">' + esc(title) + '</h1>' +
       (meta ? '<p class="cj-policy__meta">' + esc(meta) + '</p>' : '') +
     '</div></header>' +

@@ -95,7 +95,7 @@ if (!customElements.get('workshop-slides')) {
           if (i === this.index) dot.setAttribute('aria-current', 'step');
           else dot.removeAttribute('aria-current');
         });
-        if (this.current) this.current.textContent = 'Стъпка ' + (this.index + 1) + ' от ' + this.slides.length;
+        if (this.current) this.current.textContent = window.cjSay('Стъпка') + ' ' + (this.index + 1) + window.cjSay(' от ') + this.slides.length;
         this.prev.disabled = this.index === 0;
         this.next.disabled = this.index === this.slides.length - 1;
         // A button that just became disabled would drop keyboard focus: hand it to the other arrow.
@@ -104,7 +104,7 @@ if (!customElements.get('workshop-slides')) {
         if (announce && this.status) {
           const slide = this.slides[this.index];
           const heading = slide.dataset.heading ? ': ' + slide.dataset.heading : '';
-          this.status.textContent = 'Стъпка ' + (this.index + 1) + ' от ' + this.slides.length + heading;
+          this.status.textContent = window.cjSay('Стъпка') + ' ' + (this.index + 1) + window.cjSay(' от ') + this.slides.length + heading;
         }
       }
     }

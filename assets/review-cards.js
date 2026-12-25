@@ -76,7 +76,7 @@
       const template = this.querySelector('[data-review-stars]');
       if (on && template) {
         const stars = template.content.firstElementChild.cloneNode(true);
-        stars.setAttribute('aria-label', `${on} от 5`);
+        stars.setAttribute('aria-label', `${on} ${window.cjSay('от 5')}`);
         stars.querySelectorAll('.review-stars__star').forEach((star, i) => {
           star.classList.toggle('review-stars__star--on', i < on);
         });
@@ -95,7 +95,7 @@
         const who = make('div', 'review-cards__who');
         who.append(make('span', 'review-cards__name', name));
         if (source.querySelector('.jdgm-reviewer-verified-text, .jdgm-reviewer-verified-icon')) {
-          who.append(make('span', 'review-cards__verified', 'Проверено'));
+          who.append(make('span', 'review-cards__verified', window.cjSay('Проверено')));
         }
         author.append(who);
       }
@@ -108,7 +108,7 @@
         piece.href = link.pathname;
         author.append(piece);
       } else if (product) {
-        author.append(make('span', 'review-cards__detail', 'Отзив за магазина'));
+        author.append(make('span', 'review-cards__detail', window.cjSay('Отзив за магазина')));
       }
 
       foot.append(author);
