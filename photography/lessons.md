@@ -476,3 +476,9 @@ the product photos as detail references. The AI still makes the whole picture (n
   worn silver photo to the studio main photo's gold brightness makes the piece glow as if pasted on. Keep each pixel's
   own brightness (only a slight lift of the patina, 0.8; white 0.68) and take only the colour (hue and saturation) from
   the approved main photo's gold at the same brightness.
+
+- **Real-looking jewellery comes from the 3D model, not from a prompt (owner, 2026-12-25: "real but ugly", then "go in
+  ijewel.design").** For the Christmas video the AI-drawn Коледна звезда pendant was wrong in design, then too rough.
+  The shop's own model on ijewel.design (yellow gold, 11th studio light, soft edges, quality Ultra, black background,
+  floor hidden) gives the exact design with real reflections, still or turning (turntable MP4, exported at 2160 px on
+  the free plan). The AI makes only the scene and its motion; the turning pendant is laid in frame by frame, behind the ribbon.
