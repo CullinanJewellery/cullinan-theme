@@ -12268,7 +12268,11 @@ html body .cj-size-row__note {
     display: flex;
     align-items: center;
     gap: 1.2rem;
-    padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    padding: 1rem 1.5rem;
+    /* When the phone hides its own bottom toolbar (100dvh grows past 100svh) the bar sits on the screen's edge, in the
+       rounded corners and the swipe line: lift the content by up to 28px. Toolbar showing: no lift.
+       env(safe-area-inset-bottom) is 0 here, the viewport has no viewport-fit=cover. */
+    padding-bottom: calc(1rem + clamp(0px, 100dvh - 100svh, 28px));
     background: #fff;
     border-top: 0.1rem solid rgba(42, 30, 26, 0.1);
     box-shadow: 0 -0.6rem 2rem rgba(42, 30, 26, 0.08);
