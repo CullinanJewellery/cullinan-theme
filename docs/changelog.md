@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Questions page, buying guides, two answers, English added hidden **(owner's yes)**
+
+- New page „Въпроси и отговори“ (Admin → Pages, `/pages/въпроси-и-отговори`, visible, default template): 34 questions in 8 topics, the
+  policy pages' look, a search field. Words live in the page's Content (Heading 2 = topic, Heading 3 = question); copy in
+  `docs/pages/`. Theme: `cj-faq.liquid/.css/.js`, shown by `main-page.liquid` for this handle. Footer and Контакти link to it
+  (before: `/pages/за-нас#vaprosi`); the policy pages list it under „Още условия“.
+- „Как да изберете …“ under the pieces of 8 collections (`cj-collection-guide.liquid`, words in `locales`, Bulgarian and English).
+- Product page questions: resizing is now „при някои може, при други – не“ (owner, 2026-12-22); payment names cards too.
+- Settings → Languages: English added, **not published**, on no domain. Plan: `docs/english.md`.
+- Way back: revert the commits; hide the page in Admin; remove English in Settings → Languages.
+
 ## 2026-12-25 — Google titles in the words people type **(owner)**
 
 Owner wants to be found in Bulgarian, English and шльокавица. Google's suggestions (read live): „златен пръстен“, „златна висулка“,

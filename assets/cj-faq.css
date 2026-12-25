@@ -41,6 +41,13 @@
   box-shadow: none;
 }
 
+/* The hidden „nothing found“ line comes first, so the first group is not :first-child. */
+.cj-faq__none + .cj-policy__section {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+
 .cj-faq .cj-policy__heading {
   margin-bottom: 0.8rem;
 }
