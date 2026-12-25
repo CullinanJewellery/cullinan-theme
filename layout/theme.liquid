@@ -402,13 +402,13 @@
                         assign policy_label = policy.title
                         case policy.url
                           when '/policies/shipping-policy'
-                            assign policy_label = 'Доставка'
+                            assign policy_label = 'cullinan.ui.delivery_2' | t
                           when '/policies/refund-policy'
-                            assign policy_label = 'Връщане и замяна'
+                            assign policy_label = 'cullinan.ui.returns_and_exchanges' | t
                           when '/policies/terms-of-service'
-                            assign policy_label = 'Общи условия'
+                            assign policy_label = 'cullinan.ui.terms_of_service' | t
                           when '/policies/privacy-policy'
-                            assign policy_label = 'Поверителност'
+                            assign policy_label = 'cullinan.ui.privacy' | t
                           when '/policies/legal-notice'
                             assign policy_label = 'Гаранция'
                         endcase

@@ -197,14 +197,14 @@
               {%- if p.type != blank or row_metal != '' -%}
                 <span class="cj-set-picker__meta">
                   {%- if p.type != blank -%}
-                    <span>{{ p.type | escape }}</span>
+                    <span>{% render 'cj-say', text: p.type %}</span>
                   {%- endif -%}
                   {%- if row_metal != '' -%}
                     <span class="cj-set-picker__metal">
                       {%- if row_dot != '' -%}
                         <span class="option-menu__dot" style="--option-dot: {{ row_dot }};"></span>
                       {%- endif -%}
-                      {{- row_metal | escape -}}
+                      {%- render 'cj-say', text: row_metal -%}
                     </span>
                   {%- endif -%}
                 </span>
@@ -258,7 +258,7 @@
                   {%- if chain_dot != '' -%}
                     <span class="option-menu__dot" style="--option-dot: {{ chain_dot }};"></span>
                   {%- endif -%}
-                  {{- chain_metal | escape -}}
+                  {%- render 'cj-say', text: chain_metal -%}
                 </span>
               </span>
             </span>

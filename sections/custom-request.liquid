@@ -128,7 +128,7 @@
           aria-controls="{{ form_id }}-panel"
           data-request-toggle
         >
-          {{- section.settings.toggle_label | default: 'Изпратете запитване' | escape -}}
+          {%- assign cj_word = 'cullinan.ui.send_an_enquiry' | t %}{{- section.settings.toggle_label | default: cj_word | escape -}}
           <span class="custom-request__chevron" aria-hidden="true"></span>
         </button>
       {%- endif -%}
@@ -146,7 +146,7 @@
           aria-haspopup="dialog"
           aria-controls="{{ form_id }}-dialog"
         >
-          {{- section.settings.popup_button_label | default: 'Попитайте за това бижу' | escape -}}
+          {%- assign cj_word = 'cullinan.ui.ask_about_this_piece' | t %}{{- section.settings.popup_button_label | default: cj_word | escape -}}
         </button>
       {%- endif -%}
     </div>
@@ -281,7 +281,7 @@
             </button>
           </form>
           <h2 id="{{ form_id }}-dialog-title" class="size-guide__title h3">
-            {{- section.settings.heading | default: 'Имате въпрос за това бижу?' | escape -}}
+            {%- assign cj_word = 'cullinan.ui.do_you_have_a_question_about_this_piece' | t %}{{- section.settings.heading | default: cj_word | escape -}}
           </h2>
           {{ request_form }}
         </div>

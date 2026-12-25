@@ -108,7 +108,7 @@
   </div>
 
   <div class="cj-config__head">
-    <p class="cj-config__type">{{ p.type | escape }}</p>
+    <p class="cj-config__type">{% render 'cj-say', text: p.type %}</p>
     <h2 class="cj-config__title">{{ p.title | escape | replace: ' – ', '&nbsp;– ' }}</h2>
   </div>
 
@@ -170,8 +170,8 @@
       {% if o_kind == 'hidden' %}hidden{% endif %}
     >
       <legend class="cj-config__legend">
-        <span class="cj-config__label">{{ o_label | escape }}</span>
-        <span class="cj-config__chosen" data-cj-chosen>{% if o_label == 'Размер' and o.values.size > 1 %}{{ 'cullinan.ui.choose' | t }}{% else %}{{ cj_v.options[forloop.index0] | escape }}{% endif %}</span>
+        <span class="cj-config__label">{% render 'cj-say', text: o_label %}</span>
+        <span class="cj-config__chosen" data-cj-chosen>{% if o_label == 'Размер' and o.values.size > 1 %}{{ 'cullinan.ui.choose' | t }}{% else %}{% assign cj_shown = cj_v.options[forloop.index0] %}{% render 'cj-say', text: cj_shown %}{% endif %}</span>
         {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">{{ 'cullinan.ui.size_chart' | t }}</button>{%- endif -%}{%- endif -%}
       </legend>
       <div class="cj-config__options">
@@ -195,14 +195,14 @@
             {%- if o_kind == 'metal' -%}
               {%- capture dot -%}{%- render 'cj-metal-swatch', name: value, width: 120 -%}{%- endcapture -%}
               <span class="cj-config__circle" style="--cj-dot: {{ dot | strip | default: 'rgb(236 232 228)' }};" aria-hidden="true"></span>
-              <span class="cj-config__name">{{ short | escape }}</span>
+              <span class="cj-config__name">{% render 'cj-say', text: short %}</span>
             {%- elsif o_kind == 'stone' -%}
               <span class="cj-config__circle cj-config__circle--stone" aria-hidden="true">
                 {%- render 'cj-stone-picture', name: value -%}
               </span>
-              <span class="cj-config__name">{{ short | escape }}</span>
+              <span class="cj-config__name">{% render 'cj-say', text: short %}</span>
             {%- else -%}
-              <span class="cj-config__pill">{{ value | escape }}</span>
+              <span class="cj-config__pill">{% render 'cj-say', text: value %}</span>
             {%- endif -%}
           </label>
         {%- endfor -%}

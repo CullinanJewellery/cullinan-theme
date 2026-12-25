@@ -110,7 +110,7 @@
         class="zodiac"
         role="region"
         aria-roledescription="{{ 'cullinan.ui.carousel' | t }}"
-        aria-label="{{ section.settings.overlay_title | default: section.settings.heading | default: 'Зодии' | escape }}"
+        aria-label="{% assign cj_word = 'cullinan.ui.zodiac' | t %}{{ section.settings.overlay_title | default: section.settings.heading | default: cj_word | escape }}"
         data-interval="3000"
       >
         {%- comment -%} One title over every picture, at the top (owner, 2026-10-05). {%- endcomment -%}
@@ -241,7 +241,7 @@
                 type="button"
                 class="zodiac__dot"
                 data-zodiac-go="{{ dot_index }}"
-                aria-label="{{ block.settings.heading | default: 'Зодия' | escape }}"
+                aria-label="{% assign cj_word = 'cullinan.ui.zodiac_sign' | t %}{{ block.settings.heading | default: cj_word | escape }}"
                 {% if dot_index == 0 %}
                   aria-current="true"
                 {% endif %}

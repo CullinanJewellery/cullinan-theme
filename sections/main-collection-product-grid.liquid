@@ -238,7 +238,7 @@
                       <li>
                         <facet-remove>
                           <a href="{{ value.url_to_remove }}" class="cj-chip">
-                            {{ value.label | escape }}
+                            {% render 'cj-say', text: value.label %}
                             <span class="cj-chip__x" aria-hidden="true"></span>
                             <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
                           </a>

@@ -73,8 +73,8 @@
               type="button"
               class="cj-set-card__metal"
               aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-              aria-label="{{ m | escape }}"
-              title="{{ m | escape }}"
+              aria-label="{% render 'cj-say', text: m %}"
+              title="{% render 'cj-say', text: m %}"
               data-metal="{{ m | escape }}"
             >
               <span class="cj-set-card__dot"{% assign dot = dot | strip %}{% if dot != '' %} style="--set-dot: {{ dot }};"{% endif %}></span>

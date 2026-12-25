@@ -154,7 +154,7 @@
       750px, where the mosaic above is shown. Only tiles with a link appear here.
     {%- endcomment -%}
     <category-slider class="mosaic-slider">
-      <ul class="mosaic-slider__track" role="list" aria-label="{{ section.settings.heading | default: 'Категории' | escape }}">
+      <ul class="mosaic-slider__track" role="list" aria-label="{% assign cj_word = 'cullinan.ui.categories' | t %}{{ section.settings.heading | default: cj_word | escape }}">
         {%- for block in section.blocks -%}
           {%- comment -%}
             2026-10-22 (owner: every category in the slider): a category whose collection has no products yet shows

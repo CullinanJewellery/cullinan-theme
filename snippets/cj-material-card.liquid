@@ -50,28 +50,28 @@
   endcomment
   if cj_metal_value contains 'сребро' and cj_metal_value contains 'родий'
     assign cj_key = 'silver-rhodium'
-    assign cj_title = 'Сребро с родий'
-    assign cj_first = 'Сребро, проба 925'
+    assign cj_title = 'cullinan.ui.silver_with_rhodium' | t
+    assign cj_first = 'cullinan.ui.925_silver_hallmarked' | t
   elsif cj_metal_value contains 'сребро' and cj_metal_value contains 'патина'
     assign cj_key = 'silver-patina'
-    assign cj_title = 'Сребро с патина'
-    assign cj_first = 'Сребро, проба 925'
+    assign cj_title = 'cullinan.ui.silver_with_patina' | t
+    assign cj_first = 'cullinan.ui.925_silver_hallmarked' | t
   elsif cj_metal_value contains 'сребро'
     assign cj_key = 'silver'
-    assign cj_title = 'Сребро'
-    assign cj_first = 'Сребро, проба 925'
+    assign cj_title = 'cullinan.ui.silver_2' | t
+    assign cj_first = 'cullinan.ui.925_silver_hallmarked' | t
   elsif cj_metal_value contains 'бяло злато'
     assign cj_key = 'white'
-    assign cj_title = 'Бяло злато'
-    assign cj_first = '14К бяло злато, проба 585'
+    assign cj_title = 'cullinan.ui.white_gold' | t
+    assign cj_first = 'cullinan.ui.14k_white_gold_hallmarked_585' | t
   elsif cj_metal_value contains 'розово злато'
     assign cj_key = 'rose'
-    assign cj_title = 'Розово злато'
-    assign cj_first = '14К розово злато, проба 585'
+    assign cj_title = 'cullinan.ui.rose_gold' | t
+    assign cj_first = 'cullinan.ui.14k_rose_gold_hallmarked_585' | t
   elsif cj_metal_value contains 'жълто злато'
     assign cj_key = 'yellow'
-    assign cj_title = 'Жълто злато'
-    assign cj_first = '14К жълто злато, проба 585'
+    assign cj_title = 'cullinan.ui.yellow_gold' | t
+    assign cj_first = 'cullinan.ui.14k_yellow_gold_hallmarked_585' | t
   endif
 -%}
 {%- if cj_key != blank -%}

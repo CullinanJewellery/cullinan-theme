@@ -105,14 +105,14 @@
               <{{ g_tag }}
                 class="cj-choice__item"
                 {% if g_tag == 'a' %}
-                  href="{{ g_to.url }}" aria-label="{{ 'cullinan.ui.jewellery_in' | t }} {{ g_name }}"
+                  href="{{ g_to.url }}" aria-label="{{ 'cullinan.ui.jewellery_in' | t }} {% render 'cj-say', text: g_name %}"
                 {% endif %}
                 {% if g_to.handle == collection.handle %}
                   aria-current="page"
                 {% endif %}
               >
                 <span class="cj-choice__dot" aria-hidden="true" style="background: {{ g_dot | strip | escape }} center / cover no-repeat;"></span>
-                <span class="cj-choice__name">{{ g }}</span>
+                <span class="cj-choice__name">{% render 'cj-say', text: g %}</span>
               </{{ g_tag }}>
             </li>
           {%- endfor -%}
@@ -131,14 +131,14 @@
               <{{ s_tag }}
                 class="cj-choice__item"
                 {% if s_tag == 'a' %}
-                  href="{{ s_to.url }}" aria-label="{{ s }} {{ 'cullinan.ui.stone_2' | t }} {{ s_to.title | escape }}"
+                  href="{{ s_to.url }}" aria-label="{% render 'cj-say', text: s %} {{ 'cullinan.ui.stone_2' | t }} {{ s_to.title | escape }}"
                 {% endif %}
                 {% if s_to.handle == collection.handle %}
                   aria-current="page"
                 {% endif %}
               >
                 <span class="cj-choice__dot" aria-hidden="true">{%- render 'cj-stone-picture', name: s_name -%}</span>
-                <span class="cj-choice__name">{{ s }}</span>
+                <span class="cj-choice__name">{% render 'cj-say', text: s %}</span>
               </{{ s_tag }}>
             </li>
           {%- endfor -%}

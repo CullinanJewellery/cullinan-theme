@@ -125,14 +125,14 @@
           {%- assign t_key = '|' | append: t | append: '|' -%}
           {%- unless cj_types contains t_key -%}{%- continue -%}{%- endunless -%}
           {%- case t -%}
-            {%- when 'Пръстен' -%}{%- assign t_label = 'Пръстени' -%}
-            {%- when 'Висулка' -%}{%- assign t_label = 'Висулки' -%}
-            {%- when 'Гривна' -%}{%- assign t_label = 'Гривни' -%}
-            {%- when 'Кръст' -%}{%- assign t_label = 'Кръстове' -%}
-            {%- when 'Брошка' -%}{%- assign t_label = 'Брошки' -%}
-            {%- when 'Лъжичка' -%}{%- assign t_label = 'Лъжички' -%}
-            {%- when 'Вилица' -%}{%- assign t_label = 'Вилици' -%}
-            {%- when 'Щипка за вратовръзка' -%}{%- assign t_label = 'Щипки за вратовръзка' -%}
+            {%- when 'Пръстен' -%}{%- assign t_label = 'cullinan.ui.rings' | t -%}
+            {%- when 'Висулка' -%}{%- assign t_label = 'cullinan.ui.pendants' | t -%}
+            {%- when 'Гривна' -%}{%- assign t_label = 'cullinan.ui.bracelets' | t -%}
+            {%- when 'Кръст' -%}{%- assign t_label = 'cullinan.ui.crosses' | t -%}
+            {%- when 'Брошка' -%}{%- assign t_label = 'cullinan.ui.brooches' | t -%}
+            {%- when 'Лъжичка' -%}{%- assign t_label = 'cullinan.ui.spoons' | t -%}
+            {%- when 'Вилица' -%}{%- assign t_label = 'cullinan.ui.forks' | t -%}
+            {%- when 'Щипка за вратовръзка' -%}{%- assign t_label = 'cullinan.ui.tie_clips' | t -%}
             {%- else -%}{%- assign t_label = t -%}
           {%- endcase -%}
           <button type="button" class="cj-config__chip" data-type="{{ t | escape }}" aria-pressed="{% if t == cj_start %}true{% else %}false{% endif %}">

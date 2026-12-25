@@ -65,6 +65,6 @@
     endfor
   -%}
   {%- if options_line != blank -%}
-    <p class="cart-item__options">{{ options_line | escape }}</p>
+    <p class="cart-item__options">{% render 'cj-say', text: options_line %}</p>
   {%- endif -%}
 {%- endunless -%}

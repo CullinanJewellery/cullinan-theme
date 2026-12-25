@@ -480,11 +480,11 @@
                         („925 сребро“, „925 сребро с родий“, „925 сребро с патина“).
                       endcomment
                       if cj_mat contains 'патина'
-                        assign cj_metal_label = 'Сребро с патина'
+                        assign cj_metal_label = 'cullinan.ui.silver_with_patina' | t
                       elsif cj_mat contains 'родий'
-                        assign cj_metal_label = 'Сребро с родий'
+                        assign cj_metal_label = 'cullinan.ui.silver_with_rhodium' | t
                       else
-                        assign cj_metal_label = 'Сребро'
+                        assign cj_metal_label = 'cullinan.ui.silver_2' | t
                       endif
                     elsif cj_mat contains 'злато'
                       if cj_mat contains '18'
@@ -496,19 +496,19 @@
                       endif
                       if cj_mat contains 'жълто и бяло'
                         assign cj_colour = 'yellow'
-                        assign cj_metal_label = 'Жълто и бяло злато'
+                        assign cj_metal_label = 'cullinan.ui.yellow_and_white_gold' | t
                       elsif cj_mat contains 'розово и бяло'
                         assign cj_colour = 'rose'
-                        assign cj_metal_label = 'Розово и бяло злато'
+                        assign cj_metal_label = 'cullinan.ui.rose_and_white_gold' | t
                       elsif cj_mat contains 'бяло'
                         assign cj_colour = 'white'
-                        assign cj_metal_label = 'Бяло злато'
+                        assign cj_metal_label = 'cullinan.ui.white_gold' | t
                       elsif cj_mat contains 'розово'
                         assign cj_colour = 'rose'
-                        assign cj_metal_label = 'Розово злато'
+                        assign cj_metal_label = 'cullinan.ui.rose_gold' | t
                       else
                         assign cj_colour = 'yellow'
-                        assign cj_metal_label = 'Жълто злато'
+                        assign cj_metal_label = 'cullinan.ui.yellow_gold' | t
                       endif
                       if cj_karat != blank
                         assign cj_metal_label = cj_metal_label | append: ' ' | append: cj_karat | append: ' карата'
@@ -787,23 +787,23 @@
                                     endif
                                     case key
                                       when 'metal'
-                                        assign spec_label = 'Метал'
+                                        assign spec_label = 'cullinan.ui.metal' | t
                                       when 'proba'
-                                        assign spec_label = 'Проба'
+                                        assign spec_label = 'cullinan.ui.hallmark' | t
                                       when 'weight_g'
-                                        assign spec_label = 'Тегло'
+                                        assign spec_label = 'cullinan.ui.weight' | t
                                       when 'stone'
-                                        assign spec_label = 'Камък'
+                                        assign spec_label = 'cullinan.ui.stone' | t
                                       when 'stone_count'
-                                        assign spec_label = 'Брой камъни'
+                                        assign spec_label = 'cullinan.ui.number_of_stones' | t
                                       when 'stone_size'
-                                        assign spec_label = 'Размер на камъка'
+                                        assign spec_label = 'cullinan.ui.stone_size' | t
                                       when 'stone_weight_ct'
-                                        assign spec_label = 'Тегло на камъка'
+                                        assign spec_label = 'cullinan.ui.stone_weight' | t
                                       when 'cut'
-                                        assign spec_label = 'Шлифовка'
+                                        assign spec_label = 'cullinan.ui.cut' | t
                                       when 'dimensions'
-                                        assign spec_label = 'Размери на бижуто'
+                                        assign spec_label = 'cullinan.ui.dimensions' | t
                                     endcase
                                   -%}
                                   {%- if spec_value != blank -%}
@@ -1204,7 +1204,7 @@
                             href="#SizeGuideHow-{{ section.id }}"
                             data-size-guide-jump
                           >
-                            {{- block.settings.size_guide_details_label | default: 'Как да определите размера си' | escape -}}
+                            {%- assign cj_word = 'cullinan.ui.how_to_find_your_size' | t %}{{- block.settings.size_guide_details_label | default: cj_word | escape -}}
                             <span aria-hidden="true">&nbsp;↓</span>
                           </a>
                         {%- endif -%}
@@ -1240,7 +1240,7 @@
                         {%- if block.settings.size_guide_content != blank -%}
                           <details class="size-guide__details" id="SizeGuideHow-{{ section.id }}">
                             <summary class="size-guide__summary">
-                              {{- block.settings.size_guide_details_label | default: 'Как да определите размера си' | escape -}}
+                              {%- assign cj_word = 'cullinan.ui.how_to_find_your_size' | t %}{{- block.settings.size_guide_details_label | default: cj_word | escape -}}
                             </summary>
                             <div class="size-guide__body rte">{{ block.settings.size_guide_content }}</div>
                           </details>

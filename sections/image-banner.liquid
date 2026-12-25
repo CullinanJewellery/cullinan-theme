@@ -285,9 +285,9 @@
             endunless
             assign jm_stars = jm_rating | round: 0
             if jm_count == 1
-              assign jm_word = 'отзив'
+              assign jm_word = 'cullinan.ui.review' | t
             else
-              assign jm_word = 'отзива'
+              assign jm_word = 'cullinan.ui.reviews' | t
             endif
           -%}
           <p class="banner__rating">

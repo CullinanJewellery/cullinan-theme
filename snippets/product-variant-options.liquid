@@ -166,7 +166,7 @@
       {{ input_dataset }}
     >
     <label for="{{ input_id }}">
-      {{ value -}}
+      {% render 'cj-say', text: value.name -%}
       {{ label_unavailable }}
     </label>
   {%- elsif picker_type == 'stone' -%}
@@ -193,7 +193,7 @@
           {%- render 'cj-stone-picture', name: value.name -%}
         {%- endif -%}
       </span>
-      <span class="cj-stone-tile__name">{{ value }}</span>
+      <span class="cj-stone-tile__name">{% render 'cj-say', text: value.name %}</span>
       {{- label_unavailable -}}
     </label>
   {%- elsif picker_type == 'menu' -%}
@@ -243,7 +243,7 @@
           hidden
         {% endif %}
       ></span>
-      <span class="option-menu__name">{{ value }}</span>
+      <span class="option-menu__name">{% render 'cj-say', text: value.name %}</span>
       {{- label_unavailable -}}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}
@@ -264,7 +264,7 @@
       {% if option_disabled -%}
         {{- 'products.product.value_unavailable' | t: option_value: value -}}
       {%- else -%}
-        {{- value -}}
+        {%- render 'cj-say', text: value.name -%}
       {%- endif %}
     </option>
   {%- endif -%}

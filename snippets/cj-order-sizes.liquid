@@ -38,7 +38,7 @@
           aria-controls="SizeGuide-{{ section.id }}"
           aria-haspopup="dialog"
         >
-          {{- block.settings.size_guide_label | default: 'Таблица с размери' | escape -}}
+          {%- assign cj_word = 'cullinan.ui.size_chart' | t %}{{- block.settings.size_guide_label | default: cj_word | escape -}}
         </button>
       {%- endif -%}
     </fieldset>

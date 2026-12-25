@@ -58,7 +58,7 @@
               width="1100"
               height="1100"
               loading="lazy"
-              alt="{{ cj_product.title | escape }}, {{ g }}, {{ s }} {{ 'cullinan.ui.cubic_zirconia' | t }}"
+              alt="{{ cj_product.title | escape }}, {% render 'cj-say', text: g %}, {% render 'cj-say', text: s %} {{ 'cullinan.ui.cubic_zirconia' | t }}"
               data-gold="{{ g_index }}"
               data-stone="{{ s_index }}"
               data-url="{{ v.url }}"
@@ -100,7 +100,7 @@
             {%- for s in cj_stones -%}
               {%- assign cj_name = s | append: ' цирконий' -%}
               <label class="your-choice__option">
-                <input type="radio" name="cj-stone-{{ section.id }}" value="{{ forloop.index0 }}" data-name="{{ cj_name }}"{% if forloop.first %} checked{% endif %}>
+                <input type="radio" name="cj-stone-{{ section.id }}" value="{{ forloop.index0 }}" data-name="{% render 'cj-say', text: cj_name %}"{% if forloop.first %} checked{% endif %}>
                 <span class="your-choice__circle your-choice__circle--stone" aria-hidden="true">
                   {%- render 'cj-stone-picture', name: cj_name -%}
                 </span>
@@ -121,7 +121,7 @@
             {%- for g in cj_golds -%}
               {%- capture cj_dot -%}{%- render 'cj-metal-swatch', name: g, width: 120 -%}{%- endcapture -%}
               <label class="your-choice__option">
-                <input type="radio" name="cj-gold-{{ section.id }}" value="{{ forloop.index0 }}" data-name="{{ g }}"{% if forloop.first %} checked{% endif %}>
+                <input type="radio" name="cj-gold-{{ section.id }}" value="{{ forloop.index0 }}" data-name="{% render 'cj-say', text: g %}"{% if forloop.first %} checked{% endif %}>
                 <span class="your-choice__circle" style="--cj-dot: {{ cj_dot | strip }};" aria-hidden="true"></span>
                 <span class="your-choice__name">
                   {%- case g -%}

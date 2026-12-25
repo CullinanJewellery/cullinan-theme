@@ -113,10 +113,10 @@
               assign default_label = ''
               if block.settings.product != blank
                 assign target_url = block.settings.product.url
-                assign default_label = 'Вижте бижуто'
+                assign default_label = 'cullinan.ui.see_the_piece' | t
               elsif block.settings.collection != blank and block.settings.collection.products_count > 0
                 assign target_url = block.settings.collection.url
-                assign default_label = 'Разгледайте бижутата'
+                assign default_label = 'cullinan.ui.browse_the_jewellery' | t
               endif
               assign button_label = block.settings.button_label | default: default_label
 

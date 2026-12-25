@@ -856,7 +856,7 @@
                           <button
                             type="button"
                             aria-pressed="{{ swatch_pressed }}"
-                            aria-label="{{ value.name }}"
+                            aria-label="{% render 'cj-say', text: value.name %}"
                             {%- if swatch_white %} data-white-gold{% endif %}
                             {%- if swatch_variant %}
                               data-variant-id="{{ swatch_variant.id }}"
@@ -889,7 +889,7 @@
                             {%- endif %}
                           >
                             {% render 'swatch', swatch: value.swatch, metal: value.name %}
-                            <span class="visually-hidden">{{ value.name }}</span>
+                            <span class="visually-hidden">{% render 'cj-say', text: value.name %}</span>
                           </button>
                         </li>
                       {%- endif -%}

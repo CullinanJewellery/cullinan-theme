@@ -129,7 +129,7 @@
         <button type="button" class="cj-stones__row" aria-expanded="false" aria-controls="CjStones-{{ product.id }}">
           <span class="cj-stones__text">
             <span class="cj-stones__title">{{ 'cullinan.ui.stone' | t }}</span>
-            <span class="cj-stones__value" data-selected-value>{{ selected | escape }}</span>
+            <span class="cj-stones__value" data-selected-value>{% render 'cj-say', text: selected %}</span>
           </span>
           <span class="cj-stones__pic" aria-hidden="true">{%- render 'cj-stone-picture', name: selected -%}</span>
           <span class="cj-stones__chev" aria-hidden="true"></span>
@@ -188,7 +188,7 @@
         {%- assign n = prefix | append: s -%}
         <button type="button" class="cj-stone-tile cj-stone-tile--natural" data-cj-natural="{{ n | escape }}" data-origin="{{ origin }}" aria-pressed="false">
           <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: n -%}</span>
-          <span class="cj-stone-tile__name">{{ n | escape }}</span>
+          <span class="cj-stone-tile__name">{% render 'cj-say', text: n %}</span>
         </button>
       {%- endfor -%}
     {%- when 'fieldset' -%}
@@ -196,7 +196,7 @@
       {%- capture cj_own_tile -%}
         <button type="button" class="cj-stone-tile" data-cj-natural="" aria-pressed="true">
           <span class="cj-stone-tile__picture" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_own_name -%}</span>
-          <span class="cj-stone-tile__name">{{ cj_own_name | escape }}</span>
+          <span class="cj-stone-tile__name">{% render 'cj-say', text: cj_own_name %}</span>
         </button>
       {%- endcapture -%}
       <fieldset class="product-form__input product-form__input--stone cj-natural-fieldset">

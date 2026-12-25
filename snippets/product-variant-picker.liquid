@@ -113,19 +113,21 @@
           plainly „Метал“ and „Размер“ (which Search & Discovery shows as filter values)
           without the product page losing „Изберете вашия …“. Any other option shows its name.
         endcomment
-        assign option_label = option.name
+        capture option_label
+          render 'cj-say', text: option.name
+        endcapture
         if is_material
-          assign option_label = 'Изберете вашия метал'
+          assign option_label = 'cullinan.ui.choose_your_metal' | t
         elsif is_stone
-          assign option_label = 'Изберете вашия камък'
+          assign option_label = 'cullinan.ui.choose_your_stone' | t
         elsif option_name_lower contains 'размер' or option_name_lower contains 'size'
-          assign option_label = 'Изберете вашия размер'
+          assign option_label = 'cullinan.ui.choose_your_size_2' | t
         elsif option_name_lower contains 'големина'
           comment
             2026-11-24 (owner): pieces made in two sizes (Вяра 3214 / 3216, Дантела 3072 / 3070)
             use „Големина“ (Малък / Голям), not „Размер“, so the ring-size table and FAQ stay off.
           endcomment
-          assign option_label = 'Изберете големина'
+          assign option_label = 'cullinan.ui.choose_a_size_2' | t
         endif
       -%}
       {%- if pass == 1 and is_material == false -%}
@@ -197,7 +199,7 @@
             <div class="cj-stones cj-stones--plain">
               <div class="cj-stones__text">
                 <span class="cj-stones__title">{{ 'cullinan.ui.stone' | t }}</span>
-                <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
+                <span class="cj-stones__value" data-selected-value>{% render 'cj-say', text: option.selected_value.name %}</span>
               </div>
               <div class="cj-stone-tiles">{{ cj_own_tiles }}</div>
             </div>
@@ -217,7 +219,7 @@
           <legend class="form__label">
             {{ option_label }}:
             <span data-selected-value>
-              {{- option.selected_value -}}
+              {%- render 'cj-say', text: option.selected_value.name -%}
             </span>
           </legend>
           {% render 'product-variant-options',
@@ -363,7 +365,7 @@
             <button type="button" class="cj-stones__row" aria-expanded="true" aria-controls="CjMetal-{{ section.id }}">
               <span class="cj-stones__text">
                 <span class="cj-stones__title">{{ 'cullinan.ui.metal' | t }}</span>
-                <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
+                <span class="cj-stones__value" data-selected-value>{% render 'cj-say', text: option.selected_value.name %}</span>
               </span>
               <span class="cj-metal__dot" aria-hidden="true"{% if cj_sel_dot != blank %} style="--cj-dot: {{ cj_sel_dot }};"{% endif %}></span>
               <span class="cj-stones__chev" aria-hidden="true"></span>
@@ -409,7 +411,7 @@
                       -%}
                       <button type="button" class="cj-metal__colour" data-cj-colour="{{ c | escape }}" aria-pressed="{% if c == cj_sel_c %}true{% else %}false{% endif %}">
                         <span class="cj-metal__circle" aria-hidden="true"{% if c_dot != blank %} style="--cj-dot: {{ c_dot }};"{% endif %}></span>
-                        <span class="cj-metal__colour-name">{{ c | escape }}</span>
+                        <span class="cj-metal__colour-name">{% render 'cj-say', text: c %}</span>
                       </button>
                     {%- endfor -%}
                   </div>
@@ -428,7 +430,7 @@
                     {%- assign cj_fit = '::' | append: cj_sel_c | append: '::' | append: m | append: '||' -%}
                     <button type="button" class="cj-metal__item{% if cj_ask %} cj-metal__item--ask{% endif %}" data-cj-metal="{{ m | escape }}"{% if cj_ask %} data-cj-ask{% endif %} aria-pressed="{% if m == cj_sel_m %}true{% else %}false{% endif %}"{% unless cj_map contains cj_fit %} hidden{% endunless %}>
                       <span class="cj-metal__radio" aria-hidden="true"></span>
-                      <span>{{ m | escape }}</span>
+                      <span>{% render 'cj-say', text: m %}</span>
                       {%- if cj_ask -%}<span class="cj-metal__note">{{ 'cullinan.ui.on_request' | t }}</span>{%- endif -%}
                       {%- if m contains 'сребро' -%}
                         {%- capture m_dot -%}{% render 'cj-metal-swatch', name: m, width: 80 %}{%- endcapture -%}
@@ -475,7 +477,7 @@
           <legend class="form__label">
             {{ option_label }}:
             <span data-selected-value>
-              {{- option.selected_value -}}
+              {%- render 'cj-say', text: option.selected_value.name -%}
             </span>
           </legend>
           {% render 'product-variant-options',
@@ -502,7 +504,7 @@
                 aria-controls="SizeGuide-{{ section.id }}"
                 aria-haspopup="dialog"
               >
-                {{- block.settings.size_guide_label | default: 'Таблица с размери' | escape -}}
+                {%- assign cj_word = 'cullinan.ui.size_chart' | t %}{{- block.settings.size_guide_label | default: cj_word | escape -}}
               </button>
             {%- endif -%}
           {%- endif -%}

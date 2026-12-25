@@ -15,7 +15,7 @@
 <script src="{{ 'card-swatches.js' | asset_url }}" defer="defer"></script>
 
 <div class="cj-wishlist page-width is-loading" data-cj-wishlist>
-  <h1 class="cj-wishlist__title">{{ section.settings.heading | default: 'Любими' | escape }}</h1>
+  <h1 class="cj-wishlist__title">{% assign cj_word = 'cullinan.ui.favourites' | t %}{{ section.settings.heading | default: cj_word | escape }}</h1>
   <p class="cj-wishlist__note">{{ 'cullinan.ui.your_favourites_are_kept_in_this_browser_on' | t }}</p>
 
   {%- comment -%} .collection: the catalogue's own card rules (title, price, swatches) are scoped to it. {%- endcomment -%}

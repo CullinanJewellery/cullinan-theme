@@ -18,7 +18,7 @@
 <nav class="cj-breadcrumbs" aria-label="{{ 'cullinan.ui.breadcrumbs' | t }}">
   <ol class="cj-breadcrumbs__list">
     <li class="cj-breadcrumbs__item">
-      <a class="cj-breadcrumbs__link" href="{{ routes.root_url }}">{{ home_label | default: 'Начало' | escape }}</a>
+      <a class="cj-breadcrumbs__link" href="{{ routes.root_url }}">{% assign cj_word = 'cullinan.ui.home' | t %}{{ home_label | default: cj_word | escape }}</a>
     </li>
     {%- if top_title != blank and top_url != blank -%}
       <li class="cj-breadcrumbs__item">
