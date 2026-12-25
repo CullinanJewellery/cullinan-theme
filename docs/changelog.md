@@ -13,10 +13,10 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 - **`tools/i18n/content_en.py`** holds the English for 137 products, 120 collections, the menus, page names and Google
   texts; **`tools/i18n/content_build.py`** turns Shopify's translation export into an import file and a review page
   (`tools/out/english/`), and stops when a number, a list line or a tag does not match the Bulgarian.
-- Names: the atelier's symbolic names in Latin letters (Rosa, Luna, Arabeska); zodiac signs and names that describe the
-  piece in English (Leo, Red thread, Clover).
+- Names: all translated (Morning Dew, Blossom, Frost, Arabesque, Leo), owner the same day: „i want them in english,
+  everything that can be translated“; the first draft had symbolic names in Latin letters.
 - Left out on purpose: product types, options and values, picture names and filters (the theme compares them in
-  Bulgarian), and the policies, cookie, payment and packing texts.
+  Bulgarian), the policies and the packing slip. The cookie message and the cash-on-delivery notes are in.
 - **`snippets/cj-menu-key.liquid`**: the header's picture blocks find their menu item in English too. Bulgarian unchanged.
 - Shopify's export has no texts of this theme (it is unpublished), so the home page and other theme-editor texts are not in it.
 - Way back: nothing is in Shopify yet; revert this commit for the header.

@@ -41,7 +41,7 @@ E-mail subjects, form field names and cart property names stay Bulgarian: the ow
 
 Preview while hidden: open the draft theme, then add `/en` to the address.
 Tools: `tools/i18n/` (`extract.py` finds Bulgarian words in the Liquid files, `en.txt` is the word list).
-Names of the pieces: Latin letters (Arabeska), owner 2026-12-25.
+Names of the pieces: translated, so everyone understands them (Arabesque, Blossom, Frost), owner 2026-12-25 („i want them in english, everything that can be translated“; Latin letters before).
 
 ## Fixed words
 

@@ -1,21 +1,21 @@
 # English for the Shopify content (names, descriptions, collections, menus). Read by tools/i18n/content_build.py.
-# Symbolic names stay as the atelier's names in Latin letters; zodiac signs and names that describe the piece are English.
+# Every name is translated, so an English customer understands it (owner, 2026-12-25; Latin letters before).
 
-NAMES = """Съзвездие=Sazvezdie
-Мъниста=Manista
-Зърна=Zarna
-Роса=Rosa
-Искра=Iskra
-Вихър=Vihar
-Заедно=Zaedno
-Корона=Korona
-Вяра=Vyara
-Надежда=Nadezhda
-Любов=Lyubov
-София=Sofia
-Молитва=Molitva
-Спаси и съхрани=Spasi i sahrani
-Блясък=Blyasak
+NAMES = """Съзвездие=Constellation
+Мъниста=Beads
+Зърна=Grains
+Роса=Morning Dew
+Искра=Spark
+Вихър=Whirlwind
+Заедно=Together
+Корона=Crown
+Вяра=Faith
+Надежда=Hope
+Любов=Love
+София=Sophia
+Молитва=Prayer
+Спаси и съхрани=Save and Protect
+Блясък=Radiance
 Овен=Aries
 Телец=Taurus
 Близнаци=Gemini
@@ -35,23 +35,23 @@ NAMES = """Съзвездие=Sazvezdie
 Пчела=Bee
 Дърво=Tree of life
 Куршум=Bullet
-Луна=Luna
-Жар=Zhar
-Листопад=Listopad
-Цвят=Tsvyat
-Капка=Kapka
-Орбита=Orbita
+Луна=Moon
+Жар=Ember
+Листопад=Falling Leaves
+Цвят=Blossom
+Капка=Drop
+Орбита=Orbit
 Коледна звезда=Christmas Star
 Червен конец=Red thread
-Дантела=Dantela
+Дантела=Lace
 Панделка=Bow
 Роза=Rose
 Щипка за вратовръзка=Tie clip
-Лазур=Lazur
-Зора=Zora
-Ветрило=Vetrilo
-Вълна=Valna
-Акант=Akant
+Лазур=Azure
+Зора=Dawn
+Ветрило=Fan
+Вълна=Wave
+Акант=Acanthus
 Лъжичка с релеф=Spoon with relief
 Лъжичка с камък=Spoon with a stone
 Дълга лъжичка=Long spoon
@@ -59,30 +59,30 @@ NAMES = """Съзвездие=Sazvezdie
 Лъжичка с роза=Spoon with a rose
 Ажурна лъжичка=Openwork spoon
 Вилица=Fork
-Безкрай=Bezkray
+Безкрай=Infinity
 Сърчице=Little Heart
-Венче=Venche
-Листенце=Listentse
-Пътечка=Patechka
-Лъч=Lach
-Скреж=Skrezh
-Искрици=Iskritsi
+Венче=Little Wreath
+Листенце=Little Leaf
+Пътечка=Little Path
+Лъч=Ray
+Скреж=Frost
+Искрици=Little Sparks
 Пеперуда=Butterfly
-Дъга=Daga
+Дъга=Rainbow
 Магнолия=Magnolia
-Ехо=Eho
+Ехо=Echo
 Лъвско сърце=Lionheart
-Грация=Gratsia
+Грация=Grace
 Морска звезда=Starfish
-Арабеска=Arabeska
-Граф=Graf
-Лотос=Lotos
-Близост=Blizost
-Послание=Poslanie
-Крило=Krilo
-Плитка=Plitka
-Прегръдка=Pregradka
-Вечност=Vechnost
+Арабеска=Arabesque
+Граф=The Count
+Лотос=Lotus
+Близост=Closeness
+Послание=Message
+Крило=Wing
+Плитка=Braid
+Прегръдка=Embrace
+Вечност=Forever
 Синджирче=Fine chain
 Синджир=Chain
 Гравиране=Engraving"""
@@ -131,21 +131,21 @@ NAMEDAY = ' Also a gift for the name day on 17 September, the feast of Faith, Ho
 
 # Introductions, by the Bulgarian title
 INTRO = {
-'Съзвездие': 'One bright star and the small lights around it. Sazvezdie, the Bulgarian word for constellation, is a gift for a moment you want to remember.',
-'Мъниста': 'A row of gold beads around the finger. Manista is for the woman who loves simple jewellery: an everyday ring that becomes part of you over time.',
+'Съзвездие': 'One bright star and the small lights around it. Constellation is a gift for a moment you want to remember.',
+'Мъниста': 'A row of gold beads around the finger. An everyday ring for the woman who loves simple jewellery, one that becomes part of you over time.',
 'Зърна': 'Tiny gold grains set side by side: the ancient technique of granulation in a delicate, modern ring. Wear it alone or next to your favourite rings.',
-'Роса': 'Five sparkling stones between gold beads, like drops of morning dew. Rosa, the Bulgarian word for dew, is a small reason to smile every time you look at your hand.',
+'Роса': 'Five sparkling stones between gold beads, like drops of morning dew. Morning Dew is a small reason to smile every time you look at your hand.',
 'Искра': 'One stone, one spark. A simple ring for the woman who does not need much to be noticed.',
 'Вихър': 'The gold curls around the stone like a light swirl of wind and holds it from both sides. A shape in motion that comes alive on the hand.',
-'Заедно': 'Two lines that meet in one stone. Zaedno means “together”: a gift for two, for an anniversary, a promise or the memory of a special day.',
+'Заедно': 'Two lines that meet in one stone. Together is a gift for two, for an anniversary, a promise or the memory of a special day.',
 'Корона': 'Six slender prongs hold the stone high, like a small crown. Choose the stone colour that suits you best.',
 'Вяра': 'A smooth polished surface and clean lines: a cross without extra decoration. It suits every day and the important occasions: a christening, a birthday, or simply you.' + NAMEDAY,
-'Надежда': 'A small cross with fine edges that catch the light. Nadezhda, which means “hope”, is a gentle sign worn close to the heart, and it also suits a child’s first cross.' + NAMEDAY,
-'Любов': 'Widening arms outlined with a thin gold border. Lyubov, which means “love”, is a gift that says more than words, for a mother, a daughter or a friend.' + NAMEDAY,
-'София': 'Two images in one cross: the Crucifixion on one side and the Virgin Mary on the other. The name means wisdom.' + NAMEDAY,
-'Молитва': 'An Orthodox cross in its classic form, made in gold. Molitva, or “prayer”, is for people whose faith is something deeply personal.',
+'Надежда': 'A small cross with fine edges that catch the light. Hope is a gentle sign worn close to the heart, and it also suits a child’s first cross.' + NAMEDAY,
+'Любов': 'Widening arms outlined with a thin gold border. Love is a gift that says more than words, for a mother, a daughter or a friend.' + NAMEDAY,
+'София': 'Two images in one cross: the Crucifixion on one side and the Virgin Mary on the other. The name Sophia means wisdom.' + NAMEDAY,
+'Молитва': 'An Orthodox cross in its classic form, made in gold. Prayer is for people whose faith is something deeply personal.',
 'Спаси и съхрани': 'A crucifix with the inscription „Спаси и сохрани“ (“Save and protect”) on the back: a prayer you carry with you. A solid, substantial cross, made to last a lifetime.',
-'Блясък': 'A fine engraved pattern covers the arms and catches the light with every movement. Blyasak is a cross that sparkles without a single stone.',
+'Блясък': 'A fine engraved pattern covers the arms and catches the light with every movement. Radiance is a cross that sparkles without a single stone.',
 'Ангел': 'A small guardian angel that is always with you. A gift for a christening, a birthday or someone you care for.',
 'Богородица – ажурна': 'The image of the Virgin Mary in an openwork gold frame that lets the light through. Protection worn close to the heart.',
 'Богородица – голям медальон': 'A solid medallion with the image of the Virgin Mary in clear, deep detail. A piece that can be passed from mother to daughter.',
@@ -158,37 +158,37 @@ INTRO = {
 'Дърво – възел': 'The tree of life, its branches woven into a knot: the bond that holds a family together.',
 'Дърво – сърца': 'The tree of life blossoming into small hearts. A gift for a mother, a grandmother or the person who holds the family together.',
 'Куршум': 'A bold, solid pendant with a tip covered in sparkling cubic zirconia. For a man or a woman with character.',
-'Луна – висулка': 'A white pearl wrapped in gold, calm and bright like the moon. Wear it alone or with the earrings and ring from the Luna set.',
-'Луна – обеци': 'Two white pearls set in gold that light up the face. Part of the Luna set, with a pendant and a ring.',
-'Луна – пръстен': 'A white pearl held by three slender gold prongs, like an opening flower. Part of the Luna set.',
-'Жар – висулка': 'Ruby-coloured red cubic zirconia, warm as embers. Part of the Zhar set, with earrings and a ring.',
-'Жар – обеци': 'Two ruby-coloured red cubic zirconia stones: a warm accent beside the face. Part of the Zhar set.',
-'Жар – пръстен': 'Ruby-coloured red cubic zirconia on a slim gold band: a little fire for every day. Part of the Zhar set.',
-'Листопад – висулка': 'Gold and white leaves with small sparkling stones: an autumn wind caught in gold. Part of the Listopad set.',
-'Листопад – обеци': 'Gold leaves with small sparkling stones that catch the light. Part of the Listopad set.',
-'Листопад – пръстен': 'A wreath of gold and white leaves with small sparkling stones around the finger. Part of the Listopad set.',
-'Цвят – висулка': 'Gold petals opening around one sparkling stone. Part of the Tsvyat set, with earrings and a ring.',
-'Цвят – обеци': 'Gold petals around a sparkling stone: delicate earrings for every day. Part of the Tsvyat set.',
-'Цвят – пръстен': 'The two ends of the band pass each other and wrap a sparkling stone like petals. Part of the Tsvyat set.',
-'Капка – висулка': 'One stone in a smooth gold setting, clear and calm as a drop of water. Part of the Kapka set, with earrings and a ring.',
-'Капка – обеци': 'Small earrings with a stone in a smooth gold setting, for every day and every occasion. Part of the Kapka set.',
-'Капка – пръстен': 'A stone in a smooth gold setting on a slim band: simple and beautiful. Part of the Kapka set.',
-'Орбита – висулка': 'A gold circle and a white crescent around a sparkling stone: two orbits that meet. Part of the Orbita set, with earrings and a ring.',
-'Орбита – обеци': 'A circle and a crescent around a sparkling stone, in two colours of gold. Earrings that get noticed. Part of the Orbita set.',
-'Орбита – пръстен': 'A circle and a crescent in two colours of gold around a sparkling stone. A ring with character, part of the Orbita set.',
+'Луна – висулка': 'A white pearl wrapped in gold, calm and bright like the moon. Wear it alone or with the earrings and ring from the Moon set.',
+'Луна – обеци': 'Two white pearls set in gold that light up the face. Part of the Moon set, with a pendant and a ring.',
+'Луна – пръстен': 'A white pearl held by three slender gold prongs, like an opening flower. Part of the Moon set.',
+'Жар – висулка': 'Ruby-coloured red cubic zirconia, warm as embers. Part of the Ember set, with earrings and a ring.',
+'Жар – обеци': 'Two ruby-coloured red cubic zirconia stones: a warm accent beside the face. Part of the Ember set.',
+'Жар – пръстен': 'Ruby-coloured red cubic zirconia on a slim gold band: a little fire for every day. Part of the Ember set.',
+'Листопад – висулка': 'Gold and white leaves with small sparkling stones: an autumn wind caught in gold. Part of the Falling Leaves set.',
+'Листопад – обеци': 'Gold leaves with small sparkling stones that catch the light. Part of the Falling Leaves set.',
+'Листопад – пръстен': 'A wreath of gold and white leaves with small sparkling stones around the finger. Part of the Falling Leaves set.',
+'Цвят – висулка': 'Gold petals opening around one sparkling stone. Part of the Blossom set, with earrings and a ring.',
+'Цвят – обеци': 'Gold petals around a sparkling stone: delicate earrings for every day. Part of the Blossom set.',
+'Цвят – пръстен': 'The two ends of the band pass each other and wrap a sparkling stone like petals. Part of the Blossom set.',
+'Капка – висулка': 'One stone in a smooth gold setting, clear and calm as a drop of water. Part of the Drop set, with earrings and a ring.',
+'Капка – обеци': 'Small earrings with a stone in a smooth gold setting, for every day and every occasion. Part of the Drop set.',
+'Капка – пръстен': 'A stone in a smooth gold setting on a slim band: simple and beautiful. Part of the Drop set.',
+'Орбита – висулка': 'A gold circle and a white crescent around a sparkling stone: two orbits that meet. Part of the Orbit set, with earrings and a ring.',
+'Орбита – обеци': 'A circle and a crescent around a sparkling stone, in two colours of gold. Earrings that get noticed. Part of the Orbit set.',
+'Орбита – пръстен': 'A circle and a crescent in two colours of gold around a sparkling stone. A ring with character, part of the Orbit set.',
 'Коледна звезда – висулка': 'A flower with eight petals and a stone in the centre, which looks like a star at Christmas. Choose the colour of the stone.',
 'Коледна звезда – обеци': 'Small flowers with eight petals and a stone in the centre, which look like stars at Christmas. Choose the colour of the stone, and add the Christmas Star pendant to match.',
-'Дантела': 'An openwork bangle woven like lace, which is what Dantela means. A piece that gets noticed, made entirely by hand.',
+'Дантела': 'An openwork bangle woven like lace. A piece that gets noticed, made entirely by hand.',
 'Панделка': 'A gold bow with one sparkling stone, like the bow on a gift. Pin it to a jacket, a coat or a scarf.',
 'Роза': 'A gold rose with a white crescent of six sparkling stones. A brooch that makes even the simplest coat look festive.',
 'Щипка за вратовръзка': 'A simple gold clip with one cubic zirconia, for the man who cares about details. A gift for a wedding, a christening or an important day.',
-'Лазур – обеци (стара, събрана в новата)': 'A blue drop and ten small coloured stones on each earring, gathered like a bouquet. Part of the Lazur set, with a ring.',
-'Лазур – пръстен': 'A blue drop surrounded by coloured stones on a band with fine relief lines. Part of the Lazur set, with earrings.',
-'Зора – пръстен': 'A pink drop among stones in soft pink, cognac and green on a smooth band: the colours of the morning. Part of the Zora set, with earrings.',
-'Лазур – обеци': 'A drop and ten small coloured stones on each earring, gathered like a bouquet. Choose the blue drop to match the Lazur ring, or the pink one for the Zora ring.',
-'Ветрило – висулка': 'A circle of fine hammered rays, each ending in a small bead, around an open centre. Part of the Vetrilo set, with earrings and a ring.',
-'Ветрило – обеци': 'Half-round fans of hammered rays with small beads along the edge. Part of the Vetrilo set, with a pendant and a ring.',
-'Ветрило – пръстен': 'A round top of hammered rays with an open centre on a smooth band. Part of the Vetrilo set, with a pendant and earrings.',
+'Лазур – обеци (стара, събрана в новата)': 'A blue drop and ten small coloured stones on each earring, gathered like a bouquet. Part of the Azure set, with a ring.',
+'Лазур – пръстен': 'A blue drop surrounded by coloured stones on a band with fine relief lines. Part of the Azure set, with earrings.',
+'Зора – пръстен': 'A pink drop among stones in soft pink, cognac and green on a smooth band: the colours of the morning. Part of the Dawn set, with earrings.',
+'Лазур – обеци': 'A drop and ten small coloured stones on each earring, gathered like a bouquet. Choose the blue drop to match the Azure ring, or the pink one for the Dawn ring.',
+'Ветрило – висулка': 'A circle of fine hammered rays, each ending in a small bead, around an open centre. Part of the Fan set, with earrings and a ring.',
+'Ветрило – обеци': 'Half-round fans of hammered rays with small beads along the edge. Part of the Fan set, with a pendant and a ring.',
+'Ветрило – пръстен': 'A round top of hammered rays with an open centre on a smooth band. Part of the Fan set, with a pendant and earrings.',
 'Вълна': 'A wide band with a wave-like relief between two smooth polished edges. For her and for him.',
 'Акант': 'A rigid openwork bangle with engraved leaves and curves that slips on over the hand.',
 'Лъжичка с релеф': 'A small spoon with a richly decorated relief handle.',
@@ -218,14 +218,14 @@ INTRO = {
 'Лотос': 'A flower of open gold leaves with two white stones set in white rhodium at the centre.',
 'Близост': 'Two slim bands that intertwine: one smooth and polished, the other in white rhodium with a row of white stones.',
 'Послание – малка плочка': 'A small smooth plate with straight lines, polished to a shine. On request, we engrave a name, a date or a message.',
-'Крило – висулка': 'An elongated red stone embraced by a polished wing, with a small white stone beside it. Part of the Krilo set, with a ring and earrings.',
-'Крило – обеци': 'Two polished wings that hold an elongated red stone, each with a small white stone beside it. Part of the Krilo set, with a ring and a pendant.',
-'Крило – пръстен': 'A slim band that opens like a wing around an elongated red stone. A small white stone sparkles beside it. Part of the Krilo set, with a pendant and earrings.',
+'Крило – висулка': 'An elongated red stone embraced by a polished wing, with a small white stone beside it. Part of the Wing set, with a ring and earrings.',
+'Крило – обеци': 'Two polished wings that hold an elongated red stone, each with a small white stone beside it. Part of the Wing set, with a ring and a pendant.',
+'Крило – пръстен': 'A slim band that opens like a wing around an elongated red stone. A small white stone sparkles beside it. Part of the Wing set, with a pendant and earrings.',
 'Плитка': 'Four rounded bands that cross like a braid. One carries a row of small white stones.',
 'Прегръдка': 'A wide polished band embraced by a slimmer one and by a row of small white stones that passes over the top.',
-'Вечност – висулка': 'The infinity sign, upright: two smooth lines that cross and two arcs with small white stones. Part of the Vechnost set, with a ring and earrings.',
-'Вечност – обеци': 'The infinity sign on each earring: smooth lines that cross and arcs with small white stones. Part of the Vechnost set, with a ring and a pendant.',
-'Вечност – пръстен': 'The infinity sign on a slim band: two smooth lines that cross and two arcs with small white stones. Part of the Vechnost set, with a pendant and earrings.',
+'Вечност – висулка': 'The infinity sign, upright: two smooth lines that cross and two arcs with small white stones. Part of the Forever set, with a ring and earrings.',
+'Вечност – обеци': 'The infinity sign on each earring: smooth lines that cross and arcs with small white stones. Part of the Forever set, with a ring and a pendant.',
+'Вечност – пръстен': 'The infinity sign on a slim band: two smooth lines that cross and two arcs with small white stones. Part of the Forever set, with a pendant and earrings.',
 'Послание – голяма плочка': 'A smooth plate with rounded corners, polished to a shine. On request, we engrave a name, a date or a message.',
 'Гравиране': 'Engraving of a name, a date or a short message on the piece.',
 }
@@ -311,7 +311,7 @@ _WEAR = ' Wear them together for a complete look or separately every day.'
 COLLECTIONS = {
 'Избрани бижута': ('Selected jewellery', '**Selected gold jewellery**, handmade in our atelier.'),
 'Пръстени': ('Rings', 'A ring is the jewellery that is **always before your eyes**. Simple for every day or with stones for special evenings: choose the one that feels closest to you.'),
-'Гривни': ('Bracelets', 'A bracelet is a small sign you **wear every day**. A red thread with a cross, a heart, a flower or the tree of life, or the rigid openwork bangles Dantela and Akant.'),
+'Гривни': ('Bracelets', 'A bracelet is a small sign you **wear every day**. A red thread with a cross, a heart, a flower or the tree of life, or the rigid openwork bangles Lace and Acanthus.'),
 'Обеци': ('Earrings', 'Earrings are the small detail that **is noticed first**. Many designs have a matching pendant and ring for a complete look.'),
 'Висулки': ('Pendants', 'A pendant is the jewellery you wear **closest to the heart**. A cross, the Virgin Mary, your zodiac sign or a pendant from a set: choose the one that tells your story. We can add a chain if you wish.'),
 'Комплекти': ('Sets', 'Sets are pieces **made for each other**. A ring, earrings and a pendant in one design, for a complete look or for a gift that grows over time.'),
@@ -378,13 +378,13 @@ COLLECTIONS = {
 'Козирог': ('Capricorn', 'Capricorn is the sign of **ambition and determination**. Patient and responsible, it reaches the top.|Ambition|Determination|Responsibility'),
 'Водолей': ('Aquarius', 'Aquarius is the sign of **the free spirit and ideas**. Original, independent and always different.|Independence|Ideas|Originality'),
 'Риби': ('Pisces', 'Pisces is the sign of **dreams and intuition**. Gentle, kind and with a rich imagination.|Intuition|Dreams|Tenderness'),
-'Комплект Луна': ('Luna set', 'The Luna set is **a ring, earrings and a pendant with pearls in one design**.' + _WEAR),
-'Комплект Жар': ('Zhar set', 'The Zhar set is **a ring, earrings and a pendant in one design**.' + _WEAR),
-'Комплект Капка': ('Kapka set', 'The Kapka set is **a ring, earrings and a pendant in one design**.' + _WEAR),
-'Комплект Листопад': ('Listopad set', 'The Listopad set is **a ring, earrings and a pendant in one design**.' + _WEAR),
-'Комплект Орбита': ('Orbita set', 'The Orbita set is **a ring, earrings and a pendant in one design**.' + _WEAR),
+'Комплект Луна': ('Moon set', 'The Moon set is **a ring, earrings and a pendant with pearls in one design**.' + _WEAR),
+'Комплект Жар': ('Ember set', 'The Ember set is **a ring, earrings and a pendant in one design**.' + _WEAR),
+'Комплект Капка': ('Drop set', 'The Drop set is **a ring, earrings and a pendant in one design**.' + _WEAR),
+'Комплект Листопад': ('Falling Leaves set', 'The Falling Leaves set is **a ring, earrings and a pendant in one design**.' + _WEAR),
+'Комплект Орбита': ('Orbit set', 'The Orbit set is **a ring, earrings and a pendant in one design**.' + _WEAR),
 'Комплект Коледна звезда': ('Christmas Star set', 'The Christmas Star set is **earrings and a pendant in one design**.' + _WEAR),
-'Комплект Цвят': ('Tsvyat set', 'The Tsvyat set is **a ring, earrings and a pendant in one design**.' + _WEAR),
+'Комплект Цвят': ('Blossom set', 'The Blossom set is **a ring, earrings and a pendant in one design**.' + _WEAR),
 'Богородици': ('Virgin Mary', 'The Virgin Mary is **the protector of home and family**. A medallion with her image is worn with faith and given with love.|Protection|Love|Comfort'),
 'Червен конец с кръст': ('Red thread with a cross', 'The red thread is **a symbol of protection and luck**. With a small cross it is worn on the hand every day: a gift for a christening, a name day or someone close.|Protection|Luck|Faith'),
 'Пръстени с камъни': ('Rings with stones', 'A ring with a stone is for **the moments you want to remember**. An anniversary, a birthday or an evening out: the stone catches the light with every movement of the hand. A gift worn long after the celebration.'),
@@ -406,9 +406,9 @@ COLLECTIONS = {
 'Подаръци над €200': ('Gifts over €200', '**Gifts over €200**: jewellery for a special occasion, to keep for a lifetime. Each arrives in a gift box with a certificate.'),
 'Подаръци за него': ('Gifts for him', 'Gifts for him are **jewellery with character and meaning**. A ring, a cross, a pendant or a tie clip, handmade in our atelier, in a gift box.'),
 'Подаръци за нея': ('Gifts for her', 'Gifts for her are **jewellery she will wear every day**. Rings, earrings and pendants up to €150, handmade in our atelier. Every piece arrives in a gift box.'),
-'Комплект Лазур': ('Lazur set', 'The Lazur set is **a ring and earrings with a blue drop** among small coloured stones.' + _WEAR),
-'Комплект Зора': ('Zora set', 'The Zora set is **a ring and earrings with a pink drop** among stones in the colours of the morning.' + _WEAR),
-'Комплект Ветрило': ('Vetrilo set', 'The Vetrilo set is **a ring, earrings and a pendant of fine rays** that end in small beads. In silver with patina or in gold, together or separately.'),
+'Комплект Лазур': ('Azure set', 'The Azure set is **a ring and earrings with a blue drop** among small coloured stones.' + _WEAR),
+'Комплект Зора': ('Dawn set', 'The Dawn set is **a ring and earrings with a pink drop** among stones in the colours of the morning.' + _WEAR),
+'Комплект Ветрило': ('Fan set', 'The Fan set is **a ring, earrings and a pendant of fine rays** that end in small beads. In silver with patina or in gold, together or separately.'),
 'Сребро': ('Silver', 'Jewellery we also make in 925 silver: without plating, with rhodium or with patina.'),
 'Лъжички и вилици': ('Spoons and forks', 'A silver spoon is **the traditional gift for a baby**, for the first tooth, a christening or a birthday. Handmade from 925 silver in our atelier.'),
 'Обеци с камъни': ('Earrings with stones', 'Earrings with stones bring **light close to the face**. White or coloured stones, in gold or silver.'),
@@ -418,11 +418,11 @@ COLLECTIONS = {
 'Сребърни обеци': ('Silver earrings', 'Our silver earrings are **handmade from 925 silver** in our atelier. Each pair has a pendant and a ring in the same design.'),
 'Сребърни висулки': ('Silver pendants', 'Our silver pendants are **handmade from 925 silver** in our atelier. A clover, the Virgin Mary or a pendant from a set: each is hallmarked and arrives in a gift box.'),
 'Сребърни кръстове': ('Silver crosses', 'A silver cross is **a symbol of faith and protection**. A gift for a christening, a name day or for yourself, handmade from 925 silver.'),
-'Сребърни гривни': ('Silver bracelets', 'Our silver bracelets are **handmade from 925 silver** in our atelier. The red thread with a cross, Akant and the delicate Dantela.'),
+'Сребърни гривни': ('Silver bracelets', 'Our silver bracelets are **handmade from 925 silver** in our atelier. The red thread with a cross, Acanthus and the delicate Lace.'),
 'Детски обеци': ('Children’s earrings', 'Small 14K gold earrings for children: hoops and lever back designs, plain or with stones.'),
 'Сини камъни': ('Blue stones', 'A blue stone gives a piece depth and colour. Here you will find jewellery with blue cubic zirconia, a sapphire-coloured stone.'),
-'Комплект Крило': ('Krilo set', 'The Krilo set is **a ring, earrings and a pendant** with an elongated stone in the embrace of a polished wing.' + _WEAR),
-'Комплект Вечност': ('Vechnost set', 'The Vechnost set is **a ring, earrings and a pendant with the infinity sign** and rows of small stones. A gift for the person you want to be with always.'),
+'Комплект Крило': ('Wing set', 'The Wing set is **a ring, earrings and a pendant** with an elongated stone in the embrace of a polished wing.' + _WEAR),
+'Комплект Вечност': ('Forever set', 'The Forever set is **a ring, earrings and a pendant with the infinity sign** and rows of small stones. A gift for the person you want to be with always.'),
 'Жълто злато': ('Yellow gold', 'Yellow gold is **the classic that brings warmth**. Its colour looks natural on the skin, suits every occasion and stays beautiful over the years. Choose it if you love jewellery with confidence and tradition.|Warmth|Confidence|Tradition'),
 'Бяло злато': ('White gold', 'White gold is **bright shine and quiet elegance**. Its rhodium plating gives it a clean white colour that makes the stones stand out. Choose it if you like a clean style that suits both work and celebrations.|Elegance|Clarity|Calm'),
 'Розово злато': ('Rose gold', 'Rose gold is **the colour of tenderness**. Its soft shade is close to the tone of the skin and makes the piece personal and romantic. Choose it for yourself or for a gift that says how much you care.|Tenderness|Romance|Femininity'),
@@ -484,4 +484,30 @@ WORDS = """За нас=About us
 Синджир от 14К жълто злато, преплетени брънки=14K yellow gold chain, interlocking links
 Синджирче от 14К жълто злато, квадратни брънки=Fine 14K yellow gold chain, square links
 Cullinan Jewelry | Бижута от злато и сребро, ръчна изработка=Cullinan Jewelry | Handmade gold and silver jewellery
-Бижута от 14 и 18 карата злато и сребро 925, изработени на ръка в нашето ателие във Велико Търново от 1991 г. Всяко бижу пристига с индивидуален сертификат.=14K and 18K gold and 925 silver jewellery, handmade in our atelier in Veliko Tarnovo, Bulgaria, since 1991. Every piece arrives with an individual certificate."""
+Бижута от 14 и 18 карата злато и сребро 925, изработени на ръка в нашето ателие във Велико Търново от 1991 г. Всяко бижу пристига с индивидуален сертификат.=14K and 18K gold and 925 silver jewellery, handmade in our atelier in Veliko Tarnovo, Bulgaria, since 1991. Every piece arrives with an individual certificate.
+Политика за поверителност=Privacy policy
+Съгласие за бисквитки=Cookie consent
+Ние и нашите партньори, включително Shopify, използваме „бисквитки“ и други технологии, за да персонализираме вашето преживяване, да ви показваме реклами и да извършваме анализи, и няма да използваме „бисквитки“ или други технологии за тези цели, освен ако не ги приемете. Научете повече за нашата=We and our partners, including Shopify, use cookies and other technologies to personalise your experience, show you ads and perform analytics, and we will not use cookies or other technologies for these purposes unless you accept them. Learn more in our
+Управление на предпочитанията=Manage preferences
+Приемам=Accept
+Отхвърлям=Decline
+Предпочитания за „бисквитки“ и поверителност=Cookie and privacy preferences
+Вие контролирате вашите данни=You control your data
+Научете повече за „бисквитките“, които използваме, и изберете кои да разрешите.=Learn more about the cookies we use and choose which ones to allow.
+Приемам всички=Accept all
+Отхвърлям всички=Decline all
+Запазване на избора ми=Save my choices
+Ако приемете всички „бисквитки“=If you accept all cookies
+Нашият сайт може да бъде подобрен въз основа на вашите интереси.=Our site can be improved based on your interests.
+Вашите предпочитания може да се запазят за следващото ви посещение.=Your preferences can be saved for your next visit.
+Може да видите реклама, която е персонализирана за вас.=You may see advertising that is personalised for you.
+Задължителни=Required
+Тези „бисквитки“ са необходими за правилното функциониране на сайта, включително за различни възможности, като например влизане в профила и добавяне на артикули в количката.=These cookies are needed for the site to work properly, including features such as signing in and adding items to the cart.
+Анализ=Analytics
+Тези „бисквитки“ ни помагат да разберем как взаимодействате със сайта. Използваме тези данни, за да идентифицираме области, които да подобрим.=These cookies help us understand how you interact with the site. We use this data to identify areas to improve.
+Персонализиране=Personalisation
+Тези „бисквитки“ съхраняват подробности за вашите действия, за да персонализират следващото ви посещение на уебсайта.=These cookies store details about your actions to personalise your next visit to the website.
+Маркетинг=Marketing
+Тези „бисквитки“ се използват от нас и нашите партньори, включително Shopify, за да оптимизираме маркетинговите комуникации и да ви показваме реклами на други уебсайтове.=These cookies are used by us and our partners, including Shopify, to optimise marketing communications and show you ads on other websites.
+Ще платите сумата на поръчката на куриера, когато получите пратката. Ще се свържем с вас, ако имаме въпроси за поръчката.=You will pay the order total to the courier when you receive the parcel. We will contact you if we have questions about the order.
+Плащате на куриера при получаване. Преди да платите, можете да отворите пратката и да разгледате бижуто.=You pay the courier on delivery. Before you pay, you can open the parcel and look at the piece."""

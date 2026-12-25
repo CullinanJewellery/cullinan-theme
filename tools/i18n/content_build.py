@@ -2,7 +2,7 @@
    python tools/i18n/content_build.py <export.csv> <import.csv> <review.html>
    Only rows with an English text are written; everything left out is counted on screen.
    Never translated here: product types, options and their values, picture names (alt), filters: the theme compares
-   them in Bulgarian and shows them through snippets/cj-say. Policies, cookie, payment and packing texts wait."""
+   them in Bulgarian and shows them through snippets/cj-say. Policies wait for the accountant; the packing slip is for the atelier."""
 import csv, html, os, re, sys, collections
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content_en as E
@@ -56,6 +56,7 @@ for r in rows:
     elif ty == 'PAGE' and f == 'body_html' and t == 'Въпроси и отговори': en = faq
     elif ty == 'LINK': en = W.get(d) or (E.COLLECTIONS[d][0] if d in E.COLLECTIONS else None)
     elif ty == 'PAGE' and f == 'title' or f in ('meta_title', 'meta_description') or ty in ('METAFIELD', 'DELIVERY_METHOD_DEFINITION'): en = W.get(d)
+    elif ty in ('COOKIE_BANNER', 'PAYMENT_GATEWAY') and d.strip() in W: en = W[d.strip()] + d[len(d.rstrip()):]
     if en is None: left[(ty, f if ty != 'METAFIELD' else '')] += 1; continue
     # checks: no Bulgarian left over (the engraved inscription is meant), same numbers, same tags
     assert not cy(en.replace('Спаси и сохрани', '').replace('/en/collections/', '') if en is not faq else ''), en
