@@ -2,6 +2,7 @@
   Christmas sale popup (2026-12-09, owner: like moonmagic's full-screen sale window; chose "Christmas −10% only": no
   e-mail field, no prize draw). The real offer only (tools/prices/sale.csv: −10% on all jewellery until 6 January,
   owner 2026-12-02); no countdown, no "last chance".
+  „до −10%“ since 2026-12-25: rounded prices make it 5–9% on some variants (owner keeps the prices).
   Once per visitor (localStorage), 3 s after the page opens; never on the cart, the password page, account pages or in
   the theme editor. It stops by itself after 6 January 2027 (Liquid and the visitor's clock both check).
   The window lives in a <template>, so its photos load only for the visitor who sees it.
@@ -48,7 +49,7 @@
       <div class="cj-sale__card">
         <p class="cj-sale__brand">{{ shop.name | escape }}</p>
         <p class="cj-sale__eyebrow">Коледна отстъпка</p>
-        <h2 class="cj-sale__title" id="cj-sale-title"><span class="cj-sale__big">−10%</span> на всички бижута</h2>
+        <h2 class="cj-sale__title" id="cj-sale-title"><span class="cj-sale__big">до −10%</span> на всички бижута</h2>
         <p class="cj-sale__text">Отстъпката вече е в цените, до 6&nbsp;януари.</p>
         <a class="cj-sale__button" href="{{ routes.all_products_collection_url }}" data-cj-sale-go>Разгледайте бижутата</a>
         <button type="button" class="cj-sale__no" data-cj-sale-close>Не, благодаря</button>

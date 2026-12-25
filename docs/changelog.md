@@ -15,6 +15,8 @@ store at 390 and 1440 px: no sideways scroll, cut or outside texts, broken pictu
 menu, filters, cart panel, search and configurator also looked at. Fixed: `/collections` had the English title
 „Collections“, now „Всички колекции“ (`templates/list-collections.json`; way back: that word). Found, for the owner: the
 sale says −10% on all pieces, but rounded prices make it 5–9% on some variants of 42 pieces.
+The owner keeps the prices and changes the words: the Christmas window now says „до −10% на всички бижута“
+(`snippets/cj-sale-popup.liquid`; way back: remove „до“).
 
 ## 2026-12-25 — Product page, phones: the buy bar redesigned **(owner)**
 
