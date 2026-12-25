@@ -499,3 +499,8 @@ the product photos as detail references. The AI still makes the whole picture (n
   Final: **one slow turn** that passes behind only near the narrow top, the piece kept sharp and bright there, really turning
   (52 degrees on the turntable, so its depth shows), about 14 px a frame, the ribbon tip gives when it lands, and the shine
   falls on a strong piano note.
+- **What rests on a moving thing moves with it (owner, 2026-12-25, Christmas video 5):** the star stood still while the ribbon
+  tip swayed about 25 px under it. Track the support frame by frame (optical flow) and give the piece the same sideways
+  movement, lean and dip after it lands. **Pace:** the owner asked for 50% faster; about 12 s suits this film. Speed up by
+  rendering again at 30 frames a second with calculated in-between frames, never by dropping frames, and place the music
+  again so its strongest note falls on the shine.
