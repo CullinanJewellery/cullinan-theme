@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Buying guides off the collections **(owner)**
+
+Owner: "i don't like that to be there at all ... give me back the things that stay there before". The „Как да изберете …“ texts under
+the pieces are gone from all 8 collections (snippet and styles deleted; the words stay in `locales`, `cullinan.guide`, for another
+place). The foot of the collections is as before: pages, „Видяхте всички бижута“, the grey band. Never put a text under the grid again.
+Way back: commit before this one.
+
 ## 2026-12-25 — Questions page, buying guides, two answers, English added hidden **(owner's yes)**
 
 - New page „Въпроси и отговори“ (Admin → Pages, `/pages/въпроси-и-отговори`, visible, default template): 34 questions in 8 topics, the
