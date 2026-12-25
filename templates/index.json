@@ -256,7 +256,7 @@
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "collection": "all",
+        "collection": "frontpage",
         "products_to_show": 8,
         "title": "Избрани бижута",
         "heading_size": "h1",
@@ -268,7 +268,7 @@
         "full_width": true,
         "show_view_all": true,
         "view_all_label": "Вижте всички",
-        "view_all_url": "",
+        "view_all_url": "/collections/all",
         "second_label": "",
         "second_url": "",
         "sort_newest": false,

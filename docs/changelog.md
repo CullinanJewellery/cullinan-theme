@@ -8,6 +8,22 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Selling check of the main pages: size asked in the configurator, homepage row led by the finer pieces
+
+Owner: "for the others pages can you see if they are good and use more tactics and even for this one". Homepage,
+collection, product page and cart looked at on computer and phone. Two changes:
+
+- Configurator: the first size no longer looks chosen. The row says „изберете“, and „Добавете в количката“ asks „Моля,
+  изберете размер.“ and goes to the sizes, as the product page has done since 2026-12-05 (`assets/cj-configurator.js`
+  `sizePending` / `askSize`, `snippets/cj-config-panel.liquid`, `.is-pending` in the stylesheet).
+- Homepage „Избрани бижута“ showed all products by name, so a €121 silver spoon came first. It now shows the collection
+  `frontpage` (renamed from „Home page“ to „Избрани бижута“, order by hand): Арабеска, Орбита – обеци, Ехо, Лазур –
+  пръстен, Магнолия, Прегръдка, Вечност – висулка, Крило – обеци. „Вижте всички“ still opens all pieces. To change the
+  row: Admin → Products → Collections → Избрани бижута.
+
+Way back: `templates/index.json` collection back to `all`; the old collection is in
+`tools/out/frontpage-before-2026-12-25.json`; revert the configurator commit.
+
 ## 2026-12-25 — Configurator: low header, ruby circles on „01“ and „02“, tighter spacing
 
 Owner: "remove the points from the first section … they take to much space … make it smaller and the point to be in
