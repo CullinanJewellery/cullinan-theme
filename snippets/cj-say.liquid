@@ -16,6 +16,7 @@
   else
     assign w = text | append: ''
     assign w = w | replace: 'Изберете вашия размер', 'Size'
+    assign w = w | replace: 'Очи', 'Eyes' | replace: 'Бели', 'White' | replace: 'Червени', 'Red' | replace: 'Зелени', 'Green' | replace: 'Сини', 'Blue' | replace: 'Розови', 'Pink' | replace: 'Черни', 'Black'
     assign w = w | replace: ' карата', ' karat' | replace: 'Гравиране', 'Engraving' | replace: 'Бижу', 'Piece' | replace: 'Текст', 'Text'
     assign w = w | replace: 'Щипка за вратовръзка', 'Tie clip'
     assign w = w | replace: 'розово и бяло злато', 'rose and white gold'

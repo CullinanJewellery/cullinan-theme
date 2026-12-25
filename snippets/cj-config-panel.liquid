@@ -241,9 +241,9 @@
           {%- assign cj_part_label = cj_first | split: ' ' | first | capitalize -%}
           <fieldset class="cj-config__group cj-config__group--stone cj-config__group--part" data-cj-part="{{ cj_list }}">
             <legend class="cj-config__legend">
-              <span class="cj-config__label">{{ cj_part_label | escape }}</span>
+              <span class="cj-config__label">{% render 'cj-say', text: cj_part_label %}</span>
               {%- assign cj_now_words = cj_now[cj_list] | split: ' ' -%}
-              <span class="cj-config__chosen" data-cj-chosen>{%- for w in cj_now_words offset: 1 -%}{{ w | escape }}{% unless forloop.last %} {% endunless %}{%- endfor -%}</span>
+              <span class="cj-config__chosen" data-cj-chosen>{%- for w in cj_now_words offset: 1 -%}{% render 'cj-say', text: w %}{% unless forloop.last %} {% endunless %}{%- endfor -%}</span>
             </legend>
             <div class="cj-config__options">
               {%- for cj_val in cj_vals -%}
@@ -256,7 +256,7 @@
                   <span class="cj-config__circle cj-config__circle--stone" aria-hidden="true">
                     {%- render 'cj-stone-picture', name: cj_val -%}
                   </span>
-                  <span class="cj-config__name">{{ cj_short | strip | capitalize | escape }}</span>
+                  {%- assign cj_short = cj_short | strip | capitalize -%}<span class="cj-config__name">{% render 'cj-say', text: cj_short %}</span>
                 </label>
               {%- endfor -%}
             </div>
