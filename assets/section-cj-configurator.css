@@ -701,6 +701,10 @@
     column-gap: 0.5rem;
   }
 
+  .cj-config__option--stone {
+    width: 5.4rem;
+  }
+
   .cj-config__lines {
     position: absolute;
     inset: 0;
