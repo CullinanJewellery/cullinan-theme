@@ -612,7 +612,7 @@ if (!customElements.get('cj-configurator')) {
 
         this.groups().forEach((group, i) => {
           const chosen = group.querySelector('[data-cj-chosen]');
-          if (chosen) chosen.textContent = variant.options[i];
+          if (chosen) chosen.textContent = window.cjSay(variant.options[i]);
         });
         const pending = this.sizePending();
         this.piece.querySelectorAll('[data-cj-option][data-cj-noline]').forEach((group) => {
@@ -630,7 +630,7 @@ if (!customElements.get('cj-configurator')) {
             const on = Array.from(f.querySelectorAll('input')).find((x) => x.value === parts[n]);
             if (on) on.checked = true;
             const chosen = f.querySelector('[data-cj-chosen]');
-            if (chosen && parts[n]) chosen.textContent = parts[n].split(' ').slice(1).join(' ');
+            if (chosen && parts[n]) chosen.textContent = window.cjSay(parts[n].split(' ').slice(1).join(' '));
           });
         });
         this.piece.querySelectorAll('.cj-config__group--many').forEach((g) => {
