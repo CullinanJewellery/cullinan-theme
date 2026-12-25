@@ -13306,6 +13306,7 @@ html body .cj-size-row__rule a,
 /* Collection guide (snippets/cj-collection-guide.liquid), 2026-12-25: a quiet text under the pieces, 68 characters wide. */
 html body .cj-guide {
   margin-top: 5.6rem;
+  margin-bottom: 4.8rem;
   text-align: center;
 }
 
@@ -13334,6 +13335,7 @@ html body .cj-guide__link {
 @media screen and (max-width: 749px) {
   html body .cj-guide {
     margin-top: 4rem;
+    margin-bottom: 3.2rem;
   }
 
   html body .cj-guide__title {
