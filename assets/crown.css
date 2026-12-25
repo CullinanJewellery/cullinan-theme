@@ -12289,33 +12289,39 @@ html body .cj-size-row__note {
     min-width: 0;
   }
 
-  .cj-sticky-buy__title,
-  .cj-sticky-buy__prices {
+  /* Long names take a second line instead of being cut. */
+  .cj-sticky-buy__title {
+    display: -webkit-box;
     margin: 0;
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .cj-sticky-buy__title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     color: rgb(42, 30, 26);
     font-size: 1.4rem;
     font-weight: 500;
     letter-spacing: 0;
-    line-height: 1.25;
+    line-height: 1.2;
   }
 
+  /* One line high: where the old price does not fit beside the new one it wraps out of sight, never cut in half. */
   .cj-sticky-buy__prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6rem;
+    height: 2rem;
+    margin: 0;
+    overflow: hidden;
     color: #000;
     font-size: 1.6rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
-    line-height: 1.25;
+    line-height: 2rem;
+    white-space: nowrap;
   }
 
   .cj-sticky-buy__was {
-    margin-left: 0.6rem;
     color: rgba(42, 30, 26, 0.62);
     font-size: 1.2rem;
     font-weight: 400;
