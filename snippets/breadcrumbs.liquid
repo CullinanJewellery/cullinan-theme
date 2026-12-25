@@ -15,7 +15,7 @@
   Usage:
   {% render 'breadcrumbs', current: product.title, top_title: group, top_url: group_url, parent_title: title, parent_url: url %}
 {% endcomment %}
-<nav class="cj-breadcrumbs" aria-label="Навигационна пътека">
+<nav class="cj-breadcrumbs" aria-label="{{ 'cullinan.ui.breadcrumbs' | t }}">
   <ol class="cj-breadcrumbs__list">
     <li class="cj-breadcrumbs__item">
       <a class="cj-breadcrumbs__link" href="{{ routes.root_url }}">{{ home_label | default: 'Начало' | escape }}</a>

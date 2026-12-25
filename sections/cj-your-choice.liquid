@@ -58,7 +58,7 @@
               width="1100"
               height="1100"
               loading="lazy"
-              alt="{{ cj_product.title | escape }}, {{ g }}, {{ s }} цирконий"
+              alt="{{ cj_product.title | escape }}, {{ g }}, {{ s }} {{ 'cullinan.ui.cubic_zirconia' | t }}"
               data-gold="{{ g_index }}"
               data-stone="{{ s_index }}"
               data-url="{{ v.url }}"
@@ -95,7 +95,7 @@
 
       <div class="your-choice__choices">
         <fieldset class="your-choice__group your-choice__group--stone">
-          <legend class="your-choice__legend">Камък</legend>
+          <legend class="your-choice__legend">{{ 'cullinan.ui.stone' | t }}</legend>
           <div class="your-choice__options">
             {%- for s in cj_stones -%}
               {%- assign cj_name = s | append: ' цирконий' -%}
@@ -106,9 +106,9 @@
                 </span>
                 <span class="your-choice__name">
                   {%- case s -%}
-                    {%- when 'бял' -%}Бял
-                    {%- when 'червен' -%}Червен
-                    {%- when 'зелен' -%}Зелен
+                    {%- when 'бял' -%}{{ 'cullinan.ui.white_2' | t }}
+                    {%- when 'червен' -%}{{ 'cullinan.ui.red' | t }}
+                    {%- when 'зелен' -%}{{ 'cullinan.ui.green' | t }}
                   {%- endcase -%}
                 </span>
               </label>
@@ -116,7 +116,7 @@
           </div>
         </fieldset>
         <fieldset class="your-choice__group your-choice__group--gold">
-          <legend class="your-choice__legend">Злато</legend>
+          <legend class="your-choice__legend">{{ 'cullinan.ui.gold' | t }}</legend>
           <div class="your-choice__options">
             {%- for g in cj_golds -%}
               {%- capture cj_dot -%}{%- render 'cj-metal-swatch', name: g, width: 120 -%}{%- endcapture -%}
@@ -125,9 +125,9 @@
                 <span class="your-choice__circle" style="--cj-dot: {{ cj_dot | strip }};" aria-hidden="true"></span>
                 <span class="your-choice__name">
                   {%- case g -%}
-                    {%- when 'жълто злато' -%}Жълто
-                    {%- when 'бяло злато' -%}Бяло
-                    {%- when 'розово злато' -%}Розово
+                    {%- when 'жълто злато' -%}{{ 'cullinan.ui.yellow' | t }}
+                    {%- when 'бяло злато' -%}{{ 'cullinan.ui.white' | t }}
+                    {%- when 'розово злато' -%}{{ 'cullinan.ui.rose' | t }}
                   {%- endcase -%}
                 </span>
               </label>
@@ -139,7 +139,7 @@
       <div class="your-choice__result">
         <p class="your-choice__now">
           <span class="your-choice__piece">{{ cj_product.title | escape }}</span>
-          <span data-cj-now>жълто злато, бял цирконий</span>
+          <span data-cj-now>{{ 'cullinan.ui.yellow_gold_white_cubic_zirconia' | t }}</span>
         </p>
         <p class="your-choice__price" data-cj-price></p>
         <a class="button your-choice__button" href="{{ cj_product.url }}" data-cj-link>
@@ -147,7 +147,7 @@
         </a>
         {%- comment -%} Configurator link, 2026-12-21 (experiments theme, main since the same day), owner asked for it under „Вижте бижуто“; a ruby button since the same day (owner: "a button like вижте бижуто … make it stand out"). The piece never changes in this band, so the link is static.  {%- endcomment -%}
         <p class="your-choice__configure">
-          <a class="button your-choice__configure-link" href="{{ routes.all_products_collection_url }}?view=configurator&piece={{ cj_product.handle | url_encode }}">Създайте своето бижу</a>
+          <a class="button your-choice__configure-link" href="{{ routes.all_products_collection_url }}?view=configurator&piece={{ cj_product.handle | url_encode }}">{{ 'cullinan.ui.create_your_own_piece' | t }}</a>
         </p>
       </div>
     </div>

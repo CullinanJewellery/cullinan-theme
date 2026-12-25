@@ -87,7 +87,7 @@
               >
             {%- endif -%}
             <span class="cj-config__card-name">{{ p.title | escape }}</span>
-            <span class="cj-config__card-price">от {{ p.price_min | money_without_trailing_zeros }}</span>
+            <span class="cj-config__card-price">{{ 'cullinan.ui.from' | t }} {{ p.price_min | money_without_trailing_zeros }}</span>
           </button>
         </li>
       {%- endfor -%}
@@ -119,8 +119,8 @@
       endif
     -%}
     <div class="page-width cj-config__pick" id="CjPick-{{ section.id }}" data-cj-first="{{ cj_first.handle }}">
-      <h2 class="cj-config__step"><span class="cj-config__step-no">01</span>Изберете бижу</h2>
-      <div class="cj-config__chips" role="group" aria-label="Вид бижу" data-cj-start="{{ cj_start | escape }}">
+      <h2 class="cj-config__step"><span class="cj-config__step-no">01</span>{{ 'cullinan.ui.choose_a_piece' | t }}</h2>
+      <div class="cj-config__chips" role="group" aria-label="{{ 'cullinan.ui.kind_of_piece' | t }}" data-cj-start="{{ cj_start | escape }}">
         {%- for t in cj_order -%}
           {%- assign t_key = '|' | append: t | append: '|' -%}
           {%- unless cj_types contains t_key -%}{%- continue -%}{%- endunless -%}
@@ -139,7 +139,7 @@
             {{- t_label | escape -}}
           </button>
         {%- endfor -%}
-        <button type="button" class="cj-config__chip" data-type="" aria-pressed="false">Всички</button>
+        <button type="button" class="cj-config__chip" data-type="" aria-pressed="false">{{ 'cullinan.ui.all' | t }}</button>
       </div>
       <ul class="cj-config__cards" role="list">{{ cj_cards }}</ul>
     </div>
@@ -147,7 +147,7 @@
     <div class="page-width cj-config__main" id="CjMain-{{ section.id }}" data-cj-main>
       <h2 class="cj-config__step cj-config__step--two">
         <span class="cj-config__step-no">02</span>
-        <span class="cj-config__step-label">Вашето бижу</span>
+        <span class="cj-config__step-label">{{ 'cullinan.ui.your_piece' | t }}</span>
         <span class="cj-config__step-piece" data-cj-step-piece>{{ cj_first.title | escape }}</span>
       </h2>
       <div class="cj-config__stage">
@@ -169,8 +169,8 @@
     <div class="cj-sheet__shade" data-cj-close></div>
     <div class="cj-sheet__box" role="dialog" aria-modal="true" aria-labelledby="CjSheetTitle-{{ section.id }}" tabindex="-1">
       <div class="cj-sheet__top">
-        <p class="cj-sheet__title" id="CjSheetTitle-{{ section.id }}">Завършете вашето бижу</p>
-        <button type="button" class="cj-sheet__close" data-cj-close aria-label="Затворете">
+        <p class="cj-sheet__title" id="CjSheetTitle-{{ section.id }}">{{ 'cullinan.ui.finish_your_piece' | t }}</p>
+        <button type="button" class="cj-sheet__close" data-cj-close aria-label="{{ 'cullinan.ui.close_2' | t }}">
           <span aria-hidden="true"></span>
         </button>
       </div>
@@ -178,11 +178,11 @@
       <div class="cj-sheet__foot">
         <p class="cj-sheet__error" data-cj-sheet-error role="alert" hidden></p>
         <div class="cj-sheet__total">
-          <span>Общо</span>
+          <span>{{ 'cullinan.ui.total' | t }}</span>
           <span class="cj-sheet__sum" data-cj-sheet-total></span>
         </div>
-        <p class="cj-config__free cj-sheet__free" data-cj-sheet-free hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Безплатна доставка</span></p>
-        <button type="button" class="button cj-sheet__add" data-cj-sheet-add>Добавете в количката</button>
+        <p class="cj-config__free cj-sheet__free" data-cj-sheet-free hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg><span>{{ 'cullinan.ui.free_delivery' | t }}</span></p>
+        <button type="button" class="button cj-sheet__add" data-cj-sheet-add>{{ 'cullinan.ui.add_to_cart' | t }}</button>
       </div>
     </div>
   </div>
@@ -194,18 +194,18 @@
     <div class="size-guide__inner">
       <form method="dialog" class="size-guide__close-form">
         <button type="submit" class="size-guide__close">
-          <span class="visually-hidden">Затвори</span>
+          <span class="visually-hidden">{{ 'cullinan.ui.close' | t }}</span>
           <span class="size-guide__cross" aria-hidden="true"></span>
         </button>
       </form>
-      <h2 id="SizeGuide-cj-title" class="size-guide__title h3">Как да определите размера</h2>
-      <p class="size-guide__intro">Европейският размер е вътрешната обиколка на пръстена в милиметри.</p>
+      <h2 id="SizeGuide-cj-title" class="size-guide__title h3">{{ 'cullinan.ui.how_to_find_your_size_2' | t }}</h2>
+      <p class="size-guide__intro">{{ 'cullinan.ui.the_european_size_is_the_inner_circumference' | t }}</p>
       <table class="size-guide__table">
-        <caption class="visually-hidden">Европейски размери на пръстени</caption>
+        <caption class="visually-hidden">{{ 'cullinan.ui.european_ring_sizes' | t }}</caption>
         <thead>
           <tr>
-            <th scope="col">Размер (EU)</th>
-            <th scope="col">Вътрешен диаметър (мм)</th>
+            <th scope="col">{{ 'cullinan.ui.size_eu' | t }}</th>
+            <th scope="col">{{ 'cullinan.ui.inner_diameter_mm' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -218,12 +218,12 @@
           {%- endfor -%}
         </tbody>
       </table>
-      <p class="size-guide__note">Диаметърът е изчислен от обиколката и е ориентировъчен.</p>
-      <p class="size-guide__tip">За най-точен размер използвайте пръстеномер.</p>
+      <p class="size-guide__note">{{ 'cullinan.ui.the_diameter_is_calculated_from_the_circumfe' | t }}</p>
+      <p class="size-guide__tip">{{ 'cullinan.ui.for_the_most_accurate_size_use_a_ring_sizer' | t }}</p>
       <details class="size-guide__details">
-        <summary class="size-guide__summary">Как да определите размера си</summary>
+        <summary class="size-guide__summary">{{ 'cullinan.ui.how_to_find_your_size' | t }}</summary>
         <div class="size-guide__body rte">
-          <p><strong>Най-точно:</strong> пробвайте с пръстеномер — комплект номерирани пробни пръстени, какъвто има всеки бижутер. Пробвайте на пръста, на който ще носите бижуто.</p><ul><li>Подходящият размер минава през кокалчето с леко съпротивление и не се върти свободно.</li><li>Широката халка стои по-стегнато. Ако сте между два размера, изберете по-големия.</li><li>Мерете в края на деня, когато пръстите не са студени.</li></ul><p>Измерването с конец или хартиена лента е неточно и не го препоръчваме. Ако не сте сигурни, <a href="/pages/contact">пишете ни</a> преди да поръчате.</p>
+          <p><strong>{{ 'cullinan.ui.most_accurate' | t }}</strong> {{ 'cullinan.ui.use_a_ring_sizer_a_set_of_numbered_sample_ri' | t }}</p><ul><li>{{ 'cullinan.ui.the_right_size_passes_over_the_knuckle_with' | t }}</li><li>{{ 'cullinan.ui.a_wide_band_fits_more_tightly_if_you_are_bet' | t }}</li><li>{{ 'cullinan.ui.measure_at_the_end_of_the_day_when_your_fing' | t }}</li></ul><p>{{ 'cullinan.ui.measuring_with_thread_or_a_paper_strip_is_no' | t }} <a href="/pages/contact">{{ 'cullinan.ui.write_to_us' | t }}</a> {{ 'cullinan.ui.before_you_order' | t }}</p>
         </div>
       </details>
     </div>

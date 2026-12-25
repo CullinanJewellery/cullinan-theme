@@ -38,7 +38,7 @@
                   href="{{ routes.all_products_collection_url }}?view=configurator"
                   class="menu-drawer__menu-item cj-menu-create list-menu__item link link--text focus-inset"
                 >
-                  Създайте своето бижу
+                  {{ 'cullinan.ui.create_your_own_piece' | t }}
                 </a>
               </li>
               {%- for cj_pos in cj_order -%}
@@ -214,9 +214,9 @@
                 {%- if shop.customer_accounts_enabled -%}
                   <li class="medium-hide large-up-hide">
                     {%- if customer -%}
-                      <a href="{{ routes.all_products_collection_url }}?view=profile" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>Моят профил</a>
+                      <a href="{{ routes.all_products_collection_url }}?view=profile" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>{{ 'cullinan.ui.my_profile' | t }}</a>
                     {%- else -%}
-                      <a href="{{ routes.all_products_collection_url }}?view=profile" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>Вход / Регистрация</a>
+                      <a href="{{ routes.all_products_collection_url }}?view=profile" class="menu-drawer__secondary-link menu-drawer__secondary-link--icon menu-drawer__account-link focus-inset"><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>{{ 'cullinan.ui.log_in_register' | t }}</a>
                     {%- endif -%}
                   </li>
                 {%- endif -%}
@@ -227,7 +227,7 @@
                     class="menu-drawer__secondary-link menu-drawer__secondary-link--icon focus-inset"
                     target="_blank"
                     rel="noopener"
-                  ><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-map-pin.svg' | inline_asset_content }}</span>Магазин</a>
+                  ><span class="menu-drawer__secondary-icon" aria-hidden="true">{{ 'icon-map-pin.svg' | inline_asset_content }}</span>{{ 'cullinan.ui.shop' | t }}</a>
                 </li>
                 {%- for link in top_bar_menu.links -%}
                   {%- capture cj_icon -%}{%- render 'cj-menu-link-icon', title: link.title -%}{%- endcapture -%}
@@ -308,7 +308,7 @@
                           alt=""
                         >
                       {%- endif -%}
-                      <span class="menu-drawer__featured-label">Бижута от сребро</span>
+                      <span class="menu-drawer__featured-label">{{ 'cullinan.ui.silver_jewellery' | t }}</span>
                     </a>
                   </li>
                 {%- endif -%}

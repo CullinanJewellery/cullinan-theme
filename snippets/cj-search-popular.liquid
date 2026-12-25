@@ -46,11 +46,11 @@
 {%- endcapture -%}
 {%- if cj_items != blank -%}
   <div class="cj-search__popular">
-    <h2 class="cj-search__label">Популярни търсения</h2>
+    <h2 class="cj-search__label">{{ 'cullinan.ui.popular_searches' | t }}</h2>
     <ul class="cj-search__popular-list list-unstyled" role="list" data-cj-popular>
-      <li><a class="cj-search__popular-link cj-search__popular-link--create" href="{{ routes.all_products_collection_url }}?view=configurator">Създайте своето бижу</a></li>
+      <li><a class="cj-search__popular-link cj-search__popular-link--create" href="{{ routes.all_products_collection_url }}?view=configurator">{{ 'cullinan.ui.create_your_own_piece' | t }}</a></li>
       {{- cj_items -}}
     </ul>
-    <button type="button" class="cj-search__more link" data-cj-popular-more aria-expanded="false">Вижте всички</button>
+    <button type="button" class="cj-search__more link" data-cj-popular-more aria-expanded="false">{{ 'cullinan.ui.see_all' | t }}</button>
   </div>
 {%- endif -%}

@@ -48,7 +48,7 @@
         endfor
       -%}
       <div class="cj-search__products collection">
-        <h2 class="cj-search__label">Избрани бижута</h2>
+        <h2 class="cj-search__label">{{ 'cullinan.ui.selected_jewellery' | t }}</h2>
         <ul class="cj-search__grid list-unstyled" role="list">
           {%- for product in cj_sorted -%}
             {%- assign cj_key = '|' | append: product.handle | append: '|' -%}

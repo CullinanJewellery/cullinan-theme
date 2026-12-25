@@ -396,7 +396,7 @@
                         {%- assign note_lines = block.settings.note | strip | newline_to_br | split: '<br />' -%}
                         {%- assign cj_need_br = false -%}
                         <li class="footer-links__note footer-shop">
-                          <span class="footer-shop__label">Магазин</span>
+                          <span class="footer-shop__label">{{ 'cullinan.ui.shop' | t }}</span>
                           <p class="footer-shop__lines">
                             {%- for note_line in note_lines -%}
                               {%- assign note_line = note_line | strip -%}
@@ -412,7 +412,7 @@
                           </p>
                           {%- if block.settings.map_link != blank -%}
                             <a class="footer-shop__map" href="{{ block.settings.map_link }}" target="_blank" rel="noopener">
-                              Как да стигнете<span class="footer-shop__arrow" aria-hidden="true"></span>
+                              {{ 'cullinan.ui.get_directions' | t }}<span class="footer-shop__arrow" aria-hidden="true"></span>
                             </a>
                           {%- endif -%}
                         </li>

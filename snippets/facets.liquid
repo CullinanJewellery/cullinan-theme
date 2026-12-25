@@ -618,10 +618,10 @@
           </span>
           <span class="mobile-facets__open-label button-label medium-hide large-up-hide">
             {%- if enable_filtering and enable_sorting and filter_type != 'drawer' -%}
-              Филтри
+              {{ 'cullinan.ui.filters' | t }}
               <span class="cj-filter-count" data-cj-filter-count{% if cj_active_count == 0 %} hidden{% endif %}>
                 <span aria-hidden="true">{{ cj_active_count }}</span>
-                <span class="visually-hidden">избрани: {{ cj_active_count }}</span>
+                <span class="visually-hidden">{{ 'cullinan.ui.selected' | t }} {{ cj_active_count }}</span>
               </span>
             {%- elsif enable_filtering and enable_sorting -%}
               {{ 'products.facets.filter_and_sort' | t }}
@@ -902,7 +902,7 @@
                               class="button button--primary"
                               onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
                             >
-                              Покажи резултатите
+                              {{ 'cullinan.ui.show_results' | t }}
                               (<span data-cj-result-count>{{ results.products_count | default: results.results_count }}</span>)
                             </button>
                           </div>
@@ -954,7 +954,7 @@
                               class="button button--primary"
                               onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
                             >
-                              Покажи резултатите
+                              {{ 'cullinan.ui.show_results' | t }}
                               (<span data-cj-result-count>{{ results.products_count | default: results.results_count }}</span>)
                             </button>
                           </div>
@@ -1013,7 +1013,7 @@
                   class="button button--primary"
                   onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
                 >
-                  Покажи резултатите
+                  {{ 'cullinan.ui.show_results' | t }}
                   (<span data-cj-result-count>{{ results.products_count | default: results.results_count }}</span>)
                 </button>
               </div>

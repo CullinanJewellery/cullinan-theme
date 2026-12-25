@@ -171,8 +171,8 @@
     >
       <legend class="cj-config__legend">
         <span class="cj-config__label">{{ o_label | escape }}</span>
-        <span class="cj-config__chosen" data-cj-chosen>{% if o_label == 'Размер' and o.values.size > 1 %}изберете{% else %}{{ cj_v.options[forloop.index0] | escape }}{% endif %}</span>
-        {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}{%- endif -%}
+        <span class="cj-config__chosen" data-cj-chosen>{% if o_label == 'Размер' and o.values.size > 1 %}{{ 'cullinan.ui.choose' | t }}{% else %}{{ cj_v.options[forloop.index0] | escape }}{% endif %}</span>
+        {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">{{ 'cullinan.ui.size_chart' | t }}</button>{%- endif -%}{%- endif -%}
       </legend>
       <div class="cj-config__options">
         {%- assign o_index = forloop.index0 -%}
@@ -208,10 +208,10 @@
         {%- endfor -%}
       </div>
       {%- if cj_many -%}
-        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ o.values.size | minus: 9 }})</button>
+        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>{{ 'cullinan.ui.more_sizes' | t }}{{ o.values.size | minus: 9 }})</button>
       {%- endif -%}
       {%- if o_label == 'Размер' and p.type contains 'Пръстен' -%}
-        <p class="cj-config__size-note">Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка. <a href="/policies/refund-policy">Условия</a></p>
+        <p class="cj-config__size-note">{{ 'cullinan.ui.wrong_size_the_ring_can_be_exchanged_within' | t }} <a href="/policies/refund-policy">{{ 'cullinan.ui.terms' | t }}</a></p>
       {%- endif -%}
     </fieldset>
     {%- if cj_split -%}
@@ -269,9 +269,9 @@
   {%- if cj_sizes.size > 0 -%}
     <fieldset class="cj-config__group cj-config__group--size{% if cj_sizes.size > 10 %} cj-config__group--many{% endif %}" data-cj-size>
       <legend class="cj-config__legend">
-        <span class="cj-config__label">Размер</span>
-        <span class="cj-config__chosen" data-cj-chosen>изберете</span>
-        {%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}
+        <span class="cj-config__label">{{ 'cullinan.ui.size' | t }}</span>
+        <span class="cj-config__chosen" data-cj-chosen>{{ 'cullinan.ui.choose' | t }}</span>
+        {%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">{{ 'cullinan.ui.size_chart' | t }}</button>{%- endif -%}
       </legend>
       <div class="cj-config__options">
         {%- for cj_size in cj_sizes -%}
@@ -282,10 +282,10 @@
         {%- endfor -%}
       </div>
       {%- if cj_sizes.size > 10 -%}
-        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>Още размери ({{ cj_sizes.size | minus: 9 }})</button>
+        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>{{ 'cullinan.ui.more_sizes' | t }}{{ cj_sizes.size | minus: 9 }})</button>
       {%- endif -%}
       {%- if p.type contains 'Пръстен' -%}
-        <p class="cj-config__size-note">Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка. <a href="/policies/refund-policy">Условия</a></p>
+        <p class="cj-config__size-note">{{ 'cullinan.ui.wrong_size_the_ring_can_be_exchanged_within' | t }} <a href="/policies/refund-policy">{{ 'cullinan.ui.terms' | t }}</a></p>
       {%- endif -%}
     </fieldset>
   {%- endif -%}
@@ -293,7 +293,7 @@
   {%- if cj_chain != blank and cj_chain.selected_or_first_available_variant.available -%}
     {%- assign chain_v = cj_chain.selected_or_first_available_variant -%}
     <div class="cj-config__group cj-config__chain" data-cj-chain="{{ chain_v.id }}" data-cj-chain-price="{{ chain_v.price }}">
-      <p class="cj-config__legend"><span class="cj-config__label">Синджир</span></p>
+      <p class="cj-config__legend"><span class="cj-config__label">{{ 'cullinan.ui.chain' | t }}</span></p>
       <label class="cj-config__chain-row">
         <input type="checkbox" name="cj-chain-{{ p.id }}">
         {%- if cj_chain.featured_media -%}
@@ -307,11 +307,11 @@
           >
         {%- endif -%}
         <span class="cj-config__chain-words">
-          <span>Добавете синджир</span>
+          <span>{{ 'cullinan.ui.add_a_chain' | t }}</span>
           <span class="cj-config__chain-price">{{ chain_v.price | money_without_trailing_zeros }}</span>
         </span>
       </label>
-      <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">Вижте синджира</a>
+      <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">{{ 'cullinan.ui.see_the_chain' | t }}</a>
     </div>
   {%- endif -%}
 
@@ -319,7 +319,7 @@
 
   <div class="cj-config__sum" aria-live="polite">
     {%- comment -%} Phones only (2026-12-22): a small heading over the choice in words, price and button. {%- endcomment -%}
-    <p class="cj-config__sum-label">Вашият избор</p>
+    <p class="cj-config__sum-label">{{ 'cullinan.ui.your_choice' | t }}</p>
     <p class="cj-config__now" data-cj-now></p>
     <p class="cj-config__price">
       <span data-cj-price>{{ cj_v.price | money_without_trailing_zeros }}</span>
@@ -329,15 +329,15 @@
       Free delivery from €500 (owner, 2026-11-11; the product page's bar uses the same 50000 cents). Shown by the
       script only when the price on screen (with the chain) reaches €500 (2026-12-22, owner liked the idea).
     {%- endcomment -%}
-    <p class="cj-config__free" data-cj-free{% if cj_v.price < 50000 %} hidden{% endif %}><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg><span>Безплатна доставка</span></p>
+    <p class="cj-config__free" data-cj-free{% if cj_v.price < 50000 %} hidden{% endif %}><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg><span>{{ 'cullinan.ui.free_delivery' | t }}</span></p>
     <p class="cj-config__error" data-cj-error hidden></p>
-    <button type="button" class="button cj-config__add" data-cj-add>Добавете в количката</button>
+    <button type="button" class="button cj-config__add" data-cj-add>{{ 'cullinan.ui.add_to_cart' | t }}</button>
     {%- comment -%} The product pages' delivery line, same words (product.json delivery_note; owner 2026-12-12: every line 3–5). {%- endcomment -%}
     <p class="cj-config__delivery" data-cj-delivery>
       <span class="cj-config__delivery-icon" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
-      <span><strong>Доставка:</strong> 3–5 работни дни</span>
+      <span><strong>{{ 'cullinan.ui.delivery' | t }}</strong> {{ 'cullinan.ui.3_5_working_days' | t }}</span>
     </p>
-    <a class="cj-config__more link" href="{{ cj_v.url }}" data-cj-link>Вижте бижуто</a>
+    <a class="cj-config__more link" href="{{ cj_v.url }}" data-cj-link>{{ 'cullinan.ui.see_the_piece' | t }}</a>
     {%- comment -%}
       One quiet reassurance at the moment of buying (2026-12-22, owner asked for anything important that does not slow
       a quick purchase): the homepage trust row's „Преглед и тест“ (owner, 2026-11-02), the one the trust strip under
@@ -345,7 +345,7 @@
     {%- endcomment -%}
     <p class="cj-config__assure">
       <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13h22v14H5z"/><path d="M5 13 9 6h14l4 7M16 6v7"/><path d="M12 20h8"/></svg>
-      <span>Преглед и тест преди плащане</span>
+      <span>{{ 'cullinan.ui.look_and_try_before_you_pay' | t }}</span>
     </p>
   </div>
 </div>

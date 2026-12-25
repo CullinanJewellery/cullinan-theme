@@ -79,11 +79,11 @@
         {%- if is_ready == false -%}
           <p class="workshop__editor-note">
             Секцията не се показва на посетителите, докато всеки слайд няма заглавие
-            (готови: {{ complete_total }} от {{ slide_total }}).
+            (готови: {{ complete_total }} {{ 'cullinan.ui.of' | t }} {{ slide_total }}).
           </p>
         {%- elsif photo_total < slide_total -%}
           <p class="workshop__editor-note">
-            Всеки слайд показва своята снимка, щом бъде качена (качени: {{ photo_total }} от {{ slide_total }}).
+            Всеки слайд показва своята снимка, щом бъде качена (качени: {{ photo_total }} {{ 'cullinan.ui.of' | t }} {{ slide_total }}).
             Слайдовете без снимка се виждат в магазина само с текст; маркираните полета са само за редактора.
           </p>
         {%- endif -%}
@@ -96,11 +96,11 @@
       <workshop-slides
         class="workshop workshop--text"
         role="region"
-        aria-roledescription="карусел"
+        aria-roledescription="{{ 'cullinan.ui.carousel' | t }}"
         aria-label="{{ region_label | escape }}"
       >
         {%- comment -%} Phones: one step line under the title, updated by the script (2026-10-05). {%- endcomment -%}
-        <p class="workshop__current" data-workshop-current aria-hidden="true">Стъпка 1 от {{ shown_total }}</p>
+        <p class="workshop__current" data-workshop-current aria-hidden="true">{{ 'cullinan.ui.step_1_of' | t }} {{ shown_total }}</p>
         <div class="workshop__slides">
           {%- for block in section.blocks -%}
             {%- liquid
@@ -132,8 +132,8 @@
             <div
               class="workshop__slide{% if has_photo or show_placeholder %} workshop__slide--photo{% endif %}{% if forloop.first %} is-active{% endif %}"
               role="group"
-              aria-roledescription="слайд"
-              aria-label="{{ forloop.index }} от {{ shown_total }}"
+              aria-roledescription="{{ 'cullinan.ui.slide' | t }}"
+              aria-label="{{ forloop.index }} {{ 'cullinan.ui.of' | t }} {{ shown_total }}"
               data-step="{{ forloop.index }}"
               data-heading="{{ block.settings.heading | escape }}"
               {{ block.shopify_attributes }}
@@ -145,7 +145,7 @@
               {%- endcomment -%}
               {%- if show_placeholder -%}
                 <div class="workshop__media workshop__media--placeholder">
-                  <span>Снимка за стъпка {{ forloop.index }} — качете я в редактора<br>(вижда се само тук)</span>
+                  <span>{{ 'cullinan.ui.photo_for_step' | t }} {{ forloop.index }} — качете я в редактора<br>(вижда се само тук)</span>
                 </div>
               {%- elsif has_photo -%}
               <div class="workshop__media">
@@ -167,7 +167,7 @@
               {%- endif -%}
 
               <div class="workshop__content">
-                <p class="workshop__step">Стъпка {{ forloop.index }} от {{ shown_total }}</p>
+                <p class="workshop__step">{{ 'cullinan.ui.step' | t }} {{ forloop.index }} {{ 'cullinan.ui.of' | t }} {{ shown_total }}</p>
                 {%- if block.settings.heading != blank -%}
                   <h3 class="workshop__heading">{{ block.settings.heading | escape }}</h3>
                 {%- elsif request.design_mode -%}
@@ -195,23 +195,23 @@
         </div>
 
         <div class="workshop__controls" hidden>
-          <button type="button" class="workshop__arrow workshop__arrow--prev" data-workshop-prev aria-label="Предишна стъпка">
+          <button type="button" class="workshop__arrow workshop__arrow--prev" data-workshop-prev aria-label="{{ 'cullinan.ui.previous_step' | t }}">
             <span aria-hidden="true"></span>
           </button>
-          <div class="workshop__steps" role="group" aria-label="Стъпки">
+          <div class="workshop__steps" role="group" aria-label="{{ 'cullinan.ui.steps' | t }}">
             {%- for block in section.blocks -%}
               <button
                 type="button"
                 class="workshop__dot"
                 data-workshop-go="{{ forloop.index0 }}"
-                aria-label="Стъпка {{ forloop.index }}: {{ block.settings.heading | default: 'без заглавие' | escape }}"
+                aria-label="{{ 'cullinan.ui.step' | t }} {{ forloop.index }}: {{ block.settings.heading | default: 'без заглавие' | escape }}"
                 {% if forloop.first %}
                   aria-current="step"
                 {% endif %}
               ></button>
             {%- endfor -%}
           </div>
-          <button type="button" class="workshop__arrow workshop__arrow--next" data-workshop-next aria-label="Следваща стъпка">
+          <button type="button" class="workshop__arrow workshop__arrow--next" data-workshop-next aria-label="{{ 'cullinan.ui.next_step' | t }}">
             <span aria-hidden="true"></span>
           </button>
         </div>

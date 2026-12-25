@@ -16,7 +16,7 @@
 
 <div class="cj-wishlist page-width is-loading" data-cj-wishlist>
   <h1 class="cj-wishlist__title">{{ section.settings.heading | default: 'Любими' | escape }}</h1>
-  <p class="cj-wishlist__note">Любимите ви се пазят в този браузър на това устройство.</p>
+  <p class="cj-wishlist__note">{{ 'cullinan.ui.your_favourites_are_kept_in_this_browser_on' | t }}</p>
 
   {%- comment -%} .collection: the catalogue's own card rules (title, price, swatches) are scoped to it. {%- endcomment -%}
   <div class="collection">
@@ -35,15 +35,15 @@
   {%- endcomment -%}
   <div class="cj-wishlist__empty" data-cj-wishlist-empty hidden>
     <span class="cj-wishlist__empty-icon" aria-hidden="true">{% render 'icon-heart' %}</span>
-    <h2 class="cj-wishlist__empty-heading">Все още нямате любими бижута</h2>
-    <p class="cj-wishlist__empty-text">Натиснете сърцето върху бижу, което ви харесва, и ще го намерите тук.</p>
-    <a class="button" href="{{ routes.all_products_collection_url }}">Разгледайте бижутата</a>
+    <h2 class="cj-wishlist__empty-heading">{{ 'cullinan.ui.you_have_no_favourites_yet_2' | t }}</h2>
+    <p class="cj-wishlist__empty-text">{{ 'cullinan.ui.tap_the_heart_on_a_piece_you_like_and_you_wi' | t }}</p>
+    <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cullinan.ui.browse_the_jewellery' | t }}</a>
   </div>
 
   <noscript>
     <div class="cj-wishlist__empty">
-      <p class="cj-wishlist__empty-text">Все още нямате любими бижута.</p>
-      <a class="button" href="{{ routes.all_products_collection_url }}">Разгледайте бижутата</a>
+      <p class="cj-wishlist__empty-text">{{ 'cullinan.ui.you_have_no_favourites_yet' | t }}</p>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cullinan.ui.browse_the_jewellery' | t }}</a>
     </div>
   </noscript>
 </div>

@@ -31,26 +31,26 @@
   <div class="cj-engrave" data-cj-engrave="{{ cj_eng_v.id }}" data-cj-engrave-price="{{ cj_eng_v.price }}">
     <button type="button" class="cj-engrave__toggle" aria-expanded="false" aria-controls="CjEngrave-{{ id }}">
       <span class="cj-engrave__box" aria-hidden="true"></span>
-      <span class="cj-engrave__label">Добавете гравиране</span>
+      <span class="cj-engrave__label">{{ 'cullinan.ui.add_engraving' | t }}</span>
       <span class="cj-engrave__price">+{{ cj_eng_v.price | money_without_trailing_zeros }}</span>
     </button>
     <div class="cj-engrave__panel" id="CjEngrave-{{ id }}" hidden>
-      <label class="cj-engrave__field-label" for="CjEngraveText-{{ id }}">Текст за гравиране</label>
+      <label class="cj-engrave__field-label" for="CjEngraveText-{{ id }}">{{ 'cullinan.ui.engraving_text' | t }}</label>
       <input
         type="text"
         class="cj-engrave__input"
         id="CjEngraveText-{{ id }}"
         maxlength="25"
         autocomplete="off"
-        placeholder="Например: Мария 21.12.2026"
+        placeholder="{{ 'cullinan.ui.for_example_maria_21_12_2026' | t }}"
         data-cj-engrave-text
       >
       <p class="cj-engrave__meta">
-        <span>Име, дата или кратко послание.</span>
+        <span>{{ 'cullinan.ui.a_name_a_date_or_a_short_message' | t }}</span>
         <span data-cj-engrave-count>0 / 25</span>
       </p>
       <p class="cj-engrave__error" data-cj-engrave-error role="alert" hidden></p>
-      <p class="cj-engrave__note">Бижутата с гравиране не могат да бъдат върнати.</p>
+      <p class="cj-engrave__note">{{ 'cullinan.ui.engraved_pieces_cannot_be_returned' | t }}</p>
     </div>
   </div>
   <script>

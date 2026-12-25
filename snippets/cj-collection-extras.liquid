@@ -55,24 +55,24 @@
       <div class="cj-tile__inner">
         <span class="cj-tile__ornament" aria-hidden="true"></span>
         {%- if part == 'trust' -%}
-          <p class="cj-tile__title">Поръчайте<br>с увереност</p>
+          <p class="cj-tile__title">{{ 'cullinan.ui.order_2' | t }}<br>{{ 'cullinan.ui.with_confidence' | t }}</p>
           <ul class="cj-tile__list" role="list">
-            <li class="cj-tile__item">{{ cj_i_cert }}<span>Сертификат за всяко бижу</span></li>
-            <li class="cj-tile__item">{{ cj_i_return }}<span>14 дни за връщане или замяна</span></li>
-            <li class="cj-tile__item">{{ cj_i_open }}<span>Преглед и тест преди плащане</span></li>
-            <li class="cj-tile__item">{{ cj_i_shield }}<span>Гаранция за всяко бижу</span></li>
+            <li class="cj-tile__item">{{ cj_i_cert }}<span>{{ 'cullinan.ui.a_certificate_for_every_piece' | t }}</span></li>
+            <li class="cj-tile__item">{{ cj_i_return }}<span>{{ 'cullinan.ui.14_days_to_return_or_exchange' | t }}</span></li>
+            <li class="cj-tile__item">{{ cj_i_open }}<span>{{ 'cullinan.ui.look_and_try_before_you_pay' | t }}</span></li>
+            <li class="cj-tile__item">{{ cj_i_shield }}<span>{{ 'cullinan.ui.a_warranty_for_every_piece' | t }}</span></li>
           </ul>
         {%- else -%}
-          <p class="cj-tile__title">Качество във<br>всеки детайл</p>
+          <p class="cj-tile__title">{{ 'cullinan.ui.quality_in' | t }}<br>{{ 'cullinan.ui.every_detail' | t }}</p>
           <ul class="cj-tile__list" role="list">
-            <li class="cj-tile__item">{{ cj_i_gold }}<span>Злато 14K и 18K, сребро 925</span></li>
-            <li class="cj-tile__item">{{ cj_i_gem }}<span>Камъни, оценени от специалист с квалификация от HRD Antwerp</span></li>
+            <li class="cj-tile__item">{{ cj_i_gold }}<span>{{ 'cullinan.ui.14k_and_18k_gold_925_silver' | t }}</span></li>
+            <li class="cj-tile__item">{{ cj_i_gem }}<span>{{ 'cullinan.ui.stones_assessed_by_a_specialist_qualified_at' | t }}</span></li>
             {%- if cj_chain -%}
-              <li class="cj-tile__item">{{ cj_i_shield }}<span>С проба 585</span></li>
+              <li class="cj-tile__item">{{ cj_i_shield }}<span>{{ 'cullinan.ui.hallmarked_585_2' | t }}</span></li>
             {%- else -%}
-              <li class="cj-tile__item">{{ cj_i_hand }}<span>Ръчна изработка от 1991</span></li>
+              <li class="cj-tile__item">{{ cj_i_hand }}<span>{{ 'cullinan.ui.handmade_since_1991' | t }}</span></li>
             {%- endif -%}
-            <li class="cj-tile__item">{{ cj_i_box }}<span>Всяко бижу пристига в кутия</span></li>
+            <li class="cj-tile__item">{{ cj_i_box }}<span>{{ 'cullinan.ui.every_piece_arrives_in_a_box' | t }}</span></li>
           </ul>
         {%- endif -%}
       </div>
@@ -81,8 +81,8 @@
     <li class="grid__item cj-choice cj-choice--{{ where }}">
       <cj-choice class="cj-choice__inner">
         <div class="cj-choice__words">
-          <p class="cj-choice__title">Вие избирате</p>
-          <p class="cj-choice__text">Открийте бижутата с любимия ви камък и цвят злато.<span class="cj-choice__more"> По поръчка изработваме бижуто и с друг камък, метал или размер.</span></p>
+          <p class="cj-choice__title">{{ 'cullinan.ui.you_choose' | t }}</p>
+          <p class="cj-choice__text">{{ 'cullinan.ui.find_pieces_with_your_favourite_stone_and_go' | t }}<span class="cj-choice__more"> {{ 'cullinan.ui.to_order_we_also_make_the_piece_with_another' | t }}</span></p>
         </div>
         {%- liquid
           assign cj_c_golds = 'Жълто,Бяло,Розово' | split: ','
@@ -90,7 +90,7 @@
           assign cj_c_stones = 'Бял,Червен,Зелен,Син,Розов,Черен' | split: ','
           assign cj_c_stone_to = 'диаманти,рубини,изумруди,сапфири,розови-камъни,черни-камъни' | split: ','
         -%}
-        <ul class="cj-choice__set" role="list" aria-label="Злато">
+        <ul class="cj-choice__set" role="list" aria-label="{{ 'cullinan.ui.gold' | t }}">
           {%- for g in cj_c_golds -%}
             {%- liquid
               assign g_name = g | append: ' злато' | downcase
@@ -105,7 +105,7 @@
               <{{ g_tag }}
                 class="cj-choice__item"
                 {% if g_tag == 'a' %}
-                  href="{{ g_to.url }}" aria-label="Бижута от {{ g_name }}"
+                  href="{{ g_to.url }}" aria-label="{{ 'cullinan.ui.jewellery_in' | t }} {{ g_name }}"
                 {% endif %}
                 {% if g_to.handle == collection.handle %}
                   aria-current="page"
@@ -117,7 +117,7 @@
             </li>
           {%- endfor -%}
         </ul>
-        <ul class="cj-choice__set cj-choice__set--stones" role="list" aria-label="Камък">
+        <ul class="cj-choice__set cj-choice__set--stones" role="list" aria-label="{{ 'cullinan.ui.stone' | t }}">
           {%- for s in cj_c_stones -%}
             {%- liquid
               assign s_name = s | append: ' цирконий'
@@ -131,7 +131,7 @@
               <{{ s_tag }}
                 class="cj-choice__item"
                 {% if s_tag == 'a' %}
-                  href="{{ s_to.url }}" aria-label="{{ s }} камък: {{ s_to.title | escape }}"
+                  href="{{ s_to.url }}" aria-label="{{ s }} {{ 'cullinan.ui.stone_2' | t }} {{ s_to.title | escape }}"
                 {% endif %}
                 {% if s_to.handle == collection.handle %}
                   aria-current="page"
@@ -151,17 +151,17 @@
       <span class="cj-coll-end__tick" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 12.5 4 4L18 8"/></svg>
       </span>
-      <p class="cj-coll-end__text">Видяхте всички бижута<br>от тази колекция.</p>
-      <a class="cj-coll-end__button" href="{{ routes.all_products_collection_url }}">Разгледайте всички бижута</a>
+      <p class="cj-coll-end__text">{{ 'cullinan.ui.you_have_seen_all_the_jewellery' | t }}<br>{{ 'cullinan.ui.in_this_collection' | t }}</p>
+      <a class="cj-coll-end__button" href="{{ routes.all_products_collection_url }}">{{ 'cullinan.ui.browse_all_jewellery' | t }}</a>
     </div>
   {%- when 'strip' -%}
     <ul class="cj-coll-strip" role="list">
-      <li class="cj-coll-strip__item">{{ cj_i_truck }}<span><strong>Безплатна доставка</strong> при поръчка над €500</span></li>
+      <li class="cj-coll-strip__item">{{ cj_i_truck }}<span><strong>{{ 'cullinan.ui.free_delivery' | t }}</strong> {{ 'cullinan.ui.on_orders_over_500' | t }}</span></li>
       {%- if cj_chain -%}
-        <li class="cj-coll-strip__item">{{ cj_i_gold }}<span><strong>Злато 14К</strong> с проба 585</span></li>
+        <li class="cj-coll-strip__item">{{ cj_i_gold }}<span><strong>{{ 'cullinan.ui.14k_gold' | t }}</strong> {{ 'cullinan.ui.hallmarked_585' | t }}</span></li>
       {%- else -%}
-        <li class="cj-coll-strip__item">{{ cj_i_hand }}<span><strong>Ръчна изработка</strong> в нашето ателие от 1991</span></li>
+        <li class="cj-coll-strip__item">{{ cj_i_hand }}<span><strong>{{ 'cullinan.ui.handmade' | t }}</strong> {{ 'cullinan.ui.in_our_atelier_since_1991' | t }}</span></li>
       {%- endif -%}
-      <li class="cj-coll-strip__item">{{ cj_i_cert }}<span><strong>Сертификат</strong> за всяко бижу</span></li>
+      <li class="cj-coll-strip__item">{{ cj_i_cert }}<span><strong>{{ 'cullinan.ui.certificate' | t }}</strong> {{ 'cullinan.ui.for_every_piece' | t }}</span></li>
     </ul>
 {%- endcase -%}

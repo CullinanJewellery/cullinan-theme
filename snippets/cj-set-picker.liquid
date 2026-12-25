@@ -211,7 +211,7 @@
               {%- endif -%}
             </span>
             <span class="cj-set-picker__price">
-              {%- if row_varies -%}от {% endif -%}
+              {%- if row_varies -%}{{ 'cullinan.ui.from' | t }} {% endif -%}
               {{- row_price | money_without_trailing_zeros -}}
             </span>
             <span class="cj-set-picker__arrow" aria-hidden="true">
@@ -224,8 +224,8 @@
     {%- endif -%}
     {%- if chain_count > 0 -%}
       <div class="cj-set-picker__head{% if set_count > 0 %} cj-set-picker__head--chains{% endif %}">
-        <p class="cj-set-picker__legend" id="CjChainLegend-{{ section_id }}">Подходящ синджир</p>
-        {%- assign cj_chains_coll = collections['синджири'] | default: collections['верижки'] -%}<a class="cj-set-picker__all" href="{{ cj_chains_coll.url }}">Вижте синджирите</a>
+        <p class="cj-set-picker__legend" id="CjChainLegend-{{ section_id }}">{{ 'cullinan.ui.a_matching_chain' | t }}</p>
+        {%- assign cj_chains_coll = collections['синджири'] | default: collections['верижки'] -%}<a class="cj-set-picker__all" href="{{ cj_chains_coll.url }}">{{ 'cullinan.ui.see_the_chains' | t }}</a>
       </div>
       <ul class="cj-set-picker__list" role="list" aria-labelledby="CjChainLegend-{{ section_id }}">
         {%- liquid
@@ -252,7 +252,7 @@
               <span class="cj-set-picker__name">{{ chain.title | escape }}</span>
               <span class="cj-set-picker__meta">
                 {%- if chain_weight != blank -%}
-                  <span>{{ chain_weight | append: '' | replace: '.', ',' }} г</span>
+                  <span>{{ chain_weight | append: '' | replace: '.', ',' }} {{ 'cullinan.ui.g' | t }}</span>
                 {%- endif -%}
                 <span class="cj-set-picker__metal">
                   {%- if chain_dot != '' -%}

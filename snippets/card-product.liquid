@@ -492,9 +492,9 @@
               </div>
             </div>
             {%- if card_swipe -%}
-              <div class="card__photo-dots" role="group" aria-label="Снимки">
-                <button type="button" class="card__photo-dot" data-card-photo="0" aria-label="Снимка 1 от 2" aria-pressed="true"><span aria-hidden="true"></span></button>
-                <button type="button" class="card__photo-dot" data-card-photo="1" aria-label="Снимка 2 от 2" aria-pressed="false"><span aria-hidden="true"></span></button>
+              <div class="card__photo-dots" role="group" aria-label="{{ 'cullinan.ui.photos' | t }}">
+                <button type="button" class="card__photo-dot" data-card-photo="0" aria-label="{{ 'cullinan.ui.photo_1_of_2' | t }}" aria-pressed="true"><span aria-hidden="true"></span></button>
+                <button type="button" class="card__photo-dot" data-card-photo="1" aria-label="{{ 'cullinan.ui.photo_2_of_2' | t }}" aria-pressed="false"><span aria-hidden="true"></span></button>
               </div>
             {%- endif -%}
           {%- else -%}
@@ -976,7 +976,7 @@
                 {%- assign card_price_variant = cj_gold_start -%}
               {%- endif -%}
               {%- if cj_card_natural != blank -%}
-                <span class="cj-card-ask">Цена по запитване</span>
+                <span class="cj-card-ask">{{ 'cullinan.ui.price_on_request' | t }}</span>
               {%- elsif card_price_variant -%}
                 {% render 'price', product: card_product, variant: card_price_variant, price_class: '', show_compare_at_price: true %}
               {%- else -%}
@@ -990,7 +990,7 @@
               {%- endif -%}
               {%- if card_silver_variant and cj_card_natural == blank -%}
                 <p class="card__silver-price"{% unless card_price_white %} hidden{% endunless %}>
-                  Сребро: {{ card_silver_variant.price | money_without_trailing_zeros }}
+                  {{ 'cullinan.ui.silver' | t }} {{ card_silver_variant.price | money_without_trailing_zeros }}
                 </p>
               {%- endif -%}
               {%- if card_product.quantity_price_breaks_configured? -%}
@@ -1093,7 +1093,7 @@
                 class="cj-wish"
                 data-cj-wish="{{ card_product.handle | escape }}"
                 aria-pressed="false"
-                aria-label="Любими: {{ card_product.title | escape }}"
+                aria-label="{{ 'cullinan.ui.favourites_2' | t }} {{ card_product.title | escape }}"
               >
                 <span class="cj-wish__icon">{% render 'icon-heart' %}</span>
               </button>

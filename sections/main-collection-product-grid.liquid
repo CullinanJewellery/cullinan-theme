@@ -97,8 +97,8 @@
               aria-expanded="true"
               data-cj-filter-toggle
             >
-              <span class="cj-filter-bar__hide">Скрий филтрите</span>
-              <span class="cj-filter-bar__show">Покажи филтрите</span>
+              <span class="cj-filter-bar__hide">{{ 'cullinan.ui.hide_filters' | t }}</span>
+              <span class="cj-filter-bar__show">{{ 'cullinan.ui.show_filters' | t }}</span>
               <span class="cj-filter-bar__count" data-cj-bar-count{% if cj_active == 0 %} hidden{% endif %}>({{ cj_active }})</span>
               <span class="cj-filter-bar__sign" aria-hidden="true"></span>
             </button>
@@ -274,9 +274,9 @@
           {%- if collection.all_products_count == 0 -%}
             <div class="collection collection--empty cj-soon page-width" id="product-grid" data-id="{{ section.id }}">
               <div class="title-wrapper center">
-                <h2 class="title title--primary cj-soon__title">Очаквайте скоро</h2>
-                <p class="cj-soon__text">Бижутата за тази колекция предстоят.</p>
-                <a class="button cj-soon__button" href="{{ routes.all_products_collection_url }}">Разгледайте всички бижута</a>
+                <h2 class="title title--primary cj-soon__title">{{ 'cullinan.ui.coming_soon' | t }}</h2>
+                <p class="cj-soon__text">{{ 'cullinan.ui.jewellery_for_this_collection_is_coming' | t }}</p>
+                <a class="button cj-soon__button" href="{{ routes.all_products_collection_url }}">{{ 'cullinan.ui.browse_all_jewellery' | t }}</a>
               </div>
             </div>
           {%- elsif collection.products.size == 0 -%}

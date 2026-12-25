@@ -95,7 +95,7 @@
         </p>
       {%- elsif request.design_mode and ready_total < section.blocks.size -%}
         <p class="zodiac__editor-note">
-          Посетителите виждат само слайдовете със снимка (готови: {{ ready_total }} от {{ section.blocks.size }}).
+          Посетителите виждат само слайдовете със снимка (готови: {{ ready_total }} {{ 'cullinan.ui.of' | t }} {{ section.blocks.size }}).
           {%- if ready_total == 0 %} Докато няма нито една, секцията не се показва в магазина.{% endif %}
           Маркираните полета се виждат само тук.
         </p>
@@ -109,7 +109,7 @@
         id="Zodiac-{{ section.id }}"
         class="zodiac"
         role="region"
-        aria-roledescription="карусел"
+        aria-roledescription="{{ 'cullinan.ui.carousel' | t }}"
         aria-label="{{ section.settings.overlay_title | default: section.settings.heading | default: 'Зодии' | escape }}"
         data-interval="3000"
       >
@@ -145,8 +145,8 @@
             <div
               class="zodiac__slide{% if shown_index == 1 %} is-active{% endif %}"
               role="group"
-              aria-roledescription="слайд"
-              aria-label="{{ shown_index }} от {{ shown_total }}{% if block.settings.heading != blank %}: {{ block.settings.heading | escape }}{% endif %}"
+              aria-roledescription="{{ 'cullinan.ui.slide' | t }}"
+              aria-label="{{ shown_index }} {{ 'cullinan.ui.of' | t }} {{ shown_total }}{% if block.settings.heading != blank %}: {{ block.settings.heading | escape }}{% endif %}"
               data-heading="{{ block.settings.heading | escape }}"
               {{ block.shopify_attributes }}
             >
@@ -219,13 +219,13 @@
             Swiping and the left/right arrow keys also move between slides.
           {%- endcomment -%}
           {%- comment -%} Previous/next inside the picture, computers only (owner, 2026-10-05). {%- endcomment -%}
-          <button type="button" class="zodiac__arrow zodiac__arrow--prev" data-zodiac-prev aria-label="Предишна зодия" hidden>
+          <button type="button" class="zodiac__arrow zodiac__arrow--prev" data-zodiac-prev aria-label="{{ 'cullinan.ui.previous_sign' | t }}" hidden>
             <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
           </button>
-          <button type="button" class="zodiac__arrow zodiac__arrow--next" data-zodiac-next aria-label="Следваща зодия" hidden>
+          <button type="button" class="zodiac__arrow zodiac__arrow--next" data-zodiac-next aria-label="{{ 'cullinan.ui.next_sign' | t }}" hidden>
             <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
           </button>
-          <div class="zodiac__dots" role="group" aria-label="Зодии" hidden>
+          <div class="zodiac__dots" role="group" aria-label="{{ 'cullinan.ui.zodiac' | t }}" hidden>
             {%- assign dot_index = 0 -%}
             {%- for block in section.blocks -%}
               {%- liquid

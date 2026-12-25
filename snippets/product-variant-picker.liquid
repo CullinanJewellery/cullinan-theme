@@ -196,7 +196,7 @@
             {%- endcomment -%}
             <div class="cj-stones cj-stones--plain">
               <div class="cj-stones__text">
-                <span class="cj-stones__title">Камък</span>
+                <span class="cj-stones__title">{{ 'cullinan.ui.stone' | t }}</span>
                 <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
               </div>
               <div class="cj-stone-tiles">{{ cj_own_tiles }}</div>
@@ -362,7 +362,7 @@
           <div class="cj-stones cj-metal" data-cj-panel="metal" data-cj-map="{{ cj_map | escape }}">
             <button type="button" class="cj-stones__row" aria-expanded="true" aria-controls="CjMetal-{{ section.id }}">
               <span class="cj-stones__text">
-                <span class="cj-stones__title">Метал</span>
+                <span class="cj-stones__title">{{ 'cullinan.ui.metal' | t }}</span>
                 <span class="cj-stones__value" data-selected-value>{{ option.selected_value }}</span>
               </span>
               <span class="cj-metal__dot" aria-hidden="true"{% if cj_sel_dot != blank %} style="--cj-dot: {{ cj_sel_dot }};"{% endif %}></span>
@@ -371,7 +371,7 @@
             <div class="cj-stones__panel" id="CjMetal-{{ section.id }}">
               {%- if cj_colour_list.size > 1 -%}
                 <div class="cj-metal__box">
-                  <p class="cj-metal__label">Цвят</p>
+                  <p class="cj-metal__label">{{ 'cullinan.ui.colour' | t }}</p>
                   <div class="cj-metal__colours">
                     {%- for c in cj_colour_list -%}
                       {%- liquid
@@ -416,7 +416,7 @@
                 </div>
               {%- endif -%}
               <div class="cj-metal__box">
-                <p class="cj-metal__label">Метал</p>
+                <p class="cj-metal__label">{{ 'cullinan.ui.metal' | t }}</p>
                 <div class="cj-metal__list">
                   {%- for m in cj_metal_list -%}
                     {%- comment -%}
@@ -429,7 +429,7 @@
                     <button type="button" class="cj-metal__item{% if cj_ask %} cj-metal__item--ask{% endif %}" data-cj-metal="{{ m | escape }}"{% if cj_ask %} data-cj-ask{% endif %} aria-pressed="{% if m == cj_sel_m %}true{% else %}false{% endif %}"{% unless cj_map contains cj_fit %} hidden{% endunless %}>
                       <span class="cj-metal__radio" aria-hidden="true"></span>
                       <span>{{ m | escape }}</span>
-                      {%- if cj_ask -%}<span class="cj-metal__note">по запитване</span>{%- endif -%}
+                      {%- if cj_ask -%}<span class="cj-metal__note">{{ 'cullinan.ui.on_request' | t }}</span>{%- endif -%}
                       {%- if m contains 'сребро' -%}
                         {%- capture m_dot -%}{% render 'cj-metal-swatch', name: m, width: 80 %}{%- endcapture -%}
                         <span class="cj-metal__dot cj-metal__dot--row" aria-hidden="true" style="--cj-dot: {{ m_dot | strip }};"></span>
@@ -444,8 +444,8 @@
                       {%- unless cj_metal_list contains '750 злато – 18K' or product.type == 'Синджир' or product.type == 'Верижка' -%}
                         <button type="button" class="cj-metal__item cj-metal__item--ask" data-cj-gold18 aria-pressed="false"{% if cj_sel_c == 'Сребро' %} hidden{% endif %}>
                       <span class="cj-metal__radio" aria-hidden="true"></span>
-                      <span>750 злато – 18K</span>
-                      <span class="cj-metal__note">по запитване</span>
+                      <span>{{ 'cullinan.ui.750_gold_18k' | t }}</span>
+                      <span class="cj-metal__note">{{ 'cullinan.ui.on_request' | t }}</span>
                     </button>
                       {%- endunless -%}
                     {%- endif -%}

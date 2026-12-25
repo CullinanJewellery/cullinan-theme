@@ -33,10 +33,10 @@
       width="{{ cj_size }}"
       height="{{ cj_size }}"
       loading="lazy"
-      alt="Подаръчни кутии {{ shop.name | escape }}"
+      alt="{{ 'cullinan.ui.gift_boxes' | t }} {{ shop.name | escape }}"
     >
     <figcaption class="cj-menu-boxes__caption">
-      {%- if context == 'phone' -%}Подаръчна кутия{%- else -%}Всяко бижу пристига в подаръчна кутия{%- endif -%}
+      {%- if context == 'phone' -%}{{ 'cullinan.ui.gift_box' | t }}{%- else -%}{{ 'cullinan.ui.every_piece_arrives_in_a_gift_box' | t }}{%- endif -%}
     </figcaption>
   </figure>
 {%- endunless -%}

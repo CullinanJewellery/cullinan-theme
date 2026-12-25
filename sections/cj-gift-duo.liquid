@@ -122,7 +122,7 @@
             <p class="gift-duo__line">{{ block.settings.text | escape }}</p>
           {%- endif -%}
           {%- if cj_soon -%}
-            <span class="gift-duo__cta gift-duo__cta--soon">Очаквайте скоро</span>
+            <span class="gift-duo__cta gift-duo__cta--soon">{{ 'cullinan.ui.coming_soon' | t }}</span>
           {%- elsif block.settings.link_label != blank -%}
             <span class="gift-duo__cta">{{ block.settings.link_label | escape }}</span>
           {%- endif -%}

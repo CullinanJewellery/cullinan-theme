@@ -134,9 +134,9 @@
           <a class="cj-cart-set__name" href="{{ sp_v.url }}">{{ sp.title | escape }}</a>
           <span class="cj-cart-set__price">{{ sp_v.price | money_without_trailing_zeros }}</span>
           {%- if sp_needs_size -%}
-            <a class="cj-cart-set__button" href="{{ sp_v.url }}">Изберете размер</a>
+            <a class="cj-cart-set__button" href="{{ sp_v.url }}">{{ 'cullinan.ui.choose_a_size' | t }}</a>
           {%- else -%}
-            <button type="button" class="cj-cart-set__button" data-cj-cart-set-add="{{ sp_v.id }}">Добавете</button>
+            <button type="button" class="cj-cart-set__button" data-cj-cart-set-add="{{ sp_v.id }}">{{ 'cullinan.ui.add' | t }}</button>
           {%- endif -%}
         </div>
       </li>
@@ -144,8 +144,8 @@
   {%- endcapture -%}
   {%- if cj_count > 0 -%}
     <cj-cart-set class="cj-cart-set">
-      <p class="cj-cart-set__heading">Допълнете комплекта</p>
-      <p class="cj-cart-set__hint">„{{ cj_item.product.title | escape }}“ е част от комплект. Ето останалите бижута в същото злато.</p>
+      <p class="cj-cart-set__heading">{{ 'cullinan.ui.complete_the_set' | t }}</p>
+      <p class="cj-cart-set__hint">„{{ cj_item.product.title | escape }}{{ 'cullinan.ui.is_part_of_a_set_here_are_the_other_pieces_i' | t }}</p>
       <ul class="cj-cart-set__list" role="list">{{ cj_cards }}</ul>
     </cj-cart-set>
   {%- endif -%}

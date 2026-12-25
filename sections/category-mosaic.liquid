@@ -124,7 +124,7 @@
               </span>
             {%- endif -%}
             {%- if cj_tile_soon -%}
-              <span class="mosaic__soon">Очаквайте скоро</span>
+              <span class="mosaic__soon">{{ 'cullinan.ui.coming_soon' | t }}</span>
             {%- elsif has_link -%}
               <span class="mosaic__arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -207,7 +207,7 @@
                   {%- endif -%}
                 </span>
                 {%- if cj_soon -%}
-                  <span class="mosaic-slider__soon">Очаквайте скоро</span>
+                  <span class="mosaic-slider__soon">{{ 'cullinan.ui.coming_soon' | t }}</span>
                 {%- endif -%}
               {%- if cj_soon -%}</span>{%- else -%}</a>{%- endif -%}
             </li>
@@ -228,13 +228,13 @@
         endfor
       -%}
       <div class="mosaic-slider__controls" hidden>
-        <div class="mosaic-slider__lines" role="group" aria-label="Категории">
+        <div class="mosaic-slider__lines" role="group" aria-label="{{ 'cullinan.ui.categories' | t }}">
           {%- for i in (1..cat_total) -%}
             <button
               type="button"
               class="mosaic-slider__line"
               data-cat-go="{{ forloop.index0 }}"
-              aria-label="Категория {{ i }} от {{ cat_total }}"
+              aria-label="{{ 'cullinan.ui.category' | t }} {{ i }} {{ 'cullinan.ui.of' | t }} {{ cat_total }}"
               {% if forloop.first %}
                 aria-current="true"
               {% endif %}

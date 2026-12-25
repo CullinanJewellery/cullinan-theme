@@ -18,7 +18,7 @@
       section_id: 'cj-wishlist'
     %}
     <button type="button" class="cj-wishlist__remove" data-cj-wish-remove="{{ product.handle | escape }}">
-      Премахни<span class="visually-hidden"> {{ product.title | escape }} от любими</span>
+      {{ 'cullinan.ui.remove' | t }}<span class="visually-hidden"> {{ product.title | escape }} {{ 'cullinan.ui.from_favourites' | t }}</span>
     </button>
   </li>
 {%- endif -%}

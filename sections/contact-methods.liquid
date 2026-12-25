@@ -79,9 +79,9 @@
                       id="ContactForm-name"
                       name="contact[Име]"
                       autocomplete="name"
-                      placeholder="Име"
+                      placeholder="{{ 'cullinan.ui.name' | t }}"
                     >
-                    <label class="field__label" for="ContactForm-name">Име</label>
+                    <label class="field__label" for="ContactForm-name">{{ 'cullinan.ui.name' | t }}</label>
                   </div>
 
                   <div class="field">
@@ -96,12 +96,12 @@
                       required
                       aria-required="true"
                       value="{{ form.email }}"
-                      placeholder="Имейл"
+                      placeholder="{{ 'cullinan.ui.email' | t }}"
                       {% if form.errors contains 'email' %}
                         aria-invalid="true"
                       {% endif %}
                     >
-                    <label class="field__label" for="ContactForm-email">Имейл <span aria-hidden="true">*</span></label>
+                    <label class="field__label" for="ContactForm-email">{{ 'cullinan.ui.email' | t }} <span aria-hidden="true">*</span></label>
                   </div>
 
                   {%- comment -%}
@@ -115,9 +115,9 @@
                       id="ContactForm-phone"
                       name="contact[Телефон]"
                       autocomplete="tel"
-                      placeholder="Телефон"
+                      placeholder="{{ 'cullinan.ui.phone' | t }}"
                     >
-                    <label class="field__label" for="ContactForm-phone">Телефон</label>
+                    <label class="field__label" for="ContactForm-phone">{{ 'cullinan.ui.phone' | t }}</label>
                   </div>
 
                   <div class="field">
@@ -126,9 +126,9 @@
                       id="ContactForm-body"
                       name="contact[Съобщение]"
                       rows="5"
-                      placeholder="Съобщение"
+                      placeholder="{{ 'cullinan.ui.message' | t }}"
                     ></textarea>
-                    <label class="field__label" for="ContactForm-body">Съобщение</label>
+                    <label class="field__label" for="ContactForm-body">{{ 'cullinan.ui.message' | t }}</label>
                   </div>
 
                   <button type="submit" class="contact-methods__button">

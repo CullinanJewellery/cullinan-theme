@@ -41,7 +41,7 @@
     aria-controls="CjDesktopMenu"
   >
     <span class="cj-dmenu__burger" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="cj-dmenu__open-label">Меню</span>
+    <span class="cj-dmenu__open-label">{{ 'cullinan.ui.menu' | t }}</span>
   </button>
 
   <div class="cj-dmenu__overlay" data-cj-dmenu-close hidden></div>
@@ -50,11 +50,11 @@
     class="cj-dmenu__panel"
     role="dialog"
     aria-modal="true"
-    aria-label="Меню"
+    aria-label="{{ 'cullinan.ui.menu' | t }}"
     hidden
   >
     <div class="cj-dmenu__top">
-      <button type="button" class="cj-dmenu__close focus-inset" data-cj-dmenu-close aria-label="Затвори менюто">
+      <button type="button" class="cj-dmenu__close focus-inset" data-cj-dmenu-close aria-label="{{ 'cullinan.ui.close_the_menu' | t }}">
         <span class="cj-dmenu__cross" aria-hidden="true"></span>
       </button>
     </div>
@@ -65,7 +65,7 @@
           {%- comment -%} The configurator page (2026-12-21; first and in ruby since the same day, owner: "move … to be first in menu and change the color to stand out"); see header-drawer.liquid. {%- endcomment -%}
           <li>
             <a class="cj-dmenu__item cj-menu-create" href="{{ routes.all_products_collection_url }}?view=configurator" data-cj-dmenu-plain>
-              <span class="cj-dmenu__item-label">Създайте своето бижу</span>
+              <span class="cj-dmenu__item-label">{{ 'cullinan.ui.create_your_own_piece' | t }}</span>
             </a>
           </li>
           {%- for cj_pos in cj_order -%}
@@ -98,7 +98,7 @@
           <li>
             <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=wishlist">
               <span class="cj-dmenu__extra-icon" aria-hidden="true">{% render 'icon-heart' %}</span>
-              Любими
+              {{ 'cullinan.ui.favourites' | t }}
             </a>
           </li>
           {%- if shop.customer_accounts_enabled -%}
@@ -106,12 +106,12 @@
               {%- if customer -%}
                 <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=profile">
                   <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>
-                  Моят профил
+                  {{ 'cullinan.ui.my_profile' | t }}
                 </a>
               {%- else -%}
                 <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=profile">
                   <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>
-                  Вход / Регистрация
+                  {{ 'cullinan.ui.log_in_register' | t }}
                 </a>
               {%- endif -%}
             </li>
@@ -125,7 +125,7 @@
               rel="noopener"
             >
               <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-map-pin.svg' | inline_asset_content }}</span>
-              Магазин
+              {{ 'cullinan.ui.shop' | t }}
             </a>
           </li>
           {%- for link in top_bar_menu.links -%}
@@ -146,7 +146,7 @@
 
         {%- comment -%} 2026-10-13 (owner, as on swarovski.com): a line, the country and its flag. {%- endcomment -%}
         <div class="cj-dmenu__country">
-          <span>България</span>
+          <span>{{ 'cullinan.ui.bulgaria' | t }}</span>
           <svg class="cj-dmenu__flag" viewBox="0 0 30 18" width="30" height="18" aria-hidden="true" focusable="false">
             <rect width="30" height="6" y="0" fill="#ffffff"/>
             <rect width="30" height="6" y="6" fill="#00966e"/>
@@ -347,7 +347,7 @@
                       {%- endfor -%}
                     {%- endfor -%}
                   </ul>
-                  <a class="cj-dmenu__fly-all" href="{{ childlink.url }}">Вижте всички</a>
+                  <a class="cj-dmenu__fly-all" href="{{ childlink.url }}">{{ 'cullinan.ui.see_all' | t }}</a>
                 </div>
               {%- endfor -%}
 
@@ -360,7 +360,7 @@
                       width="1000"
                       height="1000"
                       loading="lazy"
-                      alt="Подаръчни кутии {{ shop.name | escape }}"
+                      alt="{{ 'cullinan.ui.gift_boxes' | t }} {{ shop.name | escape }}"
                     >
                   {%- elsif cj_img != blank -%}
                     {{

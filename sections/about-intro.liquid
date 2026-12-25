@@ -59,7 +59,7 @@
     {%- endif -%}
 
     {%- if section.blocks.size > 0 -%}
-      <nav class="about-intro__nav" aria-label="На тази страница">
+      <nav class="about-intro__nav" aria-label="{{ 'cullinan.ui.on_this_page' | t }}">
         <ul class="about-intro__links" role="list">
           {%- for block in section.blocks -%}
             {%- assign target = block.settings.target | strip -%}

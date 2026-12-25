@@ -292,12 +292,12 @@
           -%}
           <p class="banner__rating">
             <span aria-hidden="true">{%- render 'review-stars', rating: jm_stars -%}</span>
-            <span class="banner__rating-text"><span class="visually-hidden">Средна оценка: </span>{{ jm_display }} · {{ jm_count }} {{ jm_word }}</span>
+            <span class="banner__rating-text"><span class="visually-hidden">{{ 'cullinan.ui.average_rating' | t }} </span>{{ jm_display }} · {{ jm_count }} {{ jm_word }}</span>
           </p>
         {%- elsif request.design_mode -%}
           <p class="banner__rating banner__rating--empty">
             <span aria-hidden="true">{%- render 'review-stars', rating: 0 -%}</span>
-            <span class="banner__rating-text">— · Все още няма отзиви</span>
+            <span class="banner__rating-text">{{ 'cullinan.ui.no_reviews_yet' | t }}</span>
           </p>
         {%- endif -%}
       {%- endif -%}

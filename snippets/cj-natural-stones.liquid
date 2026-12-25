@@ -113,12 +113,12 @@
 {%- endcomment -%}
 {%- case part -%}
   {%- when 'price' -%}
-    <p class="cj-natural-price">Цена по запитване</p>
+    <p class="cj-natural-price">{{ 'cullinan.ui.price_on_request' | t }}</p>
   {%- when 'inquiry' -%}
     <div class="cj-natural-inquiry">
       <p class="cj-natural-inquiry__text" data-cj-ask-text></p>
       <button type="button" class="button button--full-width button--primary cj-natural-inquiry__button" data-enquiry-open aria-haspopup="dialog">
-        Изпратете запитване
+        {{ 'cullinan.ui.send_an_enquiry' | t }}
       </button>
     </div>
 {%- endcase -%}
@@ -128,7 +128,7 @@
       <div class="cj-stones" data-cj-stones>
         <button type="button" class="cj-stones__row" aria-expanded="false" aria-controls="CjStones-{{ product.id }}">
           <span class="cj-stones__text">
-            <span class="cj-stones__title">Камък</span>
+            <span class="cj-stones__title">{{ 'cullinan.ui.stone' | t }}</span>
             <span class="cj-stones__value" data-selected-value>{{ selected | escape }}</span>
           </span>
           <span class="cj-stones__pic" aria-hidden="true">{%- render 'cj-stone-picture', name: selected -%}</span>
@@ -136,17 +136,17 @@
         </button>
         <div class="cj-stones__panel" id="CjStones-{{ product.id }}" hidden>
           <div class="cj-stones__bar">
-            <span class="cj-stones__bar-label">Произход</span>
+            <span class="cj-stones__bar-label">{{ 'cullinan.ui.origin' | t }}</span>
             <div class="cj-stones__tabs">
-              <button type="button" class="cj-stones__tab" data-cj-origin="all" aria-pressed="true">Всички</button>
-              <button type="button" class="cj-stones__tab" data-cj-origin="natural" aria-pressed="false">Естествени</button>
-              <button type="button" class="cj-stones__tab" data-cj-origin="lab" aria-pressed="false">Отгледани в лаборатория</button>
+              <button type="button" class="cj-stones__tab" data-cj-origin="all" aria-pressed="true">{{ 'cullinan.ui.all' | t }}</button>
+              <button type="button" class="cj-stones__tab" data-cj-origin="natural" aria-pressed="false">{{ 'cullinan.ui.natural' | t }}</button>
+              <button type="button" class="cj-stones__tab" data-cj-origin="lab" aria-pressed="false">{{ 'cullinan.ui.laboratory_grown' | t }}</button>
             </div>
           </div>
           <div class="cj-stones__scroll">
             <div class="cj-stone-group" data-cj-group="zircon" data-origin="lab">
               <button type="button" class="cj-stone-group__head" aria-expanded="true">
-                <span class="cj-stone-group__title">Цирконий</span>
+                <span class="cj-stone-group__title">{{ 'cullinan.ui.cubic_zirconia_2' | t }}</span>
                 <span class="cj-stone-group__count" data-cj-count>{{ own_count }}</span>
                 <span class="cj-stone-group__chev" aria-hidden="true"></span>
               </button>
@@ -155,9 +155,9 @@
             {%- if cj_dia_list.size > 0 -%}
               <div class="cj-stone-group" data-cj-group="diamond">
                 <button type="button" class="cj-stone-group__head" aria-expanded="true">
-                  <span class="cj-stone-group__title">Диамант</span>
+                  <span class="cj-stone-group__title">{{ 'cullinan.ui.diamond' | t }}</span>
                   <span class="cj-stone-group__count" data-cj-count>{{ cj_dia_list.size | times: 2 }}</span>
-                  <span class="cj-stone-group__note">по запитване</span>
+                  <span class="cj-stone-group__note">{{ 'cullinan.ui.on_request' | t }}</span>
                   <span class="cj-stone-group__chev" aria-hidden="true"></span>
                 </button>
                 <div class="cj-stone-tiles">
@@ -169,9 +169,9 @@
             {%- if cj_gem_list.size > 0 -%}
               <div class="cj-stone-group" data-cj-group="gem">
                 <button type="button" class="cj-stone-group__head" aria-expanded="true">
-                  <span class="cj-stone-group__title">Скъпоценни камъни</span>
+                  <span class="cj-stone-group__title">{{ 'cullinan.ui.precious_stones' | t }}</span>
                   <span class="cj-stone-group__count" data-cj-count>{{ cj_gem_list.size | times: 2 }}</span>
-                  <span class="cj-stone-group__note">по запитване</span>
+                  <span class="cj-stone-group__note">{{ 'cullinan.ui.on_request' | t }}</span>
                   <span class="cj-stone-group__chev" aria-hidden="true"></span>
                 </button>
                 <div class="cj-stone-tiles">
@@ -200,7 +200,7 @@
         </button>
       {%- endcapture -%}
       <fieldset class="product-form__input product-form__input--stone cj-natural-fieldset">
-        <legend class="visually-hidden">Изберете вашия камък</legend>
+        <legend class="visually-hidden">{{ 'cullinan.ui.choose_your_stone' | t }}</legend>
         {%- render 'cj-natural-stones', product: product, part: 'panel', own: cj_own_name, own_tiles: cj_own_tile, own_count: 1, selected: cj_own_name -%}
       </fieldset>
     {%- when 'script' -%}

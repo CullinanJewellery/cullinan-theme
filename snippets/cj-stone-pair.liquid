@@ -23,7 +23,7 @@
 <div class="cj-stones" data-cj-stones data-cj-pair>
   <button type="button" class="cj-stones__row" aria-expanded="false" aria-controls="CjStones-{{ product.id }}">
     <span class="cj-stones__text">
-      <span class="cj-stones__title">Камъни</span>
+      <span class="cj-stones__title">{{ 'cullinan.ui.stones' | t }}</span>
       <span class="cj-stones__value" data-selected-value>{{ cj_chosen | escape }}</span>
     </span>
     <span class="cj-stones__pic" aria-hidden="true">{%- render 'cj-stone-picture', name: cj_mouth -%}</span>
@@ -34,7 +34,7 @@
       {%- for part in cj_parts -%}
         <div class="cj-stone-group" data-cj-group="{{ part }}">
           <button type="button" class="cj-stone-group__head" aria-expanded="true">
-            <span class="cj-stone-group__title">{% if part == 'eyes' %}Очи{% else %}Камък в устата{% endif %}</span>
+            <span class="cj-stone-group__title">{% if part == 'eyes' %}{{ 'cullinan.ui.eyes' | t }}{% else %}{{ 'cullinan.ui.stone_in_the_mouth' | t }}{% endif %}</span>
             <span class="cj-stone-group__count" data-cj-count>{{ cj_one.size }}</span>
             <span class="cj-stone-group__chev" aria-hidden="true"></span>
           </button>

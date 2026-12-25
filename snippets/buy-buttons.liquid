@@ -106,7 +106,7 @@
             class="cj-wish cj-wish--buy"
             data-cj-wish="{{ product.handle | escape }}"
             aria-pressed="false"
-            aria-label="Любими: {{ product.title | escape }}"
+            aria-label="{{ 'cullinan.ui.favourites_2' | t }} {{ product.title | escape }}"
           >
             <span class="cj-wish__icon">{% render 'icon-heart' %}</span>
           </button>

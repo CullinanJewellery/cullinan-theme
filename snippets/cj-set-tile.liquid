@@ -217,7 +217,7 @@
   <span class="cj-set-card__caption">
     <span class="cj-set-card__name">{{ p.title | escape }}</span>
     <span class="cj-set-card__price">
-      {%- if tile_varies -%}от {% endif -%}
+      {%- if tile_varies -%}{{ 'cullinan.ui.from' | t }} {% endif -%}
       {{- tile_price | money_without_trailing_zeros -}}
     </span>
   </span>

@@ -33,21 +33,21 @@
     <div class="cj-profile__panel">
       <div class="cj-profile__words">
         {%- if customer -%}
-          <p class="cj-profile__eyebrow">Моят профил</p>
+          <p class="cj-profile__eyebrow">{{ 'cullinan.ui.my_profile' | t }}</p>
           <h1 class="cj-profile__heading">
             {%- if customer.first_name != blank -%}
-              Здравейте, {{ customer.first_name | escape }}
+              {{ 'cullinan.ui.hello_2' | t }} {{ customer.first_name | escape }}
             {%- else -%}
-              Здравейте
+              {{ 'cullinan.ui.hello' | t }}
             {%- endif -%}
           </h1>
-          <p class="cj-profile__text">Тук са поръчките и данните ви.</p>
-          <a class="button button--primary cj-profile__button" href="{{ routes.account_url }}">Моите поръчки</a>
-          <a class="cj-profile__out" href="{{ routes.account_logout_url }}">Изход</a>
+          <p class="cj-profile__text">{{ 'cullinan.ui.your_orders_and_details_are_here' | t }}</p>
+          <a class="button button--primary cj-profile__button" href="{{ routes.account_url }}">{{ 'cullinan.ui.my_orders' | t }}</a>
+          <a class="cj-profile__out" href="{{ routes.account_logout_url }}">{{ 'cullinan.ui.log_out' | t }}</a>
         {%- else -%}
-          <h1 class="cj-profile__heading">Моят профил</h1>
+          <h1 class="cj-profile__heading">{{ 'cullinan.ui.my_profile' | t }}</h1>
           <p class="cj-profile__text">{{ section.settings.text | escape }}</p>
-          <a class="button button--primary cj-profile__button" href="{{ cj_login }}">Вход / Регистрация</a>
+          <a class="button button--primary cj-profile__button" href="{{ cj_login }}">{{ 'cullinan.ui.log_in_register' | t }}</a>
           <p class="cj-profile__note">{{ section.settings.note | escape }}</p>
         {%- endif -%}
       </div>
@@ -56,20 +56,20 @@
 
   {%- if customer and customer.orders.size > 0 -%}
     <div class="cj-profile__orders page-width">
-      <h2 class="cj-profile__subheading">Последни поръчки</h2>
+      <h2 class="cj-profile__subheading">{{ 'cullinan.ui.recent_orders' | t }}</h2>
       <ul class="cj-profile__order-list" role="list">
         {%- for order in customer.orders limit: 3 -%}
           <li>
             <a class="cj-profile__order" href="{{ order.customer_url | default: routes.account_url }}">
-              <span class="cj-profile__order-name">Поръчка {{ order.name | escape }}</span>
+              <span class="cj-profile__order-name">{{ 'cullinan.ui.order' | t }} {{ order.name | escape }}</span>
               <span>{{ order.created_at | date: '%d.%m.%Y' }}</span>
               <span>
                 {%- if order.cancelled -%}
-                  Отказана
+                  {{ 'cullinan.ui.cancelled' | t }}
                 {%- elsif order.fulfillment_status == 'fulfilled' -%}
-                  Изпратена
+                  {{ 'cullinan.ui.sent' | t }}
                 {%- else -%}
-                  Приета
+                  {{ 'cullinan.ui.received' | t }}
                 {%- endif -%}
               </span>
               <span class="cj-profile__order-total">{{ order.total_price | money }}</span>
@@ -80,34 +80,34 @@
     </div>
   {%- endif -%}
 
-  <nav class="cj-profile__more page-width" aria-label="Моят профил">
+  <nav class="cj-profile__more page-width" aria-label="{{ 'cullinan.ui.my_profile' | t }}">
     <ul class="cj-profile__tiles" role="list">
       <li>
         <a class="cj-profile__tile" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
           <span class="cj-profile__icon">{%- render 'icon-benefit', icon: 'box' -%}</span>
-          <span class="cj-profile__name">Моите поръчки</span>
-          <span class="cj-profile__line">Вижте докъде е поръчката ви</span>
+          <span class="cj-profile__name">{{ 'cullinan.ui.my_orders' | t }}</span>
+          <span class="cj-profile__line">{{ 'cullinan.ui.see_where_your_order_is' | t }}</span>
         </a>
       </li>
       <li>
         <a class="cj-profile__tile" href="{% if customer %}{{ cj_details }}{% else %}{{ routes.account_login_url }}{% endif %}">
           <span class="cj-profile__icon">{%- render 'icon-benefit', icon: 'map-pin' -%}</span>
-          <span class="cj-profile__name">Данни и адреси</span>
-          <span class="cj-profile__line">Запазете адреса си за следващия път</span>
+          <span class="cj-profile__name">{{ 'cullinan.ui.details_and_addresses' | t }}</span>
+          <span class="cj-profile__line">{{ 'cullinan.ui.save_your_address_for_next_time' | t }}</span>
         </a>
       </li>
       <li>
         <a class="cj-profile__tile" href="{{ cj_wish }}">
           <span class="cj-profile__icon cj-profile__icon--heart">{%- render 'icon-heart' -%}</span>
-          <span class="cj-profile__name">Любими</span>
-          <span class="cj-profile__line">Бижутата, които сте харесали</span>
+          <span class="cj-profile__name">{{ 'cullinan.ui.favourites' | t }}</span>
+          <span class="cj-profile__line">{{ 'cullinan.ui.the_pieces_you_liked' | t }}</span>
         </a>
       </li>
       <li>
         <a class="cj-profile__tile" href="/pages/contact">
           <span class="cj-profile__icon">{%- render 'icon-benefit', icon: 'envelope' -%}</span>
-          <span class="cj-profile__name">Пишете ни</span>
-          <span class="cj-profile__line">Ще ви отговорим лично</span>
+          <span class="cj-profile__name">{{ 'cullinan.ui.write_to_us_2' | t }}</span>
+          <span class="cj-profile__line">{{ 'cullinan.ui.we_will_reply_personally' | t }}</span>
         </a>
       </li>
     </ul>

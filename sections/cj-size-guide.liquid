@@ -105,11 +105,11 @@
       {%- endif -%}
 
       <table class="cj-size-page__table">
-        <caption class="visually-hidden">Европейски размери на пръстени</caption>
+        <caption class="visually-hidden">{{ 'cullinan.ui.european_ring_sizes' | t }}</caption>
         <thead>
           <tr>
-            <th scope="col">Размер (EU)</th>
-            <th scope="col">Вътрешен диаметър (мм)</th>
+            <th scope="col">{{ 'cullinan.ui.size_eu' | t }}</th>
+            <th scope="col">{{ 'cullinan.ui.inner_diameter_mm' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -122,7 +122,7 @@
           {%- endfor -%}
         </tbody>
       </table>
-      <p class="cj-size-page__note">Диаметърът е изчислен от обиколката и е ориентировъчен.</p>
+      <p class="cj-size-page__note">{{ 'cullinan.ui.the_diameter_is_calculated_from_the_circumfe' | t }}</p>
       {%- if section.settings.tip != blank -%}
         <p class="cj-size-page__tip">{{ section.settings.tip | escape }}</p>
       {%- endif -%}

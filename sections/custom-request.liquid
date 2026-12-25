@@ -92,21 +92,21 @@
       {%- capture ways_markup -%}
       {%- if has_ways -%}
         <div class="custom-request__ways">
-          <p class="custom-request__ways-label">Имате снимка? Изпратете ни я:</p>
+          <p class="custom-request__ways-label">{{ 'cullinan.ui.do_you_have_a_picture_send_it_to_us' | t }}</p>
           <ul class="custom-request__ways-list" role="list">
             {%- if email != blank -%}
               <li>
-                <a href="mailto:{{ email | escape }}?subject={{ 'Изработка по поръчка' | url_encode }}">по имейл</a>
+                <a href="mailto:{{ email | escape }}?subject={{ 'Изработка по поръчка' | url_encode }}">{{ 'cullinan.ui.by_email' | t }}</a>
               </li>
             {%- endif -%}
             {%- if settings.social_instagram_link != blank -%}
               <li>
-                <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">в Instagram<span class="visually-hidden"> (отваря се в нов прозорец)</span></a>
+                <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">{{ 'cullinan.ui.on_instagram' | t }}<span class="visually-hidden"> {{ 'cullinan.ui.opens_in_a_new_window' | t }}</span></a>
               </li>
             {%- endif -%}
             {%- if settings.social_facebook_link != blank -%}
               <li>
-                <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">във Facebook<span class="visually-hidden"> (отваря се в нов прозорец)</span></a>
+                <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">{{ 'cullinan.ui.on_facebook' | t }}<span class="visually-hidden"> {{ 'cullinan.ui.opens_in_a_new_window' | t }}</span></a>
               </li>
             {%- endif -%}
           </ul>
@@ -196,9 +196,9 @@
               name="contact[name]"
               autocomplete="name"
               value="{{ form.name }}"
-              placeholder="Име"
+              placeholder="{{ 'cullinan.ui.name' | t }}"
             >
-            <label class="field__label" for="{{ form_id }}-name">Име</label>
+            <label class="field__label" for="{{ form_id }}-name">{{ 'cullinan.ui.name' | t }}</label>
           </div>
 
           <div class="field">
@@ -213,12 +213,12 @@
               required
               aria-required="true"
               value="{{ form.email }}"
-              placeholder="Имейл"
+              placeholder="{{ 'cullinan.ui.email' | t }}"
               {% if form.errors contains 'email' %}
                 aria-invalid="true"
               {% endif %}
             >
-            <label class="field__label" for="{{ form_id }}-email">Имейл <span aria-hidden="true">*</span></label>
+            <label class="field__label" for="{{ form_id }}-email">{{ 'cullinan.ui.email' | t }} <span aria-hidden="true">*</span></label>
           </div>
         </div>
 
@@ -234,9 +234,9 @@
             name="contact[phone]"
             autocomplete="tel"
             value="{{ form.phone }}"
-            placeholder="Телефон (по желание)"
+            placeholder="{{ 'cullinan.ui.phone_optional' | t }}"
           >
-          <label class="field__label" for="{{ form_id }}-phone">Телефон (по желание)</label>
+          <label class="field__label" for="{{ form_id }}-phone">{{ 'cullinan.ui.phone_optional' | t }}</label>
         </div>
 
         <div class="field">
@@ -247,10 +247,10 @@
             rows="5"
             required
             aria-required="true"
-            placeholder="{% if product %}Вашият въпрос{% else %}Какво търсите?{% endif %}"
+            placeholder="{% if product %}{{ 'cullinan.ui.your_question' | t }}{% else %}{{ 'cullinan.ui.what_are_you_looking_for' | t }}{% endif %}"
           >{{ form.body }}</textarea>
           <label class="field__label" for="{{ form_id }}-body">
-            {%- if product %}Вашият въпрос{% else %}Какво търсите?{% endif %} <span aria-hidden="true">*</span>
+            {%- if product %}{{ 'cullinan.ui.your_question' | t }}{% else %}{{ 'cullinan.ui.what_are_you_looking_for' | t }}{% endif %} <span aria-hidden="true">*</span>
           </label>
         </div>
 
@@ -260,7 +260,7 @@
 
         {%- if shop.privacy_policy != blank -%}
           <p class="custom-request__privacy">
-            <a href="{{ shop.privacy_policy.url }}">Политика за поверителност</a>
+            <a href="{{ shop.privacy_policy.url }}">{{ 'cullinan.ui.privacy_policy' | t }}</a>
           </p>
         {%- endif -%}
       {%- endif -%}
@@ -277,7 +277,7 @@
         <div class="size-guide__inner">
           <form method="dialog" class="size-guide__close-form">
             <button type="submit" class="size-guide__close">
-              Затвори<span class="size-guide__cross" aria-hidden="true"></span>
+              {{ 'cullinan.ui.close' | t }}<span class="size-guide__cross" aria-hidden="true"></span>
             </button>
           </form>
           <h2 id="{{ form_id }}-dialog-title" class="size-guide__title h3">

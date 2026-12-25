@@ -16,7 +16,7 @@
 {%- liquid
   assign stars_on = rating | default: 5 | round: 0
 -%}
-<span class="review-stars" role="img" aria-label="{{ stars_on }} от 5">
+<span class="review-stars" role="img" aria-label="{{ stars_on }} {{ 'cullinan.ui.out_of_5' | t }}">
   <svg viewBox="0 0 118 22" aria-hidden="true" focusable="false">
     {%- for i in (1..5) -%}
       {%- assign shift = i | minus: 1 | times: 24 -%}

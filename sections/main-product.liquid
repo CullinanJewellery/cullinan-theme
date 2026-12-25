@@ -87,7 +87,7 @@
         product page, tighter“.
       {%- endcomment -%}
       <a class="cj-back" href="{{ collection.url | default: routes.all_products_collection_url }}" data-cj-back>
-        <span class="cj-back__arrow" aria-hidden="true"></span>Назад
+        <span class="cj-back__arrow" aria-hidden="true"></span>{{ 'cullinan.ui.back' | t }}
       </a>
       <script>
         document.querySelector('[data-cj-back]').addEventListener('click', function (event) {
@@ -304,11 +304,11 @@
                           class="cj-desc-more__toggle"
                           aria-controls="CjDesc-{{ section.id }}"
                           aria-expanded="false"
-                          data-more="Прочетете повече"
-                          data-less="Покажи по-малко"
+                          data-more="{{ 'cullinan.ui.read_more' | t }}"
+                          data-less="{{ 'cullinan.ui.show_less' | t }}"
                           hidden
                         >
-                          Прочетете повече
+                          {{ 'cullinan.ui.read_more' | t }}
                         </button>
                       </cj-description-more>
                     </div>
@@ -363,7 +363,7 @@
                           <h2 class="cj-drawer__title" id="{{ cj_drawer_id }}-title">
                             {{ block.settings.heading | default: block.settings.page.title | escape }}
                           </h2>
-                          <button type="button" class="cj-drawer__close" data-cj-drawer-close aria-label="Затвори">
+                          <button type="button" class="cj-drawer__close" data-cj-drawer-close aria-label="{{ 'cullinan.ui.close' | t }}">
                             <span aria-hidden="true"></span>
                           </button>
                         </div>
@@ -760,7 +760,7 @@
                         <h2 class="cj-drawer__title" id="{{ cj_drawer_id }}-title">
                           {{ block.settings.heading | default: block.settings.page.title | escape }}
                         </h2>
-                        <button type="button" class="cj-drawer__close" data-cj-drawer-close aria-label="Затвори">
+                        <button type="button" class="cj-drawer__close" data-cj-drawer-close aria-label="{{ 'cullinan.ui.close' | t }}">
                           <span aria-hidden="true"></span>
                         </button>
                       </div>
@@ -811,14 +811,14 @@
                                       <dt class="product-specs__label">{{ spec_label }}</dt>
                                       <dd class="product-specs__value">
                                         {{- spec_value | escape -}}
-                                        {%- if key == 'weight_g' %} г{% elsif key == 'stone_weight_ct' %} ct{% endif -%}
+                                        {%- if key == 'weight_g' %} {{ 'cullinan.ui.g' | t }}{% elsif key == 'stone_weight_ct' %} ct{% endif -%}
                                       </dd>
                                     </div>
                                   {%- endif -%}
                                 {%- endfor -%}
                                 {%- if cj_weight != blank -%}
                                   <div class="product-specs__row">
-                                    <dt class="product-specs__label">Приблизително тегло</dt>
+                                    <dt class="product-specs__label">{{ 'cullinan.ui.approximate_weight' | t }}</dt>
                                     <dd class="product-specs__value">{{ cj_weight | escape }}</dd>
                                   </div>
                                 {%- endif -%}
@@ -832,7 +832,7 @@
                               {%- capture cj_sku_row -%}
                                 {%- if spec_variant.sku != blank -%}
                                   <div class="product-specs__row">
-                                    <dt class="product-specs__label">Артикулен номер</dt>
+                                    <dt class="product-specs__label">{{ 'cullinan.ui.item_number' | t }}</dt>
                                     <dd class="product-specs__value">{{ spec_variant.sku | escape }}</dd>
                                   </div>
                                 {%- endif -%}
@@ -848,37 +848,37 @@
                                   {%- case cj_colour -%}
                                     {%- when 'silver' -%}
                                       {%- if cj_mat contains 'патина' -%}
-                                        <p>Сребро 925 проба с патина, която потъмнява вдлъбнатините и подчертава релефа на бижуто.</p>
+                                        <p>{{ 'cullinan.ui.925_silver_with_patina_which_darkens_the_rec' | t }}</p>
                                       {%- elsif cj_mat contains 'родий' -%}
-                                        <p>Сребро 925 проба с бяло родиево покритие, което пази блясъка.</p>
+                                        <p>{{ 'cullinan.ui.925_silver_plated_with_white_rhodium_which_k' | t }}</p>
                                       {%- else -%}
-                                        <p>Сребро 925 проба.</p>
+                                        <p>{{ 'cullinan.ui.925_silver' | t }}</p>
                                       {%- endif -%}
                                     {%- else -%}
                                       <p>
                                         {%- if cj_karat == '14' -%}
-                                          Злато 14 карата (585 проба): по-твърдо, подходящо за всеки ден.
+                                          {{ 'cullinan.ui.14k_gold_585_harder_suitable_for_every_day' | t }}
                                         {%- elsif cj_karat == '18' -%}
-                                          Злато 18 карата (750 проба): с повече чисто злато, за бижу с особено значение.
+                                          {{ 'cullinan.ui.18k_gold_750_with_more_pure_gold_for_a_piece' | t }}
                                         {%- endif %}
                                         {% if cj_colour == 'white' -%}
-                                          Бялото злато се полира и накрая се покрива с родий, който му придава още по-силен блясък.
+                                          {{ 'cullinan.ui.white_gold_is_polished_and_as_the_last_step' | t }}
                                         {%- else -%}
-                                          Полира се до блясък и е създадено да го запазва.
+                                          {{ 'cullinan.ui.polished_to_a_shine_and_made_to_keep_it' | t }}
                                         {%- endif -%}
                                       </p>
                                   {%- endcase -%}
                                   {%- if cj_stone_shown contains 'цирконий' -%}
                                     <p>
-                                      Цирконият е камък, създаден в лаборатория, с ярък блясък.
-                                      {%- if cj_stone_shown contains 'червен' %} Червеният цирконий е в цвят рубин.
-                                      {%- elsif cj_stone_shown contains 'зелен' %} Зеленият цирконий е в цвят изумруд.
-                                      {%- elsif cj_stone_shown contains 'син' %} Синият цирконий е в цвят сапфир.
+                                      {{ 'cullinan.ui.cubic_zirconia_is_a_stone_created_in_a_labor' | t }}
+                                      {%- if cj_stone_shown contains 'червен' %} {{ 'cullinan.ui.the_red_cubic_zirconia_is_ruby_coloured' | t }}
+                                      {%- elsif cj_stone_shown contains 'зелен' %} {{ 'cullinan.ui.the_green_cubic_zirconia_is_emerald_coloured' | t }}
+                                      {%- elsif cj_stone_shown contains 'син' %} {{ 'cullinan.ui.the_blue_cubic_zirconia_is_sapphire_coloured' | t }}
                                       {%- endif -%}
                                     </p>
                                   {%- endif -%}
                                   {%- if cj_has_stone or cj_stone_opt != blank -%}
-                                    <p>Камъните се оценяват от специалист с квалификация от HRD Antwerp.</p>
+                                    <p>{{ 'cullinan.ui.the_stones_are_assessed_by_a_specialist_qual' | t }}</p>
                                   {%- endif -%}
                                 </div>
                               {%- endif -%}
@@ -1184,7 +1184,7 @@
                       <div class="size-guide__inner">
                         <form method="dialog" class="size-guide__close-form">
                           <button type="submit" class="size-guide__close">
-                            <span class="visually-hidden">Затвори</span>
+                            <span class="visually-hidden">{{ 'cullinan.ui.close' | t }}</span>
                             <span class="size-guide__cross" aria-hidden="true"></span>
                           </button>
                         </form>
@@ -1209,7 +1209,7 @@
                           </a>
                         {%- endif -%}
                         <table class="size-guide__table">
-                          <caption class="visually-hidden">Европейски размери на пръстени</caption>
+                          <caption class="visually-hidden">{{ 'cullinan.ui.european_ring_sizes' | t }}</caption>
                           <thead>
                             {%- comment -%}
                               2026-10-06 (owner): two columns. The European size already is the
@@ -1217,8 +1217,8 @@
                               circumference column only repeated it.
                             {%- endcomment -%}
                             <tr>
-                              <th scope="col">Размер (EU)</th>
-                              <th scope="col">Вътрешен диаметър (мм)</th>
+                              <th scope="col">{{ 'cullinan.ui.size_eu' | t }}</th>
+                              <th scope="col">{{ 'cullinan.ui.inner_diameter_mm' | t }}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -1232,7 +1232,7 @@
                           </tbody>
                         </table>
                         <p class="size-guide__note">
-                          Диаметърът е изчислен от обиколката и е ориентировъчен.
+                          {{ 'cullinan.ui.the_diameter_is_calculated_from_the_circumfe' | t }}
                         </p>
                         {%- if block.settings.size_guide_tip != blank -%}
                           <p class="size-guide__tip">{{ block.settings.size_guide_tip | escape }}</p>
