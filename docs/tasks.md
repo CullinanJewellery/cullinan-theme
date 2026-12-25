@@ -5,6 +5,7 @@ apart: theme work we can do now, decisions only the owner can make, and Shopify-
 
 
 **Christmas sale ends 6 January 2027 (owner, 2026-12-04):** on 7 January set `tools/prices/sale.csv` to 0 and run `node tools/prices/update-prices.mjs --apply` (changelog 2026-12-04). Accountant: confirm the „-10%“ with the 30-day lowest-price rule before the store opens.
+**Christmas section on the homepage (owner, 2026-12-25: "maybe after the new year it should be removed"):** from 2 January 2027 remove `xmas_band` from `templates/index.json` (confirm with the owner first; its two photographs stay in Files). The gift box icon in the header stays unless the owner says otherwise. The homepage is not made shorter (owner, same day).
 **Full launch check 2026-12-12:** `docs/launch-checklist-2026-12-12.md` (bank, blockers, legal texts, products, website).
 
 ## N2. Launch gaps found 2026-12-01 (admin read-only + research; owner decides what to add)
