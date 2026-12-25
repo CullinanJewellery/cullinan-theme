@@ -7,6 +7,8 @@
     repeats the material, and the variant that matches the material is taken.
   - Material: the metal circles of the product page (cj-metal-swatch); stones: the stone pictures (cj-stone-picture);
     every other option (size, Големина, Плочка, Обков …): pills.
+  - Size options (rings, bangles …): shown as not chosen until the customer taps one (2026-12-25, as the product
+    page); „Добавете в количката“ asks for it. The variant's own size stays checked underneath.
   - Ring sizes kept as a note on the order (product metafield custom.ring_sizes, as snippets/cj-order-sizes.liquid):
     pills sent as the line property „Размер“; a size must be chosen before the piece goes in the cart.
   - Pendants and crosses with a chosen chain (custom.verizhka): „Добавете синджир“, added as its own cart line;
@@ -162,14 +164,14 @@
       endif
     -%}
     <fieldset
-      class="cj-config__group cj-config__group--{{ o_kind }}{% if cj_split %} cj-config__group--split{% endif %}{% if cj_many %} cj-config__group--many{% endif %}"
+      class="cj-config__group cj-config__group--{{ o_kind }}{% if cj_split %} cj-config__group--split{% endif %}{% if cj_many %} cj-config__group--many{% endif %}{% if o_label == 'Размер' and o.values.size > 1 %} is-pending{% endif %}"
       data-cj-option="{{ forloop.index0 }}"
       {% if o_label == 'Размер' %}data-cj-noline{% endif %}
       {% if o_kind == 'hidden' %}hidden{% endif %}
     >
       <legend class="cj-config__legend">
         <span class="cj-config__label">{{ o_label | escape }}</span>
-        <span class="cj-config__chosen" data-cj-chosen>{{ cj_v.options[forloop.index0] | escape }}</span>
+        <span class="cj-config__chosen" data-cj-chosen>{% if o_label == 'Размер' and o.values.size > 1 %}изберете{% else %}{{ cj_v.options[forloop.index0] | escape }}{% endif %}</span>
         {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}{%- endif -%}
       </legend>
       <div class="cj-config__options">

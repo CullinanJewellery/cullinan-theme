@@ -558,6 +558,30 @@
   cursor: default;
 }
 
+/* Size not chosen yet (2026-12-25): the variant's own size does not look chosen, and the button asks for one. */
+.cj-config__group.is-pending .cj-config__option input:checked ~ .cj-config__pill {
+  border-color: var(--cj-hair);
+  background: rgb(255 255 255);
+  color: inherit;
+}
+
+.cj-config__group.is-pending .cj-config__option:hover input:checked ~ .cj-config__pill {
+  border-color: var(--cj-ink);
+}
+
+.cj-config__need {
+  margin: 0 0 1rem;
+  color: rgb(142 32 32);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__need {
+    text-align: center;
+  }
+}
+
 /* The chain */
 .cj-config__chain-row {
   display: flex;

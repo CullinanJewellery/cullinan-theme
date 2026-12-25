@@ -18,7 +18,17 @@ if (!customElements.get('cj-configurator')) {
         );
         this.body.addEventListener('change', (event) => this.onChange(event));
         this.body.addEventListener('click', (event) => {
-          if (event.target.closest('[data-cj-add]')) this.openSheet();
+          if (event.target.closest('[data-cj-add]')) {
+            const size = this.sizePending();
+            if (size) this.askSize(size);
+            else this.openSheet();
+          }
+          // A tap on the size that is already the variant's own fires no change event, but it is a choice too.
+          const sizeTap = event.target.closest('[data-cj-option][data-cj-noline] input');
+          if (sizeTap) {
+            sizeTap.closest('[data-cj-option]').dataset.cjTouched = '1';
+            this.update(false);
+          }
           const more = event.target.closest('[data-cj-all-sizes]');
           if (more) {
             const group = more.closest('.cj-config__group--many');
@@ -495,6 +505,31 @@ if (!customElements.get('cj-configurator')) {
         return this.piece.querySelector(`[data-cj-part-of="${group.dataset.cjOption}"]`) || group;
       }
 
+      // The size nobody has chosen yet (2026-12-25, as the product page's cj-buy-helpers): Shopify always has some
+      // variant, so the first size looked chosen. It shows as not chosen until tapped, and the button asks for it.
+      sizePending() {
+        return this.groups().find(
+          (g) => g.hasAttribute('data-cj-noline') && !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched
+        );
+      }
+
+      askSize(group) {
+        let note = group.querySelector('.cj-config__need');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'cj-config__need';
+          note.setAttribute('role', 'alert');
+          group.querySelector('.cj-config__options').before(note);
+        }
+        note.textContent = 'Моля, изберете размер.';
+        const box = group.getBoundingClientRect();
+        const header = document.querySelector('.section-header');
+        const top = header ? Math.max(header.getBoundingClientRect().bottom, 0) : 0;
+        if (box.top < top || box.bottom > window.innerHeight) this.scrollToStep(group);
+        const first = group.querySelector('input');
+        if (first) first.focus({ preventScroll: true });
+      }
+
       selected() {
         return this.groups().map((group) => {
           const input = group.querySelector('input:checked');
@@ -575,6 +610,15 @@ if (!customElements.get('cj-configurator')) {
           const chosen = group.querySelector('[data-cj-chosen]');
           if (chosen) chosen.textContent = variant.options[i];
         });
+        const pending = this.sizePending();
+        this.piece.querySelectorAll('[data-cj-option][data-cj-noline]').forEach((group) => {
+          group.classList.toggle('is-pending', group === pending);
+          const note = group.querySelector('.cj-config__need');
+          if (group === pending) {
+            const chosen = group.querySelector('[data-cj-chosen]');
+            if (chosen) chosen.textContent = 'изберете';
+          } else if (note) note.remove();
+        });
         // The split rows follow the real option; a size further than the first nine opens the whole list.
         this.piece.querySelectorAll('[data-cj-part-of]').forEach((wrap) => {
           const parts = String(variant.options[Number(wrap.dataset.cjPartOf)] || '').split(', ');
@@ -601,7 +645,7 @@ if (!customElements.get('cj-configurator')) {
 
         const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
         const words = this.groups()
-          .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1)
+          .filter((g) => !g.hidden && g !== pending && g.querySelectorAll('input').length > 1)
           .sort((a, b) => rank(a) - rank(b))
           .map((g) => g.querySelector('input:checked').value);
         const size = this.piece.querySelector('[data-cj-size] input:checked');
