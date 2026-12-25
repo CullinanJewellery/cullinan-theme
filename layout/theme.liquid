@@ -23,8 +23,11 @@
       Description for Google and shared links (2026-11-19). Shopify's own (Preferences, a collection's or product's
       SEO description) always wins; these lines only fill pages that have none, from the facts in CLAUDE.md.
     {%- endcomment -%}
+    {%- capture cj_seo_title -%}{%- render 'cj-seo', part: 'title' -%}{%- endcapture -%}
+    {%- capture cj_seo_description -%}{%- render 'cj-seo', part: 'description' -%}{%- endcapture -%}
     {%- liquid
-      assign cj_description = page_description
+      assign cj_seo_title = cj_seo_title | strip
+      assign cj_description = cj_seo_description | strip | default: page_description
       if cj_description == blank
         case request.page_type
           when 'collection'
@@ -40,9 +43,9 @@
     <title>
       {%- comment -%} „Любими“ is the catalogue's wishlist view (templates/collection.wishlist.json). {%- endcomment -%}
       {%- comment -%} Shopify's own Bulgarian title for the shipping policy („Правила за извършване на доставка“) cannot be edited in admin; ours is used (2026-11-16). {%- endcomment -%}
-      {%- if template == 'collection.wishlist' -%}Любими{%- elsif template == 'collection.profile' -%}Моят профил{%- elsif template == 'collection.configurator' -%}Създайте своето бижу{%- else -%}{%- if request.path contains '/policies/legal-notice' -%}{{ page_title | replace: 'Правна информация', 'Гаранция' }}{%- else -%}{{ page_title | replace: 'Правила за извършване на доставка', 'Политика за доставка' }}{%- endif -%}{%- endif -%}
+      {%- if template == 'collection.wishlist' -%}Любими{%- elsif template == 'collection.profile' -%}Моят профил{%- elsif template == 'collection.configurator' -%}Създайте своето бижу{%- elsif cj_seo_title != blank -%}{{ cj_seo_title }}{%- else -%}{%- if request.path contains '/policies/legal-notice' -%}{{ page_title | replace: 'Правна информация', 'Гаранция' }}{%- else -%}{{ page_title | replace: 'Правила за извършване на доставка', 'Политика за доставка' }}{%- endif -%}{%- endif -%}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; страница {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name and template != 'collection.wishlist' and template != 'collection.profile' and template != 'collection.configurator' %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
@@ -51,7 +54,7 @@
     {%- endif %}
     <meta name="description" content="{{ cj_description | escape }}">
 
-    {% render 'meta-tags', cj_description: cj_description %}
+    {% render 'meta-tags', cj_description: cj_description, cj_seo_title: cj_seo_title %}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';

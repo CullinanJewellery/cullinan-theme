@@ -1,5 +1,5 @@
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  assign og_title = cj_seo_title | default: page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = cj_description | default: page_description | default: shop.description | default: shop.name

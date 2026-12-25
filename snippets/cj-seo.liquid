@@ -1,0 +1,106 @@
+{%- comment -%}
+  Google's title or description for this page (2026-12-25, owner: "is it good"). Prints one of the two:
+    {% render 'cj-seo', part: 'title' %}   the title without the shop's name, blank = Shopify's own
+    {% render 'cj-seo', part: 'description' %}   blank = the caller's fallback
+  A title or description typed in Admin (Search engine listing) always wins. Facts only from CLAUDE.md.
+{%- endcomment -%}
+{%- liquid
+  assign out = ''
+  assign path = request.path
+
+  if part == 'title'
+    case request.page_type
+      when 'product'
+        if page_title == product.title and product.type != blank
+          assign names = product.variants | map: 'title' | join: ' ' | downcase
+          assign kind = product.type | downcase
+          assign lower_title = product.title | downcase
+          assign material = ''
+          if names contains 'злато' and names contains 'сребро'
+            assign material = 'злато и сребро'
+          elsif names contains 'злато'
+            assign material = '14К злато'
+          elsif names contains 'сребро'
+            assign material = 'сребро 925'
+          endif
+          assign out = product.title
+          unless lower_title contains kind
+            assign out = out | append: ' – ' | append: kind
+          endunless
+          if material != ''
+            # A red-thread bracelet is a gold piece on a thread, not a bracelet made of gold.
+            if lower_title contains 'конец'
+              assign out = out | append: ' с ' | append: material
+            else
+              assign out = out | append: ' от ' | append: material
+            endif
+          endif
+        endif
+      when 'collection'
+        case collection.title
+          when 'Пръстени', 'Обеци', 'Висулки', 'Гривни', 'Кръстове'
+            assign out = collection.title | append: ' от злато и сребро, ръчна изработка'
+          when 'Комплекти'
+            assign out = 'Комплекти бижута, ръчна изработка'
+        endcase
+        if collection.handle == 'all'
+          assign out = 'Всички бижута от злато и сребро'
+        endif
+        if page_title != collection.title and collection.handle != 'all'
+          assign out = ''
+        endif
+      when 'list-collections'
+        assign out = 'Всички колекции'
+    endcase
+  else
+    case request.page_type
+      when 'product'
+        if product.metafields.global.description_tag == blank
+          assign text = product.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: 'Детайли' | first | strip | split: ' ' | join: ' '
+          assign tail = ' Изработено на ръка във Велико Търново, със сертификат и кутия.'
+          assign total = text.size | plus: tail.size
+          assign out = text
+          if total <= 165 and product.type != 'Синджир' and product.type != 'Услуга'
+            assign out = text | append: tail
+          endif
+        endif
+      when 'collection'
+        if template.suffix == 'configurator'
+          assign out = 'Изберете бижу, цвят на златото, камък и размер и вижте как ще изглежда. Изработваме го на ръка в ателието ни във Велико Търново.'
+        elsif collection.handle == 'all'
+          assign out = 'Пръстени, обеци, висулки, гривни и комплекти от злато и сребро, изработени на ръка в ателие във Велико Търново от 1991 г. Доставка с Еконт.'
+        elsif collection.metafields.global.description_tag == blank and collection.description != blank
+          assign out = collection.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: '•' | first | strip | split: ' ' | join: ' '
+        endif
+      when 'list-collections'
+        assign out = 'Всички колекции на Cullinan Jewelry: пръстени, обеци, висулки, гривни, комплекти, зодии и подаръци от злато и сребро, изработени на ръка.'
+      when 'page'
+        if page.metafields.global.description_tag == blank
+          case page.handle
+            when 'contact'
+              assign out = 'Имате въпрос за бижу, размер или гравиране? Пишете ни или се обадете – отговаряме лично от ателието ни във Велико Търново.'
+            when 'за-нас'
+              assign out = 'Ателие за бижута във Велико Търново от 1991 г. Вижте как създаваме всяко бижу: от собствения ни 3D модел до ръчното довършване.'
+            when 'отказ-от-договора'
+              assign out = 'Формуляр за отказ от договора при покупка от онлайн магазина на Cullinan Jewelry.'
+          endcase
+        endif
+      when 'policy'
+        if path contains 'refund-policy'
+          assign out = 'Как да върнете или замените бижу, купено от онлайн магазина на Cullinan Jewelry: срокове, условия и стъпки.'
+        elsif path contains 'shipping-policy'
+          assign out = 'Доставка с Еконт до офис или адрес в България: срокове, цена и безплатна доставка при поръчка над €500.'
+        elsif path contains 'terms-of-service'
+          assign out = 'Общи условия за пазаруване в онлайн магазина на Cullinan Jewelry.'
+        elsif path contains 'privacy-policy'
+          assign out = 'Какви лични данни събира онлайн магазинът на Cullinan Jewelry, защо ги използва и какви са правата ви.'
+        elsif path contains 'legal-notice'
+          assign out = 'Гаранция на бижутата от Cullinan Jewelry: какво покрива и как да се свържете с нас.'
+        elsif path contains 'contact-information'
+          assign out = 'Данни за контакт с онлайн магазина на Cullinan Jewelry.'
+        endif
+    endcase
+    assign out = out | truncate: 158, '…'
+  endif
+-%}
+{{- out -}}
