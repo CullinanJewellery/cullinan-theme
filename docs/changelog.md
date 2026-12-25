@@ -14,7 +14,7 @@ Owner: "for the google of everything in the website ... is it good". The admin's
 collection, so Google got „Арабеска – Cullinan Jewelry“ and texts cut inside „Детайли“; contact, about and the policies shared one text.
 New `snippets/cj-seo.liquid`, used by `layout/theme.liquid` and `snippets/meta-tags.liquid`: product titles name the kind and
 metal („Арабеска – пръстен от 14К злато“), product descriptions stop before „Детайли“, main collections, pages and policies
-have their own words, „Page 2“ is „страница 2“. A text typed in Admin still wins. Nothing visible on the pages changes.
+have their own words, „Page 2“ is „страница 2“. Texts under 122 characters get a fact added (hand made in Veliko Tarnovo, Econt). A text typed in Admin still wins. Nothing visible on the pages changes.
 Way back: revert the commit.
 
 ## 2026-12-25 — Full check of the site, phone and computer **(owner)**

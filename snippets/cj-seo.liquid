@@ -100,6 +100,21 @@
           assign out = 'Данни за контакт с онлайн магазина на Cullinan Jewelry.'
         endif
     endcase
+    # Short texts are filled up to what Google shows (about 155 characters) with facts, never past it (2026-12-25).
+    if request.page_type == 'product' or request.page_type == 'collection'
+      if out != '' and out.size < 122
+        assign fill = ' Доставка с Еконт в цяла България.'
+        unless out contains 'на ръка' or product.type == 'Синджир' or product.type == 'Услуга' or collection.title contains 'инджир'
+          assign fill = ' Ръчна изработка във Велико Търново.'
+          if out.size < 90
+            assign fill = ' Бижута, изработени на ръка във Велико Търново. Доставка с Еконт.'
+          endif
+        endunless
+        unless product.type == 'Услуга' or out contains 'Еконт'
+          assign out = out | append: fill
+        endunless
+      endif
+    endif
     assign out = out | replace: ' .', '.' | replace: ' ,', ',' | replace: ' :', ':' | replace: ' !', '!' | truncate: 158, '…'
   endif
 -%}
