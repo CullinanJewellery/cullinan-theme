@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-25 — Configurator: low header, ruby circles on „01“ and „02“, tighter spacing
+
+Owner: "remove the points from the first section … they take to much space … make it smaller and the point to be in
+circles like the ones i want deleted … less space between the sections and the … stones and the metals and the sizes",
+to make it easier to buy.
+
+- `sections/cj-configurator.liquid`: the three header steps are gone; the small line, the name and the sentence stay.
+- `assets/section-cj-configurator.css`: header a low band with smaller type; „01 Изберете бижу“ and „02 Вашето бижу“
+  have the ruby breathing circles; smaller gaps between the parts, the choice rows and the circles, computers and
+  phones. Tap targets keep their size (sizes 44px, circles 48px).
+- `assets/cj-configurator.js`: the header steps' scrolling removed with them. Picking a piece still goes to „02“.
+
+Way back: revert this commit.
+
 ## 2026-12-22 — Shopify Payments set up (owner, in Admin)
 
 The owner completed Shopify Payments onboarding (company „Кулинан Джулари“ ЕООД, registry extract uploaded, ID

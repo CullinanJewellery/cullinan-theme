@@ -29,38 +29,6 @@ if (!customElements.get('cj-configurator')) {
           }
         });
 
-        // The header's three steps (version 5): 01 the pieces, 02 the piece, 03 the price and the button.
-        this.querySelectorAll('[data-cj-goto]').forEach((link) =>
-          link.addEventListener('click', (event) => {
-            const where = link.dataset.cjGoto;
-            const target =
-              where === 'pick'
-                ? this.querySelector('.cj-config__pick')
-                : where === 'add'
-                ? this.piece && this.piece.querySelector('.cj-config__sum')
-                : this.querySelector('.cj-config__step--two');
-            if (!target) return;
-            event.preventDefault();
-            if (where === 'add') {
-              // Phones: the price and button stick to the bottom of the screen, so go to the end of the choices,
-              // where they come to rest. Computers: they sit beside the photo, so go to „02“.
-              if (matchMedia('(min-width: 990px)').matches) this.scrollToStep(this.querySelector('.cj-config__step--two'));
-              else {
-                const end = this.querySelector('[data-cj-main]').getBoundingClientRect().bottom;
-                const top = end + window.scrollY - window.innerHeight + 8;
-                window.scrollTo({ top: Math.max(top, 0), behavior: this.reduce ? 'auto' : 'smooth' });
-              }
-              const button = target.querySelector('[data-cj-add]');
-              if (button) {
-                button.classList.remove('is-called');
-                void button.offsetWidth;
-                button.classList.add('is-called');
-                button.addEventListener('animationend', () => button.classList.remove('is-called'), { once: true });
-              }
-            } else this.scrollToStep(target);
-          })
-        );
-
         const startChip = this.querySelector('.cj-config__chip[aria-pressed="true"]');
         if (startChip) this.filter(startChip);
         const firstHandle = this.querySelector('[data-cj-first]')?.dataset.cjFirst;

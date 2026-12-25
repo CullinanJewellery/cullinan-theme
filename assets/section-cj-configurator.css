@@ -14,7 +14,6 @@
 /* Header: espresso band, light words, ruby numbers (version 3, owner: "the title the description … in other colors
    and the background … they are standing out"). Espresso, its light text and the ruby are the shop's own colours. */
 .cj-config__hero {
-  --cj-ruby: rgb(214 34 70);
   position: relative;
   overflow: hidden;
   background:
@@ -25,8 +24,8 @@
 }
 
 .cj-config__top {
-  padding-top: 6.4rem;
-  padding-bottom: 5.6rem;
+  padding-top: 2.6rem;
+  padding-bottom: 2.6rem;
   text-align: center;
 }
 
@@ -42,134 +41,6 @@
   color: rgba(243, 234, 229, 0.82);
 }
 
-.cj-config__hero .cj-config__steps li + li {
-  border-left-color: rgba(243, 234, 229, 0.22);
-}
-
-.cj-config__hero .cj-config__step-no {
-  display: inline-grid;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: 50%;
-  background: var(--cj-ruby);
-  color: rgb(255 255 255);
-  letter-spacing: 0.04em;
-}
-
-.cj-config__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.4rem;
-  margin: 0 0 1.6rem;
-  font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--cj-soft);
-}
-
-.cj-config__eyebrow::before,
-.cj-config__eyebrow::after {
-  content: '';
-  width: 3.2rem;
-  height: 0.1rem;
-  background: currentColor;
-  opacity: 0.6;
-}
-
-.cj-config__heading {
-  margin: 0;
-  color: rgb(0 0 0);
-  font-family: var(--font-heading-family);
-  font-size: clamp(3.4rem, 5vw, 6.4rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
-  text-wrap: balance;
-}
-
-.cj-config__intro {
-  max-width: 52rem;
-  margin: 2rem auto 0;
-  font-size: 1.7rem;
-  line-height: 1.6;
-  color: var(--cj-soft);
-  text-wrap: balance;
-}
-
-.cj-config__steps {
-  display: flex;
-  justify-content: center;
-  margin: 4rem auto 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1.4rem;
-}
-
-.cj-config__steps li {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0 2.4rem;
-}
-
-.cj-config__steps li + li {
-  border-left: 0.1rem solid var(--cj-hair);
-}
-
-/* The three header steps are links to their part of the page (version 5). */
-.cj-config__step-link {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* The ruby circles breathe one after another, a little bigger and back, with a soft ring (phones first, computers
-   too since 2026-12-22, owner: "i like how you make it for phone do it for computer to"). */
-.cj-config__hero .cj-config__step-no {
-  animation: cj-config-breathe 3.6s ease-in-out infinite;
-  transition: transform 0.15s ease;
-}
-
-.cj-config__steps li:nth-child(2) .cj-config__step-no {
-  animation-delay: 1.2s;
-}
-
-.cj-config__steps li:nth-child(3) .cj-config__step-no {
-  animation-delay: 2.4s;
-}
-
-.cj-config__step-link:active .cj-config__step-no {
-  transform: scale(0.9);
-}
-
-.cj-config__step-link:focus-visible .cj-config__step-no {
-  outline: 0.2rem solid rgb(255 255 255);
-  outline-offset: 0.3rem;
-}
-
-@media (hover: hover) {
-  .cj-config__step-link:hover .cj-config__step-text {
-    text-decoration: underline;
-    text-underline-offset: 0.3rem;
-  }
-}
-
-/* 03 called from the header: the button glows once. */
-.cj-config__add.is-called {
-  animation: cj-config-call 1.2s ease-out;
-}
-
-@keyframes cj-config-call {
-  0% { box-shadow: 0 0 0 0 rgba(214, 34, 70, 0.55); }
-  100% { box-shadow: 0 0 0 1.4rem rgba(214, 34, 70, 0); }
-}
-
 .cj-config__step-no {
   font-size: 1.1rem;
   font-weight: 600;
@@ -180,9 +51,9 @@
 
 .cj-config__step {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 1.2rem;
-  margin: 0 0 2rem;
+  margin: 0 0 1rem;
   font-family: var(--font-body-family);
   font-size: 1.3rem;
   font-weight: 600;
@@ -198,8 +69,23 @@
   background: var(--cj-hair);
 }
 
+/* The ruby circles the header had until 2026-12-25 (owner), now on the page's own „01“ and „02“: they breathe one
+   after the other, a little bigger and back, with a soft ring. */
 .cj-config__step > .cj-config__step-no {
-  color: rgb(214 34 70);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: rgb(214 34 70);
+  color: rgb(255 255 255);
+  letter-spacing: 0.04em;
+  animation: cj-config-breathe 3.6s ease-in-out infinite;
+}
+
+.cj-config__step--two > .cj-config__step-no {
+  animation-delay: 1.8s;
 }
 
 /* The piece's name on the „02“ line: phones only (computers show it large beside the photo). */
@@ -209,14 +95,14 @@
 
 /* 01 The pieces */
 .cj-config__pick {
-  padding-top: 4.8rem;
+  padding-top: 2.4rem;
 }
 
 .cj-config__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem 2.4rem;
-  margin-bottom: 2rem;
+  gap: 0 2.4rem;
+  margin-bottom: 0.8rem;
 }
 
 .cj-config__chip {
@@ -263,7 +149,7 @@
   display: flex;
   gap: 1.6rem;
   margin: 0;
-  padding: 0 0 1.6rem;
+  padding: 0 0 0.6rem;
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x proximity;
@@ -348,8 +234,8 @@
   display: grid;
   grid-template-areas: 'step' 'stage' 'head' 'choices' 'sum';
   gap: 2.4rem;
-  padding-top: 3.2rem;
-  padding-bottom: 8rem;
+  padding-top: 1.8rem;
+  padding-bottom: 4rem;
 }
 
 .cj-config__main > *,
@@ -383,7 +269,7 @@
   grid-area: choices;
   display: flex;
   flex-direction: column;
-  gap: 2.8rem;
+  gap: 1.8rem;
 }
 
 .cj-config__sum {
@@ -509,7 +395,7 @@
   align-items: baseline;
   gap: 0.4rem 1rem;
   width: 100%;
-  margin: 0 0 1.4rem;
+  margin: 0 0 1rem;
   padding: 0;
 }
 
@@ -528,14 +414,14 @@
 .cj-config__options {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.4rem 1.6rem;
+  gap: 1rem 0.8rem;
 }
 
 .cj-config__option {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 0.8rem;
+  gap: 0.6rem;
   font-size: 1.3rem;
   line-height: 1.25;
   text-align: center;
@@ -607,7 +493,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 4.8rem;
+  min-width: 4.4rem;
   min-height: 4.4rem;
   padding: 0 1.2rem;
   border: 0.1rem solid var(--cj-hair);
@@ -743,16 +629,16 @@
   }
 
   .cj-config__step--two {
-    margin-bottom: 3.2rem;
+    margin-bottom: 0.8rem;
   }
 
   .cj-config__head {
     align-self: end;
-    padding-top: 6rem;
+    padding-top: 2.4rem;
   }
 
   .cj-config__sum {
-    padding-top: 2.8rem;
+    padding-top: 1.6rem;
   }
 
   /* The button keeps to its column: a normal button size, two lines only if the column is narrow. */
@@ -766,7 +652,7 @@
 
   .cj-config__choices {
     align-self: center;
-    padding: 2.4rem 0;
+    padding: 0.8rem 0;
   }
 
   .cj-config__lines {
@@ -789,59 +675,16 @@
 /* Phones and tablets: the photo across the screen, the choices under it, the price and the button at the bottom. */
 @media screen and (max-width: 989px) {
   .cj-config__top {
-    padding-top: 4rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
   .cj-config__intro {
-    font-size: 1.5rem;
-  }
-
-  /* Phones: a step bar — three ruby numbers side by side joined by a thin line, each short label centred under its
-     number (version 4; a centred list of three lines of different lengths did not line up). */
-  .cj-config__steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 38rem;
-    margin-top: 3.2rem;
-  }
-
-  .cj-config__steps li {
-    position: relative;
-    flex-direction: column;
-    gap: 0.8rem;
-    padding: 0 0.4rem;
-    text-align: center;
-  }
-
-  .cj-config__steps li + li,
-  .cj-config__hero .cj-config__steps li + li {
-    border-left: 0;
-  }
-
-  .cj-config__steps li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 1.4rem;
-    left: calc(50% + 2.2rem);
-    right: calc(-50% + 2.2rem);
-    height: 0.1rem;
-    background: rgba(243, 234, 229, 0.35);
-  }
-
-  .cj-config__step-text {
-    font-size: 1.3rem;
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-
-  /* Phones: the step is a column (number over words), tappable as a whole. */
-  .cj-config__step-link {
-    flex-direction: column;
-    gap: 0.8rem;
+    font-size: 1.4rem;
   }
 
   .cj-config__pick {
-    padding-top: 3.2rem;
+    padding-top: 1.8rem;
   }
 
   .cj-config__card {
@@ -868,9 +711,9 @@
   }
 
   .cj-config__main {
-    gap: 1.2rem;
-    padding-top: 2.4rem;
-    padding-bottom: 4rem;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    padding-bottom: 2.4rem;
   }
 
   .cj-config__stage {
@@ -909,12 +752,12 @@
 
   /* Every choice one centred row that slides; 4½ circles show, so the cut one says there are more. */
   .cj-config__choices {
-    gap: 2rem;
+    gap: 1.2rem;
   }
 
   .cj-config__legend {
     justify-content: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
   }
 
   .cj-config__options {
@@ -924,7 +767,7 @@
     gap: var(--cj-gap);
     margin: -0.6rem -1.5rem 0;
     /* Room above and below for the chosen circle's black ring (it sits 0.5rem outside the circle). */
-    padding: 1rem 1.5rem 0.8rem;
+    padding: 1rem 1.5rem 0.4rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
@@ -983,8 +826,8 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 1rem;
-    margin: 3.2rem -1.5rem 0;
-    padding: 2.8rem 2rem 3.2rem;
+    margin: 1.2rem -1.5rem 0;
+    padding: 2.2rem 2rem 2.4rem;
     background: rgb(248 240 237);
     text-align: center;
   }
@@ -1049,8 +892,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cj-config__hero .cj-config__step-no,
-  .cj-config__add.is-called {
+  .cj-config__step > .cj-config__step-no {
     animation: none;
   }
 
@@ -1435,7 +1277,7 @@ html.cj-sheet-open {
   }
 
   .cj-config__sum {
-    margin: 3.2rem -5rem 0;
+    margin: 1.2rem -5rem 0;
     padding-left: 5rem;
     padding-right: 5rem;
   }
@@ -1659,7 +1501,7 @@ html body .cj-config__more.link:hover {
 .cj-config__split {
   display: flex;
   flex-direction: column;
-  gap: 2.8rem;
+  gap: 1.8rem;
   min-width: 0;
 }
 
@@ -1690,7 +1532,7 @@ html body .cj-config__more.link:hover {
 
 @media screen and (max-width: 989px) {
   .cj-config__split {
-    gap: 2rem;
+    gap: 1.2rem;
   }
 }
 
