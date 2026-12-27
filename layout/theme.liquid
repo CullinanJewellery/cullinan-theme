@@ -4,6 +4,32 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- comment -%}
+      While a language is not published, its address (/en) opens the same page in Bulgarian (owner, 2026-12-27: the
+      Shopify app on a phone set to English opened /en, a half-translated menu). It stops by itself when English is
+      published. To check the hidden English version, open any /en page with ?cj_en=1 once in that tab.
+    {%- endcomment -%}
+    {%- liquid
+      assign cj_language_live = false
+      for cj_locale in shop.published_locales
+        if cj_locale.iso_code == request.locale.iso_code
+          assign cj_language_live = true
+        endif
+      endfor
+    -%}
+    {%- unless cj_language_live or request.locale.primary or request.design_mode %}
+      <script>
+        (function () {
+          var show = /[?&]cj_en=1/.test(location.search);
+          try {
+            if (show) sessionStorage.setItem('cj_en', '1');
+            show = show || sessionStorage.getItem('cj_en') === '1';
+          } catch (e) {}
+          var path = location.pathname.replace(/^\/{{ request.locale.iso_code }}(?=\/|$)/i, '') || '/';
+          if (!show && path !== location.pathname) location.replace(path + location.search + location.hash);
+        })();
+      </script>
+    {%- endunless %}
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
 

@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-27: the hidden English address opens in Bulgarian
+
+Owner, phone screenshot from the Shopify app: „Create your own piece“ above Bulgarian menu words. The app opened `/en`, the
+unpublished English version. `layout/theme.liquid`: while a language is not published, its address goes to the same page
+in Bulgarian; it stops by itself when English is published. To check English before that: any `/en` page with `?cj_en=1`.
+Way back: remove the block above `theme-color`.
+
 ## 2026-12-27: customer account menu in Bulgarian; check for English words
 
 Owner: "why in the menu the things are in english fix that and see if there are other things in english".
