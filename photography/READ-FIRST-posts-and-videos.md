@@ -26,6 +26,10 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 - Our colours: **blush, warm cream, dusty rose, black** (the logo's). Sometimes another colour, when it makes the piece richer.
 - Our own object: the **black box with the dusty rose satin ribbon**, as Tiffany has the blue box.
 - One clean background, one simple trick, one piece. Rich, quiet, luxurious.
+- **It must look like a luxury brand selling, not a school project (owner, 27 December).** What does it: more than half the
+  picture empty, one soft light from one side that falls off into shade, one or two rich materials (satin, lacquer), at most
+  three things in the frame, tone-on-tone background, small thin text. What kills it: props that tell a joke, many textures,
+  everything lit and sharp the same, bright flat colours, the piece huge in the middle in its shop pose.
 - The feed belongs together: put the new picture next to the last posts before showing it.
 - The jewellery is the first thing seen; everything else is detail.
 - Short text only when it does a job (a question, "swipe"). Small and elegant, never big. Added by us, not drawn by the AI.
