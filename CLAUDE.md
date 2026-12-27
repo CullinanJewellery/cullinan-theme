@@ -255,6 +255,7 @@ the reviews section.
 | Changing or adding a section, block, snippet or script | `docs/theme-guide.md` (and §1 before any push) |
 | Why something is as it is; previous attempts | `docs/changelog.md`, then search `docs/archive/CLAUDE-original.md` |
 | What to do next; owner decisions; admin data | `docs/tasks.md` |
+| **Any post, picture or video for social media (owner, 2026-12-27: read it before starting, every time)** | `photography/READ-FIRST-posts-and-videos.md` |
 | Photography | `photography/README.md` |
 | Seeing swatches and buttons | Design System artifact https://claude.ai/artifact/FdjiCyjant7YY3qKoVoo9s (update it with `docs/design-system.md`) |
 

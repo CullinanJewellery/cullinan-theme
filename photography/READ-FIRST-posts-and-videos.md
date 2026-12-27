@@ -1,0 +1,81 @@
+# Read this before every post, picture or video for Instagram and Facebook
+
+The owner's wishes on one page. Written because the owner had to repeat them (27 December 2026).
+Read all of it before the first idea and go through the check at the end before showing anything.
+When the owner says something new, change this page the same minute. The newest word wins.
+
+## 1. Who does what
+
+- The owner gives the idea: words, a link or a picture. I make it, and make it better than the seed.
+- Do not invent a series of my own ideas and produce them.
+- One picture at a time. Show it, wait, then the next.
+- Nothing is posted or scheduled without a clear yes. No money: no ads, boosts or paid plans.
+
+## 2. The marketing comes first
+
+A nice picture is not enough. Before making it, answer in one line each:
+
+1. What does the person **do**? (swipe, choose, answer, send it to someone, open the shop)
+2. Why would they **want** it? (a gift, "that one is mine", their stone, their sign)
+3. What do they understand in **one second** on a phone, without reading?
+
+If one has no answer, do not make the picture. Our strongest message: **you choose how the piece looks** (stone, metal).
+
+## 3. How it looks
+
+- Our colours: **blush, warm cream, dusty rose, black** (the logo's). Sometimes another colour, when it makes the piece richer.
+- Our own object: the **black box with the dusty rose satin ribbon**, as Tiffany has the blue box.
+- One clean background, one simple trick, one piece. Rich, quiet, luxurious.
+- The feed belongs together: put the new picture next to the last posts before showing it.
+- The jewellery is the first thing seen; everything else is detail.
+- Short text only when it does a job (a question, "swipe"). Small and elegant, never big. Added by us, not drawn by the AI.
+  No text in videos. Logo only sometimes.
+
+## 4. The jewellery
+
+- Exactly our piece: same stones, claws and shape as the current shop photo. Compare zoomed in.
+- Pose from the best shop photo; look at all photos of the piece first.
+- It must look real, not AI and not a toy: light from one side, dark and bright reflections, real shadow, a true size next
+  to other things. Real and also beautiful: no scratches, dirt or muddy black.
+- A pendant hangs on a fine gold chain (the text never says a chain is included).
+- **A different piece every time.** Rest: ring Жар, the clover, the lion, the zodiacs.
+- Hands only if they look truly real. One ring goes on the ring finger, never the middle one. Men's rings on a man's hand.
+
+## 5. Videos
+
+- 11 seconds; the first 3 matter most. Still camera, short cuts, a real action. No zoom.
+- One snow, one light, one world from start to end. Things touch and react.
+
+## 6. Text under the post
+
+- Short, like the big brands: a feeling, not what is in the picture. Then name, metal, „Ръчна изработка“. Five hashtags.
+- Never: „от 1991“, „Велико Търново“, „верижка“, that a chain is included, order deadlines, an AI label.
+
+## 7. Liked and rejected
+
+| Liked | Why it works |
+|---|---|
+| Ring Жар coming out of the snow (swipe and video) | one trick, one material, evening light, you want to see the next picture |
+| Слънчоглед bracelet round a disc of light on blue | clean, two colours, the bracelet is the sun |
+| Магнолия earrings in the flower | soft blush, the flower repeats the earrings |
+| The owner's links: Tiffany boxes, "swipe to defrost", "Yes / But", BirSé | an idea in one second, own colour, a clean background |
+
+| Rejected | Why |
+|---|---|
+| Pendant on a twig | looks like the cheapest AI, empty, no reason to buy |
+| Ring in a banitsa with lucky slips | childish, food and jewellery do not go together |
+| Pearls in an oyster shell on the beach | rough and dirty round the piece, a cliche |
+| Clover in a hand (video) | the hand and the piece look like a toy |
+| Lion and other clips with zoom | silly movement |
+| Candle film of ring Жар | the ring was drawn wrong |
+
+## 8. Check before showing
+
+- [ ] The three marketing questions have an answer
+- [ ] Our colours, and it fits next to the last posts
+- [ ] A piece not shown lately
+- [ ] The piece is the same as in the shop photo, compared zoomed in
+- [ ] Would a stranger think it is a photograph? Would I stop scrolling?
+- [ ] Nothing like the rejected list
+- [ ] Bulgarian text spelled right
+- [ ] One picture, one short message to the owner
