@@ -108,3 +108,12 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 - [ ] Nothing like the rejected list
 - [ ] Bulgarian text spelled right
 - [ ] One picture, one short message to the owner
+
+## Learned on 27 Dec, evening (Капка)
+
+- "Just the water and the drops" still means **with the jewellery in it**: every post or video shows a piece.
+- Drops falling from a piece: hang the piece high (the empty space about twice its height), say that a drop swells, stretches and is gone in a
+  quarter of a second, uneven moments, nothing rises back up. Start from a **dry, smooth** piece: small beads on the rim look like granules.
+- A piece in a scene keeps the position of its shop main photo, rests on something, water under it. The owner rejected a rose block on
+  rose water (looks like a brick stand); cream marble with light from the water on it is waiting for their answer.
+- A second helper (photo-checker) checks every picture and video before the owner sees it; taste is still judged by the main session.
