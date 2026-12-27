@@ -115,5 +115,9 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 - Drops falling from a piece: hang the piece high (the empty space about twice its height), say that a drop swells, stretches and is gone in a
   quarter of a second, uneven moments, nothing rises back up. Start from a **dry, smooth** piece: small beads on the rim look like granules.
 - A piece in a scene keeps the position of its shop main photo, rests on something, water under it. The owner rejected a rose block on
-  rose water (looks like a brick stand); cream marble with light from the water on it is waiting for their answer.
+  rose water (looks like a brick stand) and pale cream marble (looks cheap).
+- **Owner: "i want everything to look very luxury and rich".** Flat, light, even scenes look cheap. Use a deep, warm, dark background,
+  one low golden light from the side, black reflections beside bright ones on the gold, real shadows, empty space, and one rich material
+  (heavy silk, polished dark stone). Then put the gold back to our yellow (dark red scenes turn it orange) and the stones to colourless.
+- A video in which the piece is frozen looks "too stable": it must move a little (soft sideways swing) so real light moves in the stone.
 - A second helper (photo-checker) checks every picture and video before the owner sees it; taste is still judged by the main session.
