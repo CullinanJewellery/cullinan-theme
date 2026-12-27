@@ -64,8 +64,9 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 
 - 11 seconds; the first 3 matter most. Still camera, short cuts, a real action. No zoom.
 - One snow, one light, one world from start to end. Things touch and react.
-- Water must look thin and quick, never dense (owner, 2026-12-27, Капка): small fine ripples, a tiny drop that falls at once. AI models
-  make it like jelly; calculate it instead: `photography/water-video/`.
+- Water must look thin and quick, never dense (owner, 2026-12-27, Капка). Make it with AI, not calculated (the owner did not like the
+  calculated one). What worked: Seedance 2.6 (5 s, 720p, 35 credits, then Topaz to 1080p), start picture only, no end picture; prompt says
+  ordinary drinking water, light and runny, a few tiny drops fall fast. Never write „a hand“ unless a hand is wanted.
 - Show a side of the piece only if a raw photo shows that side, and copy it; otherwise keep the piece facing the camera (Капка).
 
 ## 6. Text under the post
