@@ -52,7 +52,9 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 
 ## 6. Text under the post
 
-- Short, like the big brands: a feeling, not what is in the picture. Then name, metal, „Ръчна изработка“. Five hashtags.
+- Short, like the big brands: a feeling, not what is in the picture. Then only the name and „Ръчна изработка“. Five hashtags.
+- The owner's own edit (Искра, 27 December) is the model. They took out the list of colours and the metal and stone:
+  „Един пръстен. Четири настроения. / Кой е твоят? // Пръстен „Искра“. Ръчна изработка.“
 - Never: „от 1991“, „Велико Търново“, „верижка“, that a chain is included, order deadlines, an AI label.
 
 ## 7. Liked and rejected
