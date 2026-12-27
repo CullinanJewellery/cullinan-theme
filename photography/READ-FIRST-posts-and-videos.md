@@ -45,7 +45,8 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
   **stand** (owner, 27 December: the Листопад ring's main photo is the standing one, the file „02 отгоре“).
 - **A real place, never a computer gradient** (owner, 27 December, on the Луна pendant floating before a drawn moon: „the idea is good but the thing you are making so bad“). What Tiffany, Cartier, MoonMagic and Mikimoto
   share: hard real light with a real shadow, a surface you can feel (plaster, paper, cloth, skin), the piece large or worn, the brand's colour in the wall and cloth. The piece always touches something. Mix worn and
-  still pictures in one post. First try in this way: Луна in a circle of light on a wine red wall (waiting for the owner).
+  still pictures in one post. The owner's OK in this way (27 December, „yes that is good“): the Луна ring on a dusty rose plaster block before a cream circle
+  of light. Луна is dusty rose and cream, not red.
 - It must look real, not AI and not a toy: light from one side, dark and bright reflections, real shadow, a true size next
   to other things. Real and also beautiful: no scratches, dirt or muddy black.
 - A pendant hangs on a fine gold chain (the text never says a chain is included).
