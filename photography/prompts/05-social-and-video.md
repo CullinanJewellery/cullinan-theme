@@ -45,26 +45,44 @@ owner's OK on the new look are still open**; products already on the site stay a
 > CAMERA: 85 mm, f/4, vertical, 40 cm away. The piece takes about a quarter of the width, a little above the centre.
 > SKIN: visible pores, fine creases, faint veins, uneven tone, short natural nails. Fine film grain, muted natural colour.
 
-## C. Video, 5–6 s (MiniMax H3, 2K, 9:16, the approved picture B as `start_image`)
+## C. Video, 11 s, filmed like the brands (MiniMax H3, 2K, 9:16)
 
-Order: one shot → who and where → what moves from the first moment → one small human action → what the material does → the piece → camera → room.
+Rewritten the same day: the owner rejected the 6 s single shot with a slow zoom and a tapping finger. How brands film and why:
+`reports/How brands film jewellery 2026-12-27.md`.
 
-> One continuous shot, no cuts. [Who, where, the piece.]
-> From the first moment [the light moves / she breathes in: sleeve and hand rise about one centimetre, then settle].
-> After a moment [one action, with centimetres and what gives way]; the fingers move a little unevenly, the last one arrives half a beat late.
-> Then the hand rests.
-> The ring is rigid metal and stays fixed at the base of the finger, moving only with it. As the hand tilts by a few degrees, the window
-> reflection slides along the gold; the stone stays the same deep [colour] with the same small bright facets.
-> Handheld camera at arm's length, slight irregular sway, a very slow move closer to the ring. [Light], steady exposure. Quiet room.
+1. **A small story with a reason to move**, about seven steps (set Жар: strike a match, light a candle, put on the ring, blow it out).
+2. **One portrait first** (GPT Image 2.6): the person wearing the pieces, clothes, place, light. Approve it.
+3. **One first frame per shot**, each made from the portrait plus the photo of the piece in that shot: „Another shot of the same film as picture 1:
+   same woman, same dress, same light. Close-up of …“. Zoom in: claws, finger, size.
+4. **Each shot 4 s from its frame**, 8 credits; keep the best 1–2 s:
 
-- Safe actions: breathing, a stroke over cloth, one or two taps, a small wrist turn, light crossing. Not yet: opening or closing a hand,
-  putting a piece on, a head turning fast.
-- **Never write that a stone „lights up“, „glows“ or „flashes“**: the lion's eye became a pink lamp. Describe the light on the metal instead.
-- The first 10–14 frames start slowly: cut them, so something moves at once.
+> Static camera on a tripod, the framing never changes. One shot at normal speed.
+> From the first moment [the action, already going on: who moves what, where to, what gives way], then [how it ends].
+> [What the piece does because of it: the earring swings from the clasp and comes to rest.]
+> The [piece] is rigid metal and keeps its exact shape. Candlelight slides along the gold; the stone stays the same deep [colour] with small
+> bright facets. Real skin.
+
+5. **Cut:** action in the first half second; three close views of the jewel in the first 3 s; 1–1.7 s a shot; the last shot about 2 s. Cut while
+   something moves. A closer view is another shot, never a zoom.
+
+- Never write „push-in“, „closer“, „handheld“. Never fingers that move for no reason.
+- Never write that a stone „lights up“, „glows“ or „flashes“: the lion's eye became a pink lamp.
 - Animals or faces in metal: „a solid cast metal object: the face keeps exactly the shape of the first frame“.
 
-## About ten minutes and 12–25 credits
+## Time and credits
 
-1. Crop four raw photos (1 min). 2. Picture B, two versions (2 min, 4 credits). 3. Zoom beside the raw photo: stones, claws, finger, size;
-fix here, never in the video. 4. Video C (render 6–7 min, about 12 credits). 5. Look at the first, middle and last frames and the piece enlarged.
-6. Light grain and music locally. A second take only if step 5 fails.
+Seven shots: portrait 2, frames 12, videos 56 = about 70 credits, about 25 minutes of rendering side by side. Fewer shots cost less.
+Check each clip's first, middle and last frames and the piece enlarged before cutting.
+
+## D. One trick, one piece (owner's examples, 27 December 2026)
+
+The Tiffany and MoonMagic posts the owner sent have one simple idea, one piece and a plain background, almost no hands. Take the idea
+and make our own; do not copy the post.
+
+1. **The pose is the current shop main photo's** (after looking at every photo of the piece). The raw view from above goes in as a second
+   picture, or the model invents the band (the candle film of ring Жар had a V-shaped slot and was rejected).
+2. **Swipe post:** make the last picture first and check it against the shop photo. Make the earlier ones as edits of it: „adding snow
+   only. Do not move, turn or resize the ring, pixel for pixel“ (Nano Banana 3). The ring then stays in the same place in all of them.
+3. **Video from the same pictures:** MiniMax H3 with the first picture as `start_image` and the last as `end_image`, so the ring is fixed
+   at the end. A closer view is a second shot, never a zoom.
+4. **Taller frame (3:4 to 9:16):** extend the background locally. Higgsfield's outpaint redrew the scene with a tiny ring.
