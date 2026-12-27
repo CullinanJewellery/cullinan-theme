@@ -60,6 +60,7 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 | Liked | Why it works |
 |---|---|
 | Ring Жар coming out of the snow (swipe and video) | one trick, one material, evening light, you want to see the next picture |
+| **Ring Искра on the black box with the dusty rose bow, „Кой цвят е твоят?“ („i like this one very much“, 27 December): the look to follow** | our own box, tone-on-tone wall, one soft light, empty space, small thin text, a question people can answer |
 | Слънчоглед bracelet round a disc of light on blue | clean, two colours, the bracelet is the sun |
 | Магнолия earrings in the flower | soft blush, the flower repeats the earrings |
 | The owner's links: Tiffany boxes, "swipe to defrost", "Yes / But", BirSé | an idea in one second, own colour, a clean background |
