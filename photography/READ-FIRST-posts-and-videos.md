@@ -130,3 +130,10 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
   asked to turn shows an invented solid side; the real Капка has windows there.
 - Never write flash, fire, sparkle, glow. Facets changing with the sway are added locally.
 - Play the 24 fps clip at 30 fps: the water becomes thin and quick with no new frames.
+
+### Rich pictures, evening light (Зора, Перла, Цвят, 27 Dec; the owner has not judged them yet)
+
+- One try each with GPT Image 2.6 (high, 2k): the shop main photo plus the shop worn photo as references, „copied exactly“ with every stone named.
+- Worlds used, do not repeat: black lacquer with a crystal bottle, satin evening glove on black velvet, bare neck on deep wine.
+- A worn earring must be cropped close (at least about 9% of the width), or the face is seen first on a phone.
+- Warm light turns pink stones peach and clear stones yellow: bring them back locally before showing.
