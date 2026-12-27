@@ -58,6 +58,9 @@ the wall with its windows). Clearest: 50afe99b for the main photo.
 - **Stone**: one round brilliant-cut stone, clear and colourless, facing the front.
 - Chain: the raw photos use a nylon thread, not a chain; nothing to copy.
 
+- **Side view (owner, 2026-12-27, „at the sides it doesn't look like that“):** the wall is open, windows with bars that widen at top
+  and bottom (b44d1b37, 5a5cd002). A picture that shows the side must show them; otherwise show the pendant only from the front.
+
 ## Studs (earrings)
 
 Raw: dbc42e81 (the pair from the front, lying on white: the clearest front view), 2be49e9e (one stud seen from its

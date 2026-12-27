@@ -64,6 +64,7 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 
 - 11 seconds; the first 3 matter most. Still camera, short cuts, a real action. No zoom.
 - One snow, one light, one world from start to end. Things touch and react.
+- Show a side of the piece only if a raw photo shows that side, and copy it; otherwise keep the piece facing the camera (Капка).
 
 ## 6. Text under the post
 
