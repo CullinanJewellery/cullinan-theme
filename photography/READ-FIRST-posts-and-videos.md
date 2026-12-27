@@ -34,6 +34,9 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
   everything lit and sharp the same, bright flat colours, the piece huge in the middle in its shop pose.
 - **Never the same photo or idea with another piece (owner, 27 December).** Every piece or set gets its own idea and its own
   place. Only the pieces inside one set look alike. The box is for some posts, not for all: Искра and Листопад have it.
+- **A new idea means everything is new (owner, 27 December, on the Дантела bangle: „you just made the same thing“):** new
+  background, material, light, camera angle and colour balance, not only another piece. Dusty rose plaster with a sun
+  shadow now belongs to Луна only. Before making a picture, name the last three worlds and share none of them.
 - **A set post shows the whole set**: each piece alone and then all together, in one world made only for that set.
 - The feed belongs together: put the new picture next to the last posts before showing it.
 - The jewellery is the first thing seen; everything else is detail.
@@ -80,6 +83,7 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 | Rejected | Why |
 |---|---|
 | Луна earrings lying in the satin box | badly placed (turned sideways, claws in front of the pearl), the gold did not look good, the same box idea again |
+| Дантела bangle, lace shadow on rose plaster | the same wall, sun and shadow as Луна |
 | Pendant on a twig | looks like the cheapest AI, empty, no reason to buy |
 | Ring in a banitsa with lucky slips | childish, food and jewellery do not go together |
 | Pearls in an oyster shell on the beach | rough and dirty round the piece, a cliche |
@@ -92,6 +96,7 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 - [ ] The three marketing questions have an answer
 - [ ] Our colours, and it fits next to the last posts
 - [ ] A piece not shown lately
+- [ ] Background, material, light and angle all different from the last three pictures
 - [ ] The piece is the same as in the shop photo, compared zoomed in
 - [ ] Would a stranger think it is a photograph? Would I stop scrolling?
 - [ ] Nothing like the rejected list
