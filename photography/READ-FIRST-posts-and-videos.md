@@ -24,6 +24,8 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 ## 3. How it looks
 
 - Our colours: **blush, warm cream, dusty rose, black** (the logo's). Sometimes another colour, when it makes the piece richer.
+  **Deep wine red** (the red Луна ring on plaster) is the first choice for that: the owner likes it very much, but it is
+  **not our main colour** (27 December). Use it now and then, never for most of the feed.
 - Our own object: the **black box with the dusty rose satin ribbon**, as Tiffany has the blue box.
 - One clean background, one simple trick, one piece. Rich, quiet, luxurious.
 - **It must look like a luxury brand selling, not a school project (owner, 27 December).** What does it: more than half the
