@@ -121,3 +121,12 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
   (heavy silk, polished dark stone). Then put the gold back to our yellow (dark red scenes turn it orange) and the stones to colourless.
 - A video in which the piece is frozen looks "too stable": it must move a little (soft sideways swing) so real light moves in the stone.
 - A second helper (photo-checker) checks every picture and video before the owner sees it; taste is still judged by the main session.
+
+### Water and a hanging pendant (what worked, 27 Dec)
+
+- Owner: the water starts **from the chain**, the stone reflects light naturally (never an AI star), the piece is never frozen.
+- Put tiny real drops on the chain in the **start picture** (GPT Image 2.6 edit, 2 credits). From a dry chain the model pours thick jelly.
+- Use the **same picture as `start_image` and `end_image`** and write „always faces the camera, front view, sways very gently“. A pendant
+  asked to turn shows an invented solid side; the real Капка has windows there.
+- Never write flash, fire, sparkle, glow. Facets changing with the sway are added locally.
+- Play the 24 fps clip at 30 fps: the water becomes thin and quick with no new frames.
