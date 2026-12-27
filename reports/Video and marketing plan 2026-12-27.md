@@ -3,6 +3,11 @@
 27 December 2026. Research through Firecrawl (about 100 of the month's free credits). Transcripts read, videos not watched.
 Builds on `Six second videos that sell.md`, `Making hands and jewellery look real.md`, `Ben Heath ads method.md`.
 
+> **Changed the same day (owner):** the 3D models of most pieces are not available, 40–50 minutes and about 150 credits a clip are too
+> much, and no AI label is used. So the Blender method, the 150-credit limit, the related next steps and the label section below are
+> **no longer the plan**. The way we work now: `AI model test 2026-12-27.md` and `photography/prompts/05-social-and-video.md`.
+> The numbers, the marketing and the ads parts stay valid.
+
 ## In short
 
 1. **We have asked the AI to draw the jewel. We should give it the jewel.** Blender is already on this computer and the atelier
