@@ -8,6 +8,13 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-27: customer account menu in Bulgarian; check for English words
+
+Owner: "why in the menu the things are in english fix that and see if there are other things in english".
+- Shopify, Content > Menus > Customer account main menu: „Orders, Profile“ renamed „Поръчки, Профил“. Way back: type the old names there. The English version will need „Orders“ / „Profile“ as translations.
+- Checked on the main theme preview: 273 Bulgarian pages (135 products) scanned, no English menu words. Left: brand names, reviewers' names, and Judge.me words for screen readers.
+- The hidden English version (`/en`, not published) has a half-translated menu („All пръстени“), because `tools/out/english/import-en.csv` is not imported (on hold, owner). No theme file changed.
+
 ## 2026-12-25: English texts for the products, collections and menus (prepared, not imported)
 
 - **`tools/i18n/content_en.py`** holds the English for 137 products, 120 collections, the menus, page names and Google
