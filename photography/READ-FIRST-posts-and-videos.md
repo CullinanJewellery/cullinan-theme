@@ -30,6 +30,9 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
   picture empty, one soft light from one side that falls off into shade, one or two rich materials (satin, lacquer), at most
   three things in the frame, tone-on-tone background, small thin text. What kills it: props that tell a joke, many textures,
   everything lit and sharp the same, bright flat colours, the piece huge in the middle in its shop pose.
+- **Never the same photo or idea with another piece (owner, 27 December).** Every piece or set gets its own idea and its own
+  place. Only the pieces inside one set look alike. The box is for some posts, not for all: Искра and Листопад have it.
+- **A set post shows the whole set**: each piece alone and then all together, in one world made only for that set.
 - The feed belongs together: put the new picture next to the last posts before showing it.
 - The jewellery is the first thing seen; everything else is detail.
 - Short text only when it does a job (a question, "swipe"). Small and elegant, never big. Added by us, not drawn by the AI.
@@ -69,6 +72,7 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 
 | Rejected | Why |
 |---|---|
+| Луна earrings lying in the satin box | badly placed (turned sideways, claws in front of the pearl), the gold did not look good, the same box idea again |
 | Pendant on a twig | looks like the cheapest AI, empty, no reason to buy |
 | Ring in a banitsa with lucky slips | childish, food and jewellery do not go together |
 | Pearls in an oyster shell on the beach | rough and dirty round the piece, a cliche |
