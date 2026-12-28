@@ -200,7 +200,7 @@ html.cja footer.footer .cj-footer-brand__mark { filter: brightness(0) invert(1);
 @media screen and (max-width: 749px) {
   .cja-section { font-size: 1.6rem; }
   /* Headline, ring, choices, price and button inside the first screen: bar 3, header 6, words under the ring 12. */
-  .cja-stage__ground { --h: clamp(42rem, calc(100svh - 21.5rem), 58rem); --s: calc((var(--h) - 28vw) * 1.1); height: auto; }
+  .cja-stage__ground { --h: clamp(42rem, calc(100svh - 21.5rem), min(58rem, 135vw)); --s: calc((var(--h) - 28vw) * 1.1); height: auto; }
   .cja-stage__words { display: block; height: auto; }
   html.cja .cja-stage__heading { height: var(--h); padding-top: 1.4rem; font-size: 14.2vw; }
   .cja-stage__text { display: none; }
