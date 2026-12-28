@@ -8,6 +8,23 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-28 (test theme only) Home page rebuilt the way the big brands do it
+
+- **Owner:** "the color changing is bad it look cheap look how the bigbrands are doing everything". The page-colour
+  change (idea A's stone choice recoloured the header, stage, reviews and footer) was ours, not the brands'; removed.
+- **Looked at live, computer and phone:** Tiffany, Van Cleef & Arpels, Pomellato, Boucheron, Ole Lynggaard (Messika's
+  start page did not open). All of them: a white page whose colours never change; one worn close-up from edge to edge
+  first, a white header over it, one line, one small button; serif headings of 24–32px (30px on Van Cleef's phone page);
+  links in small spaced capitals 12–13px; categories as equal quiet photos; two large photos side by side; prices
+  small and grey; colour only from the photos; one signature colour in a thin bar.
+- **Now, in order:** worn „Луна – висулка“ (`cj-a-hero`) with four short buying lines; six kinds as quiet squares;
+  „Дантела“ and „Магнолия“ large (`cj-a-duo`); eight selected pieces that slide; „Кой цвят е вашият?“ (six stones, three
+  golds, changes only the ring, price and link); the stones on white; „Създайте своето бижу“ and the atelier
+  (`cj-a-split`); collections; reviews. Headings Cormorant Garamond (from Google for the test), everything else Jost.
+- The hero is NOT the glove picture the owner liked, because its ring „Перла“ is not in the shop yet.
+- „-9%“ is hidden on this page's cards; the old price stays crossed out. Prices themselves are unchanged.
+- **Way back** to the first version of idea A: `git checkout d3bb5172 -- assets sections templates/index.json layout/theme.liquid`.
+
 ## 2026-12-28 (later): TEST THEME ONLY: home page A, every size in % of the screen
 
 Owner: "fix the sizes", then "work in % for the sizes not in px".
