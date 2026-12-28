@@ -54,8 +54,8 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
   must be the biggest, the earrings between, the pendant the smallest; 15 Заедно good. **Look-alike pictures are posted next to each other.**
 - 12 Жар in the snow and 13 Дантела were scheduled by mistake from the first answer and moved to **Drafts** (not deleted). No yes for them.
 - Not commented on: 3, 4, 5 (Капка).
-- Made on 28 Dec, waiting for the owner: `Комплект Слънчоглед - слънце 2026-12-28 (чака одобрение)` (ring, earrings, pendant; bracelet from
-  before) and the corrected `4 комплект.jpg` in the Листопад box folder.
+- **Слънчоглед set approved (28 Dec):** `Комплект Слънчоглед - слънце 2026-12-28 (чака одобрение)`; not scheduled yet. Листопад: the pendant alone made
+  smaller and the pictures zoomed (owner: pieces look big because of the camera, never because they are big next to the box); waiting for the OK.
 - Instagram takes 4:5 (1440 x 1800); our 3:4 pictures are cropped locally into `За публикуване януари 2027 (4x5)` before the upload.
 
 ## 3. Files that matter
