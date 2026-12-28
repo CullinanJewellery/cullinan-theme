@@ -32,7 +32,7 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 | 8 Jan | Луна 2, pendant (7) |
 | 9 Jan | Луна 3, earrings (8) |
 | 10 Jan | Луна 4, the set (9) |
-| from 11 Jan | **nothing planned**; proposed: Листопад set 11 Jan, Заедно 12 Jan, then Слънчоглед (wait for the owner's yes) |
+| from 11 Jan | **nothing scheduled; proposed for the phone grid, wait for the owner's yes:** Листопад 11 pendant, 12 earrings, 13 ring, 14 set; 15 Заедно; Слънчоглед (rose wall, silver first) 16 bracelet, 17 pendant, 18 earrings, 19 ring. **Also swap Луна: the set to 7 Jan, the ring to 10 Jan** |
 
 - The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
