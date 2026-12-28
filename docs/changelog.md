@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-28 — test theme: the owner's collection and product pages back
+
+The owner did not like the new collection and product pages below either: "maybe what i need are things that are missing",
+that is help to choose, to ask and to feel sure, not another look. Both pages are as before `23cd55ed`. Way back to the
+new ones: `8d21d5c5`.
+
 ## 2026-12-28 — test theme: the owner's home page back, new collection and product pages
 
 - **Home page:** the owner saw both of my home pages and said "i like mine better", so their own one is back unchanged

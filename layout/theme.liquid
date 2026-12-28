@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="js{% if template.name == 'product' or template.name == 'collection' %} cjn{% endif %}" lang="{{ request.locale.iso_code }}">
+<html class="js" lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -350,7 +350,6 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'crown.css' | asset_url | stylesheet_tag }}
-    {%- if template.name == 'product' or template.name == 'collection' -%}{{ 'cj-n.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {%- if request.path contains '/policies/' or page.handle == 'въпроси-и-отговори' -%}{{ 'cj-policy.css' | asset_url | stylesheet_tag }}{%- endif -%}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 

@@ -94,7 +94,7 @@
               type="button"
               class="cj-filter-bar__toggle"
               aria-controls="main-collection-filters"
-              aria-expanded="false"
+              aria-expanded="true"
               data-cj-filter-toggle
             >
               <span class="cj-filter-bar__hide">{{ 'cullinan.ui.hide_filters' | t }}</span>
@@ -192,7 +192,7 @@
         </div>
       {%- endif -%}
 
-      <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width cj-filters-hidden{% endif %}">
+      <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
         {{ 'component-facets.css' | asset_url | stylesheet_tag }}
         <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
         {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
@@ -428,9 +428,6 @@
                   {%- assign skip_card_product_styles = true -%}
                   {%- assign cj_n = cj_n | plus: 1 -%}
                   {%- if cj_extras -%}
-                    {%- if cj_n == 2 and cj_total > 5 and cj_active == 0 and cj_sets_page == false -%}
-                      {%- render 'cj-n-worn', products: collection.products -%}
-                    {%- endif -%}
                     {%- if cj_n == 4 and cj_total > 4 -%}
                       {%- render 'cj-collection-extras', part: 'trust' -%}
                     {%- elsif cj_n == 12 and cj_total > 12 -%}

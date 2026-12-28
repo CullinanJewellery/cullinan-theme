@@ -95,11 +95,7 @@
       assign cj_stone_colour = '#596f81'
   endcase
 -%}
-{%- comment -%} 2026-12-28, test theme: the home page's photo of this kind beside the words (cj-n.css). {%- endcomment -%}
-{%- capture cjn_photo -%}{%- if cj_hero_image == blank -%}{%- render 'cj-n-hero-photo', handle: collection.handle -%}{%- endif -%}{%- endcapture -%}
-{%- assign cjn_photo = cjn_photo | strip -%}
-<div{% if cj_stone_colour != blank %} style="--cj-stone-colour: {{ cj_stone_colour }};"{% endif %} class="collection-hero{% if cjn_photo != blank %} cjn-hero{% endif %}{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %}{% if cj_hero_image != blank %} cj-hero--image{% endif %}{% if cj_is_zodiac %} cj-hero--zodiac{% endif %} color-{{ section.settings.color_scheme }} gradient">
-  {{ cjn_photo }}
+<div{% if cj_stone_colour != blank %} style="--cj-stone-colour: {{ cj_stone_colour }};"{% endif %} class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %}{% if cj_hero_image != blank %} cj-hero--image{% endif %}{% if cj_is_zodiac %} cj-hero--zodiac{% endif %} color-{{ section.settings.color_scheme }} gradient">
   {%- if cj_hero_image != blank -%}
     {{
       cj_hero_image
