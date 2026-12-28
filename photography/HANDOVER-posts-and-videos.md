@@ -12,37 +12,43 @@ idea, I make the best version of it. The piece is always exactly ours.
 
 ## 2. Where we are
 
-**Wait for a clear yes for each post.** The five posts of 6 to 10 January have it (28 Dec).
+**Wait for a clear yes for each post.** Everything in the table below has it (28 Dec).
 
-Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec, evening):
+Scheduled with the owner's yes of 28 Dec („Yes, schedule them“; Instagram only, 20:00, no paid boost; the whole list read again in Business Suite the same evening):
 
 | Day | Post |
 |---|---|
 | 28 Dec | червен конец |
-| 29 Dec | Вечност 2, пръстен |
-| 30 Dec | Детелина reel |
-| 31 Dec | пръстен на ръка |
-| 1 Jan | Вечност 3, обеци |
-| 2 Jan | Послание |
-| 3 Jan | Колибри |
-| 4 Jan | Вечност 4, комплект |
-| 5 Jan | Перла, ring on the glove (scheduled 28 Dec with the owner's yes) |
-| 6 Jan | Магнолия earrings in the flower (sheet number 11) |
-| 7 Jan | Луна 1, ring in the circle of light (6) |
-| 8 Jan | Луна 2, pendant (7) |
-| 9 Jan | Луна 3, earrings (8) |
-| 10 Jan | Луна 4, the set (9) |
-| from 11 Jan | **nothing scheduled**; the chosen order for 2 to 19 January is below the table |
+| 29 Dec | Вечност ring |
+| 30 Dec | Вечност set |
+| 31 Dec | ring on a hand |
+| 1 Jan | Вечност earrings |
+| 2 Jan | Листопад pendant (yellow, white, rose) |
+| 3 Jan | Заедно, two-band ring (rose, yellow, white) |
+| 4 Jan | Листопад set (yellow, white, rose) |
+| 5 Jan | Листопад earrings (yellow, white, rose) |
+| 6 Jan | Послание, engraved pendant |
+| 7 Jan | Листопад ring (yellow, white, rose) |
+| 8 Jan | Детелина reel |
+| 9 Jan | Луна pendant |
+| 10 Jan | Магнолия earrings |
+| 11 Jan | Луна set |
+| 12 Jan | Луна earrings |
+| 13 Jan | Луна ring |
+| 14 Jan | Слънчоглед pendant (yellow, silver, white, rose) |
+| 15 Jan | Перла, ring on the glove |
+| 16 Jan | Слънчоглед bracelet (same four metals) |
+| 17 Jan | Слънчоглед earrings (same four metals) |
+| 18 Jan | Колибри |
+| 19 Jan | Слънчоглед ring (same four metals) |
+| from 20 Jan | **nothing scheduled** |
 
 - The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
   The nine separate Facebook posts are drafts.
-- **Page order chosen by the owner (28 Dec: „the previous positioning was better, I hope it will be like that in the page“);** last yes for the
-  scheduling still to come. Like the big brands (seen live: Tiffany, Cartier, Van Cleef, Pomellato, Ole Lynggaard, Messika, Mejuri): jewellery left and
-  right, a person wearing it in the middle. Everything yellow gold first; only Заедно (single ring) starts in another metal: **rose gold** (owner's choice). The other metals follow in the swipe (Слънчоглед: silver second). 20:00, Instagram only; * = already scheduled on
-  another day, must be moved: **30 Dec Вечност 4*** (was 4 Jan; the owner swapped it with the clover video, do this one first), 2 Jan Листопад pendant, 3 Заедно (rose), 4 Листопад set, 5 earrings, 6 Послание*, 7 Листопад ring, 8 Детелина reel* (was 30 Dec),
-  9 Луна pendant*, 10 Магнолия*, 11 Луна set*, 12 earrings*, 13 ring*, 14 Слънчоглед pendant, 15 Перла*, 16 Слънчоглед bracelet, 17 earrings,
-  18 Колибри*, 19 Слънчоглед ring. Texts: `texts.py`; picture of it: `final-swap.jpg` in „Как изглежда Instagram на телефон 2026-12-28“. Искра is not in this order.
+- **Page order chosen by the owner (28 Dec: „the previous positioning was better, I hope it will be like that in the page“);** **all scheduled on 28 Dec, see the table.** Like the big brands (seen live: Tiffany, Cartier, Van Cleef, Pomellato, Ole Lynggaard, Messika, Mejuri): jewellery left and
+  right, a person wearing it in the middle. Everything yellow gold first; only Заедно (single ring) starts in another metal: **rose gold** (owner's choice). The other metals follow in the swipe (Слънчоглед: silver second).
+  Texts: `texts.py`; picture of it: `final-swap.jpg` in „Как изглежда Instagram на телефон 2026-12-28“. Искра is not in this order.
   Pictures changed 28 Dec at the owner's wish: no words on the Листопад pendant; „Винаги заедно“ (owner chose it from a list; lettering Great Vibes, 132 px, chosen by the owner 28 Dec; Prata was "bad") on Заедно instead of „Кой е твоят човек?“ (old ones in
   „стари (с предишния надпис)“; scripts `detext.py`, `lettering.py`, `ringfinal.py`).
 - Copies of the angel post on Threads and Pinterest are parked on 22 Jan 2027; the owner decides.
@@ -54,7 +60,7 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
   type the text, close the hashtag list, then the date; answer „Maybe later“ to the paid boost.
 
 **State of the older pictures (28 Dec):**
-- **Good:** Перла on the glove (5 Jan) and **Искра on the box with the ribbon**. The owner first rejected Искра by name, then saw the picture:
+- **Good:** Перла on the glove (15 Jan) and **Искра on the box with the ribbon**. The owner first rejected Искра by name, then saw the picture:
   „this one is good sorry“. They do not know the pieces by name: **always show the picture when asking about it.**
 - **Not good:** Зора with the bottle, Цвят on the ear, the Капка video (no new one).
 - **The owner's answer to the numbered sheet (28 Dec, corrected; the first answer had the wrong numbers):** 6 to 9 Луна good, schedule one after
@@ -62,14 +68,14 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
   must be the biggest, the earrings between, the pendant the smallest; 15 Заедно good. **Look-alike pictures are posted next to each other.**
 - 12 Жар in the snow and 13 Дантела were scheduled by mistake from the first answer and moved to **Drafts** (not deleted). No yes for them.
 - Not commented on: 3, 4, 5 (Капка).
-- **Слънчоглед set approved (28 Dec):** `Комплект Слънчоглед - слънце 2026-12-28 (чака одобрение)`; not scheduled yet. Листопад: the pendant alone made
-  smaller and the pictures zoomed (owner: pieces look big because of the camera, never because they are big next to the box); waiting for the OK.
+- **Слънчоглед set approved (28 Dec):** `Комплект Слънчоглед - слънце 2026-12-28 (чака одобрение)`; scheduled 14, 16, 17 and 19 Jan. Листопад: the pendant alone made
+  smaller and the pictures zoomed (owner: pieces look big because of the camera, never because they are big next to the box); approved and scheduled.
 - **Слънчоглед is also made in silver (owner, 28 Dec: they always make it in this colour):** its posts must show silver (with patina, dark grooves, like the shop photo)
   and say so in the text. The owner also asked whether the blue wall suits the page: tests on dusty rose, with the silver pictures, are in the set folder,
-  `сребро и розов фон (проба)`; **the owner chose rose**; the 16 finished pictures (silver first, then yellow, white, rose gold) are in `розов фон - готови`, checked for spots; wait for the yes, then schedule 16 to 19 January.
+  `сребро и розов фон (проба)`; **the owner chose rose**; the 16 finished pictures (silver first, then yellow, white, rose gold) are in `розов фон - готови`, checked for spots and scheduled (yellow first in each post).
 - **Pictures in all three golds (owner, 28 Dec: „we didn't make them in different colors“):** the nine pictures of Листопад, Заедно and Слънчоглед
-  exist in yellow, white and rose, folders `три цвята злато`. Proposed: one swipe post per picture (yellow, white, rose), 11 to 19 January.
-  Nothing of this is scheduled; the owner stopped the scheduling to add the colours. The posts of 6 to 10 January are yellow only.
+  exist in yellow, white and rose, folders `три цвята злато`. One swipe post per picture, all scheduled
+  (table above). The Луна posts are yellow only.
 - Instagram takes 4:5 (1440 x 1800); our 3:4 pictures are cropped locally into `За публикуване януари 2027 (4x5)` before the upload.
 
 ## 3. Files that matter
