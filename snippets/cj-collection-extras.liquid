@@ -51,30 +51,42 @@
 -%}
 {%- case part -%}
   {%- when 'trust' or 'quality' -%}
+    {%- comment -%}
+      2026-12-28 (owner: "make them look far better"): our own photo, a title and the four facts as a plain list, in
+      place of the framed tile with icons. Styles in assets/cj-filters.css. Way back: git before this date.
+    {%- endcomment -%}
     <li class="grid__item cj-tile cj-tile--{{ part }}">
-      <div class="cj-tile__inner">
-        <span class="cj-tile__ornament" aria-hidden="true"></span>
-        {%- if part == 'trust' -%}
-          <p class="cj-tile__title">{{ 'cullinan.ui.order_2' | t }}<br>{{ 'cullinan.ui.with_confidence' | t }}</p>
-          <ul class="cj-tile__list" role="list">
-            <li class="cj-tile__item">{{ cj_i_cert }}<span>{{ 'cullinan.ui.a_certificate_for_every_piece' | t }}</span></li>
-            <li class="cj-tile__item">{{ cj_i_return }}<span>{{ 'cullinan.ui.14_days_to_return_or_exchange' | t }}</span></li>
-            <li class="cj-tile__item">{{ cj_i_open }}<span>{{ 'cullinan.ui.look_and_try_before_you_pay' | t }}</span></li>
-            <li class="cj-tile__item">{{ cj_i_shield }}<span>{{ 'cullinan.ui.a_warranty_for_every_piece' | t }}</span></li>
-          </ul>
-        {%- else -%}
-          <p class="cj-tile__title">{{ 'cullinan.ui.quality_in' | t }}<br>{{ 'cullinan.ui.every_detail' | t }}</p>
-          <ul class="cj-tile__list" role="list">
-            <li class="cj-tile__item">{{ cj_i_gold }}<span>{{ 'cullinan.ui.14k_and_18k_gold_925_silver' | t }}</span></li>
-            <li class="cj-tile__item">{{ cj_i_gem }}<span>{{ 'cullinan.ui.stones_assessed_by_a_specialist_qualified_at' | t }}</span></li>
-            {%- if cj_chain -%}
-              <li class="cj-tile__item">{{ cj_i_shield }}<span>{{ 'cullinan.ui.hallmarked_585_2' | t }}</span></li>
-            {%- else -%}
-              <li class="cj-tile__item">{{ cj_i_hand }}<span>{{ 'cullinan.ui.handmade_since_1991' | t }}</span></li>
-            {%- endif -%}
-            <li class="cj-tile__item">{{ cj_i_box }}<span>{{ 'cullinan.ui.every_piece_arrives_in_a_box' | t }}</span></li>
-          </ul>
-        {%- endif -%}
+      <div class="cj-card">
+        <div class="cj-card__photo">
+          {%- if part == 'trust' -%}
+            <img src="{{ 'cj-tile-box.jpg' | asset_url }}" width="1000" height="857" loading="lazy" alt="">
+          {%- else -%}
+            <img src="{{ 'cj-tile-atelier.jpg' | asset_url }}" width="1000" height="1000" loading="lazy" alt="">
+          {%- endif -%}
+        </div>
+        <div class="cj-card__text">
+          {%- if part == 'trust' -%}
+            <p class="cj-card__title">{{ 'cullinan.ui.order_2' | t }}<br>{{ 'cullinan.ui.with_confidence' | t }}</p>
+            <ul class="cj-card__list" role="list">
+              <li>{{ 'cullinan.ui.a_certificate_for_every_piece' | t }}</li>
+              <li>{{ 'cullinan.ui.14_days_to_return_or_exchange' | t }}</li>
+              <li>{{ 'cullinan.ui.look_and_try_before_you_pay' | t }}</li>
+              <li>{{ 'cullinan.ui.a_warranty_for_every_piece' | t }}</li>
+            </ul>
+          {%- else -%}
+            <p class="cj-card__title">{{ 'cullinan.ui.quality_in' | t }}<br>{{ 'cullinan.ui.every_detail' | t }}</p>
+            <ul class="cj-card__list" role="list">
+              <li>{{ 'cullinan.ui.14k_and_18k_gold_925_silver' | t }}</li>
+              <li>{{ 'cullinan.ui.stones_assessed_by_a_specialist_qualified_at' | t }}</li>
+              {%- if cj_chain -%}
+                <li>{{ 'cullinan.ui.hallmarked_585_2' | t }}</li>
+              {%- else -%}
+                <li>{{ 'cullinan.ui.handmade_since_1991' | t }}</li>
+              {%- endif -%}
+              <li>{{ 'cullinan.ui.every_piece_arrives_in_a_box' | t }}</li>
+            </ul>
+          {%- endif -%}
+        </div>
       </div>
     </li>
   {%- when 'choice' -%}

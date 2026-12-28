@@ -1,0 +1,47 @@
+{%- comment -%}
+  The chosen filters above the pieces, each removable, and „Изчисти всички“. Inside #ProductGridContainer, so
+  assets/facets.js redraws it with the pieces. Draws nothing when no filter is chosen.
+
+  Accepts:
+  - results: {Object} Collection or Search object
+  - clear_url: {String} this page without filters
+
+  Usage:
+  {% render 'cj-filter-chips', results: collection, clear_url: collection.url %}
+{%- endcomment -%}
+{%- capture cj_chips -%}
+  {%- for filter in results.filters -%}
+    {%- for value in filter.active_values -%}
+      <li>
+        <facet-remove>
+          <a href="{{ value.url_to_remove }}" class="cj-fx__chip">
+            {%- if filter.type == 'boolean' -%}{%- render 'cj-say', text: filter.label -%}{%- else -%}{%- render 'cj-say', text: value.label -%}{%- endif -%}
+            <span class="cj-fx__x" aria-hidden="true"></span>
+            <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+          </a>
+        </facet-remove>
+      </li>
+    {%- endfor -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+        <li>
+          <facet-remove>
+            <a href="{{ filter.url_to_remove }}" class="cj-fx__chip">
+              {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} – {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }}
+              <span class="cj-fx__x" aria-hidden="true"></span>
+              <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+            </a>
+          </facet-remove>
+        </li>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cj_chips contains '<li>' -%}
+  <div class="cj-fx__chosen">
+    <ul class="list-unstyled" role="list">
+      {{ cj_chips }}
+    </ul>
+    <facet-remove class="cj-fx__clearall"><a href="{{ clear_url }}">{{ 'products.facets.clear_all' | t }}</a></facet-remove>
+  </div>
+{%- endif -%}

@@ -1,0 +1,182 @@
+{%- comment -%}
+  Filters and sorting (2026-12-28, owner: "the filters … can we redesign them, i want them to look far better", computer
+  and phone). Replaces snippets/facets.liquid on the collection and search pages; that file is kept as the way back.
+
+  - Computer and tablet: one calm row. Each filter is a word; it opens a white card under it (gold and stones as
+    pictures, kinds and sizes as boxes, price as a slider). At the right the number of pieces and the sorting.
+  - Phone: „Филтри“ and „Сортиране“ side by side; „Филтри“ opens one sheet with every choice on it, no second screens.
+  - What is chosen shows as removable chips above the pieces (snippets/cj-filter-chips.liquid).
+
+  Filtering itself is still Dawn's (assets/facets.js); the ids, .js-filter, .facets__summary, .facets-wrap and
+  .mobile-facets__* names below are the ones it looks for. Look: assets/cj-filters.css. Script: assets/cj-filters.js.
+
+  Accepts:
+  - results: {Object} Collection or Search object
+
+  Usage:
+  {% render 'cj-filters', results: collection %}
+{%- endcomment -%}
+{{ 'cj-filters.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collection-filters.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'cj-filters.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign cj_total = results.products_count | default: results.results_count
+  if results.url
+    assign cj_clear_url = results.url
+    if results.sort_by != blank and results.sort_by != results.default_sort_by
+      assign cj_clear_url = cj_clear_url | append: '?sort_by=' | append: results.sort_by
+    endif
+  else
+    assign cj_clear_url = '?q=' | append: results.terms | url_escape | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  endif
+  assign cj_active = 0
+  for filter in results.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign cj_active = cj_active | plus: 1
+      endif
+    else
+      assign cj_active = cj_active | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+{%- capture cj_count -%}
+  {%- if results.results_count -%}
+    {{ 'products.facets.product_count_simple' | t: count: results.results_count }}
+  {%- elsif results.products_count == results.all_products_count -%}
+    {{ 'products.facets.product_count_simple' | t: count: results.products_count }}
+  {%- else -%}
+    {{ 'products.facets.product_count' | t: product_count: results.products_count, count: results.all_products_count }}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture cj_hidden -%}
+  {%- if results.current_vendor or results.current_type -%}
+    <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
+  {%- endif -%}
+  {%- if results.terms -%}
+    <input type="hidden" name="q" value="{{ results.terms | escape }}">
+    <input name="options[prefix]" type="hidden" value="last">
+  {%- endif -%}
+{%- endcapture -%}
+
+<div
+  class="facets-container cj-fx__root"
+  data-collection-id="{{ results.id }}"
+  data-collection-handle="{{ results.handle }}"
+  data-template="{{ template.name }}"
+>
+  <facet-filters-form class="cj-fx__desk small-hide">
+    <form id="FacetFiltersForm" class="cj-fx__row">
+      {{ cj_hidden }}
+      <h2 class="visually-hidden" id="verticalTitle" tabindex="-1">{{ 'products.facets.filter_by_label' | t }}</h2>
+      <div id="FacetsWrapperDesktop" class="cj-fx__filters">
+        {%- render 'cj-filter-groups', results: results, where: 'desk', section: section -%}
+      </div>
+      <div class="cj-fx__end">
+        <span class="cj-fx__count" id="ProductCountDesktop" role="status">{{ cj_count }}</span>
+        <div class="cj-fx__sort" data-cj-sort>
+          <button type="button" class="cj-fx__word" aria-expanded="false" aria-controls="CjSortPanel" data-cj-sort-toggle>
+            {{ 'products.facets.sort_button' | t }}
+            <span class="cj-fx__arrow" aria-hidden="true"></span>
+          </button>
+          <ul class="cj-fx__sortlist list-unstyled" id="CjSortPanel" role="list" hidden>
+            {%- for option in results.sort_options -%}
+              <li>
+                <button
+                  type="button"
+                  data-cj-sort-value="{{ option.value | escape }}"
+                  aria-pressed="{% if option.value == sort_by %}true{% else %}false{% endif %}"
+                >
+                  {{- option.name | escape -}}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        <select name="sort_by" id="SortBy" hidden aria-label="{{ 'products.facets.sort_button' | t }}">
+          {%- for option in results.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>
+              {{- option.name | escape -}}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </form>
+  </facet-filters-form>
+
+  <menu-drawer class="mobile-facets__wrapper cj-fx__phone medium-hide large-up-hide" data-breakpoint="mobile">
+    <details class="mobile-facets__disclosure disclosure-has-popup">
+      <summary class="mobile-facets__open-wrapper">
+        <span class="mobile-facets__open">
+          <span class="cj-fx__lines" aria-hidden="true"></span>
+          <span>{{ 'cullinan.ui.filters' | t }}</span>
+          <span class="cj-fx__badge" data-cj-filter-count{% if cj_active == 0 %} hidden{% endif %}>
+            <span aria-hidden="true">{{ cj_active }}</span>
+            <span class="visually-hidden">{{ 'cullinan.ui.selected' | t }} {{ cj_active }}</span>
+          </span>
+        </span>
+        <span tabindex="0" class="mobile-facets__close" role="button" aria-label="{{ 'accessibility.close' | t }}">
+          <span class="svg-wrapper">{{- 'icon-close.svg' | inline_asset_content -}}</span>
+        </span>
+      </summary>
+      <facet-filters-form>
+        <form id="FacetFiltersFormMobile" class="mobile-facets">
+          <div class="mobile-facets__inner">
+            <div class="mobile-facets__header">
+              <h2 class="cj-fx__title">{{ 'cullinan.ui.filters' | t }}</h2>
+              <p class="mobile-facets__count">{{ cj_count }}</p>
+            </div>
+            <div id="FacetsWrapperMobile" class="cj-fx__sheet">
+              {%- render 'cj-filter-groups', results: results, where: 'phone', section: section -%}
+            </div>
+            <div class="cj-fx__foot">
+              <button type="button" class="cj-fx__show" onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()">
+                {{ 'cullinan.ui.show_results' | t }}
+                (<span data-cj-result-count>{{ cj_total }}</span>)
+              </button>
+              <facet-remove class="cj-fx__clearall">
+                <a href="{{ cj_clear_url }}"{% if results.url %} data-cj-clear{% endif %}>{{ 'products.facets.clear_all' | t }}</a>
+              </facet-remove>
+            </div>
+            <select name="sort_by" id="SortBy-mobile" hidden aria-label="{{ 'products.facets.sort_button' | t }}">
+              {%- for option in results.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>
+                  {{- option.name | escape -}}
+                </option>
+              {%- endfor -%}
+            </select>
+            {{ cj_hidden }}
+          </div>
+        </form>
+      </facet-filters-form>
+    </details>
+  </menu-drawer>
+
+  {%- comment -%} The phone's own list opens over this button; assets/collection-filters.js passes the choice on. {%- endcomment -%}
+  <div class="cj-fx__phonesort medium-hide large-up-hide">
+    <span aria-hidden="true">
+      {{- 'products.facets.sort_button' | t -}}
+      <span class="cj-fx__arrow"></span>
+    </span>
+    <label class="visually-hidden" for="SortBy-bar">{{ 'products.facets.sort_button' | t }}</label>
+    <select id="SortBy-bar" data-cj-sort-bar data-default="{{ results.default_sort_by | escape }}">
+      {%- for option in results.sort_options -%}
+        <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>
+          {{- option.name | escape -}}
+        </option>
+      {%- endfor -%}
+    </select>
+  </div>
+
+  <p class="cj-fx__phonecount medium-hide large-up-hide" role="status">
+    <span
+      id="ProductCount"
+      data-product-count="{{ cj_total }}"
+      data-total-count="{{ results.all_products_count | default: cj_total }}"
+    >
+      {{- cj_count -}}
+    </span>
+  </p>
+</div>

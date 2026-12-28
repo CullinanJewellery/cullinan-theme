@@ -1,0 +1,1041 @@
+/* Filters and sorting (snippets/cj-filters.liquid) and the two cards in the grid (snippets/cj-collection-extras.liquid),
+   2026-12-28. Sizes are rem, which follows the width of the screen (layout/theme.liquid). `html body` because
+   component-facets.css and crown.css carry older rules for the same names. */
+
+.cj-fx {
+  --ink: #2a1e1a;
+  --soft: #6f625c;
+  --line: #e6deda;
+  --blush: #f2e4de;
+  color: var(--ink);
+}
+
+html body .cj-fx .cj-fx__root {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.cj-fx [hidden] {
+  display: none !important;
+}
+
+.cj-fx button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cj-fx :is(summary, button, a):focus-visible {
+  outline: 0.2rem solid var(--ink);
+  outline-offset: 0.3rem;
+  box-shadow: none;
+}
+
+.cj-fx__arrow {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin: -0.3rem 0 0 0.2rem;
+  border: solid currentColor;
+  border-width: 0 0.12rem 0.12rem 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease, margin 0.25s ease;
+}
+
+.cj-fx__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ---- the choices, the same on computer and phone ---- */
+html body .cj-fx .cj-fx__set {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html body .cj-fx .cj-fx__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+html body .cj-fx :is(.cj-fx__list--metal, .cj-fx__list--stone) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+
+html body .cj-fx .cj-fx__list--size {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.8rem;
+}
+
+.cj-fx__opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+html body .cj-fx .cj-fx__opt input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.cj-fx__name {
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.cj-fx__n {
+  color: var(--soft);
+  font-size: 0.86em;
+}
+
+:is(.cj-fx__list--metal, .cj-fx__list--stone) .cj-fx__opt {
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+:is(.cj-fx__list--metal, .cj-fx__list--stone) .cj-fx__name {
+  text-wrap: balance;
+}
+
+.cj-fx__dot {
+  position: relative;
+  display: block;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.4rem #fff, 0 0 0 0.5rem transparent;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cj-fx__dot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cj-fx__mix img {
+  position: absolute;
+  width: 54%;
+  height: 54%;
+}
+
+.cj-fx__mix img:nth-child(1) { top: 0; left: 23%; }
+.cj-fx__mix img:nth-child(2) { bottom: 4%; left: 0; }
+.cj-fx__mix img:nth-child(3) { bottom: 4%; right: 0; }
+
+.cj-fx__opt:hover .cj-fx__dot {
+  box-shadow: 0 0 0 0.4rem #fff, 0 0 0 0.5rem #b9aaa2;
+}
+
+.cj-fx__opt input:checked ~ .cj-fx__dot {
+  box-shadow: 0 0 0 0.4rem #fff, 0 0 0 0.6rem var(--ink);
+}
+
+.cj-fx__opt input:checked ~ .cj-fx__name {
+  font-weight: 500;
+}
+
+.cj-fx__opt input:focus-visible ~ :is(.cj-fx__dot, .cj-fx__name, .cj-fx__switch) {
+  outline: 0.2rem solid var(--ink);
+  outline-offset: 0.7rem;
+}
+
+:is(.cj-fx__list--box, .cj-fx__list--size) .cj-fx__name {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 0.1rem solid var(--line);
+  background: #fff;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+:is(.cj-fx__list--box, .cj-fx__list--size) .cj-fx__opt:hover .cj-fx__name {
+  border-color: var(--ink);
+}
+
+.cj-fx__list--size .cj-fx__name {
+  padding-inline: 0.4rem;
+}
+
+.cj-fx__list--size .cj-fx__n {
+  display: none;
+}
+
+:is(.cj-fx__list--box, .cj-fx__list--size) input:checked ~ .cj-fx__name {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 400;
+}
+
+:is(.cj-fx__list--box, .cj-fx__list--size) input:checked ~ .cj-fx__name .cj-fx__n {
+  color: inherit;
+}
+
+:is(.cj-fx__list--box, .cj-fx__list--size) input:focus-visible ~ .cj-fx__name {
+  outline-offset: 0.2rem;
+}
+
+.cj-fx__switch {
+  position: relative;
+  flex: none;
+  width: 4rem;
+  height: 2.2rem;
+  border-radius: 1.1rem;
+  background: #cfc4be;
+  transition: background-color 0.2s ease;
+}
+
+.cj-fx__switch::after {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+input:checked ~ .cj-fx__switch {
+  background: var(--ink);
+}
+
+input:checked ~ .cj-fx__switch::after {
+  transform: translateX(1.8rem);
+}
+
+.cj-fx__opt input:focus-visible ~ .cj-fx__switch {
+  outline-offset: 0.2rem;
+}
+
+.cj-fx__opt input:focus-visible ~ .cj-fx__name:has(~ .cj-fx__switch) {
+  outline: 0;
+}
+
+/* price */
+.cj-fx__price {
+  display: block;
+}
+
+html body .cj-fx .cj-fx__amount {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.cj-fx__track {
+  position: relative;
+  height: 3.2rem;
+  margin: 0 0 1.6rem;
+}
+
+.cj-fx__track::before,
+.cj-fx__fill {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.1rem);
+  left: 0;
+  right: 0;
+  height: 0.2rem;
+  background: var(--line);
+}
+
+.cj-fx__fill {
+  background: var(--ink);
+}
+
+html body .cj-fx .cj-fx__track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.cj-fx__track input::-webkit-slider-thumb {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0.2rem solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: auto;
+  cursor: grab;
+  -webkit-appearance: none;
+}
+
+.cj-fx__track input::-moz-range-thumb {
+  width: 2rem;
+  height: 2rem;
+  border: 0.2rem solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.cj-fx__track input:focus-visible {
+  outline: 0.2rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+html body .cj-fx .cj-fx__fields {
+  display: flex;
+  gap: 1.2rem;
+  padding: 0;
+}
+
+.cj-fx__fields .field-currency {
+  display: none;
+}
+
+html body .cj-fx .cj-fx__fields .field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column-reverse;
+  min-width: 0;
+  margin: 0;
+}
+
+html body .cj-fx .cj-fx__fields .field::before,
+html body .cj-fx .cj-fx__fields .field::after {
+  content: none;
+}
+
+html body .cj-fx .cj-fx__fields .field__label {
+  position: static;
+  margin: 0 0 0.5rem;
+  color: var(--soft);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html body .cj-fx .cj-fx__fields .field__input {
+  height: 4.4rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0 1.4rem;
+  border: 0.1rem solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.6rem;
+}
+
+html body .cj-fx .cj-fx__fields .field__input:focus {
+  border-color: var(--ink);
+  outline: 0;
+}
+
+html body .cj-fx .cj-fx__fields .field__input::placeholder {
+  color: #8c7f79;
+  opacity: 1;
+}
+
+html body .cj-fx .cj-fx__show {
+  min-height: 4.8rem;
+  padding: 0 2.4rem;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+html body .cj-fx .cj-fx__show:hover {
+  background: var(--ink);
+}
+
+.cj-fx facet-remove a:not(.cj-fx__chip) {
+  color: var(--ink);
+  font-size: 1.4rem;
+  text-underline-offset: 0.4rem;
+}
+
+/* the chosen filters above the pieces */
+.cj-fx__chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin: 0 0 2.4rem;
+}
+
+html body .cj-fx .cj-fx__chosen ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+}
+
+.cj-fx__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0 1.4rem;
+  background: var(--blush);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.cj-fx__chip:hover {
+  background: #e9d6cd;
+}
+
+.cj-fx__x {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+}
+
+.cj-fx__x::before,
+.cj-fx__x::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.05rem);
+  left: -10%;
+  width: 120%;
+  height: 0.12rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.cj-fx__x::after {
+  transform: rotate(-45deg);
+}
+
+/* ================= computer and tablet ================= */
+@media screen and (min-width: 750px) {
+  html body .cj-fx {
+    max-width: none;
+    padding: 0 4vw;
+  }
+
+  .cj-fx__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem 3rem;
+    min-height: 8rem;
+  }
+
+  .cj-fx__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 3.2rem;
+  }
+
+  .cj-fx__group,
+  .cj-fx__sort {
+    position: relative;
+  }
+
+  html body .cj-fx .cj-fx__word {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 4.8rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    white-space: nowrap;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .cj-fx__word::-webkit-details-marker {
+    display: none;
+  }
+
+  html body .cj-fx .cj-fx__word:is(:hover, details[open] > *, [aria-expanded='true']) {
+    text-decoration: underline;
+    text-decoration-thickness: 0.1rem;
+    text-underline-offset: 0.7rem;
+  }
+
+  .cj-fx__word .cj-fx__badge {
+    text-decoration: none;
+  }
+
+  details[open] > .cj-fx__word .cj-fx__arrow,
+  .cj-fx__word[aria-expanded='true'] .cj-fx__arrow {
+    margin-top: 0.4rem;
+    transform: rotate(225deg);
+  }
+
+  .cj-fx__card,
+  html body .cj-fx .cj-fx__sortlist {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: -2.8rem;
+    z-index: 6;
+    box-sizing: border-box;
+    margin: 0;
+    background: #fff;
+    box-shadow: 0 2rem 6rem rgba(42, 30, 26, 0.16), 0 0 0 0.1rem rgba(42, 30, 26, 0.06);
+  }
+
+  .cj-fx__card {
+    width: 46rem;
+    max-width: 92vw;
+    padding: 2.8rem;
+    animation: cj-fx-in 0.22s ease both;
+  }
+
+  .cj-fx__card--price {
+    width: 38rem;
+  }
+
+  .cj-fx__card.is-left {
+    right: 0;
+    left: auto;
+  }
+
+  @keyframes cj-fx-in {
+    from { opacity: 0; transform: translateY(-0.8rem); }
+  }
+
+  .cj-fx__cardfoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 2.8rem;
+    padding-top: 2rem;
+    border-top: 0.1rem solid var(--line);
+  }
+
+  html body .cj-fx .cj-fx__sortlist {
+    right: 0;
+    left: auto;
+    width: max-content;
+    padding: 1.4rem 0;
+  }
+
+  html body .cj-fx .cj-fx__sortlist button {
+    display: block;
+    width: 100%;
+    padding: 1rem 2.8rem;
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  html body .cj-fx .cj-fx__sortlist button:hover {
+    background: #f7f2ef;
+  }
+
+  html body .cj-fx .cj-fx__sortlist button[aria-pressed='true'] {
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.5rem;
+  }
+
+  .cj-fx__sortlist button:focus-visible {
+    outline-offset: -0.3rem;
+  }
+
+  .cj-fx__end {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 3.2rem;
+  }
+
+  .cj-fx__count {
+    color: var(--soft);
+    font-size: 1.5rem;
+    white-space: nowrap;
+  }
+
+  .cj-fx__solo .cj-fx__opt {
+    gap: 1.2rem;
+    min-height: 4.8rem;
+  }
+
+  .cj-fx__solo .cj-fx__name {
+    font-size: 1.6rem;
+  }
+
+  .cj-fx__solo .cj-fx__n {
+    display: none;
+  }
+
+  /* The grid: the cards keep the size they had beside the old side column; the room it took holds one more. */
+  html body .cj-fx .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.2rem 2.4vw;
+    margin: 0;
+    padding: 0;
+  }
+
+  html body .cj-fx .product-grid > .grid__item {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  html body .cj-fx .product-grid > .cj-choice {
+    grid-column: 1 / -1;
+  }
+
+  html body .cj-fx .collection.page-width {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+@media screen and (min-width: 750px) and (max-width: 1199px) {
+  .cj-fx__row {
+    align-items: flex-start;
+    padding: 1.6rem 0;
+  }
+
+  .cj-fx__filters {
+    gap: 0 2.4rem;
+  }
+
+  .cj-fx__count {
+    display: none;
+  }
+
+  /* three in a row: the band „Вие избирате“ stands after the 8th piece */
+  html body .cj-fx .product-grid > .cj-choice--wide {
+    display: block;
+  }
+
+  html body .cj-fx .product-grid > .cj-choice--phone {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  html body .cj-fx .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* four in a row: after the 7th, so the row above it is full */
+  html body .cj-fx .product-grid > .cj-choice--wide {
+    display: none;
+  }
+
+  html body .cj-fx .product-grid > .cj-choice--phone {
+    display: block;
+  }
+}
+
+/* ================= phone ================= */
+@media screen and (max-width: 749px) {
+  html body .cj-fx .cj-fx__root {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+    margin: 1.6rem 0;
+  }
+
+  html body .cj-fx .cj-fx__phone {
+    margin: 0;
+  }
+
+  .cj-fx__phone > details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cj-fx__phone .mobile-facets__open-wrapper {
+    display: block;
+    list-style: none;
+  }
+
+  html body .cj-fx .mobile-facets__open,
+  html body .cj-fx .cj-fx__phonesort {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    min-height: 4.8rem;
+    margin: 0;
+    padding: 0 1rem;
+    border: 0.1rem solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  html body .cj-fx .mobile-facets__open > * {
+    margin: 0;
+  }
+
+  .cj-fx__lines,
+  .cj-fx__lines::before,
+  .cj-fx__lines::after {
+    display: block;
+    height: 0.13rem;
+    background: currentColor;
+  }
+
+  .cj-fx__lines {
+    position: relative;
+    width: 1rem;
+  }
+
+  .cj-fx__lines::before,
+  .cj-fx__lines::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cj-fx__lines::before {
+    top: -0.5rem;
+    width: 1.8rem;
+  }
+
+  .cj-fx__lines::after {
+    top: 0.5rem;
+    width: 0.4rem;
+  }
+
+  .cj-fx__phonesort > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  html body .cj-fx .cj-fx__phonesort select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    font-size: 1.6rem;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .cj-fx__phonesort:focus-within {
+    outline: 0.2rem solid var(--ink);
+    outline-offset: 0.2rem;
+  }
+
+  html body .cj-fx .cj-fx__phonecount {
+    grid-column: 1 / -1;
+    margin: 1.4rem 0 0;
+    color: var(--soft);
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .cj-fx__chosen {
+    margin: 0 0 1.6rem;
+  }
+
+  /* the sheet: rises from the bottom, everything on it */
+  html body .cj-fx .mobile-facets__inner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: 92%;
+    margin: 0;
+    border: 0;
+    background: #fff;
+    overflow: hidden;
+    filter: none;
+    transition: transform 0.35s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+
+  html.js body .cj-fx .disclosure-has-popup:not(.menu-opening) .mobile-facets__inner {
+    transform: translateY(102%);
+  }
+
+  html body .cj-fx .menu-opening .mobile-facets__inner {
+    transform: none;
+  }
+
+  html body .cj-fx .mobile-facets__close {
+    top: calc(8% + 1rem);
+    right: 1rem;
+    color: var(--ink);
+  }
+
+  html body .cj-fx .mobile-facets__header {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    gap: 1.2rem;
+    padding: 1.9rem 6rem 1.7rem 2rem;
+    border-bottom: 0.1rem solid var(--line);
+    background: #fff;
+    text-align: left;
+  }
+
+  html body .cj-fx .cj-fx__title {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  html body .cj-fx .mobile-facets__count {
+    color: var(--soft);
+    font-size: 1.4rem;
+  }
+
+  .cj-fx__sheet {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 2rem 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .cj-fx__block {
+    padding: 2.4rem 0;
+    border-bottom: 0.1rem solid var(--line);
+  }
+
+  .cj-fx__block:last-child {
+    border-bottom: 0;
+  }
+
+  html body .cj-fx .cj-fx__label {
+    margin: 0 0 1.8rem;
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  html body .cj-fx .cj-fx__amount {
+    font-size: 1.8rem;
+  }
+
+  .cj-fx__track {
+    margin-inline: 0.2rem;
+  }
+
+  html body .cj-fx :is(.cj-fx__list--metal, .cj-fx__list--stone) {
+    gap: 2rem 0.8rem;
+  }
+
+  :is(.cj-fx__list--metal, .cj-fx__list--stone) .cj-fx__name {
+    font-size: 1.3rem;
+  }
+
+  html body .cj-fx .cj-fx__list--switch > li,
+  .cj-fx__list--switch .cj-fx__opt {
+    width: 100%;
+  }
+
+  .cj-fx__list--switch .cj-fx__opt {
+    justify-content: space-between;
+  }
+
+  .cj-fx__list--switch .cj-fx__name {
+    font-size: 1.8rem;
+    font-weight: 500;
+  }
+
+  .cj-fx__foot {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.4rem 2rem calc(0.6rem + env(safe-area-inset-bottom) + clamp(0px, 100dvh - 100svh, 28px));
+    border-top: 0.1rem solid var(--line);
+    background: #fff;
+  }
+
+  .cj-fx__foot .cj-fx__show {
+    width: 100%;
+  }
+
+  .cj-fx__foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 4.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cj-fx__card,
+  html body .cj-fx .mobile-facets__inner {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ================= the two cards in the grid ================= */
+/* Our own photo on top, a short title and the four facts as a plain list. Light: the peach box on blush. Dark: the
+   jeweller's hands, the photo melting into espresso. */
+html body .product-grid .cj-tile {
+  display: flex;
+  list-style: none;
+}
+
+html body .cj-tile .cj-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: #f2e4de;
+  color: #2a1e1a;
+}
+
+html body .cj-tile--quality .cj-card {
+  background: #1b120f;
+  color: #f7efe9;
+}
+
+.cj-card__photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 17rem;
+  overflow: hidden;
+}
+
+.cj-card__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.cj-tile--quality .cj-card__photo::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(rgba(27, 18, 15, 0), #1b120f);
+}
+
+.cj-card__text {
+  flex: none;
+  padding: 2.4rem 2.4rem 1.6rem;
+}
+
+.cj-tile--quality .cj-card__text {
+  padding-top: 0.8rem;
+}
+
+html body .cj-card .cj-card__title {
+  margin: 0 0 1.4rem;
+  color: inherit;
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+html body .cj-card .cj-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-card__list li {
+  padding: 0.9rem 0;
+  border-top: 0.1rem solid rgba(42, 30, 26, 0.16);
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.cj-tile--quality .cj-card__list li {
+  border-color: rgba(247, 239, 233, 0.24);
+}
+
+@media screen and (max-width: 749px) {
+  .cj-card__photo {
+    min-height: 11rem;
+  }
+
+  .cj-card__text {
+    padding: 1.4rem 1.2rem 0.6rem;
+  }
+
+  html body .cj-card .cj-card__title {
+    margin-bottom: 0.9rem;
+    font-size: 1.8rem;
+  }
+
+  .cj-card__list li {
+    padding: 0.6rem 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+}
