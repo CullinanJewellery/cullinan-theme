@@ -5078,3 +5078,19 @@ Found, not changed (owner's data or decision):
   stones; gold-standard --only it (no --turn: the AI gold had skin's hue); white and rose by metal-swap inside it.
 - In `Пръстен/чернови` „… - нов цвят 2026-12-12 (чака одобрение)“; the current photos stay until the owner's OK.
 - Owner approved („okay they are for upoloading“): moved into the metal folders; old ones in _стари снимки as „28 Лазур пръстен - заменена 2026-12-12 - …“.
+
+## 2026-12-28 — Test theme: new filters and the two cards in the grid
+- Owner: "the filters … for phone and computer can we redesign them i want them to look far better", and the same for
+  the cards „Поръчайте с увереност“ and „Качество във всеки детайл“.
+- Computer: the side column became one row of words; each opens a card (gold and stones as pictures, kinds and sizes as
+  boxes, price slider, „Бърза доставка“ as a switch), sorting and the count at the right (idea: Mejuri's row). Without
+  the column there is room for four pieces in a row instead of three, nearly the same card size.
+- Phone: „Филтри“ opens one sheet from the bottom with every choice on it (before: a list of names, each with its own
+  second screen). Search uses the same filters.
+- The two cards: own photo (peach box; the jeweller's hands), title and the same four facts as a plain list, no icons or
+  frame; two places wide from 1200px. The band „Вие избирате“ has a third copy after the 6th piece for that width.
+- Price slider is curved (low prices get most of the line). „Към“ in the price filter is now „До“.
+- Files: snippets/cj-filters, cj-filter-groups, cj-filter-price, cj-filter-chips; assets/cj-filters.css and .js;
+  cj-tile-box.jpg, cj-tile-atelier.jpg; both sections main-collection-product-grid and main-search; cj-collection-extras.
+- Way back: revert the commits „Test theme: new filters …“ to „… phone filter button“
+  of this date. snippets/facets.liquid, collection-filters-desktop.js and the old rules in crown.css are still there, unused.

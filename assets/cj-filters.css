@@ -860,7 +860,8 @@ html body .cj-card .cj-card__list {
     margin: 0;
   }
 
-  .cj-fx__phone > details {
+  html body .cj-fx .cj-fx__phone > details {
+    display: block;
     flex: 1;
     min-width: 0;
   }
