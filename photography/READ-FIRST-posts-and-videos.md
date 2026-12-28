@@ -83,6 +83,8 @@ four Луна pictures (circle of light), Магнолия, Заедно on the 
 next to each other on the profile. In a set the sizes must be true (Листопад: ring biggest, earrings between, pendant smallest).** The owner does not know the pieces by name: **show the picture every time you ask about one.**
 - **The phone grid (owner, 28 Dec): a set stands in one row: ring left, earrings middle, pendant right; under it the set's other picture on the left,
   then two other pictures.** Newest is top left, so post pendant, earrings, ring, in that order, the other picture before them, in groups of three posts.
+  Later the same day the owner preferred the page like the big brands: a person wearing jewellery in every third post, jewellery alone between.
+  **All pieces of one set have the same metal colour on the page; pieces that are not in a set may have another metal and another stone colour.**
   Before scheduling show the owner the phone grid, now and after, on white (`grid.py` in the pictures folder „Как изглежда Instagram на телефон 2026-12-28“).
 
 | Liked | Why it works |
