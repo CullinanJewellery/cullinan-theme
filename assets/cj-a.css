@@ -193,11 +193,9 @@ html.cja .review-cards .review-cards__eyebrow { display: none; }
 html.cja .review-cards .review-cards__heading { color: inherit; font: 300 max(3.4vw, 3.4rem) / 1.05 var(--cja-head); letter-spacing: -0.025em; }
 html.cja .review-cards .review-cards__card { background: #fff; color: rgb(var(--cja-ink)); }
 @media screen and (min-width: 990px) {
-  html.cja .header-wrapper :is(.cj-dmenu__open, .cj-dmenu__open-label) { font-size: 1.35rem; }
-  html.cja .header { padding-top: 1rem; padding-bottom: 1rem; }
+  html.cja body .header-wrapper .header :is(.cj-dmenu__open, .cj-dmenu__open-label) { font-size: 1.35rem; }
+  html.cja body .header-wrapper .header { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 }
-html.cja .review-cards .review-cards__card { height: auto; min-height: 0; }
-html.cja .review-cards .review-cards__quote { min-height: 4.8em; }
 html.cja .review-cards .slider-button { border-color: rgb(var(--cja-ink)); border-radius: 50%; background: rgb(var(--cja-ink)); }
 
 /* ---- footer ---- */
