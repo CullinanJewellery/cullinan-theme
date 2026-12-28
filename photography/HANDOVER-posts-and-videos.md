@@ -37,6 +37,13 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 - The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
   The nine separate Facebook posts are drafts.
+- **Order 3, „like the big brands“ (owner, 28 Dec: „see how the big brands are doing their pages and do ours like that“), recommended, wait for the
+  yes:** jewellery left and right, a person wearing it in the middle column. The column stays a column every day, sets in rows line up only every third
+  day. Days: 2 Jan Листопад pendant, 3 Заедно, 4 Листопад set, 5 Листопад earrings, 6 Послание, 7 Листопад ring, 8 Вечност 4, 9 Луна pendant,
+  10 Магнолия, 11 Луна set, 12 Луна earrings, 13 Луна ring, 14 Слънчоглед pendant, 15 Перла, 16 Слънчоглед bracelet, 17 earrings, 18 Колибри,
+  19 Слънчоглед ring. All nine posts scheduled for 2 to 10 Jan move. It replaces the owner's own „set in one row“ wish, so it needs a clear yes.
+  Seen live on 28 Dec: Tiffany, Cartier, Van Cleef, Pomellato, Ole Lynggaard, Messika, Mejuri: one colour family for weeks, jewellery alone mixed
+  with jewellery on a person, almost no text or logo on photos, own box or ribbon again and again, no ring / earrings / pendant rows.
 - Copies of the angel post on Threads and Pinterest are parked on 22 Jan 2027; the owner decides.
 - „насрочи Водолей“ from the owner means: Водолей on 20 Jan, Риби on 19 Feb.
 - Do not publish the leftover Вечност drafts.
