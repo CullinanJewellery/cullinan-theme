@@ -43,7 +43,7 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
   another day, must be moved: **30 Dec Вечност 4*** (was 4 Jan; the owner swapped it with the clover video, do this one first), 2 Jan Листопад pendant, 3 Заедно (rose), 4 Листопад set, 5 earrings, 6 Послание*, 7 Листопад ring, 8 Детелина reel* (was 30 Dec),
   9 Луна pendant*, 10 Магнолия*, 11 Луна set*, 12 earrings*, 13 ring*, 14 Слънчоглед pendant, 15 Перла*, 16 Слънчоглед bracelet, 17 earrings,
   18 Колибри*, 19 Слънчоглед ring. Texts: `texts.py`; picture of it: `final-swap.jpg` in „Как изглежда Instagram на телефон 2026-12-28“. Искра is not in this order.
-  Pictures changed 28 Dec at the owner's wish: no words on the Листопад pendant; the question „Заедно завинаги?“ on Заедно instead of „Кой е твоят човек?“ (old ones in
+  Pictures changed 28 Dec at the owner's wish: no words on the Листопад pendant; „Винаги заедно“ (owner chose it from a list) on Заедно instead of „Кой е твоят човек?“ (old ones in
   „стари (с предишния надпис)“; scripts `detext.py`, `newwords.py`).
 - Copies of the angel post on Threads and Pinterest are parked on 22 Jan 2027; the owner decides.
 - „насрочи Водолей“ from the owner means: Водолей on 20 Jan, Риби on 19 Feb.
