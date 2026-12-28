@@ -19,9 +19,10 @@
 /* ---- collection: a light bar, four pieces in a row, more air ---- */
 @media screen and (min-width: 750px) {
   html.cjn body .cj-pills { margin-block: 2.4rem; }
-  html.cjn body .cj-filter-bar { min-height: 5.2rem; padding-inline: calc(3vw - 3rem); border-color: rgb(var(--color-foreground) / 0.16); }
+  html.cjn body .cj-filter-bar { min-height: 5.2rem; padding-inline: calc(3vw - 3rem); border-color: rgba(var(--color-foreground), 0.16); }
   html.cjn body .cj-filter-bar :is(.cj-filter-bar__toggle, .cj-sort__toggle) { font-weight: 500; }
-  html.cjn body .facets-vertical .product-grid-container { padding: 2.4rem 3vw 0; border-left-color: rgb(var(--color-foreground) / 0.16); }
+  html.cjn body .facets-vertical .product-grid-container { padding: 2.4rem 3vw 0; border-left-color: rgba(var(--color-foreground), 0.16); }
+  html.cjn body .facets-vertical .cj-results { width: 100%; }
   html.cjn body .facets-vertical.cj-filters-hidden .product-grid-container { border-left-color: transparent; }
 }
 html.cjn body #product-grid:not(.cj-sets-grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 2.6rem 1rem; }
@@ -50,22 +51,30 @@ html.cjn body #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: 1 / -1
 /* ---- product: photos from the left edge, one very large, the rest in twos ---- */
 @media screen and (min-width: 990px) {
   html.cjn body product-info > product-component > .page-width, html.cjn body product-info .page-width:has(> .product) { max-width: none; padding-inline: 0; }
-  html.cjn body product-info > section, html.cjn body product-info > div { padding-top: 0; }
+  html.cjn body .shopify-section > product-info { padding-top: 0; }
   html.cjn body .product.product--large:not(.product--no-media) { flex-wrap: nowrap; column-gap: 0; }
   html.cjn body .product.product--large:not(.product--no-media) .product__media-wrapper { width: 59vw; max-width: 59vw; }
   html.cjn body .product.product--large:not(.product--no-media) .product__info-wrapper { width: auto; max-width: none; flex: 1 1 0; min-width: 0; padding: 3.2rem 5vw 0 4vw; }
   html.cjn body .product--columns .product__media-list .product__media-item:first-child:not(:only-child) { width: 100%; max-width: 100%; }
-  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.media-type-image { --ratio-percent: 82%; }
-  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.constrain-height.media-type-image .media { padding-top: 82%; }
-  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.cj-photo-square .product__media > img { scale: 1; }
+  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.media-type-image { --ratio-percent: 70%; }
+  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.constrain-height.media-type-image .media { padding-top: 70%; }
+  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.cj-photo-square .product__media > img { object-fit: contain; scale: 1; }
   html.cjn body .product .product__media-item:last-child:nth-child(even) { width: 100%; max-width: 100%; }
-  html.cjn body .product .product__media-item:last-child:nth-child(even) .product-media-container.constrain-height.media-type-image .media { padding-top: 82%; }
-  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material { aspect-ratio: 100 / 60; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .product-media-container.constrain-height.media-type-image .media { padding-top: 70%; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material { aspect-ratio: 100 / 52; }
 
   /* gold: the colour and the carat side by side; stone: a lower list that scrolls, so the button comes sooner */
   html.cjn body .product .cj-metal .cj-stones__panel:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
   html.cjn body .product .cj-metal .cj-metal__box { margin: 0; }
-  html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 27rem; }
+  html.cjn body .product .cj-metal__colours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  html.cjn body .product .cj-metal__colour { width: auto; }
+  html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 25rem; }
+  html.cjn body .product :is(.product-form__input, .product-form__submit, .product-form__buttons, .cj-stones, .cj-stone-tiles, .product-trust, .cj-free-delivery) { max-width: none; }
+  html.cjn body .product .product-form__submit { flex: 1 1 100%; }
+}
+@media screen and (min-width: 1400px) {
+  html.cjn body .product .cj-stones .cj-stone-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 19rem; }
 }
 html.cjn body .cj-free-delivery { margin-top: 1.6rem; }
 
