@@ -9,223 +9,646 @@
  */
 {
   "sections": {
-    "a_hero": {
-      "type": "cj-a-hero",
+    "hero_image": {
+      "type": "image-banner",
       "blocks": {
-        "b1": {
-          "type": "line",
+        "heading": {
+          "type": "heading",
           "settings": {
-            "text": "Доставка с Еконт за 3–5 работни дни"
+            "heading": "Блясък без усилие", 
+            "heading_size": "h1"
           }
         },
-        "b2": {
-          "type": "line",
+        "text": {
+          "type": "text",
           "settings": {
-            "text": "Преглед и тест, преди да платите"
+            "text": "Изработени на ръка бижута, които няма да искате да свалите.",
+            "text_style": "body"
           }
         },
-        "b3": {
-          "type": "line",
+        "buttons": {
+          "type": "buttons",
           "settings": {
-            "text": "14 дни за връщане и замяна"
-          }
-        },
-        "b4": {
-          "type": "line",
-          "settings": {
-            "text": "Сертификат за всяко бижу"
+            "button_label_1": "Разгледайте колекцията",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
+        "heading",
+        "text",
+        "buttons"
       ],
       "settings": {
-        "heading": "Злато, изработено на ръка",
-        "text": "От нашето ателие във Велико Търново, от 1991 година",
-        "button_label": "Разгледайте бижутата",
-        "link": "/collections/all",
-        "product": "luna-visulka"
+        "show_review_rating": false,
+        "image": "shopify://shop_images/hero-morska-zvezda-kompyutar.jpg",
+        "mobile_asset": "cj-hero-phone",
+        "dark_words_desktop": true,
+        "video_url": "",
+        "image_overlay_opacity": 0,
+        "image_height": "large",
+        "image_behavior": "zoom-in",
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-5",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
       }
     },
-    "a_kinds": {
-      "type": "cj-a-kinds",
+    "benefits": {
+      "type": "icon-benefits",
       "blocks": {
-        "b1": {
-          "type": "kind",
+        "c2": {
+          "type": "benefit",
           "settings": {
+            "visual": "icon",
+            "icon": "hammer",
+            "heading": "Ръчна изработка",
+            "subline": "Създаваме бижута от 1991 г."
+          }
+        },
+        "c1": {
+          "type": "benefit",
+          "settings": {
+            "visual": "icon",
+            "icon": "certificate",
+            "heading": "Сертификат",
+            "subline": "Всяко бижу идва със свой сертификат."
+          }
+        },
+        "c4": {
+          "type": "benefit",
+          "settings": {
+            "visual": "icon",
+            "icon": "magnifier",
+            "heading": "Преглед и тест",
+            "subline": "Пробвайте бижуто, преди да платите."
+          }
+        },
+        "c3": {
+          "type": "benefit",
+          "settings": {
+            "visual": "icon",
+            "icon": "calendar-14",
+            "heading": "Връщане и замяна",
+            "subline": "14 дни, за да решите спокойно."
+          }
+        },
+        "c5": {
+          "type": "benefit",
+          "settings": {
+            "visual": "icon",
+            "icon": "shield",
+            "heading": "Гаранция",
+            "subline": "Грижим се за бижуто и след покупката."
+          }
+        }
+      },
+      "block_order": [
+        "c2",
+        "c1",
+        "c4",
+        "c3",
+        "c5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "hero_facts": {
+      "type": "hero-facts",
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "text": "<strong>СОБСТВЕНО ПРОИЗВОДСТВО</strong>"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "text": "<strong>ЗЛАТО 14 И 18 КАРАТА</strong>"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "text": "<strong>КАМЪНИ С ОЦЕНКА</strong>"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "text": "<strong>ГРАВИРАНЕ ПО ЖЕЛАНИЕ</strong>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "container_width": 1150,
+        "padding_top": 16,
+        "padding_bottom": 6
+      }
+    },
+    "image_marquee": {
+      "type": "image-marquee",
+      "blocks": {
+        "m1": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "m2": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "m3": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "m4": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "m5": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "m6": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "m7": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        },
+        "m8": {
+          "type": "image",
+          "settings": {
+            "alt": "",
+            "caption": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "images_visible": 6,
+        "gap": 10,
+        "seconds_per_image": 6,
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "frontpage",
+        "products_to_show": 8,
+        "title": "Избрани бижута",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 3,
+        "enable_desktop_slider": true,
+        "full_width": true,
+        "show_view_all": true,
+        "view_all_label": "Вижте всички",
+        "view_all_url": "/collections/all",
+        "second_label": "",
+        "second_url": "",
+        "sort_newest": false,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "category_mosaic": {
+      "type": "category-mosaic",
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "size": "tall",
+            "image": "shopify://shop_images/home-tile-rings.jpg",
             "label": "Пръстени",
-            "product": "gratsiya",
-            "link": "/collections/пръстени"
+            "subline": "За всеки ден и за специалния повод.",
+            "link": "/collections/пръстени",
+            "phone_button": "Вижте пръстените",
+            "desktop_position": 1
           }
         },
-        "b2": {
-          "type": "kind",
+        "t2": {
+          "type": "tile",
           "settings": {
+            "size": "standard",
+            "image": "shopify://shop_images/home-tile-earrings_3305754a-7451-40b7-bccf-763e4c790344.jpg",
+            "image_phone": "shopify://shop_images/home-tile-earrings-phone_99fbe1ec-bac4-4ad5-906a-0e5a03381d11.jpg",
             "label": "Обеци",
-            "product": "tsvyat-obetsi",
-            "link": "/collections/обеци"
+            "subline": "Нежен блясък до лицето, от сутрин до вечер.",
+            "link": "/collections/обеци",
+            "phone_button": "Вижте обеците",
+            "desktop_position": 6
           }
         },
-        "b3": {
-          "type": "kind",
+        "t3": {
+          "type": "tile",
           "settings": {
+            "size": "standard",
+            "image": "shopify://shop_images/home-tile-pendants_1e2d17b8-4a07-45af-9e5c-a368800d6cff.jpg",
+            "image_phone": "shopify://shop_images/home-tile-pendants-phone_dbde08d2-50cf-4593-90cf-f58ac4083cb4.jpg",
             "label": "Висулки",
-            "product": "kolibri-visulka",
-            "link": "/collections/висулки"
+            "subline": "Малки бижута с голямо значение.",
+            "link": "/collections/висулки",
+            "phone_button": "Вижте висулките",
+            "desktop_position": 3
           }
         },
-        "b4": {
-          "type": "kind",
+        "t9": {
+          "type": "tile",
           "settings": {
-            "label": "Гривни",
-            "product": "dantela-grivna",
-            "link": "/collections/гривни"
-          }
-        },
-        "b5": {
-          "type": "kind",
-          "settings": {
-            "label": "Комплекти",
-            "product": "luna-obetsi",
-            "link": "/collections/комплекти"
-          }
-        },
-        "b6": {
-          "type": "kind",
-          "settings": {
+            "size": "tall",
+            "image": "shopify://shop_images/home-tile-accessories_72246641-3afc-47e4-9f09-dd5d742ab3a2.jpg",
+            "image_phone": "shopify://shop_images/home-tile-accessories-phone_63d6f927-2087-47e1-bbdc-38b71d2b6791.jpg",
             "label": "Аксесоари",
-            "product": "roza-broshka",
-            "link": "/collections/аксесоари"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b6"
-      ],
-      "settings": {
-        "label": "Видове бижута"
-      }
-    },
-    "a_duo": {
-      "type": "cj-a-duo",
-      "blocks": {
-        "b1": {
-          "type": "piece",
-          "settings": {
-            "product": "dantela-grivna",
-            "file": "cj-h-dantela",
-            "text": "Гривна, 14К злато,"
+            "subline": "",
+            "link": "/collections/аксесоари",
+            "phone_button": "Вижте аксесоарите",
+            "desktop_position": 4
           }
         },
-        "b2": {
-          "type": "piece",
+        "t4": {
+          "type": "tile",
           "settings": {
-            "product": "magnoliya-obetsi",
-            "file": "cj-h-magnoliya",
-            "text": "Обеци, 14К злато,"
+            "size": "standard",
+            "image": "shopify://shop_images/home-tile-bracelets_265fde56-0954-45f5-b813-271ddaae3c58.jpg",
+            "image_phone": "shopify://shop_images/home-tile-bracelets-phone_e727d827-cf7d-4018-9828-3a495c60f598.jpg",
+            "label": "Гривни",
+            "subline": "Деликатни гривни за всеки ден.",
+            "link": "/collections/гривни",
+            "phone_button": "Вижте гривните",
+            "desktop_position": 5
+          }
+        },
+        "t6": {
+          "type": "tile",
+          "settings": {
+            "size": "standard",
+            "image": "shopify://shop_images/home-tile-sets_10ae7d8c-507c-4234-8784-9f90c77adcc0.jpg",
+            "image_phone": "shopify://shop_images/home-tile-sets-phone_5b07c4bc-9b31-4adb-9d97-54840338c8af.jpg",
+            "label": "Комплекти",
+            "subline": "Бижута, създадени да се носят заедно.",
+            "link": "/collections/комплекти",
+            "phone_button": "Вижте комплектите",
+            "desktop_position": 2
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2"
+        "t1",
+        "t2",
+        "t3",
+        "t9",
+        "t4",
+        "t6"
       ],
       "settings": {
-        "link_label": "Вижте бижуто"
+        "all_label": "Вижте всички бижута",
+        "heading": "Разгледайте по категория",
+        "intro": "От 1991 г. създаваме бижута на ръка в ателието си в старата столица. Всяко идва със собствен сертификат.",
+        "color_scheme": "scheme-1",
+        "caption_position": "over",
+        "scrim_opacity": 55,
+        "gap": 14,
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
-    "a_picked": {
-      "type": "cj-a-picked",
+    "zodiac": {
+      "type": "zodiac-slides",
+      "blocks": {
+        "sign_oven": {
+          "type": "sign",
+          "settings": {
+            "heading": "Овен",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_telec": {
+          "type": "sign",
+          "settings": {
+            "heading": "Телец",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_bliznaci": {
+          "type": "sign",
+          "settings": {
+            "heading": "Близнаци",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_rak": {
+          "type": "sign",
+          "settings": {
+            "heading": "Рак",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_lav": {
+          "type": "sign",
+          "settings": {
+            "heading": "Лъв",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_deva": {
+          "type": "sign",
+          "settings": {
+            "heading": "Дева",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_vezni": {
+          "type": "sign",
+          "settings": {
+            "heading": "Везни",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_skorpion": {
+          "type": "sign",
+          "settings": {
+            "heading": "Скорпион",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_strelec": {
+          "type": "sign",
+          "settings": {
+            "heading": "Стрелец",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_kozirog": {
+          "type": "sign",
+          "settings": {
+            "heading": "Козирог",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_vodolei": {
+          "type": "sign",
+          "settings": {
+            "heading": "Водолей",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        },
+        "sign_ribi": {
+          "type": "sign",
+          "settings": {
+            "heading": "Риби",
+            "text": "",
+            "product": "",
+            "collection": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "sign_oven",
+        "sign_telec",
+        "sign_bliznaci",
+        "sign_rak",
+        "sign_lav",
+        "sign_deva",
+        "sign_vezni",
+        "sign_skorpion",
+        "sign_strelec",
+        "sign_kozirog",
+        "sign_vodolei",
+        "sign_ribi"
+      ],
+      "disabled": true,
       "settings": {
-        "heading": "Избрани бижута",
-        "link_label": "Вижте всички",
-        "link": "/collections/all",
-        "products": [
-          "arabeska",
-          "lazur-prasten",
-          "korona-prasten",
-          "eho",
-          "zora-prasten",
-          "orbita-obetsi",
-          "zhar-visulka",
-          "gratsiya"
-        ]
+        "preview_placeholders": true,
+        "overlay_title": "Вашата зодия",
+        "heading": "",
+        "ratio_desktop": "16 / 9",
+        "ratio_mobile": "2 / 3",
+        "color_scheme": "scheme-1",
+        "margin_top": 40,
+        "margin_bottom": 40
       }
     },
-    "a_stage": {
-      "type": "cj-a-stage",
+    "your_choice": {
+      "type": "cj-your-choice",
       "settings": {
-        "product": "пръстен-с-камъче",
-        "heading": "Кой цвят е вашият?",
-        "text": "Един пръстен, шест камъка и три цвята злато. Изработваме го на ръка, във вашия размер.",
-        "button_label": "Купете пръстена"
+        "product": "sazvezdie-prasten",
+        "heading": "Вие избирате златото и камъка",
+        "text": "<p>Докоснете цвят и вижте как се променя бижуто. Ще го изработим така, както го изберете.</p>",
+        "button_label": "Вижте бижуто",
+        "stone_x": 57,
+        "stone_y": 17,
+        "gold_x": 81,
+        "gold_y": 52
       }
     },
-    "a_stones": {
-      "type": "cj-a-stones",
+    "gifts_duo": {
+      "type": "cj-gift-duo",
+      "blocks": {
+        "her": {
+          "type": "panel",
+          "settings": {
+            "tone": "rose",
+            "heading": "За нея",
+            "text": "Нежни бижута за всеки ден и за специален повод.",
+            "link_label": "Разгледайте",
+            "link": "/collections/подаръци-за-нея"
+          }
+        },
+        "him": {
+          "type": "panel",
+          "settings": {
+            "tone": "espresso",
+            "heading": "За него",
+            "text": "Щипки за вратовръзка, кръстове и талисмани.",
+            "link_label": "Разгледайте",
+            "link": "/collections/подаръци-за-него"
+          }
+        }
+      },
+      "block_order": ["her", "him"],
+      "settings": {
+        "eyebrow": "Подаръци",
+        "heading": "За нея и за него",
+        "text": "<p>Бижу за човека, когото обичате – изработено на ръка, избрано с внимание.</p>"
+      }
+    },
+    "gift_guide": {
+      "type": "cj-gift-guide",
+      "settings": {
+        "content_side": "left",
+        "image": "shopify://shop_images/home-zodiac-band_17556e60-8a92-48ee-86fe-b1b79cbed151.jpg",
+        "image_mobile": "shopify://shop_images/home-zodiac-band-phone_db606f76-c0c1-431b-8646-0b453afbaa4c.jpg",
+        "eyebrow": "Вашата зодия",
+        "heading": "Бижута по зодия",
+        "text": "<p>Висулки от злато за всяка от дванайсетте зодии – за вас или за подарък.</p>",
+        "button_label": "Намерете своята зодия",
+        "button_link": "/collections/зодии"
+      }
+    },
+    "stones": {
+      "type": "stone-meanings",
       "blocks": {
         "diamond": {
           "type": "stone",
           "settings": {
-            "name": "Диамант",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_44_01_PM.png",
             "meaning": "Вечна любов",
-            "link": "/collections/диаманти",
-            "stone": "бял"
+            "name": "Диамант",
+            "link": "/collections/диаманти"
           }
         },
         "sapphire": {
           "type": "stone",
           "settings": {
-            "name": "Сапфир",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_44_09_PM.png",
             "meaning": "Мъдрост и вярност",
-            "link": "/collections/сапфири",
-            "stone": "син"
+            "name": "Сапфир",
+            "link": "/collections/сапфири"
           }
         },
         "ruby": {
           "type": "stone",
           "settings": {
-            "name": "Рубин",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_44_14_PM.png",
             "meaning": "Страст и любов",
-            "link": "/collections/рубини",
-            "stone": "червен"
+            "name": "Рубин",
+            "link": "/collections/рубини"
           }
         },
         "emerald": {
           "type": "stone",
           "settings": {
-            "name": "Изумруд",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_44_18_PM.png",
             "meaning": "Надежда",
-            "link": "/collections/изумруди",
-            "stone": "зелен"
+            "name": "Изумруд",
+            "link": "/collections/изумруди"
           }
         },
         "pearl": {
           "type": "stone",
           "settings": {
-            "name": "Перла",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_44_05_PM.png",
             "meaning": "Чистота и нежност",
-            "link": "/collections/перли",
-            "stone": "бял",
-            "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_44_05_PM.png"
+            "name": "Перла",
+            "link": "/collections/перли"
           }
         },
         "zircon": {
           "type": "stone",
           "settings": {
-            "name": "Цирконий",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_43_02_PM.png",
             "meaning": "Яснота и блясък",
-            "link": "/collections/циркони",
-            "stone": "бял"
+            "name": "Цирконий",
+            "link": "/collections/циркони"
           }
         }
       },
@@ -238,90 +661,137 @@
         "zircon"
       ],
       "settings": {
-        "heading": "Всеки камък има значение"
+        "heading": "Всеки камък има значение",
+        "color_scheme": "scheme-6",
+        "button_label": "Открийте своя камък",
+        "button_link": "/collections/камъни",
+        "margin_top": 40,
+        "margin_bottom": 40,
+        "padding_top": 88,
+        "padding_bottom": 88
       }
     },
-    "a_make": {
-      "type": "cj-a-split",
+    "silver_band": {
+      "type": "cj-gift-guide",
       "settings": {
-        "heading": "Създайте своето бижу",
-        "text": "Изберете модел, камък и злато, а ако желаете, и гравиране. Останалото е работа на ателието.",
-        "button_label": "Започнете",
-        "link": "/collections/all?view=configurator",
-        "file": "cj-about-stones",
-        "photo_right": true
+        "content_side": "left",
+        "text_tone": "dark",
+        "image": "shopify://shop_images/home-silver-band.jpg",
+        "image_mobile": "shopify://shop_images/home-silver-band-phone-2.jpg",
+        "eyebrow": "Сребро 925",
+        "heading": "Бижута от сребро",
+        "text": "<p>Без покритие, с родий или с патина – изработени ръчно в нашето ателие.</p>",
+        "button_label": "Разгледайте среброто",
+        "button_link": "/collections/сребро"
       }
     },
-    "a_worlds": {
-      "type": "cj-a-row",
+    "faith_band": {
+      "type": "cj-gift-guide",
+      "settings": {
+        "content_side": "right",
+        "image": "shopify://shop_images/home-faith-band.jpg",
+        "image_mobile": "shopify://shop_images/home-faith-band-phone.jpg",
+        "eyebrow": "Знак на вяра",
+        "heading": "Вяра и закрила",
+        "text": "<p>Малък знак, който да ви пази всеки ден.</p>",
+        "button_label": "Разгледайте колекцията",
+        "button_link": "/collections/вяра-и-закрила"
+      }
+    },
+    "workshop": {
+      "type": "workshop-slides",
       "blocks": {
-        "b1": {
-          "type": "item",
+        "slide_1": {
+          "type": "slide",
           "settings": {
-            "name": "За нея",
-            "link": "/collections/подаръци-за-нея",
-            "file": "cj-a-za-neya",
-            "at": 50
+            "image": "shopify://shop_images/kak-se-razhda-01-3d-model.jpg",
+            "heading": "Наш собствен дизайн",
+            "text": "Създаваме нашите 3D модели в ателието във Велико Търново. Избраният модел може да бъде изработен с друг камък, метал или размер.",
+            "product": "",
+            "collection": "пръстени",
+            "button_label": "Вижте пръстените",
+            "secondary_label": "Опишете своето бижу",
+            "secondary_link": "/pages/contact"
           }
         },
-        "b2": {
-          "type": "item",
+        "slide_2": {
+          "type": "slide",
           "settings": {
-            "name": "За него",
-            "link": "/collections/подаръци-за-него",
-            "file": "cj-a-za-nego",
-            "at": 50
+            "image": "shopify://shop_images/kak-se-razhda-02-3d-print.jpg",
+            "heading": "От модела към формата",
+            "text": "Отпечатваме модела на 3D принтер и проверяваме формата и пропорциите му преди изработката в метал.",
+            "product": "",
+            "collection": "висулки",
+            "button_label": "Вижте висулките",
+            "secondary_label": "",
+            "secondary_link": ""
           }
         },
-        "b3": {
-          "type": "item",
+        "slide_3": {
+          "type": "slide",
           "settings": {
-            "name": "Зодии",
-            "link": "/collections/зодии",
-            "file": "cj-a-zodii",
-            "at": 50
+            "image": "shopify://shop_images/kak-se-razhda-03-finishing.jpg",
+            "heading": "Завършено на ръка",
+            "text": "Всяко бижу се довършва на ръка в нашето ателие. Занаят и внимание към детайла от 1991 година.",
+            "product": "",
+            "collection": "обеци",
+            "button_label": "Вижте обеците",
+            "secondary_label": "",
+            "secondary_link": ""
           }
         },
-        "b4": {
-          "type": "item",
+        "slide_4": {
+          "type": "slide",
           "settings": {
-            "name": "Вяра и закрила",
-            "link": "/collections/вяра-и-закрила",
-            "file": "cj-a-vyara",
-            "at": 50
-          }
-        },
-        "b5": {
-          "type": "item",
-          "settings": {
-            "name": "Сребро",
-            "link": "/collections/сребро",
-            "image": "shopify://shop_images/home-silver-band.jpg",
-            "at": 78
+            "image": "shopify://shop_images/kak-se-razhda-04-polish.jpg",
+            "heading": "Готово за носене",
+            "text": "От нашето ателие до вас. Открийте бижуто, което искате да носите или подарите.",
+            "product": "",
+            "collection": "all",
+            "button_label": "Разгледайте бижутата",
+            "secondary_label": "",
+            "secondary_link": ""
           }
         }
       },
       "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5"
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "slide_4"
       ],
       "settings": {
-        "heading": "Колекции",
-        "shape": "tall"
+        "heading": "Как се ражда едно бижу",
+        "color_scheme": "scheme-6",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "margin_top": 40,
+        "margin_bottom": 40
       }
     },
-    "a_steps": {
-      "type": "cj-a-split",
+    "atelier": {
+      "type": "atelier",
+      "disabled": true,
       "settings": {
-        "heading": "Направено в нашето ателие",
-        "text": "Всяко бижу започва като наш собствен 3D модел и се завършва на ръка във Велико Търново. Така работим от 1991 година.",
-        "button_label": "За нас",
-        "link": "/pages/за-нас",
-        "image": "shopify://shop_images/kak-se-razhda-03-finishing.jpg",
-        "photo_right": false
+        "media_position": "right",
+        "color_scheme": "scheme-2",
+        "video_url": "",
+        "eyebrow": "От 1991 година",
+        "heading": "Занаят с история",
+        "paragraph": "",
+        "layout": "list",
+        "fact_1_value": "Нашето вдъхновение",
+        "fact_1_label": "Името ни идва от Кулинан — най-големия диамант с ювелирно качество, откриван някога.",
+        "fact_2_value": "Нашият дизайн",
+        "fact_2_label": "Всяко бижу започва като наш собствен 3D модел и се изпипва на ръка.",
+        "fact_3_value": "Нашите материали",
+        "fact_3_label": "Злато 14 и 18 карата, сребро 925 и камъни, оценени от специалист.",
+        "link_label": "Открийте историята",
+        "link_url": "/pages/за-нас",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "margin_top": 40,
+        "margin_bottom": 40
       }
     },
     "review_cards": {
@@ -376,18 +846,241 @@
         "margin_top": 0,
         "margin_bottom": 0
       }
+    },
+    "custom_request": {
+      "type": "custom-request",
+      "settings": {
+        "layout": "collapsible",
+        "toggle_label": "Изпратете запитване",
+        "popup_button_label": "Попитайте за това бижу",
+        "color_scheme": "scheme-2",
+        "eyebrow": "Изработка по поръчка",
+        "heading": "Не виждате своето? Ще го направим.",
+        "text": "Показваме само част от моделите на ателието. Опишете бижуто, което търсите, и ще ви отговорим.",
+        "button_label": "Изпратете запитване",
+        "success_message": "Благодарим ви. Ще ви отговорим възможно най-скоро.",
+        "error_message": "Моля, въведете валиден имейл адрес.",
+        "show_ways": true,
+        "email": "cullinanjewellery.bg@gmail.com",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "silver_teaser": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Нашето сребро. Нашият блясък.",
+            "heading_size": "h2"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "Родиево покритие за траен блясък. Без излишни грижи.",
+            "text_style": "body"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Разгледайте среброто",
+            "button_link_1": "/collections/all",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "buttons"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_review_rating": false,
+        "video_url": "",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-5",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "left",
+        "show_text_below": true
+      }
+    },
+    "new_arrivals": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Ново при нас",
+            "heading_size": "h2"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Вижте новото",
+            "button_link_1": "/collections/all?sort_by=created-descending",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "buttons"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_review_rating": false,
+        "video_url": "",
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-right",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-2",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "left",
+        "show_text_below": true
+      }
+    },
+    "promise_band": {
+      "type": "cj-promise-band",
+      "blocks": {
+        "p1": {
+          "type": "promise",
+          "settings": {
+            "icon": "gold-bars",
+            "heading": "Нежни към кожата",
+            "text": "Благородни метали за ежедневно носене."
+          }
+        },
+        "p2": {
+          "type": "promise",
+          "settings": {
+            "icon": "calendar-14",
+            "heading": "14 дни за връщане",
+            "text": "Не е точно за вас? Върнете го до 14 дни."
+          }
+        },
+        "p3": {
+          "type": "promise",
+          "settings": {
+            "icon": "delivery-truck",
+            "heading": "Бърза доставка",
+            "text": "Готовите бижута пристигат за 3–5 работни дни."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "social_follow": {
+      "type": "social-follow",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Вижте работата ни",
+        "text": "Над 2000 души вече следят как се раждат нашите бижута. Станете един от тях.",
+        "padding_top": 48,
+        "padding_bottom": 88
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Първи научавайте",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Нови модели, преди да стигнат до магазина, и новини от ателието. Няколко писма в годината — нищо повече.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ],
+      "disabled": true,
+      "settings": {
+        "button_label": "Абонирайте се",
+        "footnote": "Отписвате се с едно кликване.",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "background_video_url": "",
+        "background_image": "shopify://shop_images/ChatGPT_Image_Sep_15_2026_10_30_01_PM.png",
+        "overlay_opacity": 30,
+        "padding_top": 72,
+        "padding_bottom": 40
+      }
+    },
+    "trust_strip": {
+      "type": "cj-trust-strip",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
-    "a_hero",
-    "a_kinds",
-    "a_duo",
-    "a_picked",
-    "a_stage",
-    "a_stones",
-    "a_make",
-    "a_worlds",
-    "a_steps",
-    "review_cards"
+    "hero_image",
+    "benefits",
+    "hero_facts",
+    "image_marquee",
+    "featured_collection",
+    "your_choice",
+    "gifts_duo",
+    "category_mosaic",
+    "zodiac",
+    "gift_guide",
+    "stones",
+    "faith_band",
+    "silver_band",
+    "workshop",
+    "atelier",
+    "review_cards",
+    "custom_request",
+    "silver_teaser",
+    "new_arrivals",
+    "promise_band",
+    "social_follow",
+    "newsletter",
+    "trust_strip"
   ]
 }
+
+ 
