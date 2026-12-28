@@ -78,8 +78,9 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 
 ## 7. Liked and rejected
 
-**28 December:** good are the glove picture and Искра on the box; not good are Зора, Цвят and the Капка video. The other pictures are to be
-confirmed by number. The owner does not know the pieces by name: **show the picture every time you ask about one.**
+**28 December:** good are the glove picture and Искра on the box; not good are Зора, Цвят and the Капка video. Also good: the
+four Луна pictures (circle of light), Магнолия, Заедно on the box. **Pictures that look alike are posted on days in a row, so they stand
+next to each other on the profile. In a set the sizes must be true (Листопад: ring biggest, earrings between, pendant smallest).** The owner does not know the pieces by name: **show the picture every time you ask about one.**
 
 | Liked | Why it works |
 |---|---|

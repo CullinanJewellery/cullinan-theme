@@ -12,9 +12,9 @@ idea, I make the best version of it. The piece is always exactly ours.
 
 ## 2. Where we are
 
-**Nothing new is scheduled. The owner said „don't scheduled nothing“: wait for a clear yes for each post.**
+**Wait for a clear yes for each post.** The five posts of 6 to 10 January have it (28 Dec).
 
-Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec, 18:00: all eight are there):
+Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec, evening):
 
 | Day | Post |
 |---|---|
@@ -27,7 +27,12 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 | 3 Jan | Колибри |
 | 4 Jan | Вечност 4, комплект |
 | 5 Jan | Перла, ring on the glove (scheduled 28 Dec with the owner's yes) |
-| from 6 Jan | **nothing planned** |
+| 6 Jan | Магнолия earrings in the flower (sheet number 11) |
+| 7 Jan | Луна 1, ring in the circle of light (6) |
+| 8 Jan | Луна 2, pendant (7) |
+| 9 Jan | Луна 3, earrings (8) |
+| 10 Jan | Луна 4, the set (9) |
+| from 11 Jan | **nothing planned**; proposed: Листопад set 11 Jan, Заедно 12 Jan, then Слънчоглед (wait for the owner's yes) |
 
 - The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
@@ -44,7 +49,14 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 - **Good:** Перла on the glove (5 Jan) and **Искра on the box with the ribbon**. The owner first rejected Искра by name, then saw the picture:
   „this one is good sorry“. They do not know the pieces by name: **always show the picture when asking about it.**
 - **Not good:** Зора with the bottle, Цвят on the ear, the Капка video (no new one).
-- **Not sure:** all the others. A numbered sheet was sent on 28 Dec so the owner can say which ones to make again.
+- **The owner's answer to the numbered sheet (28 Dec, corrected; the first answer had the wrong numbers):** 6 to 9 Луна good, schedule one after
+  the other; 10 Слънчоглед bracelet: make the other pieces of that set in the same look; 11 Магнолия good; 14 Листопад set: the ring
+  must be the biggest, the earrings between, the pendant the smallest; 15 Заедно good. **Look-alike pictures are posted next to each other.**
+- 12 Жар in the snow and 13 Дантела were scheduled by mistake from the first answer and moved to **Drafts** (not deleted). No yes for them.
+- Not commented on: 3, 4, 5 (Капка).
+- Made on 28 Dec, waiting for the owner: `Комплект Слънчоглед - слънце 2026-12-28 (чака одобрение)` (ring, earrings, pendant; bracelet from
+  before) and the corrected `4 комплект.jpg` in the Листопад box folder.
+- Instagram takes 4:5 (1440 x 1800); our 3:4 pictures are cropped locally into `За публикуване януари 2027 (4x5)` before the upload.
 
 ## 3. Files that matter
 
@@ -63,7 +75,7 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 4. One helper checks (`photo-checker`), then my own look at phone size, then the owner.
 5. Video: Seedance 2.6, 720p, 8 s, 56 credits, the same picture as start and end; then Topaz to 1080p.
 
-Credits: 861.7 on 27 Dec, evening. Say the cost after each job. No other money: no ads, boosts or plans.
+Credits: 861.7 on 27 Dec, evening; about 8 used on 28 Dec (estimate). Say the cost after each job. No other money: no ads, boosts or plans.
 
 ## 5. What failed, and why (do not repeat)
 
@@ -82,7 +94,7 @@ rose water, silk, dark stone (Капка), lacquer with a crystal bottle (Зор
 
 ## 6. Next steps
 
-1. Wait for the owner's idea for the next picture (from 6 January nothing is planned). Then make one, close in quality to the glove picture.
+1. Get the owner's yes for the Листопад set, Заедно and the Слънчоглед set, and schedule each group on days in a row from 11 January.
 2. Show it with its text; schedule only after a clear yes to that picture. **Make no new Капка video** („i don't want a new one“).
 3. New pieces not used yet: Вихър, Съзвездие, Корона, Лазур, Ехо, Грация, the flower ring with two stones.
 
