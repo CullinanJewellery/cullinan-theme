@@ -56,6 +56,9 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 - Not commented on: 3, 4, 5 (Капка).
 - **Слънчоглед set approved (28 Dec):** `Комплект Слънчоглед - слънце 2026-12-28 (чака одобрение)`; not scheduled yet. Листопад: the pendant alone made
   smaller and the pictures zoomed (owner: pieces look big because of the camera, never because they are big next to the box); waiting for the OK.
+- **Pictures in all three golds (owner, 28 Dec: „we didn't make them in different colors“):** the nine pictures of Листопад, Заедно and Слънчоглед
+  exist in yellow, white and rose, folders `три цвята злато`. Proposed: one swipe post per picture (yellow, white, rose), 11 to 19 January.
+  Nothing of this is scheduled; the owner stopped the scheduling to add the colours. The posts of 6 to 10 January are yellow only.
 - Instagram takes 4:5 (1440 x 1800); our 3:4 pictures are cropped locally into `За публикуване януари 2027 (4x5)` before the upload.
 
 ## 3. Files that matter
