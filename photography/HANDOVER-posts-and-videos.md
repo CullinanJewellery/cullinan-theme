@@ -40,21 +40,10 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 - To add a picture from Chrome: ask for the social pictures folder first (`request_directory`), or the upload is refused; choose Instagram only,
   type the text, close the hashtag list, then the date; answer „Maybe later“ to the paid boost.
 
-**Waiting for the owner's opinion** (folders „… (чака одобрение)“ in `Pictures/PicturesForWebFaceInstagram/pictures for instagram and facebook/`):
-
-| Piece | State |
-|---|---|
-| Капка earrings | two versions sent: silk (my recommendation) and dark stone |
-| Луна set | ring approved, colours for the rest agreed; the final four and the text not confirmed |
-| Искра ring, four stones | liked very much, text edited by the owner; not scheduled |
-| Слънчоглед, Магнолия | „this are good“; not scheduled |
-| Жар in the snow (pictures and 11 s video), lion 11 s film | waiting |
-| Дантела bangle, water drops without a piece | not chosen; the owner wants a piece in every video |
-| Листопад | to be made again, in a style of its own, with the **standing** ring |
-
-Texts not yet approved:
-- Луна: „Луната не бърза. Идва всяка вечер. / Кое би сложила първо? / Комплект „Луна“. Ръчна изработка.“
-- Капка: „Една капка е достатъчна. / Ти би ли я носила всеки ден? / Висулка „Капка“. Ръчна изработка.“
+**No old picture or video is waiting any more (owner, 28 Dec): „the only photo that is good is the one with the glove“.** It means all of
+them, not only the last three sent. I offered ring Искра after that and the owner was angry: „i told you that i don't like that ring photo“.
+Never offer, show or schedule again: Искра, Зора, Цвят, Капка (pictures and video), Луна, Слънчоглед, Магнолия, Жар in the snow, the lion film,
+Дантела, Листопад in the box. The older words „i like this one very much“ (Искра) and „this are good“ no longer count.
 
 ## 3. Files that matter
 
@@ -92,11 +81,9 @@ rose water, silk, dark stone (Капка), lacquer with a crystal bottle (Зор
 
 ## 6. Next steps
 
-1. Зора, Цвят (evening) and the Капка video are rejected (28 Dec):
-   do not show them again and **make no new Капка video** („i don't want a new one“).
-2. With their yes, propose dates **from 6 January**, one a day at 20:00, one set a week, and show the texts before scheduling.
-3. Make Листопад again.
-4. New pieces not used yet: Вихър, Съзвездие, Корона, Лазур, Ехо, Грация, the flower ring with two stones.
+1. Wait for the owner's idea for the next picture (from 6 January nothing is planned). Then make one, close in quality to the glove picture.
+2. Show it with its text; schedule only after a clear yes to that picture. **Make no new Капка video** („i don't want a new one“).
+3. New pieces not used yet: Вихър, Съзвездие, Корона, Лазур, Ехо, Грация, the flower ring with two stones.
 
 Open questions for the owner: small stones on the ring Заедно, 5 or 6 on each side? May the shop's „03 на ухото“ photo of the Луна
 earring be corrected (about 1 credit)?
