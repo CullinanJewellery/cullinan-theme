@@ -63,7 +63,8 @@
             "label": "Пръстени",
             "product": "gratsiya",
             "link": "/collections/пръстени",
-            "size": 130
+            "size": 130,
+            "drop": 17
           }
         },
         "b2": {
@@ -72,7 +73,8 @@
             "label": "Обеци",
             "product": "tsvyat-obetsi",
             "link": "/collections/обеци",
-            "size": 115
+            "size": 115,
+            "drop": 21
           }
         },
         "b3": {
@@ -81,7 +83,8 @@
             "label": "Висулки",
             "product": "kolibri-visulka",
             "link": "/collections/висулки",
-            "size": 130
+            "size": 130,
+            "drop": 23
           }
         },
         "b4": {
@@ -90,7 +93,8 @@
             "label": "Гривни",
             "product": "dantela-grivna",
             "link": "/collections/гривни",
-            "size": 135
+            "size": 135,
+            "drop": 46
           }
         },
         "b5": {
@@ -99,7 +103,8 @@
             "label": "Комплекти",
             "product": "luna-obetsi",
             "link": "/collections/комплекти",
-            "size": 125
+            "size": 125,
+            "drop": 27
           }
         },
         "b6": {
@@ -108,7 +113,8 @@
             "label": "Аксесоари",
             "product": "roza-broshka",
             "link": "/collections/аксесоари",
-            "size": 125
+            "size": 125,
+            "drop": 15
           }
         }
       },
