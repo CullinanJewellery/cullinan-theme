@@ -8,6 +8,20 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-28 — test theme: the owner's home page back, new collection and product pages
+
+- **Home page:** the owner saw both of my home pages and said "i like mine better", so their own one is back unchanged
+  (from `e129fb87`). Way back to the brand-like version: `418c51ab`; to the first idea A: `d3bb5172`. Their files are deleted.
+- **Collection page:** words at the left and the home page's photo of that kind at the right (`cj-n-hero-photo.liquid`; a
+  collection with its own picture in admin keeps it); filters closed at first, opened by the same button; four pieces in a
+  row on a computer, three on a tablet, two on a phone; one large worn photo of a piece from that collection
+  (`cj-n-worn.liquid`).
+- **Product page:** photos from the left edge, the first one large and never an empty hole after the last; gold colour and
+  carat side by side, stones in one row with a lower list, so „Добави в количката“ is about 510px higher at 1920 (1919 ->
+  1405); the free-delivery bar is under the button; a new block about the atelier (`cj-n-story.liquid`), not on chains.
+- Prices, products, menus and texts of the pieces are not changed. All styles are in `assets/cj-n.css`, loaded only on
+  these two templates. **Way back:** `git revert` of the commits after `9868907f`.
+
 ## 2026-12-28 (test theme only) Home page rebuilt the way the big brands do it
 
 - **Owner:** "the color changing is bad it look cheap look how the bigbrands are doing everything". The page-colour

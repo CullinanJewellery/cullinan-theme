@@ -62,11 +62,16 @@ html.cjn body #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: 1 / -1
   html.cjn body .product .product__media-item:last-child:nth-child(even) { width: 100%; max-width: 100%; }
   html.cjn body .product .product__media-item:last-child:nth-child(even) .product-media-container.constrain-height.media-type-image .media { padding-top: 70%; }
   html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material { aspect-ratio: 100 / 52; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material__eyebrow { font-size: 1.9cqw; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material__title { top: 13%; font-size: 4.2cqw; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material__col { top: 26%; left: 66%; gap: 2.4cqw; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material__points { gap: 1.4cqw; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material :is(.cj-material__points li, .cj-material__footer) { font-size: 1.9cqw; }
 
   /* gold: the colour and the carat side by side; stone: a lower list that scrolls, so the button comes sooner */
   html.cjn body .product .cj-metal .cj-stones__panel:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
   html.cjn body .product .cj-metal .cj-metal__box { margin: 0; }
-  html.cjn body .product .cj-metal__colours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  html.cjn body .product .cj-metal__colours { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.4rem; }
   html.cjn body .product .cj-metal__colour { width: auto; }
   html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 25rem; }
   html.cjn body .product :is(.product-form__input, .product-form__submit, .product-form__buttons, .cj-stones, .cj-stone-tiles, .product-trust, .cj-free-delivery) { max-width: none; }
