@@ -98,7 +98,10 @@
                     {% endif %}
                   >
                   {%- if cj_kind == 'metal' -%}
-                    {%- capture cj_dot -%}{%- render 'cj-metal-swatch', name: value.label, width: 160 -%}{%- endcapture -%}
+                    {%- comment -%} Silver with rhodium has a flat grey circle on the cards; at this size it takes the picture of white metal. {%- endcomment -%}
+                    {%- assign cj_metal = value.label -%}
+                    {%- if cj_metal contains 'сребро с родий' -%}{%- assign cj_metal = 'бяло злато' -%}{%- endif -%}
+                    {%- capture cj_dot -%}{%- render 'cj-metal-swatch', name: cj_metal, width: 160 -%}{%- endcapture -%}
                     <span class="cj-fx__dot" aria-hidden="true" style="background: {{ cj_dot | strip | escape }} center / cover no-repeat;"></span>
                   {%- elsif cj_kind == 'stone' -%}
                     <span class="cj-fx__dot" aria-hidden="true">

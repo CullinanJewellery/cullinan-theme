@@ -625,9 +625,10 @@ html body .cj-fx .cj-fx__chosen ul {
     padding: 0;
   }
 
+  /* !important: Dawn sets a share of the row on every .grid__item from several files */
   html body .cj-fx .product-grid > .grid__item {
-    width: auto;
-    max-width: none;
+    width: auto !important;
+    max-width: none !important;
     min-width: 0;
     margin: 0;
     padding: 0;
