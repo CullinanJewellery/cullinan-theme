@@ -5094,3 +5094,11 @@ Found, not changed (owner's data or decision):
   cj-tile-box.jpg, cj-tile-atelier.jpg; both sections main-collection-product-grid and main-search; cj-collection-extras.
 - Way back: revert the commits „Test theme: new filters …“ to „… phone filter button“
   of this date. snippets/facets.liquid, collection-filters-desktop.js and the old rules in crown.css are still there, unused.
+
+## 2026-12-28 — Test theme: the owner's filters and cards are back, only tidied
+- Owner on the entry above: "i didn't mean to add pictures or to cahnge totaly the design". The new filters and the photo
+  cards are removed; the side column, the phone drawer and the two framed cards with icons are back.
+- On the same design: larger, darker words in normal letters for the choices, 17px circles in line with the plus signs,
+  40px price fields, softer lines, a line between the choices on phones; in the cards a larger title, words and icons.
+  The top price field shows 3411 instead of 3.411,00. „До“ instead of „Към“ stays.
+- Way back: delete the last block of assets/crown.css („a cleaner finish“). The removed design: commits 32ea55aa..5f42c923.

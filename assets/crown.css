@@ -13328,6 +13328,12 @@ html body .cj-size-row__rule a,
     padding-bottom: 2.4rem;
   }
 
+  html body .facets-vertical .facets__display-vertical .facets-wrap {
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   html body .facets-vertical .facets__list--vertical {
     margin: 0;
     padding: 0;
