@@ -20,7 +20,7 @@ store is private. Never publish the theme or the store without the owner's clear
 - **Courier app:** the owner chose Izprati.BG („okay welts use this then“). Not installed: waiting for the points in section 6.
 - **English version:** prepared, hidden, **on hold until the owner says so**.
 - **Laser:** the owner is buying one with their own money on Alibaba, 30 W (50 W if the price fits), at most 1600; waiting for the sellers.
-- **Posts and videos:** made in another chat. Everything is in `photography/READ-FIRST-posts-and-videos.md`.
+- **Posts and videos:** made in another chat. Everything is in `photography/READ-FIRST-posts-and-videos.md`; where that work stands: `photography/HANDOVER-posts-and-videos.md`.
 
 ## 3. Files that matter
 
