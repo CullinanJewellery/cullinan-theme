@@ -6,7 +6,7 @@
       <li {{ block.shopify_attributes }}>
         <a href="{{ p.url }}">
           <span class="cja-worn__photo">{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 750px) 38vw, 100vw', loading: 'lazy', alt: '' }}{%- elsif block.settings.file != blank -%}<img src="{{ block.settings.file | append: '.jpg' | asset_url }}" width="1100" height="1375" loading="lazy" alt="">{%- endif -%}</span>
-          <span class="cja-worn__words"><b>{{ p.title | escape }}</b><span>{% if p.price_varies %}{{ 'cullinan.ui.from' | t }} {% endif %}{{ p.price_min | money_without_trailing_zeros }}</span></span>
+          <span class="cja-worn__words"><b>{{ p.title | escape }}</b><span>{% render 'cj-a-price', product: p %}</span></span>
         </a>
       </li>
     {%- endif -%}

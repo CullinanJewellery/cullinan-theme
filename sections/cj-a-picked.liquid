@@ -12,7 +12,7 @@
     {%- if cja_big != blank -%}
       <a class="cja-picked__big" href="{{ cja_big.url }}">
         <img src="{{ 'cj-a-worn-zhar-visulka.jpg' | asset_url }}" width="1100" height="1100" loading="lazy" alt="">
-        <span class="cja-picked__tag"><b>{{ cja_big.title | escape }}</b><span>{% if cja_big.price_varies %}{{ 'cullinan.ui.from' | t }} {% endif %}{{ cja_big.price_min | money_without_trailing_zeros }}</span></span>
+        <span class="cja-picked__tag"><b>{{ cja_big.title | escape }}</b><span>{% render 'cj-a-price', product: cja_big %}</span></span>
       </a>
     {%- endif -%}
     <ul class="cja-picked__cards list-unstyled" role="list">

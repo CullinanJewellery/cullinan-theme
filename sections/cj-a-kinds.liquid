@@ -2,10 +2,18 @@
 <nav class="cja-kinds cja-pad" aria-label="{{ section.settings.label | escape }}">
   <ul class="list-unstyled" role="list">
     {%- for block in section.blocks -%}
-      {%- assign cja_photo = block.settings.product.featured_media.preview_image -%}
+      {%- liquid
+        assign cja_photo = block.settings.product.featured_media.preview_image
+        for m in block.settings.product.media
+          if m.preview_image.src contains 'zhalto-01'
+            assign cja_photo = m.preview_image
+            break
+          endif
+        endfor
+      -%}
       <li {{ block.shopify_attributes }}>
         <a href="{{ block.settings.link | default: routes.all_products_collection_url }}">
-          <span class="cja-kinds__piece" style="--w: {{ block.settings.size }}%">
+          <span class="cja-kinds__piece" style="--w: {{ block.settings.size }}%; --drop: -{{ block.settings.drop }}%">
             {%- if cja_photo != blank -%}{{ cja_photo | image_url: width: 900 | image_tag: widths: '240, 400, 600, 900', sizes: '(min-width: 750px) 22vw, 40vw', loading: 'lazy', alt: '' }}{%- endif -%}
           </span>
           <span class="cja-kinds__name">{{ block.settings.label | escape }}</span>
@@ -57,6 +65,16 @@
           "step": 5,
           "unit": "%",
           "default": 130
+        },
+        {
+          "type": "range",
+          "id": "drop",
+          "label": "Lower, until the piece stands on the line",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "%",
+          "default": 20
         }
       ]
     }

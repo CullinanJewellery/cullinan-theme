@@ -30,15 +30,17 @@ html.cja .cja-h2 { margin: 0; color: inherit; font: 300 clamp(3.8rem, 4.2vw, 6re
 .cja-section .cja-btn--light:hover { background: var(--cja-ground); box-shadow: none; }
 
 .cja-stone, .cja-gold { display: block; flex: none; border-radius: 50%; overflow: hidden; }
-.cja-stone img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.17); }
+.cja-stone img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.21); }
 .cja-stone--photo img { transform: none; }
 .cja-gold--y { background: linear-gradient(135deg, #f0d79c, #c99a4b); }
 .cja-gold--w { background: linear-gradient(135deg, #fafafa, #c4c4c6); }
 .cja-gold--r { background: linear-gradient(135deg, #f1c3a8, #c98567); }
 
 /* ---- top bar and header: they stand on the stage's own colour ---- */
+html.cja .announcement-bar-section .page-width { max-width: none; padding-inline: var(--cja-pad); }
 html.cja .announcement-bar-section :is(.utility-bar, .announcement-bar) { background: rgb(var(--cja-ink)); transition: background-color 0.6s ease; }
 html.cja .header-wrapper { --color-foreground: var(--cja-ink); border-bottom-color: transparent; background: var(--cja-ground); color: rgb(var(--cja-ink)); transition: background-color 0.6s ease; }
+html.cja .header-wrapper .cj-header-mark { filter: brightness(0.72) saturate(1.35); } /* the rose J stays readable on the coloured ground */
 html.cja .header.page-width { max-width: none; padding-inline: var(--cja-pad); }
 html.cja .header-wrapper :is(.cj-dmenu__open, .header__icon, .header__icon .svg-wrapper, .menu-drawer-container > summary) { color: rgb(var(--cja-ink)); }
 html.cja .header-wrapper :is(.cj-dmenu__open, .cj-dmenu__open-label) { font-weight: 500; -webkit-text-stroke: 0; }
@@ -96,9 +98,9 @@ html.cja .cja-stage__heading { margin: 0; color: inherit; font: 300 min(8.6vw, c
 .cja-kinds { padding-top: 7rem; }
 .cja-kinds ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .cja-kinds a { display: block; text-align: center; }
-.cja-kinds__piece { display: flex; align-items: flex-end; justify-content: center; height: min(19vw, 29rem); border-bottom: 0.15rem solid rgb(var(--cja-ink)); }
-.cja-kinds__piece img { flex: none; width: var(--w); height: auto; max-width: none; margin-bottom: -8%; mix-blend-mode: multiply; filter: brightness(1.03); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.cja-kinds__name { display: block; padding-top: 1.6rem; font: 400 2.7rem / 1.2 var(--cja-head); }
+.cja-kinds__piece { display: flex; align-items: flex-end; justify-content: center; height: min(19vw, 29rem); border-bottom: 0.2rem solid rgb(var(--cja-ink)); }
+.cja-kinds__piece img { flex: none; width: var(--w); height: auto; max-width: none; margin-bottom: var(--drop); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mix-blend-mode: multiply; filter: brightness(1.03); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.cja-kinds__name { position: relative; display: block; padding-top: 1.6rem; font: 400 2.7rem / 1.2 var(--cja-head); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .cja-kinds a:hover img { transform: translateY(-1rem); } }
 .cja-kinds a:hover .cja-kinds__name { text-decoration: underline; text-decoration-thickness: 0.1rem; text-underline-offset: 0.6rem; }
 
@@ -112,7 +114,7 @@ html.cja .cja-stage__heading { margin: 0; color: inherit; font: 300 min(8.6vw, c
 .cja-picked__tag b { font-weight: 500; }
 .cja-section .cja-picked__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.4rem 2.2rem; }
 .cja-section .cja-picked__cards > .grid__item { width: 100%; max-width: none; padding: 0; }
-html.cja body .cja-picked .card__inner, html.cja body .cja-picked .card__media { background: var(--cja-quiet); }
+html.cja body .cja-picked .card__inner, html.cja body .cja-picked .card__media, html.cja body .cja-picked .card__media .media { background: var(--cja-quiet); }
 html.cja body .cja-picked .card__photo-link > img:first-child, html.cja body .cja-picked .media > img:first-child { mix-blend-mode: multiply; filter: brightness(1.03); }
 html.cja body .cja-picked .card, html.cja body .cja-picked :is(.price, .price-item, .card__heading a) { color: rgb(var(--cja-ink)); }
 html.cja body .cja-picked .card__heading { font: 500 2.2rem / 1.2 var(--cja-head); letter-spacing: 0; text-transform: none; }
@@ -172,10 +174,19 @@ html.cja body .cja-picked .card__heading { font: 500 2.2rem / 1.2 var(--cja-head
 
 /* ---- reviews (Judge.me's own block, ground of the chosen colour) ---- */
 html.cja .shopify-section:has(> .review-cards, > review-cards) { margin-top: var(--cja-gap); }
-html.cja .review-cards { background: var(--cja-ground); transition: background-color 0.6s ease; }
+html.cja .review-cards { background: var(--cja-ground); color: rgb(var(--cja-ink)); transition: background-color 0.6s ease; }
+html.cja .review-cards .review-cards__inner.page-width { max-width: none; padding-inline: var(--cja-pad); }
+html.cja .review-cards .review-cards__eyebrow { display: none; }
+html.cja .review-cards .review-cards__heading { color: inherit; font: 300 clamp(3.8rem, 4.2vw, 6rem) / 1.02 var(--cja-head); letter-spacing: -0.025em; }
+html.cja .review-cards .review-cards__card { background: #fff; color: rgb(var(--cja-ink)); }
+html.cja .review-cards .slider-button { border-color: rgb(var(--cja-ink)); border-radius: 50%; background: rgb(var(--cja-ink)); }
 
 /* ---- footer ---- */
-html.cja footer.footer { --color-foreground: 255 255 255; --color-background: var(--cja-ink); background: rgb(var(--cja-ink)); color: #fff; transition: background-color 0.6s ease; }
+html.cja footer.footer { --color-foreground: 255 255 255; --color-background: var(--cja-ink); --footer-line: rgb(255 255 255 / 0.3); background: rgb(var(--cja-ink)); color: #fff; transition: background-color 0.6s ease; }
+html.cja footer.footer .page-width { max-width: none; padding-inline: var(--cja-pad); }
+html.cja footer.footer :is(a, p, h2, h3, li, small, label, input, span, time, button, summary, address):not(.list-social__link, .list-social__link *) { color: #fff !important; }
+html.cja footer.footer .list-social__link { color: rgb(var(--cja-ink)) !important; }
+html.cja footer.footer .cj-footer-brand__mark { filter: brightness(0) invert(1); }
 
 @media screen and (max-width: 989px) {
   .cja-stage__ground { --h: 56rem; }
