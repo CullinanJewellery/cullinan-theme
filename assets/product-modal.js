@@ -109,7 +109,7 @@ if (!customElements.get('product-modal')) {
           const button = document.createElement('button');
           button.type = 'button';
           button.className = 'product-media-modal__thumb';
-          button.setAttribute('aria-label', `Снимка ${index + 1} от ${slides.length}`);
+          button.setAttribute('aria-label', `${window.cjSay('Снимка')} ${index + 1}${window.cjSay(' от ')}${slides.length}`);
           // the material card (snippets/cj-material-card.liquid) is a picture, not a video
           if (slide.nodeName !== 'IMG' && !slide.classList.contains('cj-material-modal')) {
             button.classList.add('product-media-modal__thumb--video');
@@ -173,7 +173,7 @@ if (!customElements.get('product-modal')) {
 
         this.style.setProperty('--viewer-index', index);
         this.style.setProperty('--viewer-count', slides.length);
-        if (this.status && slides.length > 1) this.status.textContent = `Снимка ${index + 1} от ${slides.length}`;
+        if (this.status && slides.length > 1) this.status.textContent = `${window.cjSay('Снимка')} ${index + 1}${window.cjSay(' от ')}${slides.length}`;
       }
 
       go(step) {

@@ -7,9 +7,11 @@
     repeats the material, and the variant that matches the material is taken.
   - Material: the metal circles of the product page (cj-metal-swatch); stones: the stone pictures (cj-stone-picture);
     every other option (size, Големина, Плочка, Обков …): pills.
+  - Size options (rings, bangles …): shown as not chosen until the customer taps one (2026-12-25, as the product
+    page); „Добавете в количката“ asks for it. The variant's own size stays checked underneath.
   - Ring sizes kept as a note on the order (product metafield custom.ring_sizes, as snippets/cj-order-sizes.liquid):
     pills sent as the line property „Размер“; a size must be chosen before the piece goes in the cart.
-  - Pendants and crosses with a chosen chain (custom.verizhka): „Добавете верижка“, added as its own cart line;
+  - Pendants and crosses with a chosen chain (custom.verizhka): „Добавете синджир“, added as its own cart line;
     hidden while a silver material is chosen (the chain is yellow gold only, owner 2026-12-19).
   - No engraving field: its terms and price are not confirmed.
 
@@ -65,7 +67,7 @@
       {%- if cj_set != blank -%}
         {%- assign cj_set_first = true -%}
         {%- for sp in cj_set.products limit: 8 -%}
-          {%- if sp.id == p.id or sp.available == false or sp.type == 'Верижка' -%}{%- continue -%}{%- endif -%}
+          {%- if sp.id == p.id or sp.available == false or sp.type == 'Синджир' or sp.type == 'Верижка' -%}{%- continue -%}{%- endif -%}
           {%- unless cj_set_first -%},{%- endunless -%}
           {%- assign cj_set_first = false -%}
           {
@@ -106,7 +108,7 @@
   </div>
 
   <div class="cj-config__head">
-    <p class="cj-config__type">{{ p.type | escape }}</p>
+    <p class="cj-config__type">{% render 'cj-say', text: p.type %}</p>
     <h2 class="cj-config__title">{{ p.title | escape | replace: ' – ', '&nbsp;– ' }}</h2>
   </div>
 
@@ -140,17 +142,37 @@
       if o.values.size < 2 and o_kind != 'hidden'
         assign o_kind = 'single'
       endif
+      comment
+        2026-12-22 (owner: „Лъвско сърце“'s 36 stone circles take too much space; "keep the style for everything the
+        same, just for these ones with that much choice to be different"). A stone option of more than 12 values that
+        are all pairs („Очи червени, камък бял“) is shown as two short rows, one per part („Очи“, „Камък“); the
+        option itself stays (hidden) and the script keeps the two rows and it in step. A size option of more than 10
+        values shows the first 9 and „Още размери“ on computers.
+      endcomment
+      assign cj_split = false
+      if o_kind == 'stone' and o.values.size > 12
+        assign cj_split = true
+        for value in o.values
+          unless value contains ', '
+            assign cj_split = false
+          endunless
+        endfor
+      endif
+      assign cj_many = false
+      if o_label == 'Размер' and o.values.size > 10
+        assign cj_many = true
+      endif
     -%}
     <fieldset
-      class="cj-config__group cj-config__group--{{ o_kind }}"
+      class="cj-config__group cj-config__group--{{ o_kind }}{% if cj_split %} cj-config__group--split{% endif %}{% if cj_many %} cj-config__group--many{% endif %}{% if o_label == 'Размер' and o.values.size > 1 %} is-pending{% endif %}"
       data-cj-option="{{ forloop.index0 }}"
       {% if o_label == 'Размер' %}data-cj-noline{% endif %}
       {% if o_kind == 'hidden' %}hidden{% endif %}
     >
       <legend class="cj-config__legend">
-        <span class="cj-config__label">{{ o_label | escape }}</span>
-        <span class="cj-config__chosen" data-cj-chosen>{{ cj_v.options[forloop.index0] | escape }}</span>
-        {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}{%- endif -%}
+        <span class="cj-config__label">{% render 'cj-say', text: o_label %}</span>
+        <span class="cj-config__chosen" data-cj-chosen>{% if o_label == 'Размер' and o.values.size > 1 %}{{ 'cullinan.ui.choose' | t }}{% else %}{% assign cj_shown = cj_v.options[forloop.index0] %}{% render 'cj-say', text: cj_shown %}{% endif %}</span>
+        {%- if o_label == 'Размер' -%}{%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">{{ 'cullinan.ui.size_chart' | t }}</button>{%- endif -%}{%- endif -%}
       </legend>
       <div class="cj-config__options">
         {%- assign o_index = forloop.index0 -%}
@@ -173,27 +195,83 @@
             {%- if o_kind == 'metal' -%}
               {%- capture dot -%}{%- render 'cj-metal-swatch', name: value, width: 120 -%}{%- endcapture -%}
               <span class="cj-config__circle" style="--cj-dot: {{ dot | strip | default: 'rgb(236 232 228)' }};" aria-hidden="true"></span>
-              <span class="cj-config__name">{{ short | escape }}</span>
+              <span class="cj-config__name">{% render 'cj-say', text: short %}</span>
             {%- elsif o_kind == 'stone' -%}
               <span class="cj-config__circle cj-config__circle--stone" aria-hidden="true">
                 {%- render 'cj-stone-picture', name: value -%}
               </span>
-              <span class="cj-config__name">{{ short | escape }}</span>
+              <span class="cj-config__name">{% render 'cj-say', text: short %}</span>
             {%- else -%}
-              <span class="cj-config__pill">{{ value | escape }}</span>
+              <span class="cj-config__pill">{% render 'cj-say', text: value %}</span>
             {%- endif -%}
           </label>
         {%- endfor -%}
       </div>
+      {%- if cj_many -%}
+        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>{{ 'cullinan.ui.more_sizes' | t }}{{ o.values.size | minus: 9 }})</button>
+      {%- endif -%}
+      {%- if o_label == 'Размер' and p.type contains 'Пръстен' -%}
+        <p class="cj-config__size-note">{{ 'cullinan.ui.wrong_size_the_ring_can_be_exchanged_within' | t }} <a href="/policies/refund-policy">{{ 'cullinan.ui.terms' | t }}</a></p>
+      {%- endif -%}
     </fieldset>
+    {%- if cj_split -%}
+      {%- liquid
+        assign cj_a = '¦'
+        assign cj_b = '¦'
+        for value in o.values
+          assign cj_pp = value | split: ', '
+          assign cj_key = cj_pp[0] | append: '¦'
+          assign cj_find = '¦' | append: cj_key
+          unless cj_a contains cj_find
+            assign cj_a = cj_a | append: cj_key
+          endunless
+          assign cj_key = cj_pp[1] | append: '¦'
+          assign cj_find = '¦' | append: cj_key
+          unless cj_b contains cj_find
+            assign cj_b = cj_b | append: cj_key
+          endunless
+        endfor
+        assign cj_now = cj_v.options[o_index] | split: ', '
+      -%}
+      <div class="cj-config__split" data-cj-part-of="{{ o_index }}">
+        {%- for cj_list in (0..1) -%}
+          {%- if cj_list == 0 -%}{%- assign cj_vals = cj_a | split: '¦' -%}{%- else -%}{%- assign cj_vals = cj_b | split: '¦' -%}{%- endif -%}
+          {%- assign cj_first = cj_vals | first -%}
+          {%- if cj_first == blank -%}{%- assign cj_first = cj_vals[1] -%}{%- endif -%}
+          {%- assign cj_part_label = cj_first | split: ' ' | first | capitalize -%}
+          <fieldset class="cj-config__group cj-config__group--stone cj-config__group--part" data-cj-part="{{ cj_list }}">
+            <legend class="cj-config__legend">
+              <span class="cj-config__label">{% render 'cj-say', text: cj_part_label %}</span>
+              {%- assign cj_now_words = cj_now[cj_list] | split: ' ' -%}
+              <span class="cj-config__chosen" data-cj-chosen>{%- for w in cj_now_words offset: 1 -%}{% render 'cj-say', text: w %}{% unless forloop.last %} {% endunless %}{%- endfor -%}</span>
+            </legend>
+            <div class="cj-config__options">
+              {%- for cj_val in cj_vals -%}
+                {%- if cj_val == blank -%}{%- continue -%}{%- endif -%}
+                {%- assign cj_words = cj_val | split: ' ' -%}
+                {%- assign cj_short = '' -%}
+                {%- for w in cj_words offset: 1 -%}{%- assign cj_short = cj_short | append: ' ' | append: w -%}{%- endfor -%}
+                <label class="cj-config__option cj-config__option--stone">
+                  <input type="radio" name="cj-part-{{ p.id }}-{{ o_index }}-{{ cj_list }}" value="{{ cj_val | escape }}"{% if cj_now[cj_list] == cj_val %} checked{% endif %}>
+                  <span class="cj-config__circle cj-config__circle--stone" aria-hidden="true">
+                    {%- render 'cj-stone-picture', name: cj_val -%}
+                  </span>
+                  {%- assign cj_short = cj_short | strip | capitalize -%}<span class="cj-config__name">{% render 'cj-say', text: cj_short %}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   {%- endfor -%}
 
   {%- if cj_sizes.size > 0 -%}
-    <fieldset class="cj-config__group cj-config__group--size" data-cj-size>
+    <fieldset class="cj-config__group cj-config__group--size{% if cj_sizes.size > 10 %} cj-config__group--many{% endif %}" data-cj-size>
       <legend class="cj-config__legend">
-        <span class="cj-config__label">Размер</span>
-        <span class="cj-config__chosen" data-cj-chosen>изберете</span>
-        {%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">Таблица с размери</button>{%- endif -%}
+        <span class="cj-config__label">{{ 'cullinan.ui.size' | t }}</span>
+        <span class="cj-config__chosen" data-cj-chosen>{{ 'cullinan.ui.choose' | t }}</span>
+        {%- if p.type contains 'Пръстен' -%}<button type="button" class="cj-config__guide link" data-size-guide-open aria-controls="SizeGuide-cj" aria-haspopup="dialog">{{ 'cullinan.ui.size_chart' | t }}</button>{%- endif -%}
       </legend>
       <div class="cj-config__options">
         {%- for cj_size in cj_sizes -%}
@@ -203,13 +281,19 @@
           </label>
         {%- endfor -%}
       </div>
+      {%- if cj_sizes.size > 10 -%}
+        <button type="button" class="cj-config__all-sizes link" data-cj-all-sizes>{{ 'cullinan.ui.more_sizes' | t }}{{ cj_sizes.size | minus: 9 }})</button>
+      {%- endif -%}
+      {%- if p.type contains 'Пръстен' -%}
+        <p class="cj-config__size-note">{{ 'cullinan.ui.wrong_size_the_ring_can_be_exchanged_within' | t }} <a href="/policies/refund-policy">{{ 'cullinan.ui.terms' | t }}</a></p>
+      {%- endif -%}
     </fieldset>
   {%- endif -%}
 
   {%- if cj_chain != blank and cj_chain.selected_or_first_available_variant.available -%}
     {%- assign chain_v = cj_chain.selected_or_first_available_variant -%}
     <div class="cj-config__group cj-config__chain" data-cj-chain="{{ chain_v.id }}" data-cj-chain-price="{{ chain_v.price }}">
-      <p class="cj-config__legend"><span class="cj-config__label">Верижка</span></p>
+      <p class="cj-config__legend"><span class="cj-config__label">{{ 'cullinan.ui.chain' | t }}</span></p>
       <label class="cj-config__chain-row">
         <input type="checkbox" name="cj-chain-{{ p.id }}">
         {%- if cj_chain.featured_media -%}
@@ -223,29 +307,46 @@
           >
         {%- endif -%}
         <span class="cj-config__chain-words">
-          <span>Добавете верижка</span>
+          <span>{{ 'cullinan.ui.add_a_chain' | t }}</span>
           <span class="cj-config__chain-price">{{ chain_v.price | money_without_trailing_zeros }}</span>
         </span>
       </label>
-      <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">Вижте верижката</a>
+      <a class="cj-config__chain-link link" href="{{ cj_chain.url }}">{{ 'cullinan.ui.see_the_chain' | t }}</a>
     </div>
   {%- endif -%}
 
   </div>
 
   <div class="cj-config__sum" aria-live="polite">
+    {%- comment -%} Phones only (2026-12-22): a small heading over the choice in words, price and button. {%- endcomment -%}
+    <p class="cj-config__sum-label">{{ 'cullinan.ui.your_choice' | t }}</p>
     <p class="cj-config__now" data-cj-now></p>
     <p class="cj-config__price">
       <span data-cj-price>{{ cj_v.price | money_without_trailing_zeros }}</span>
       <s class="cj-config__compare" data-cj-compare></s>
     </p>
+    {%- comment -%}
+      Free delivery from €500 (owner, 2026-11-11; the product page's bar uses the same 50000 cents). Shown by the
+      script only when the price on screen (with the chain) reaches €500 (2026-12-22, owner liked the idea).
+    {%- endcomment -%}
+    <p class="cj-config__free" data-cj-free{% if cj_v.price < 50000 %} hidden{% endif %}><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7"/></svg><span>{{ 'cullinan.ui.free_delivery' | t }}</span></p>
     <p class="cj-config__error" data-cj-error hidden></p>
-    <button type="button" class="button cj-config__add" data-cj-add>Добавете в количката</button>
+    <button type="button" class="button cj-config__add" data-cj-add>{{ 'cullinan.ui.add_to_cart' | t }}</button>
     {%- comment -%} The product pages' delivery line, same words (product.json delivery_note; owner 2026-12-12: every line 3–5). {%- endcomment -%}
     <p class="cj-config__delivery" data-cj-delivery>
       <span class="cj-config__delivery-icon" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
-      <span><strong>Доставка:</strong> 3–5 работни дни</span>
+      <span><strong>{{ 'cullinan.ui.delivery' | t }}</strong> {{ 'cullinan.ui.3_5_working_days' | t }}</span>
     </p>
-    <a class="cj-config__more link" href="{{ cj_v.url }}" data-cj-link>Вижте бижуто</a>
+    <a class="cj-config__more link" href="{{ cj_v.url }}" data-cj-link>{{ 'cullinan.ui.see_the_piece' | t }}</a>
+    {%- comment -%}
+      One quiet reassurance at the moment of buying (2026-12-22, owner asked for anything important that does not slow
+      a quick purchase): the homepage trust row's „Преглед и тест“ (owner, 2026-11-02), the one the trust strip under
+      the page does not carry. Same icon and words as the collections' „Поръчайте с увереност“ tile.
+    {%- endcomment -%}
+    <p class="cj-config__assure">
+      <svg viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13h22v14H5z"/><path d="M5 13 9 6h14l4 7M16 6v7"/><path d="M12 20h8"/></svg>
+      <span>{{ 'cullinan.ui.look_and_try_before_you_pay' | t }}</span>
+    </p>
   </div>
 </div>
+

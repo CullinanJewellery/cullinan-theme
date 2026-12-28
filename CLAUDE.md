@@ -28,15 +28,16 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
 - White gold: polished, then rhodium plated as the last step, which makes it shine more; yellow and rose gold are
   polished (owner, 2026-10-12, from the atelier). Material cards may say each gold is „създадено да запазва
   блясъка си“ (owner's own wording, 2026-10-12).
-- Engraving on request (name, date or message); terms unknown.
-- A chain can be added to a pendant if the customer wants one, chosen like the parts of a set (owner, 2026-11-10); chain price and kinds not yet given, so never say a chain is included.
+- Engraving on request (name, date or message): **€12 for every piece** (owner, 2026-12-22); hidden product „Гравиране“ (handle gravirane); the 25-character limit is ours, not yet confirmed.
+- A chain can be added to a pendant if the customer wants one, chosen like the parts of a set (owner, 2026-11-10); chain price and kinds not yet given, so never say a chain is included. **Owner, 2026-12-19:** four 14K yellow chains for the site (1.5 / 1.35 / 5 / 1.5 g; `photography/pieces/59-chains.md`); they are bought, not made by the atelier, so never call a chain handmade; yellow gold only for now (owner, same day), photos approved, called „Синджирче“ (fine) or „Синджир“ (heavier), never „верижка“ anywhere (owner, 2026-12-22; „Верижка“ before), no model names; lengths and prices still open.
 - Some pieces are ready, others are made to order (owner, 2026-11-11, replacing „3–20 работни дни“ of 2026-11-03): pieces in
   stock arrive in 3–5 working days; made-to-order pieces arrive in 10–15 working days (owner: no separate 2 days). **Owner, 2026-12-01:** no stock counting; pieces the atelier always makes are ticked „Бърза доставка (3–5 дни)“ (product metafield custom.fast_delivery) and show 3–5 working days; every other piece shows 3–15 working days (replacing 10–15). **Owner, 2026-12-12 (latest):** every product line says 3–5; made to order is 3–20 working days in the policies, tab and FAQ. The
   product page line follows the variant's Shopify stock (quantity tracked and above 0 = in stock). A piece can be made
   with another stone, metal or size.
-- Delivery with **Econt only** (owner, 2026-12-05: "only with econt not speedy") to an office or address in Bulgaria. Cash on delivery is the **intended** method, but
-  its checkout configuration is unverified and no online payment method is set up yet (`docs/tasks.md` A2): never
-  claim online payments are ready.
+- Delivery with **Econt only** (owner, 2026-12-05: "only with econt not speedy") to an office or address in Bulgaria. **Owner, 2026-12-22:** Shopify
+  Payments is set up and accepting card payments (Visa, Mastercard, Amex, Shop Pay, Apple/Google Pay); payouts to the
+  company's Eurobank (Postbank) account from 26.12, weekly; one address document still to send. Cash on delivery is
+  „Active“ in Admin but untested until the Econt contract (`docs/tasks.md` A2); no test order yet.
 - The atelier cleans and repairs pieces after a sale (terms unknown; **not free**, owner 2026-12-01: never say free).
 - **The shop is not ours (owner, 2026-11-16)**: its address, бул. Васил Левски 21, Велико Търново, stays in the footer;
   no "visit us", nothing in policies. **Owner, 2026-11-24**: the opening hours are back under the address (Пон – Пет
@@ -49,9 +50,9 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   the customer pays return shipping and a refused parcel, unless it is our mistake; warranty 14 days, covering a
   stone that falls out and a broken clasp; every customer period is 14 calendar days (owner: no more than the law); complaints answered within 2 working days;
   exchange: our mistake, we pay both ways; theirs, a piece of the same price or the same piece in another size (they
-  pay the extra gold), delivery theirs; made-to-size or engraved pieces are not exchanged. State none of this on the site until the policy is published.
+  pay the extra gold), delivery theirs; made-to-size or engraved pieces are not exchanged. The refund policy is **published** in Shopify (/policies/refund-policy, checked 2026-12-22), so its terms may be stated, worded as it words them.
 - **Owner, 2026-11-11**: delivery is free on orders over €500; below that the price depends on the order (no figure
-  given). Every piece arrives in a box. Rings cannot be resized after they are made (owner, 2026-11-16, replacing 2026-11-11). Stones (owner, 2026-12-14): „we work with all kind of stones“, customers can order whatever stone they want. (2026-11-30): most are synthetic;
+  given). Every piece arrives in a box. Resizing: some rings can be resized, some cannot (owner, 2026-12-22, replacing „cannot“ of 2026-11-16); never promise either; a wrong size is exchanged by the published refund policy. Stones (owner, 2026-12-14): „we work with all kind of stones“, customers can order whatever stone they want. (2026-11-30): most are synthetic;
   the coloured ones are believed to be cubic zirconia, written „цирконий“ („Бял / Червен / Зелен цирконий“, „в цвят рубин“
   only as a colour), never „рубин“ / „изумруд“ in a piece's own name or details. **Owner, 2026-12-13:** the menu and collections are called
   Рубини, Изумруди, Сапфири and hold the pieces with red, green and blue stones (real ones can be ordered); never rename
@@ -60,7 +61,7 @@ Only these, unless the owner confirms more. Never invent policies, prices, warra
   site never mentions nickel and never invites allergy questions ("i am not a doctor"). The FAQ says only: noble
   metals, every skin reacts in its own way, we take no responsibility for a skin's reaction. The promise band keeps „нежни към кожата“ (owner). Never „хипоалергенно“.
 - **The company (registry printout, owner, 2026-11-16)**: „Кулинан Джулари“ ЕООД (CULLINAN JEWELRY Ltd.), ЕИК 208990435,
-  registered 12.11.2026; seat: гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9 (registry since 04.12.2026, owner 2026-12-15; before: ул. „Баба Мота“ № 16). Not VAT-registered (owner, 2026-11-16). Intended payments: cash on
+  registered 12.11.2026; seat: гр. Велико Търново 5000, бул. „Васил Левски“ № 21, вх. А, ет. 3, ап. 9 (registry since 04.12.2026, owner 2026-12-15; before: ул. „Баба Мота“ № 16). VAT: registered only under чл. 97а, ал. 1 ЗДДС (receiving Shopify's services from Ireland; act of 17.12.2026, owner), so it pays VAT on Shopify's bills but charges no VAT on sales and prices do not change; not fully VAT-registered (owner, 2026-11-16). Intended payments: cash on
   delivery and card (owner, 2026-11-16). Used only in the legal texts (docs/legal), never the manager's name.
 - **Not confirmed, never claimed**: a delivery price figure, engraving price or limit, a named designer, a number of designs, "hypoallergenic".
 
@@ -100,7 +101,7 @@ Full list in `docs/theme-guide.md` §1. The ones that have cost the most time:
   and locales can only be seen on a preview.
 - Preview links expire; with the owner signed in, copy a new one in admin (Online Store → theme „…“ → Preview →
   preview bar „…“ → Copy preview link). Current (main, 2026-12-04):
-  https://nrlev90hou9x0slh-107185537364.shopifypreview.com; experiments (Christmas) theme (fluid-sizes, 2026-12-04): https://3il9z0itpn3lja8x-107185537364.shopifypreview.com (expired; while signed in to admin, `https://2fp38p-az.myshopify.com/?preview_theme_id=207850340692` works; main is 202948182356)
+  https://nrlev90hou9x0slh-107185537364.shopifypreview.com; experiments (Christmas) theme (fluid-sizes, 2026-12-04): https://3il9z0itpn3lja8x-107185537364.shopifypreview.com (expired; while signed in to admin, `https://2fp38p-az.myshopify.com/?preview_theme_id=207850340692` works; main is 202948182356). **Owner, 2026-12-19: the main theme is the one we use; the Christmas theme is no longer used, so main is not merged into `fluid-sizes` any more**
 
 ## How we work
 
@@ -253,7 +254,10 @@ the reviews section.
 | Any visual change (colour, type, buttons, spacing, imagery) | `docs/design-system.md` |
 | Changing or adding a section, block, snippet or script | `docs/theme-guide.md` (and §1 before any push) |
 | Why something is as it is; previous attempts | `docs/changelog.md`, then search `docs/archive/CLAUDE-original.md` |
+| **„Прочети файла за предаване“ / "read the handover file"** | `docs/handover.md` |
+| **„Прочети файла за предаване за постовете“ / the handover for posts and videos** | `photography/HANDOVER-posts-and-videos.md` |
 | What to do next; owner decisions; admin data | `docs/tasks.md` |
+| **Any post, picture or video for social media (owner, 2026-12-27: read it before starting, every time)** | `photography/READ-FIRST-posts-and-videos.md` |
 | Photography | `photography/README.md` |
 | Seeing swatches and buttons | Design System artifact https://claude.ai/artifact/FdjiCyjant7YY3qKoVoo9s (update it with `docs/design-system.md`) |
 

@@ -41,7 +41,7 @@
   endfor
 -%}
 {%- if cj_shown > 1 -%}
-  <nav class="cj-pills page-width" aria-label="Още колекции">
+  <nav class="cj-pills page-width" aria-label="{{ 'cullinan.ui.more_collections' | t }}">
     <ul class="cj-pills__list" role="list">
       {%- for h in cj_handles -%}
         {%- assign c = collections[h] -%}

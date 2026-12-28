@@ -30,6 +30,10 @@ Raw: d7dd29fc 59c76300 7a72af1a (pair), 7d5ada32 (front, held), 8c54e8ce 72f9f69
 - Each: one white cultured pearl (smaller than the ring's) held by one curved flat gold strip that sweeps round
   the pearl's side like a hook; straight gold post; gold butterfly back. To be examined in detail before its prompt.
 
+- **Correction, 2026-12-27 (raw 7d5ada32, front view):** the stud is a pearl held by exactly THREE small claws at equal
+  distances, like the ring; both studs are identical. The „curved strip“ is only how two of the claws look from the side. The
+  shop photo „03 на ухото“ shows the strip and a spike from the front, which is wrong (owner told, shop not changed).
+
 ## Pendant
 
 Raw: 4622b475 (three-quarter), 4a5700e2 (front).

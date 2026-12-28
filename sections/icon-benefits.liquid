@@ -17,7 +17,7 @@
       Computer and tablet keep the grid.
     {%- endcomment -%}
     <benefits-slider class="benefits__slider">
-    <ul class="benefits__grid" role="list" aria-label="Предимства при поръчка">
+    <ul class="benefits__grid" role="list" aria-label="{{ 'cullinan.ui.benefits_of_ordering' | t }}">
       {%- for block in section.blocks -%}
         <li class="benefits__item" {{ block.shopify_attributes }}>
           <div class="benefit__visual">

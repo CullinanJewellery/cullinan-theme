@@ -29,7 +29,7 @@
       width="1800"
       height="1800"
       loading="lazy"
-      alt="Шест златни пръстена, всеки с камък в различен цвят"
+      alt="{{ 'cullinan.ui.six_gold_rings_each_with_a_stone_in_a_differ' | t }}"
     >
     {%- for block in section.blocks -%}
       <button
@@ -64,7 +64,7 @@
           <span class="cj-stones-story__name">{{ block.settings.name | escape }}</span>
           <span class="cj-stones-story__meaning">{{ block.settings.meaning | escape }}</span>
           {%- if cj_tag == 'a' -%}
-            <span class="cj-stones-story__go">Вижте бижутата</span>
+            <span class="cj-stones-story__go">{{ 'cullinan.ui.see_the_jewellery' | t }}</span>
           {%- endif -%}
         </{{ cj_tag }}>
       {%- endfor -%}

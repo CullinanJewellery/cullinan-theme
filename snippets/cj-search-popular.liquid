@@ -4,6 +4,10 @@
   that has at least one product, each once, in menu order. So a new collection with pieces appears here by itself and
   an empty one never does (no link to an empty collection).
 
+  2026-12-21 (owner: "the search … do what you want there"): „Създайте своето бижу“ first, in ruby as in the menu;
+  the list shows its first ten and folds the rest under „Вижте всички“ (assets/cj-search.js opens it), so every
+  collection is still there but the column is no longer about sixty lines long. Way back: changelog 2026-12-21.
+
   Usage:
   {% render 'cj-search-popular' %}
 {%- endcomment -%}
@@ -42,9 +46,11 @@
 {%- endcapture -%}
 {%- if cj_items != blank -%}
   <div class="cj-search__popular">
-    <h2 class="cj-search__label">Популярни търсения</h2>
-    <ul class="cj-search__popular-list list-unstyled" role="list">
+    <h2 class="cj-search__label">{{ 'cullinan.ui.popular_searches' | t }}</h2>
+    <ul class="cj-search__popular-list list-unstyled" role="list" data-cj-popular>
+      <li><a class="cj-search__popular-link cj-search__popular-link--create" href="{{ routes.all_products_collection_url }}?view=configurator">{{ 'cullinan.ui.create_your_own_piece' | t }}</a></li>
       {{- cj_items -}}
     </ul>
+    <button type="button" class="cj-search__more link" data-cj-popular-more aria-expanded="false">{{ 'cullinan.ui.see_all' | t }}</button>
   </div>
 {%- endif -%}

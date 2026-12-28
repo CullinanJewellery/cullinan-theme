@@ -1,0 +1,225 @@
+{%- comment -%}
+  Google's title or description for this page (2026-12-25, owner: "is it good"). Prints one of the two:
+    {% render 'cj-seo', part: 'title' %}   the title without the shop's name, blank = Shopify's own
+    {% render 'cj-seo', part: 'description' %}   blank = the caller's fallback
+  A title or description typed in Admin (Search engine listing) always wins. Facts come only from CLAUDE.md.
+{%- endcomment -%}
+{%- liquid
+  assign out = ''
+  assign path = request.path
+
+  if request.locale.iso_code != 'bg'
+    comment
+      English (2026-12-25): the piece's own translated title and text, with the same facts.
+    endcomment
+    if part == 'title'
+      if request.page_type == 'product' and page_title == product.title and product.type != blank
+        assign names = product.variants | map: 'title' | join: ' ' | downcase
+        assign metal = ''
+        if names contains 'злато'
+          assign metal = 'gold'
+          if names contains '14к'
+            unless names contains '18к'
+              assign metal = '14K gold'
+            endunless
+          endif
+          if names contains 'сребро'
+            assign metal = 'gold or silver'
+          endif
+        elsif names contains 'сребро'
+          assign metal = '925 silver'
+        endif
+        if metal != ''
+          assign out = product.title | append: ', ' | append: metal
+        endif
+      elsif request.page_type == 'collection' and page_title == collection.title
+        assign out = collection.title | append: ' – handmade in Bulgaria'
+      endif
+    elsif request.page_type == 'product' and product.metafields.global.description_tag == blank
+      assign text = product.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: 'Details' | first | strip | split: ' ' | join: ' '
+      assign out = text
+      if text.size < 118 and product.type != 'Синджир' and product.type != 'Услуга'
+        assign out = text | append: ' Handmade in Veliko Tarnovo, Bulgaria.' | strip
+      endif
+    elsif request.page_type == 'collection' and collection.metafields.global.description_tag == blank and collection.description != blank
+      assign out = collection.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: '•' | first | strip | split: ' ' | join: ' '
+    endif
+    assign out = out | replace: ' .', '.' | replace: ' ,', ',' | truncate: 158, '…'
+  elsif part == 'title'
+    case request.page_type
+      when 'product'
+        # The words people type (Google's own suggestions, 2026-12-25): „златен пръстен“, „златна зодия овен“,
+        # „червен конец със злато“. Latin letters (zlatni prasteni) Google turns into Cyrillic by itself.
+        if page_title == product.title and product.type != blank
+          assign names = product.variants | map: 'title' | join: ' ' | downcase
+          assign kind = product.type | downcase
+          assign lower_title = product.title | downcase
+          assign first_word = product.title | split: ' – ' | first
+          assign signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ','
+          assign gold = 'златна'
+          assign silver = 'сребърна'
+          case product.type
+            when 'Пръстен', 'Кръст', 'Синджир'
+              assign gold = 'златен'
+              assign silver = 'сребърен'
+            when 'Обеци'
+              assign gold = 'златни'
+              assign silver = 'сребърни'
+          endcase
+          assign metal = ''
+          assign carat = ''
+          if names contains 'злато'
+            assign metal = gold
+            if names contains '14' and names contains '18'
+              assign carat = ''
+            elsif names contains '14'
+              assign carat = ' 14К'
+            endif
+            if names contains 'сребро'
+              assign metal = gold | append: ' или ' | append: silver
+              assign carat = ''
+            endif
+          elsif names contains 'сребро'
+            assign metal = silver
+          endif
+          assign named = kind
+          if product.type == 'Пръстен'
+            assign groups = product.collections | map: 'title' | join: '|'
+            if groups contains 'Мъжки пръстени'
+              unless groups contains 'Дамски пръстени'
+                assign named = 'мъжки пръстен'
+              endunless
+            endif
+          endif
+          assign phrase = metal | append: ' ' | append: named | strip
+          assign dash_kind = ' – ' | append: kind
+          if metal == ''
+            assign out = ''
+          elsif lower_title contains 'червен конец'
+            assign out = product.title | replace_first: 'Червен конец', 'Червен конец със злато' | append: ', гривна' | append: carat
+          elsif signs contains first_word and product.type == 'Висулка'
+            if names contains 'сребро'
+              assign out = 'Зодия ' | append: product.title | append: ', ' | append: phrase
+            else
+              assign out = 'Златна зодия ' | append: product.title | append: ', висулка' | append: carat
+            endif
+          elsif lower_title contains dash_kind
+            assign with_metal = ' – ' | append: phrase
+            assign out = product.title | replace_first: dash_kind, with_metal | append: carat
+          elsif lower_title contains kind
+            assign out = product.title | append: ' – ' | append: metal | append: carat
+          else
+            assign out = product.title | append: ' – ' | append: phrase | append: carat
+          endif
+        endif
+      when 'collection'
+        assign signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ','
+        case collection.title
+          when 'Пръстени'
+            assign out = 'Златни пръстени – дамски и мъжки, ръчна изработка'
+          when 'Обеци', 'Висулки', 'Гривни', 'Кръстове'
+            assign lower_title = collection.title | downcase
+            assign out = 'Златни и сребърни ' | append: lower_title | append: ', ръчна изработка'
+          when 'Комплекти'
+            assign out = 'Комплекти златни бижута, ръчна изработка'
+          when 'Дамски пръстени'
+            assign out = 'Дамски златни пръстени'
+          when 'Мъжки пръстени'
+            assign out = 'Мъжки златни пръстени'
+          when 'Твърди гривни'
+            assign out = 'Твърди златни и сребърни гривни'
+          when 'Пръстени с камъни', 'Пръстени без камъни', 'Висулки с камъни', 'Обеци с камъни', 'Обеци с английско закопчаване', 'Обеци на винт', 'Детски обеци', 'Брошки'
+            assign lower_title = collection.title | downcase
+            assign out = 'Златни ' | append: lower_title
+          when 'Богородици'
+            assign out = 'Златни висулки Богородица'
+          when 'Зодии'
+            assign out = 'Златни зодии – висулки, ръчна изработка'
+          when 'Червен конец'
+            assign out = 'Червен конец със злато – гривни'
+          when 'Червен конец с кръст'
+            assign out = 'Червен конец със златен кръст'
+          when 'Подаръци за нея', 'Подаръци за него'
+            assign out = collection.title | append: ' – златни бижута'
+          else
+            if signs contains collection.title
+              assign out = 'Златна зодия ' | append: collection.title | append: ' – висулки'
+            endif
+        endcase
+        if collection.handle == 'all'
+          assign out = 'Златни и сребърни бижута – всички модели'
+        elsif page_title != collection.title
+          assign out = ''
+        endif
+      when 'list-collections'
+        assign out = 'Всички колекции'
+    endcase
+  else
+    case request.page_type
+      when 'product'
+        if product.metafields.global.description_tag == blank
+          assign text = product.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: 'Детайли' | first | strip | split: ' ' | join: ' '
+          assign tail = ' Изработено на ръка във Велико Търново, със сертификат и кутия.'
+          assign total = text.size | plus: tail.size
+          assign out = text
+          if total <= 165 and product.type != 'Синджир' and product.type != 'Услуга'
+            assign out = text | append: tail
+          endif
+        endif
+      when 'collection'
+        if template.suffix == 'configurator'
+          assign out = 'Изберете бижу, цвят на златото, камък и размер и вижте как ще изглежда. Изработваме го на ръка в ателието ни във Велико Търново.'
+        elsif collection.handle == 'all'
+          assign out = 'Пръстени, обеци, висулки, гривни и комплекти от злато и сребро, изработени на ръка в ателие във Велико Търново от 1991 г. Доставка с Еконт.'
+        elsif collection.metafields.global.description_tag == blank and collection.description != blank
+          assign out = collection.description | replace: '<', ' <' | strip_html | replace: '&nbsp;', ' ' | split: '•' | first | strip | split: ' ' | join: ' '
+        endif
+      when 'list-collections'
+        assign out = 'Всички колекции на Cullinan Jewelry: пръстени, обеци, висулки, гривни, комплекти, зодии и подаръци от злато и сребро, изработени на ръка.'
+      when 'page'
+        if page.metafields.global.description_tag == blank
+          case page.handle
+            when 'contact'
+              assign out = 'Имате въпрос за бижу, размер или гравиране? Пишете ни или се обадете – отговаряме лично от ателието ни във Велико Търново.'
+            when 'за-нас'
+              assign out = 'Ателие за бижута във Велико Търново от 1991 г. Вижте как създаваме всяко бижу: от собствения ни 3D модел до ръчното довършване.'
+            when 'въпроси-и-отговори'
+              assign out = 'Отговори за поръчка, доставка с Еконт, размер на пръстена, злато 14 и 18 карата, камъни, гравиране, връщане и гаранция на бижутата.'
+            when 'отказ-от-договора'
+              assign out = 'Формуляр за отказ от договора при покупка от онлайн магазина на Cullinan Jewelry.'
+          endcase
+        endif
+      when 'policy'
+        if path contains 'refund-policy'
+          assign out = 'Как да върнете или замените бижу, купено от онлайн магазина на Cullinan Jewelry: срокове, условия и стъпки.'
+        elsif path contains 'shipping-policy'
+          assign out = 'Доставка с Еконт до офис или адрес в България: срокове, цена и безплатна доставка при поръчка над €500.'
+        elsif path contains 'terms-of-service'
+          assign out = 'Общи условия за пазаруване в онлайн магазина на Cullinan Jewelry.'
+        elsif path contains 'privacy-policy'
+          assign out = 'Какви лични данни събира онлайн магазинът на Cullinan Jewelry, защо ги използва и какви са правата ви.'
+        elsif path contains 'legal-notice'
+          assign out = 'Гаранция на бижутата от Cullinan Jewelry: какво покрива и как да се свържете с нас.'
+        elsif path contains 'contact-information'
+          assign out = 'Данни за контакт с онлайн магазина на Cullinan Jewelry.'
+        endif
+    endcase
+    # Short texts are filled up to what Google shows (about 155 characters) with facts, never past it (2026-12-25).
+    if request.page_type == 'product' or request.page_type == 'collection'
+      if out != '' and out.size < 122
+        assign fill = ' Доставка с Еконт в цяла България.'
+        unless out contains 'на ръка' or product.type == 'Синджир' or product.type == 'Услуга' or collection.title contains 'инджир'
+          assign fill = ' Ръчна изработка във Велико Търново.'
+          if out.size < 90
+            assign fill = ' Бижута, изработени на ръка във Велико Търново. Доставка с Еконт.'
+          endif
+        endunless
+        unless product.type == 'Услуга' or out contains 'Еконт'
+          assign out = out | append: fill
+        endunless
+      endif
+    endif
+    assign out = out | replace: ' .', '.' | replace: ' ,', ',' | replace: ' :', ':' | replace: ' !', '!' | truncate: 158, '…'
+  endif
+-%}
+{{- out -}}

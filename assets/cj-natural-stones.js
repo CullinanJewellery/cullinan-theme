@@ -66,7 +66,7 @@
     // froze the page when 18K or a metal on request was chosen before a stone (2026-12-13).
     if (legend && !legend.closest('[data-cj-stones]')) {
       if (legend.dataset.cjOwn === undefined) legend.dataset.cjOwn = legend.textContent;
-      var shown = value || legend.dataset.cjOwn;
+      var shown = value ? window.cjSay(value) : legend.dataset.cjOwn;
       if (legend.textContent !== shown) legend.textContent = shown;
     }
 
@@ -88,7 +88,7 @@
       var metalValue = metalBox.querySelector('.cj-stones__value');
       if (metalValue) {
         if (metalValue.dataset.cjOwn === undefined) metalValue.dataset.cjOwn = metalValue.textContent.trim();
-        var metalShown = gold ? metalName : metalValue.dataset.cjOwn;
+        var metalShown = gold ? window.cjSay(metalName) : metalValue.dataset.cjOwn;
         if (metalValue.textContent !== metalShown) metalValue.textContent = metalShown;
       }
     }
@@ -107,6 +107,11 @@
       text = phrase.charAt(0).toUpperCase() + phrase.slice(1) + ' бижуто се изработва по поръчка' +
         (gold ? ' срещу капаро' : '') + '. ' +
         (value ? 'Цената зависи от камъка, затова я даваме при запитване.' : 'Цената даваме при запитване.');
+      if (window.cjEn) {
+        text = 'This piece is made to order ' + [metalName && 'in ' + window.cjSay(metalName), value && 'with ' + window.cjSay(lower)].filter(Boolean).join(' ') +
+          (gold ? ', with a deposit' : '') + '. ' +
+          (value ? 'The price depends on the stone, so we give it on request.' : 'We give the price on request.');
+      }
     }
     root.querySelectorAll('[data-cj-ask-text]').forEach(function (p) {
       if (p.textContent !== text) p.textContent = text;
@@ -142,7 +147,7 @@
       var auto = body.dataset.cjAuto;
       if (phrase) {
         if (!body.value || body.value === auto) {
-          body.value = ASK + phrase + '.';
+          body.value = window.cjSay(ASK) + (window.cjEn ? [metalName && 'in ' + window.cjSay(metalName), value && 'with ' + window.cjSay(lower)].filter(Boolean).join(' ') : phrase) + '.';
           body.dataset.cjAuto = body.value;
         }
       } else if (auto && body.value === auto) {
@@ -218,8 +223,11 @@
   function drawPair(root) {
     var box = pairBox(root);
     if (!box) return;
+    // Nothing picked yet: the tiles show the pair the page starts with (2026-12-22, only the size is required now).
+    var checked = box.querySelector('[data-cj-pair-inputs] input:checked');
+    var now = checked ? checked.value.match(/^Очи (.+), камък (.+)$/) : null;
     box.querySelectorAll('[data-cj-part]').forEach(function (tile) {
-      var picked = tile.dataset.cjPart === 'eyes' ? root.dataset.cjEyes : root.dataset.cjMouth;
+      var picked = tile.dataset.cjPart === 'eyes' ? root.dataset.cjEyes || (now && now[1]) : root.dataset.cjMouth || (now && now[2]);
       var on = String(tile.dataset.cjKey === picked);
       if (tile.getAttribute('aria-pressed') !== on) tile.setAttribute('aria-pressed', on);
     });
@@ -245,9 +253,12 @@
     pickPair(root, tile);
   });
 
-  function stonePending(root) {
-    if (pairBox(root)) return !(root.dataset.cjEyes && root.dataset.cjMouth);
-    return root.dataset.cjStonePicked !== 'true' && !root.dataset.cjNatural && stoneChoices(root).length > 1;
+  // 2026-12-22 (owner: "it gets you back when you didn't pick anything, make it only for the size"): the stone is
+  // no longer required; the page starts with its stone chosen and „Добави в количката“ adds. A stone left as it was
+  // is named, with a ruby dot, in the „Вашият избор“ box before adding (snippets/cj-buy-helpers.liquid). Way back:
+  // the two lines of git history before this comment.
+  function stonePending() {
+    return false;
   }
 
   function drawPending(root) {
@@ -258,7 +269,7 @@
     var value = box.querySelector('.cj-stones__value');
     if (value) {
       if (value.dataset.cjChosen === undefined) value.dataset.cjChosen = value.textContent.trim();
-      var shown = pending ? (pairBox(root) ? 'Изберете камъни' : 'Изберете камък') : (root.dataset.cjNatural || value.dataset.cjChosen);
+      var shown = pending ? (pairBox(root) ? window.cjSay('Изберете камъни') : window.cjSay('Изберете камък')) : (root.dataset.cjNatural ? window.cjSay(root.dataset.cjNatural) : value.dataset.cjChosen);
       if (value.textContent !== shown) value.textContent = shown;
     }
     if (!pending) {
@@ -277,7 +288,7 @@
       note = document.createElement('p');
       note.className = 'cj-stones__note';
       note.setAttribute('role', 'alert');
-      note.textContent = pairBox(root) ? 'Моля, изберете камък за очите и за устата.' : 'Моля, изберете камък.';
+      note.textContent = pairBox(root) ? window.cjSay('Моля, изберете камък за очите и за устата.') : window.cjSay('Моля, изберете камък.');
       box.querySelector('.cj-stones__row').after(note);
     }
     var top = box.getBoundingClientRect().top + window.scrollY - 120;
@@ -309,7 +320,8 @@
     if (!box) return;
     drawPair(root);
     drawPending(root);
-    var open = root.dataset.cjStonesOpen === 'true' || (root.dataset.cjStonesOpen === undefined && stonePending(root));
+    // The panel still starts open on a piece with a choice of stones, as before.
+    var open = root.dataset.cjStonesOpen === 'true' || (root.dataset.cjStonesOpen === undefined && Boolean(pairBox(root) || stoneChoices(root).length > 1));
     var origin = root.dataset.cjOrigin || 'all';
     var closed = (root.dataset.cjClosed || '').split(' ');
 

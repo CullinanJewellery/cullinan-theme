@@ -471,3 +471,36 @@ the product photos as detail references. The AI still makes the whole picture (n
     Gold at 14–18° against skin at 10–22°: metal-swap --hand, GrabCut and hand-drawn outlines each left gold band ends
     or grey patches on the skin. Check the hue of the gold against the skin in the yellow worn photo before promising
     three metals; when they overlap, ask the owner how to proceed rather than spend hours on outlines.
+
+- **Worn photos in another metal: keep the scene's light (owner, 2026-12-22: "too bright, not real").** Recolouring a
+  worn silver photo to the studio main photo's gold brightness makes the piece glow as if pasted on. Keep each pixel's
+  own brightness (only a slight lift of the patina, 0.8; white 0.68) and take only the colour (hue and saturation) from
+  the approved main photo's gold at the same brightness.
+
+- **Real-looking jewellery comes from the 3D model, not from a prompt (owner, 2026-12-25: "real but ugly", then "go in
+  ijewel.design").** For the Christmas video the AI-drawn Коледна звезда pendant was wrong in design, then too rough.
+  The shop's own model on ijewel.design (yellow gold, 11th studio light, soft edges, quality Ultra, black background,
+  floor hidden) gives the exact design with real reflections, still or turning (turntable MP4, exported at 2160 px on
+  the free plan). The AI makes only the scene and its motion; the turning pendant is laid in frame by frame, behind the ribbon.
+- **A piece that moves in a video (owner, 2026-12-25, three rounds):** it must belong to the scene, never slide over a
+  picture. It passes *between* things (behind the loops that are nearer, in front of those farther away), casts its
+  shadow on what is behind it and takes the shadow of what is in front; soft things answer (the ribbon lifts, then
+  springs back); it hangs from its ring and swings with weight. At the end it is in front, straight, facing the camera
+  and still, then it shines. Kling smears fine openwork while it moves, so take the scene from Kling and the piece from
+  the iJewel turntable. Plan each keyframe as "what must be seen now", one change per keyframe; check it on a phone.
+- **One film, not parts (owner, 2026-12-25, Christmas video 3 rejected: "the whole video is on parts"):** version 3 was two
+  Kling clips and then a still picture, so the snow fell at 4.5, 10 and 1.5 px a frame, the tree froze, and the pendant
+  was cut up behind the loops and moved stop-go. What works: one Kling 4.0 clip for the whole length (3-30 s) with the
+  scene kept alive by keyframes that lean slightly left and right; no snow in the clip; one snow layer over everything in
+  screen space (a camera move must not change its speed); the piece on a circle **wider than the object it goes round**
+  (radius = half-width + half the piece) so nothing is ever cut; path timed by its length, soft start and end; the
+  shadow on satin is a deeper pink, never grey. Measure the speed of the piece and the snow over the whole film.
+  The precision analysis then rejected two fast turns: behind the wide part of the tree the star became dark, soft pieces.
+  Final: **one slow turn** that passes behind only near the narrow top, the piece kept sharp and bright there, really turning
+  (52 degrees on the turntable, so its depth shows), about 14 px a frame, the ribbon tip gives when it lands, and the shine
+  falls on a strong piano note.
+- **What rests on a moving thing moves with it (owner, 2026-12-25, Christmas video 5):** the star stood still while the ribbon
+  tip swayed about 25 px under it. Track the support frame by frame (optical flow) and give the piece the same sideways
+  movement, lean and dip after it lands. **Pace:** the owner asked for 50% faster; about 12 s suits this film. Speed up by
+  rendering again at 30 frames a second with calculated in-between frames, never by dropping frames, and place the music
+  again so its strongest note falls on the shine.

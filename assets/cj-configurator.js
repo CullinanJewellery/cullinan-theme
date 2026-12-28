@@ -18,7 +18,25 @@ if (!customElements.get('cj-configurator')) {
         );
         this.body.addEventListener('change', (event) => this.onChange(event));
         this.body.addEventListener('click', (event) => {
-          if (event.target.closest('[data-cj-add]')) this.openSheet();
+          if (event.target.closest('[data-cj-add]')) {
+            const size = this.sizePending();
+            if (size) this.askSize(size);
+            else this.openSheet();
+          }
+          // A tap on the size that is already the variant's own fires no change event, but it is a choice too.
+          const sizeTap = event.target.closest('[data-cj-option][data-cj-noline] input');
+          if (sizeTap) {
+            sizeTap.closest('[data-cj-option]').dataset.cjTouched = '1';
+            this.update(false);
+          }
+          const more = event.target.closest('[data-cj-all-sizes]');
+          if (more) {
+            const group = more.closest('.cj-config__group--many');
+            group.classList.add('is-open');
+            const next = group.querySelectorAll('input')[9];
+            if (next) next.focus({ preventScroll: true });
+            if (this.anchors) requestAnimationFrame(() => this.drawLines(false));
+          }
         });
 
         const startChip = this.querySelector('.cj-config__chip[aria-pressed="true"]');
@@ -43,13 +61,18 @@ if (!customElements.get('cj-configurator')) {
             const change = event.target.closest('[data-cj-change]');
             if (change) {
               this.closeSheet();
-              const group = this.piece.querySelector('.cj-config__choices');
-              if (group) group.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'start' });
+              const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
+              const auto = this.groups()
+                .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched)
+                .sort((a, b) => rank(a) - rank(b))[0];
+              const group = this.shown(auto) || this.piece.querySelector('.cj-config__choices');
+              // Below the sticky header bar, so the row's heading shows.
+              this.scrollToStep(group);
             }
             const pick = event.target.closest('[data-cj-set-pick]');
             if (pick) {
               pick.setAttribute('aria-pressed', String(pick.getAttribute('aria-pressed') !== 'true'));
-              pick.textContent = pick.getAttribute('aria-pressed') === 'true' ? 'Добавено ✓' : 'Добавете';
+              pick.textContent = pick.getAttribute('aria-pressed') === 'true' ? window.cjSay('Добавено ✓') : window.cjSay('Добавете');
               this.sheetTotal();
             }
             if (event.target.closest('[data-cj-sheet-add]')) this.add();
@@ -78,8 +101,11 @@ if (!customElements.get('cj-configurator')) {
             this.sheetError('');
             this.sheetTotal();
           });
+          // Escape closes the box wherever the focus is (it could slip out of the box, and then Escape did nothing).
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !this.sheet.hidden) this.closeSheet();
+          });
           this.sheet.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') this.closeSheet();
             if (event.key !== 'Tab') return;
             const all = Array.from(this.sheet.querySelectorAll('button, input, select, a[href]')).filter((x) => x.offsetParent);
             if (!all.length) return;
@@ -125,16 +151,18 @@ if (!customElements.get('cj-configurator')) {
         history.replaceState(null, '', url);
 
         this.body.setAttribute('aria-busy', 'true');
-        // Phones: straight to the piece (its name line and photo), just under the header bar, while it loads.
-        if (!quiet && window.innerWidth < 990) this.toPiece();
+        // Straight to „02“ (the piece's line, photo and choices), just under the header bar, while it loads; on
+        // computers too since 2026-12-22 (owner: "when you pick the jewelry i want it to go to the second point").
+        if (!quiet) this.toPiece();
         const done = (html) => {
           this.body.innerHTML = html;
           this.body.removeAttribute('aria-busy');
           this.setup(true);
         };
-        if (this.cache[handle]) return done(this.cache[handle]);
-        // Only the last piece tapped is shown; a slow answer for an earlier one is dropped.
+        // Only the last piece tapped is shown; a slow answer for an earlier one is dropped (the ticket moves on before
+        // the cache too, so a slow piece cannot replace a quick one tapped after it).
         const ticket = (this.ticket = (this.ticket || 0) + 1);
+        if (this.cache[handle]) return done(this.cache[handle]);
         const load = (tries) =>
           fetch(`${card.dataset.url}?section_id=cj-config-panel`)
             .then((response) => {
@@ -161,9 +189,8 @@ if (!customElements.get('cj-configurator')) {
       toPhoto() {
         const header = document.querySelector('.section-header');
         const top = header && header.getBoundingClientRect().bottom > 0 ? header.getBoundingClientRect().bottom : 0;
-        // Phones: the price bar is fixed at the bottom; computers: the window's bottom.
-        const bar = window.innerWidth < 990 && this.piece.querySelector('.cj-config__sum');
-        const bottom = bar ? bar.getBoundingClientRect().top : window.innerHeight;
+        // The price bar no longer floats on phones (2026-12-22), so the window's bottom everywhere.
+        const bottom = window.innerHeight;
         const box = this.photos.getBoundingClientRect();
         if (box.top >= top - 4 && box.bottom <= bottom + 4) return;
         this.toPiece();
@@ -186,7 +213,10 @@ if (!customElements.get('cj-configurator')) {
       }
 
       toPiece() {
-        const step = this.querySelector('.cj-config__step--two');
+        this.scrollToStep(this.querySelector('.cj-config__step--two'));
+      }
+
+      scrollToStep(step) {
         if (!step) return;
         const header = document.querySelector('.section-header');
         const sticky = header && getComputedStyle(header).position === 'sticky';
@@ -282,7 +312,7 @@ if (!customElements.get('cj-configurator')) {
               const point = this.pick(changed, chosen, rank(group), placed);
               if (point) chosen.push(point);
               placed.push(changed);
-              return { group, point };
+              return { group: this.shown(group), point };
             })
             .filter((f) => f.point);
           this.drawLines(true);
@@ -388,6 +418,7 @@ if (!customElements.get('cj-configurator')) {
         // another (a ring's stone on top puts „Камък“ first). Phones keep the usual order.
         const wide = window.innerWidth >= 990;
         this.groups().forEach((g) => g.style.removeProperty('order'));
+        this.piece.querySelectorAll('[data-cj-part-of]').forEach((g) => g.style.removeProperty('order'));
         if (wide && this.anchors && this.anchors.length > 1) {
           const slots = this.anchors.map((a) => Number(getComputedStyle(a.group).order) || 0).sort((x, y) => x - y);
           [...this.anchors].sort((a, b) => a.point.y - b.point.y).forEach((a, n) => a.group.style.setProperty('order', slots[n]));
@@ -468,6 +499,41 @@ if (!customElements.get('cj-configurator')) {
         return Array.from(this.piece.querySelectorAll('[data-cj-option]'));
       }
 
+      // The element a group is seen as: a split option is seen as its two rows.
+      shown(group) {
+        if (!group || !group.classList.contains('cj-config__group--split')) return group;
+        return this.piece.querySelector(`[data-cj-part-of="${group.dataset.cjOption}"]`) || group;
+      }
+
+      // The size nobody has chosen yet (2026-12-25, as the product page's cj-buy-helpers): Shopify always has some
+      // variant, so the first size looked chosen. It shows as not chosen until tapped, and the button asks for it.
+      sizePending() {
+        return this.groups().find(
+          (g) => g.hasAttribute('data-cj-noline') && !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched
+        );
+      }
+
+      askSize(group) {
+        let note = group.querySelector('.cj-config__need');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'cj-config__need';
+          note.setAttribute('role', 'alert');
+          group.querySelector('.cj-config__options').before(note);
+        }
+        note.textContent = window.cjSay('Моля, изберете размер.');
+        const box = group.getBoundingClientRect();
+        const header = document.querySelector('.section-header');
+        const top = header ? Math.max(header.getBoundingClientRect().bottom, 0) : 0;
+        // Only as far as needed, so on computers the photo and the button stay in view.
+        if (box.top < top) this.scrollToStep(group);
+        else if (box.bottom > window.innerHeight)
+          window.scrollBy({ top: box.bottom - window.innerHeight + 24, behavior: this.reduce ? 'auto' : 'smooth' });
+        // The row, not a size: a focus ring round the first size made that size look chosen.
+        group.tabIndex = -1;
+        group.focus({ preventScroll: true });
+      }
+
       selected() {
         return this.groups().map((group) => {
           const input = group.querySelector('input:checked');
@@ -477,8 +543,27 @@ if (!customElements.get('cj-configurator')) {
 
       onChange(event) {
         const input = event.target;
+        // A row of a split option („Очи“ / „Камък“): the pair of the two rows chooses the real option value.
+        const wrap = input.closest('[data-cj-part-of]');
+        if (wrap) {
+          const source = this.groups()[Number(wrap.dataset.cjPartOf)];
+          const parts = Array.from(wrap.querySelectorAll('[data-cj-part]')).map((f) => {
+            const on = f.querySelector('input:checked');
+            return on ? on.value : '';
+          });
+          const values = Array.from(source.querySelectorAll('input'));
+          const real =
+            values.find((x) => x.value === parts.join(', ')) ||
+            values.find((x) => x.value.split(', ').includes(input.value));
+          if (real) {
+            real.checked = true;
+            this.onChange({ target: real });
+          }
+          return;
+        }
         const group = input.closest('[data-cj-option]');
         if (group) {
+          group.dataset.cjTouched = '1';
           // A combination that does not exist: keep the value just chosen and take the nearest variant that has it.
           const index = Number(group.dataset.cjOption);
           const wanted = this.selected();
@@ -527,7 +612,30 @@ if (!customElements.get('cj-configurator')) {
 
         this.groups().forEach((group, i) => {
           const chosen = group.querySelector('[data-cj-chosen]');
-          if (chosen) chosen.textContent = variant.options[i];
+          if (chosen) chosen.textContent = window.cjSay(variant.options[i]);
+        });
+        const pending = this.sizePending();
+        this.piece.querySelectorAll('[data-cj-option][data-cj-noline]').forEach((group) => {
+          group.classList.toggle('is-pending', group === pending);
+          const note = group.querySelector('.cj-config__need');
+          if (group === pending) {
+            const chosen = group.querySelector('[data-cj-chosen]');
+            if (chosen) chosen.textContent = window.cjSay('изберете');
+          } else if (note) note.remove();
+        });
+        // The split rows follow the real option; a size further than the first nine opens the whole list.
+        this.piece.querySelectorAll('[data-cj-part-of]').forEach((wrap) => {
+          const parts = String(variant.options[Number(wrap.dataset.cjPartOf)] || '').split(', ');
+          wrap.querySelectorAll('[data-cj-part]').forEach((f, n) => {
+            const on = Array.from(f.querySelectorAll('input')).find((x) => x.value === parts[n]);
+            if (on) on.checked = true;
+            const chosen = f.querySelector('[data-cj-chosen]');
+            if (chosen && parts[n]) chosen.textContent = window.cjSay(parts[n].split(' ').slice(1).join(' '));
+          });
+        });
+        this.piece.querySelectorAll('.cj-config__group--many').forEach((g) => {
+          const all = Array.from(g.querySelectorAll('input'));
+          if (all.findIndex((x) => x.checked) > 8) g.classList.add('is-open');
         });
 
         // The gold chain waits while a silver material is chosen.
@@ -541,24 +649,27 @@ if (!customElements.get('cj-configurator')) {
 
         const rank = (g) => (g.classList.contains('cj-config__group--metal') ? 1 : g.classList.contains('cj-config__group--stone') ? 2 : 3);
         const words = this.groups()
-          .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1)
+          .filter((g) => !g.hidden && g !== pending && g.querySelectorAll('input').length > 1)
           .sort((a, b) => rank(a) - rank(b))
-          .map((g) => g.querySelector('input:checked').value);
+          .map((g) => window.cjSay(g.querySelector('input:checked').value));
         const size = this.piece.querySelector('[data-cj-size] input:checked');
-        if (size) words.push(`размер ${size.value}`);
-        words.forEach((w, i) => { if (/^\d+$/.test(w)) words[i] = `размер ${w}`; });
-        if (withChain) words.push('с верижка');
+        if (size) words.push(`${window.cjSay('размер')} ${size.value}`);
+        words.forEach((w, i) => { if (/^\d+$/.test(w)) words[i] = `${window.cjSay('размер')} ${w}`; });
+        if (withChain) words.push(window.cjSay('със синджир'));
         this.piece.querySelector('[data-cj-now]').textContent = words.join(', ');
 
         const extra = withChain ? Number(chain.dataset.cjChainPrice) : 0;
         this.piece.querySelector('[data-cj-price]').textContent = this.money(variant.price + extra);
+        // Free delivery from €500 (cents), as the product page's bar.
+        const free = this.piece.querySelector('[data-cj-free]');
+        if (free) free.hidden = variant.price + extra < 50000;
         const compare = this.piece.querySelector('[data-cj-compare]');
         compare.textContent = variant.compare > variant.price ? this.money(variant.compare + extra) : '';
         this.piece.querySelector('[data-cj-link]').href = variant.url;
 
         const add = this.piece.querySelector('[data-cj-add]');
         add.disabled = !variant.available;
-        add.textContent = variant.available ? 'Добавете в количката' : 'Изчерпано';
+        add.textContent = variant.available ? window.cjSay('Добавете в количката') : window.cjSay('Изчерпано');
         const delivery = this.piece.querySelector('[data-cj-delivery]');
         if (delivery) delivery.hidden = !variant.available;
 
@@ -628,8 +739,22 @@ if (!customElements.get('cj-configurator')) {
         const rows = this.groups()
           .filter((g) => !g.hidden && g.querySelectorAll('input').length > 1)
           .sort((a, b) => rank(a) - rank(b))
-          .map((g) => `<div><dt>${esc(g.querySelector('.cj-config__label').textContent)}</dt><dd>${esc(g.querySelector('input:checked').value)}</dd></div>`)
+          .map((g) => {
+            const auto = !g.dataset.cjTouched;
+            return `<div${auto ? ' class="is-auto"' : ''}><dt>${esc(g.querySelector('.cj-config__label').textContent)}</dt><dd>${esc(
+              window.cjSay(g.querySelector('input:checked').value)
+            )}</dd></div>`;
+          })
           .join('');
+        // A gentle reminder (2026-12-22, owner: "people might choose just the metal … make them choose a stone … not
+        // annoying"): choices the customer never touched are marked with a ruby dot and named in one line; nothing is
+        // blocked, „Промени избора“ goes straight to the first of them.
+        const autoGroups = this.groups().filter((g) => !g.hidden && g.querySelectorAll('input').length > 1 && !g.dataset.cjTouched);
+        const reminder = autoGroups.length
+          ? `<p class="cj-sheet__check"><span class="cj-sheet__dot" aria-hidden="true"></span>${
+              autoGroups.length === 1 ? window.cjSay('Отбелязаният избор е') : window.cjSay('Отбелязаните избори са')
+            }${window.cjSay(' по подразбиране. Ако искате друг, натиснете „Промени избора“.')}</p>`
+          : '';
         let html = `
           <div class="cj-sheet__piece">
             <img src="${esc(this.variant.img.replace(/([?&])width=\d+/, '$1width=300'))}" alt="" width="96" height="96">
@@ -637,7 +762,8 @@ if (!customElements.get('cj-configurator')) {
               <p class="cj-sheet__type">${esc(type)}</p>
               <p class="cj-sheet__name">${esc(title)}</p>
               <dl class="cj-sheet__choices">${rows}</dl>
-              <button type="button" class="cj-sheet__change link" data-cj-change>Промени избора</button>
+              ${reminder}
+              <button type="button" class="cj-sheet__change link" data-cj-change>${window.cjSay('Промени избора')}</button>
             </div>
           </div>`;
 
@@ -651,16 +777,16 @@ if (!customElements.get('cj-configurator')) {
               }><span class="cj-config__pill">${esc(x.value)}</span></label>`
             )
             .join('');
-          html += `<fieldset class="cj-sheet__block" data-cj-sheet-size><legend class="cj-sheet__label">Размер</legend><div class="cj-sheet__row">${pills}</div></fieldset>`;
+          html += `<fieldset class="cj-sheet__block" data-cj-sheet-size><legend class="cj-sheet__label">${window.cjSay('Размер')}</legend><div class="cj-sheet__row">${pills}</div></fieldset>`;
         }
 
         const chain = this.piece.querySelector('[data-cj-chain]');
         if (chain && !chain.hidden) {
           const photo = chain.querySelector('img');
-          html += `<div class="cj-sheet__block"><p class="cj-sheet__label">Верижка</p><label class="cj-config__chain-row">
+          html += `<div class="cj-sheet__block"><p class="cj-sheet__label">${window.cjSay('Синджир')}</p><label class="cj-config__chain-row">
             <input type="checkbox" data-cj-sheet-chain${chain.querySelector('input').checked ? ' checked' : ''}>
             ${photo ? `<img class="cj-config__chain-photo" src="${esc(photo.src)}" alt="" width="80" height="80">` : ''}
-            <span class="cj-config__chain-words"><span>Добавете верижка</span><span class="cj-config__chain-price">${esc(
+            <span class="cj-config__chain-words"><span>${window.cjSay('Добавете синджир')}</span><span class="cj-config__chain-price">${esc(
               this.money(Number(chain.dataset.cjChainPrice))
             )}</span></span></label></div>`;
         }
@@ -670,7 +796,7 @@ if (!customElements.get('cj-configurator')) {
           const cards = this.setItems
             .map((item, n) => {
               const sizeSelect = item.sizes.length
-                ? `<select class="cj-sheet__select" data-cj-set-size="${n}" aria-label="Размер за ${esc(item.title)}"><option value="">Размер</option>${item.sizes
+                ? `<select class="cj-sheet__select" data-cj-set-size="${n}" aria-label="${window.cjSay('Размер за')} ${esc(item.title)}"><option value="">${window.cjSay('Размер')}</option>${item.sizes
                     .map((v) => `<option value="${esc(v)}">${esc(v)}</option>`)
                     .join('')}</select>`
                 : '';
@@ -679,19 +805,32 @@ if (!customElements.get('cj-configurator')) {
                 <p class="cj-sheet__set-name">${esc(item.title)}</p>
                 <p class="cj-sheet__set-price">${esc(this.money(item.variant.price))}</p>
                 ${sizeSelect}
-                <button type="button" class="cj-sheet__set-add" data-cj-set-pick="${n}" aria-pressed="false">Добавете</button>
+                <button type="button" class="cj-sheet__set-add" data-cj-set-pick="${n}" aria-pressed="false">${window.cjSay('Добавете')}</button>
               </li>`;
             })
             .join('');
-          html += `<div class="cj-sheet__block cj-sheet__set"><p class="cj-sheet__label">Допълнете комплекта</p>
-            <p class="cj-sheet__hint">В същото злато${this.stoneValue() ? ' и камък' : ''} като вашето бижу.</p>
+          html += `<div class="cj-sheet__block cj-sheet__set"><p class="cj-sheet__label">${window.cjSay('Допълнете комплекта')}</p>
+            <p class="cj-sheet__hint">${window.cjSay('В същото злато')}${this.stoneValue() ? window.cjSay(' и камък') : ''}${window.cjSay(' като вашето бижу.')}</p>
             <ul class="cj-sheet__set-list" role="list">${cards}</ul></div>`;
         }
 
+        // Engraving (2026-12-22): its row lives in a hidden holder and is moved into the box, so the text survives.
+        const engrave = this.querySelector('[data-cj-engrave]');
+        const holder = this.querySelector('[data-cj-engrave-holder]');
+        if (engrave && holder) {
+          holder.appendChild(engrave);
+          html += `<div class="cj-sheet__block" data-cj-engrave-slot><p class="cj-sheet__label">${window.cjSay('Гравиране')}</p></div>`;
+        }
         if (this.variant.available) {
-          html += `<p class="cj-sheet__delivery"><strong>Доставка:</strong> 3–5 работни дни</p>`;
+          html += `<p class="cj-sheet__delivery"><strong>${window.cjSay('Доставка:')}</strong> ${window.cjSay('3–5 работни дни')}</p>`;
         }
         this.sheet.querySelector('[data-cj-sheet-body]').innerHTML = html;
+        const slot = this.sheet.querySelector('[data-cj-engrave-slot]');
+        if (slot && engrave) slot.appendChild(engrave);
+        if (!this.engraveWatch) {
+          this.engraveWatch = true;
+          this.sheet.addEventListener('cj-engrave-change', () => this.sheetTotal());
+        }
         this.sheetError('');
         this.sheetTotal();
         this.lastFocus = document.activeElement;
@@ -712,7 +851,7 @@ if (!customElements.get('cj-configurator')) {
         };
         if (this.reduce) done();
         else setTimeout(done, 350);
-        if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus();
+        if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus({ preventScroll: true });
       }
 
       metalValue() {
@@ -762,7 +901,10 @@ if (!customElements.get('cj-configurator')) {
         this.sheet.querySelectorAll('[data-cj-set-pick][aria-pressed="true"]').forEach((b) => {
           total += this.setItems[Number(b.dataset.cjSetPick)].variant.price;
         });
+        if (window.cjEngraving) total += window.cjEngraving.price(this.sheet);
         this.sheet.querySelector('[data-cj-sheet-total]').textContent = this.money(total);
+        const free = this.sheet.querySelector('[data-cj-sheet-free]');
+        if (free) free.hidden = total < 50000;
       }
 
       sheetError(text) {
@@ -776,11 +918,18 @@ if (!customElements.get('cj-configurator')) {
         const sizes = this.piece.querySelector('[data-cj-size]');
         const size = sizes && sizes.querySelector('input:checked');
         if (sizes && !size) {
-          this.sheetError('Моля, изберете размер.');
+          this.sheetError(window.cjSay('Моля, изберете размер.'));
           return;
         }
+        const engrave = window.cjEngraving ? window.cjEngraving.read(this.sheet) : null;
+        if (engrave && engrave.error) return;
         const items = [{ id: this.variant.id, quantity: 1 }];
         if (size) items[0].properties = { Размер: size.value };
+        if (engrave) {
+          items[0].properties = Object.assign(items[0].properties || {}, { Гравиране: engrave.text });
+          const title = this.piece.querySelector('.cj-config__title');
+          items.push({ id: engrave.id, quantity: 1, properties: { Бижу: title ? title.textContent.trim() : '', Текст: engrave.text } });
+        }
         const chain = this.piece.querySelector('[data-cj-chain]');
         if (chain && !chain.hidden && chain.querySelector('input').checked) items.push({ id: Number(chain.dataset.cjChain), quantity: 1 });
 
@@ -793,9 +942,11 @@ if (!customElements.get('cj-configurator')) {
             if (!select || !select.value) {
               if (!missing && select) {
                 select.setAttribute('aria-invalid', 'true');
-                select.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' });
+                // Centre, not nearest: the error line then appears above the button and would cover a box at the edge. 
+                select.scrollIntoView({ behavior: this.reduce ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
+                select.focus({ preventScroll: true });
               }
-              missing = missing || `Моля, изберете размер за „${item.title}“.`;
+              missing = missing || `${window.cjSay('Моля, изберете размер за')} „${item.title}“.`;
               return;
             }
             if (item.asProperty) items.push({ id: item.variant.id, quantity: 1, properties: { Размер: select.value } });
@@ -836,7 +987,7 @@ if (!customElements.get('cj-configurator')) {
             drawer.classList.remove('is-empty');
             setTimeout(() => drawer.renderContents(response), this.reduce ? 0 : 300);
           })
-          .catch((e) => this.sheetError(e.message || 'Нещо се обърка. Моля, опитайте отново.'))
+          .catch((e) => this.sheetError(e.message || window.cjSay('Нещо се обърка. Моля, опитайте отново.')))
           .finally(() => {
             button.removeAttribute('aria-busy');
             button.disabled = false;

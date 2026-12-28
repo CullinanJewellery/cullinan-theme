@@ -60,6 +60,7 @@
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
         {%- endif -%}
 
+        {%- render 'cj-engraving', product: product, id: section_id -%}
         <div class="product-form__buttons cj-buy-row">
           {%- liquid
             assign check_against_inventory = true
@@ -105,7 +106,7 @@
             class="cj-wish cj-wish--buy"
             data-cj-wish="{{ product.handle | escape }}"
             aria-pressed="false"
-            aria-label="Любими: {{ product.title | escape }}"
+            aria-label="{{ 'cullinan.ui.favourites_2' | t }} {{ product.title | escape }}"
           >
             <span class="cj-wish__icon">{% render 'icon-heart' %}</span>
           </button>

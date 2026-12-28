@@ -5,6 +5,7 @@ apart: theme work we can do now, decisions only the owner can make, and Shopify-
 
 
 **Christmas sale ends 6 January 2027 (owner, 2026-12-04):** on 7 January set `tools/prices/sale.csv` to 0 and run `node tools/prices/update-prices.mjs --apply` (changelog 2026-12-04). Accountant: confirm the „-10%“ with the 30-day lowest-price rule before the store opens.
+**Christmas section on the homepage (owner, 2026-12-25: "maybe after the new year it should be removed"):** from 2 January 2027 remove `xmas_band` from `templates/index.json` (confirm with the owner first; its two photographs stay in Files). The gift box icon in the header stays unless the owner says otherwise. The homepage is not made shorter (owner, same day).
 **Full launch check 2026-12-12:** `docs/launch-checklist-2026-12-12.md` (bank, blockers, legal texts, products, website).
 
 ## N2. Launch gaps found 2026-12-01 (admin read-only + research; owner decides what to add)
@@ -22,6 +23,10 @@ apart: theme work we can do now, decisions only the owner can make, and Shopify-
 | 9 | Stock | Every product „Inventory not tracked“ | Track pieces that are ready, so „3–5 работни дни“ shows |
 
 **Owner's answers and status (2026-12-01):** 1 Econt chosen: install an Econt app (owner signs in with the Econt e-shop account; the app's install needs the owner's OK in admin). 2 done (estimates off; rate in EUR, €4.60, free over €500, 3–15 days). 3 done (page was visible; footer link in the draft theme). 4 company registered 12.11.2026; the parcel document is still the accountant's question. 5 waiting for the certificate; the jewellery-making document comes next year. 6 e-mail ready as a draft; turn on after the domain is connected and authenticated. 7 after launch and the domain: owner connects Google and Meta accounts, then I set up the feeds. 8 done. 9 explained: quantities on ready pieces make „3–5 работни дни“ show.
+
+**Owner, 2026-12-26: the Econt contract is ready.** App choice looked at again the same day (Shopify App Store): „Deliver with Econt“ has 2.1 of 5 (7 of 10 reviews one star: bugs, no support) and Econt's own manual asks for a higher Shopify plan with carrier-calculated rates. Recommended instead: **Izprati.BG** free plan (works on Shopify Basic, office picker, cash on delivery, 50 labels a month free, then $0.15 each; 5.0 from 24 reviews, in the App Store since October 2024); second choice Dostavi.bg (free for one courier up to 50 orders, then $15 a month; 10 reviews, since July 2026); not Sendway (free up to 50 orders, shows its badge, asks for much more access). Not installed; the owner decides and installs. Then: connect the Econt profile, check on the draft theme (computer and phone), COD test order.
+
+**Econt agreement read 2026-12-26 (signed and active since 24.12.2026):** „Онлайн продажби с наложен платеж без касов апарат“. Econt registers each cash on delivery sale and gives the customer a system receipt (системен бон); money by bank to the company the next working day; the service is free; open-ended, 3 working days' notice. It is **not** a postal money transfer (ППП), so the 2026-12-01 note below about ППП no longer applies. Every label must carry the agreement number and either the invoice number and date or a list of the pieces (name, price, quantity) whose total equals the cash on delivery sum: the courier app must send these. **Open:** tax group is „Б“ (20% VAT) but the company charges no VAT on sales, which the agreement itself puts in group „А“: accountant to confirm, then Econt to correct in writing before the first cash on delivery parcel. Not in the agreement: delivery prices, insurance, whether gold is accepted, преглед и тест, returns (these belong to the courier contract / Econt's general terms).
 
 **Owner, 2026-12-01 (second answers):** 1 Econt needs a contract first, then the account; the app is „Deliver with Econt“ (Econt Express, free to install); install it when the owner says, set it up after the contract. 2 transit **3–15 days only for Christmas; after Christmas (from 27.12) change to 3–5** (Markets → Bulgaria → Shipping → „Стандартна“ → Transit time; ask the owner first). 4 cash on delivery paid out to the bank (пощенски паричен превод): no fiscal receipt, no НАП e-shop registration needed; the customer gets a sales document on paper or by e-mail with name and address, ЕИК, each piece (tax group „А“, quantity, value), total and payment method (Н-18 amendment, ДВ бр. 8/2020); accountant to confirm; cards later change this. 7 owner opens a Meta business account (Facebook Page + Instagram professional), then connects it to Shopify. **Owner, 2026-12-01: start without a courier app**; after the Econt contract, add a checkout rate „До офис на Еконт“ (customer writes the office) with the contract prices; shipments made by hand in Econt's system; an app later if orders grow.
 
@@ -73,9 +78,10 @@ payment-provider or checkout setting is to be changed from here.**
 
 | Method | Status in the Admin | Notes |
 |---|---|---|
-| Shopify Payments | "Complete setup" (not set up) | Needs the registered firm |
+| Shopify Payments | **Accepting payments** (2026-12-22) | Company account added, payouts from 26.12; residential-address document (bank statement from a Postbank branch) still to upload if Shopify asks; test order in test mode still to do |
+| Shopify billing (2026-12-22) | VAT BG208990435 verified in VIES; billing name CULLINAN JEWELRY Ltd., бул. „Васил Левски“ 21 | Company Visa Business (debit) failed Shopify's card check; owner to call Postbank, or pay via PayPal with that card; then buy cullinanjewellery.com (Settings → Domains, €15 credit) and download the invoice; owner's 2-step login set up |
 | PayPal | "Setup incomplete" | Footer was showing its icon automatically |
-| Cash on delivery (Manual payment methods) | **Not verified** | The intended method; its checkout configuration is unverified |
+| Cash on delivery (Manual payment methods) | „Active“ (seen 2026-12-22), **not tested** | The intended method; its checkout configuration is unverified |
 
 - Footer payment icons hidden (`payment_enable: false` in `sections/footer-group.json`) until the methods are real.
 - **Cash-on-delivery claims already on the site** (written as fact, flagged for the owner, not changed): the homepage
@@ -151,7 +157,7 @@ hides it. Computers show all five boxes, phones one box (Christmas: red box; mai
 
 | Decision | Why it matters | Where it would go |
 |---|---|---|
-| **Returns policy**, especially for made-to-order pieces | The site must not promise returns it cannot honour | Trust band, product lines, FAQ, delivery tab, cart line |
+| ~~**Returns policy**~~ — published in Shopify (checked 2026-12-22, /policies/refund-policy); site texts may now follow it | The site must not promise returns it cannot honour | Trust band, product lines, FAQ, delivery tab, cart line |
 | ~~Free delivery~~ answered 2026-11-11: free over €500. Admin → Shipping set to free from €500 on 2026-11-23 (owner's request) | Trust band, FAQ and delivery tab now say it | Done on the site |
 | Delivery price | Delivery tab, cart | |
 | Engraving price, character limit, extra time | Engraving claim exists without terms | Product page, FAQ |

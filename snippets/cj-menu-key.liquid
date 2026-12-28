@@ -1,0 +1,37 @@
+{%- comment -%}
+  The Bulgarian key of a header menu item, small letters (2026-12-25, docs/english.md). The header's picture blocks name
+  the menu item they belong to in Bulgarian („Пръстени“); in English the menu says „Rings“ and would not match them.
+  In Bulgarian this is the title itself.
+
+  Accepts:
+  - title: {String} link.title
+
+  Usage (the result may carry spaces, so strip it):
+  {%- capture key -%}{%- render 'cj-menu-key', title: link.title -%}{%- endcapture -%}{%- assign key = key | strip -%}
+{%- endcomment -%}
+{%- liquid
+  assign k = title | strip | downcase
+  unless request.locale.iso_code == 'bg'
+    case k
+      when 'rings'
+        assign k = 'пръстени'
+      when 'earrings'
+        assign k = 'обеци'
+      when 'pendants'
+        assign k = 'висулки'
+      when 'bracelets'
+        assign k = 'гривни'
+      when 'sets'
+        assign k = 'комплекти'
+      when 'accessories'
+        assign k = 'аксесоари'
+      when 'faith and protection'
+        assign k = 'вяра и закрила'
+      when 'zodiac'
+        assign k = 'зодии'
+      when 'gifts'
+        assign k = 'подаръци'
+    endcase
+  endunless
+  echo k
+-%}

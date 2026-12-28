@@ -118,7 +118,7 @@
         endfor
       -%}
       {%- if cj_button_count == 0 and cj_any_soon -%}
-        <p class="gift-guide__soon">Очаквайте скоро</p>
+        <p class="gift-guide__soon">{{ 'cullinan.ui.coming_soon' | t }}</p>
       {%- elsif cj_button_count == 1 -%}
         {{ cj_buttons }}
       {%- elsif cj_button_count > 1 -%}

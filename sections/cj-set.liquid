@@ -182,7 +182,7 @@
               </div>
               <p class="recently-viewed__title">{{ p.title | escape }}</p>
               <p class="cj-set__price">
-                {%- if card_varies -%}от {% endif -%}
+                {%- if card_varies -%}{{ 'cullinan.ui.from' | t }} {% endif -%}
                 {{- card_price | money_without_trailing_zeros -}}
               </p>
             </a>

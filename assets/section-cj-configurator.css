@@ -14,7 +14,6 @@
 /* Header: espresso band, light words, ruby numbers (version 3, owner: "the title the description … in other colors
    and the background … they are standing out"). Espresso, its light text and the ruby are the shop's own colours. */
 .cj-config__hero {
-  --cj-ruby: rgb(214 34 70);
   position: relative;
   overflow: hidden;
   background:
@@ -25,8 +24,8 @@
 }
 
 .cj-config__top {
-  padding-top: 6.4rem;
-  padding-bottom: 5.6rem;
+  padding-top: 2.6rem;
+  padding-bottom: 2.6rem;
   text-align: center;
 }
 
@@ -42,27 +41,12 @@
   color: rgba(243, 234, 229, 0.82);
 }
 
-.cj-config__hero .cj-config__steps li + li {
-  border-left-color: rgba(243, 234, 229, 0.22);
-}
-
-.cj-config__hero .cj-config__step-no {
-  display: inline-grid;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  border-radius: 50%;
-  background: var(--cj-ruby);
-  color: rgb(255 255 255);
-  letter-spacing: 0.04em;
-}
-
 .cj-config__eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 1.4rem;
-  margin: 0 0 1.6rem;
-  font-size: 1.2rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.32em;
   text-transform: uppercase;
@@ -82,7 +66,7 @@
   margin: 0;
   color: rgb(0 0 0);
   font-family: var(--font-heading-family);
-  font-size: clamp(3.4rem, 5vw, 6.4rem);
+  font-size: clamp(2.8rem, 3vw, 4rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.05;
@@ -90,32 +74,12 @@
 }
 
 .cj-config__intro {
-  max-width: 52rem;
-  margin: 2rem auto 0;
-  font-size: 1.7rem;
-  line-height: 1.6;
+  max-width: 76rem;
+  margin: 0.8rem auto 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
   color: var(--cj-soft);
   text-wrap: balance;
-}
-
-.cj-config__steps {
-  display: flex;
-  justify-content: center;
-  margin: 4rem auto 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1.4rem;
-}
-
-.cj-config__steps li {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0 2.4rem;
-}
-
-.cj-config__steps li + li {
-  border-left: 0.1rem solid var(--cj-hair);
 }
 
 .cj-config__step-no {
@@ -128,9 +92,9 @@
 
 .cj-config__step {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 1.2rem;
-  margin: 0 0 2rem;
+  margin: 0 0 1rem;
   font-family: var(--font-body-family);
   font-size: 1.3rem;
   font-weight: 600;
@@ -146,8 +110,23 @@
   background: var(--cj-hair);
 }
 
+/* The ruby circles the header had until 2026-12-25 (owner), now on the page's own „01“ and „02“: they breathe one
+   after the other, a little bigger and back, with a soft ring. */
 .cj-config__step > .cj-config__step-no {
-  color: rgb(214 34 70);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: rgb(214 34 70);
+  color: rgb(255 255 255);
+  letter-spacing: 0.04em;
+  animation: cj-config-breathe 3.6s ease-in-out infinite;
+}
+
+.cj-config__step--two > .cj-config__step-no {
+  animation-delay: 1.8s;
 }
 
 /* The piece's name on the „02“ line: phones only (computers show it large beside the photo). */
@@ -157,14 +136,14 @@
 
 /* 01 The pieces */
 .cj-config__pick {
-  padding-top: 4.8rem;
+  padding-top: 2.4rem;
 }
 
 .cj-config__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem 2.4rem;
-  margin-bottom: 2rem;
+  gap: 0 2.4rem;
+  margin-bottom: 0.8rem;
 }
 
 .cj-config__chip {
@@ -211,7 +190,7 @@
   display: flex;
   gap: 1.6rem;
   margin: 0;
-  padding: 0 0 1.6rem;
+  padding: 0 0 0.6rem;
   overflow-x: auto;
   list-style: none;
   scroll-snap-type: x proximity;
@@ -296,8 +275,8 @@
   display: grid;
   grid-template-areas: 'step' 'stage' 'head' 'choices' 'sum';
   gap: 2.4rem;
-  padding-top: 3.2rem;
-  padding-bottom: 8rem;
+  padding-top: 1.8rem;
+  padding-bottom: 4rem;
 }
 
 .cj-config__main > *,
@@ -331,7 +310,7 @@
   grid-area: choices;
   display: flex;
   flex-direction: column;
-  gap: 2.8rem;
+  gap: 1.8rem;
 }
 
 .cj-config__sum {
@@ -457,7 +436,7 @@
   align-items: baseline;
   gap: 0.4rem 1rem;
   width: 100%;
-  margin: 0 0 1.4rem;
+  margin: 0 0 1rem;
   padding: 0;
 }
 
@@ -476,14 +455,14 @@
 .cj-config__options {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.4rem 1.6rem;
+  gap: 1rem 0.8rem;
 }
 
 .cj-config__option {
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 0.8rem;
+  gap: 0.6rem;
   font-size: 1.3rem;
   line-height: 1.25;
   text-align: center;
@@ -555,7 +534,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 4.8rem;
+  min-width: 4.4rem;
   min-height: 4.4rem;
   padding: 0 1.2rem;
   border: 0.1rem solid var(--cj-hair);
@@ -577,6 +556,35 @@
 
 .cj-config__group--single .cj-config__option {
   cursor: default;
+}
+
+/* Size not chosen yet (2026-12-25): the variant's own size does not look chosen, and the button asks for one of them. */
+.cj-config__group.is-pending .cj-config__option input:checked ~ .cj-config__pill {
+  border-color: var(--cj-hair);
+  background: rgb(255 255 255);
+  color: inherit;
+}
+
+.cj-config__group.is-pending .cj-config__option:hover input:checked ~ .cj-config__pill {
+  border-color: var(--cj-ink);
+}
+
+.cj-config__group[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.cj-config__need {
+  margin: 0 0 1rem;
+  color: rgb(142 32 32);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__need {
+    text-align: center;
+  }
 }
 
 /* The chain */
@@ -691,16 +699,16 @@
   }
 
   .cj-config__step--two {
-    margin-bottom: 3.2rem;
+    margin-bottom: 0.8rem;
   }
 
   .cj-config__head {
     align-self: end;
-    padding-top: 6rem;
+    padding-top: 2.4rem;
   }
 
   .cj-config__sum {
-    padding-top: 2.8rem;
+    padding-top: 1.6rem;
   }
 
   /* The button keeps to its column: a normal button size, two lines only if the column is narrow. */
@@ -714,7 +722,16 @@
 
   .cj-config__choices {
     align-self: center;
-    padding: 2.4rem 0;
+    padding: 0.8rem 0;
+  }
+
+  /* Six stones on one row on a wide screen, instead of the last one alone under the others. */
+  .cj-config__group--stone .cj-config__options {
+    column-gap: 0.5rem;
+  }
+
+  .cj-config__option--stone {
+    width: 5.4rem;
   }
 
   .cj-config__lines {
@@ -737,53 +754,16 @@
 /* Phones and tablets: the photo across the screen, the choices under it, the price and the button at the bottom. */
 @media screen and (max-width: 989px) {
   .cj-config__top {
-    padding-top: 4rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
   .cj-config__intro {
-    font-size: 1.5rem;
-  }
-
-  /* Phones: a step bar — three ruby numbers side by side joined by a thin line, each short label centred under its
-     number (version 4; a centred list of three lines of different lengths did not line up). */
-  .cj-config__steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 38rem;
-    margin-top: 3.2rem;
-  }
-
-  .cj-config__steps li {
-    position: relative;
-    flex-direction: column;
-    gap: 0.8rem;
-    padding: 0 0.4rem;
-    text-align: center;
-  }
-
-  .cj-config__steps li + li,
-  .cj-config__hero .cj-config__steps li + li {
-    border-left: 0;
-  }
-
-  .cj-config__steps li:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 1.4rem;
-    left: calc(50% + 2.2rem);
-    right: calc(-50% + 2.2rem);
-    height: 0.1rem;
-    background: rgba(243, 234, 229, 0.35);
-  }
-
-  .cj-config__step-text {
-    font-size: 1.3rem;
-    line-height: 1.35;
-    text-wrap: balance;
+    font-size: 1.4rem;
   }
 
   .cj-config__pick {
-    padding-top: 3.2rem;
+    padding-top: 1.8rem;
   }
 
   .cj-config__card {
@@ -810,9 +790,9 @@
   }
 
   .cj-config__main {
-    gap: 1.2rem;
-    padding-top: 2.4rem;
-    padding-bottom: 4rem;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    padding-bottom: 2.4rem;
   }
 
   .cj-config__stage {
@@ -836,8 +816,8 @@
   .cj-config__step-piece {
     display: block;
     order: 2;
-    max-width: 65%;
-    overflow: hidden;
+    /* Long names („Богородица – голям медальон“) wrap onto a second line instead of being cut (2026-12-22). */
+    max-width: 75%;
     color: rgb(0 0 0);
     font-family: var(--font-heading-family);
     font-size: 2.4rem;
@@ -845,19 +825,18 @@
     letter-spacing: 0;
     line-height: 1.15;
     text-align: right;
-    text-overflow: ellipsis;
     text-transform: none;
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   /* Every choice one centred row that slides; 4½ circles show, so the cut one says there are more. */
   .cj-config__choices {
-    gap: 2rem;
+    gap: 1.2rem;
   }
 
   .cj-config__legend {
     justify-content: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.6rem;
   }
 
   .cj-config__options {
@@ -867,7 +846,7 @@
     gap: var(--cj-gap);
     margin: -0.6rem -1.5rem 0;
     /* Room above and below for the chosen circle's black ring (it sits 0.5rem outside the circle). */
-    padding: 1rem 1.5rem 0.8rem;
+    padding: 1rem 1.5rem 0.4rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
@@ -918,48 +897,84 @@
     text-align: left;
   }
 
+  /* In its place under the choices, no longer floating over them (2026-12-22, owner: it hid the metals). Then (same
+     day, owner: "i don't like for phone how the ad to cart place look make it better"): a centred band on the soft
+     blush of the footer family — a small ruby heading „Вашият избор“, the choice in words, the price large, the ruby
+     button across the width, „Вижте бижуто“ under it. */
   .cj-config__sum {
-    position: sticky;
-    bottom: 0;
-    z-index: 3;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.4rem 1.2rem;
-    margin: 0 -1.5rem;
-    padding: 1.2rem 1.5rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
-    background: rgb(255 255 255);
-    box-shadow: 0 -0.4rem 1.6rem rgba(42, 30, 26, 0.08);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1rem;
+    margin: 1.2rem -1.5rem 0;
+    padding: 2.2rem 2rem 2.4rem;
+    background: rgb(248 240 237);
+    text-align: center;
   }
 
-  .cj-config__now,
-  .cj-config__error {
-    grid-column: 1 / -1;
+  .cj-config__sum-label {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(214 34 70);
+  }
+
+  .cj-config__sum-label::before,
+  .cj-config__sum-label::after {
+    content: '';
+    width: 2.4rem;
+    height: 0.1rem;
+    background: rgba(214, 34, 70, 0.45);
   }
 
   .cj-config__now {
-    font-size: 1.3rem;
+    max-width: 30rem;
+    font-size: 1.4rem;
+    text-wrap: balance;
   }
 
   .cj-config__price {
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 0 0.8rem;
-    font-size: 2rem;
+    gap: 0 1rem;
+    margin-top: 0.2rem;
+    font-size: 3rem;
   }
 
   .cj-config__add {
-    width: auto;
-    min-width: 0;
-    margin-top: 0;
+    width: 100%;
+    min-height: 5.6rem;
+    margin-top: 0.8rem;
     padding: 0 1.6rem;
+    font-size: 1.6rem;
   }
 
   .cj-config__more {
-    grid-column: 1 / -1;
     justify-self: center;
+    margin-top: 0.4rem;
+  }
+}
+
+@keyframes cj-config-breathe {
+  0%, 40%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(214, 34, 70, 0);
+  }
+  18% {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 0.6rem rgba(214, 34, 70, 0.22);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cj-config__step > .cj-config__step-no {
+    animation: none;
+  }
+
   .cj-config__photo,
   .cj-config__photo.is-coming {
     animation-duration: 0.01s;
@@ -1121,6 +1136,31 @@ html.cj-sheet-open {
 
 .cj-sheet__choices dd {
   margin: 0;
+}
+
+/* Choices the customer never touched: a small ruby dot after the value, explained in one line (literal colours:
+   the box is outside the variables' scope). */
+.cj-sheet__choices .is-auto dd::after,
+.cj-sheet__dot {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.6rem;
+  border-radius: 50%;
+  background: rgb(214 34 70);
+  vertical-align: middle;
+}
+
+.cj-sheet__check {
+  margin: 0.8rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: rgba(42, 30, 26, 0.62);
+}
+
+.cj-sheet__check .cj-sheet__dot {
+  margin: 0 0.6rem 0 0;
 }
 
 .cj-sheet__change {
@@ -1316,7 +1356,7 @@ html.cj-sheet-open {
   }
 
   .cj-config__sum {
-    margin: 0 -5rem;
+    margin: 1.2rem -5rem 0;
     padding-left: 5rem;
     padding-right: 5rem;
   }
@@ -1379,4 +1419,239 @@ html.cj-sheet-open {
 
 .cj-config__delivery[hidden] {
   display: none;
+}
+
+/* „Вашият избор“ is the phones' heading only; computers have the name and type beside the photo. */
+.cj-config__sum-label {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__sum-label {
+    display: flex;
+  }
+}
+
+/* The add-to-cart buttons stand out (2026-12-22, owner: "make the buttons stand out"): the hero button's ruby with a
+   white label, a soft ruby shadow, darker on hover — on the page and in the finishing box, phones and computers.
+   Literal colours: the finishing box is outside the section's variables. See docs/design-system.md §8. */
+html body .cj-config__add.button,
+html body .cj-sheet__add.button {
+  --color-button: 214, 34, 70;
+  --color-button-text: 255, 255, 255;
+  background-color: #d62246;
+  border-color: #d62246;
+  color: #fff;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0.6rem 1.8rem rgba(214, 34, 70, 0.28);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+html body .cj-config__add.button:hover,
+html body .cj-sheet__add.button:hover {
+  background-color: #b81c3c;
+  border-color: #b81c3c;
+  color: #fff;
+  box-shadow: 0 0.8rem 2.2rem rgba(184, 28, 60, 0.36);
+}
+
+html body .cj-config__add.button:active,
+html body .cj-sheet__add.button:active {
+  transform: translateY(0.1rem);
+}
+
+.cj-config__add:focus-visible,
+.cj-sheet__add:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .cj-config__add.button,
+  html body .cj-sheet__add.button {
+    transition: none;
+  }
+}
+
+/* „Вижте бижуто“ stands out, but less than the ruby button (2026-12-22, owner: "make see the jewelry stand out to
+   but not that much as the others"): an outlined button in espresso, no fill, the red button's width; filled
+   espresso on hover. Phones and computers. */
+html body .cj-config__more.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  min-height: 4.8rem;
+  margin-top: 0.4rem;
+  padding: 0 1.6rem;
+  border: 0.1rem solid rgb(42 30 26);
+  background: transparent;
+  color: rgb(42 30 26);
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html body .cj-config__more.link:hover {
+  background: rgb(42 30 26);
+  color: rgb(255 255 255);
+  text-decoration: none;
+}
+
+.cj-config__more:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .cj-config__more.link {
+    transition: none;
+  }
+}
+
+/* „Преглед и тест преди плащане“ under the buttons: small, soft, one line (2026-12-22). */
+.cj-config__assure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0.4rem 0 0;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  color: rgba(42, 30, 26, 0.72);
+}
+
+.cj-config__assure svg {
+  flex: none;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-config__assure {
+    justify-content: flex-start;
+  }
+}
+
+/* „✓ Безплатна доставка“ under the price when it reaches €500 (page and finishing box). The free delivery bar's
+   ruby amount colour #C41D3F (docs/design-system.md). */
+/* Seen better (2026-12-22, owner: "make the free delivery seen better don't over do it"): a small square-cornered
+   label, white with a fine ruby edge, a touch larger; nothing moves. */
+.cj-config__free {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.6rem;
+  width: fit-content;
+  margin: 0;
+  padding: 0.5rem 1.2rem;
+  border: 0.1rem solid rgba(214, 34, 70, 0.4);
+  background: rgb(255 255 255);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #c41d3f;
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__free {
+    justify-self: center;
+  }
+}
+
+.cj-config__free[hidden] {
+  display: none;
+}
+
+.cj-config__free svg {
+  flex: none;
+}
+
+.cj-sheet__free {
+  margin: -0.2rem 0 0 auto;
+}
+
+/* Pieces with very many choices (2026-12-22, owner: „Лъвско сърце“'s 36 stones "take too much space"; every other
+   piece keeps its look). A stone option made of pairs is shown as its two rows („Очи“, „Камък“): the option itself
+   is not shown, its rows are ordinary stone rows. */
+.cj-config__group--split {
+  display: none;
+}
+
+.cj-config__split {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  min-width: 0;
+}
+
+/* Sizes beyond ten: computers show the first nine and „Още размери (N)“; phones keep their one sliding row. */
+.cj-config__all-sizes {
+  display: none;
+}
+
+@media screen and (min-width: 990px) {
+  .cj-config__group--many:not(.is-open) .cj-config__option:nth-child(n + 10) {
+    display: none;
+  }
+
+  .cj-config__group--many:not(.is-open) .cj-config__all-sizes {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(42 30 26);
+    font: inherit;
+    font-size: 1.4rem;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+    cursor: pointer;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__split {
+    gap: 1.2rem;
+  }
+}
+
+/* Ring sizes (2026-12-22, owner: helpers that make customers sure of their choice): one quiet line under the
+   sizes, the owner's rule of 2026-11-16 (rings cannot be resized after they are made). */
+.cj-config__size-note {
+  margin: 1rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: rgba(42, 30, 26, 0.7);
+}
+
+@media screen and (max-width: 989px) {
+  .cj-config__size-note {
+    text-align: center;
+  }
+}
+
+/* Phones: the finishing box is a full screen that slides up (2026-12-22, owner: it opened "not fully up", the page
+   still showing above it). The title and close stay at the top, the total and the ruby button at the foot, the
+   middle scrolls. Above the sticky header. Computers keep the side panel. */
+@media screen and (max-width: 749px) {
+  .cj-sheet {
+    z-index: 1100;
+  }
+
+  .cj-sheet__box {
+    top: 0;
+    height: 100%;
+    max-height: none;
+  }
+
+  .cj-sheet__top {
+    padding-top: calc(1.2rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 1.2rem;
+  }
+
+  .cj-sheet__foot {
+    /* Clear of the screen's edge when the phone hides its toolbar: crown.css „Phone buy bar“. */
+    padding-bottom: calc(1.6rem + clamp(0px, 100dvh - 100svh, 28px));
+    box-shadow: 0 -0.6rem 1.6rem rgba(42, 30, 26, 0.06);
+  }
 }

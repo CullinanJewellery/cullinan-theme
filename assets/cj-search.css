@@ -413,3 +413,36 @@
     height: 2.6rem;
   }
 }
+
+/* 2026-12-21 (owner: "the search … do what you want there"). „Създайте своето бижу“ in ruby, as in the menu; the
+   popular searches show ten and fold the rest under „Вижте всички“ (assets/cj-search.js). The first item is the
+   configurator link, so 11 items show. */
+.cj-search .cj-search__popular-link--create {
+  color: #d62246;
+  font-weight: 600;
+}
+
+.cj-search .cj-search__popular-link--create:hover {
+  color: #a8183a;
+}
+
+.cj-search [data-cj-popular]:not(.is-all) > li:nth-child(n + 12) {
+  display: none;
+}
+
+.cj-search .cj-search__more {
+  margin-top: 0.8rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: rgb(42 30 26);
+  font: inherit;
+  font-size: 1.4rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.cj-search [data-cj-popular].is-all + .cj-search__more {
+  display: none;
+}

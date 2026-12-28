@@ -14,6 +14,15 @@
   changes the variant (`CjSet-<section id>`), so the rows follow the choice without a script here.
   No add button: each piece needs its own metal or size, chosen on its page.
 
+  Chains (2026-12-19, owner: "when someone is where are the pending to apear like for the sets and if there are
+  sets this to apear there"; then: "put one variant for chain supposed on the weight of the jewelry"): on a pendant or
+  a cross the same panel ends with „Подходящ синджир“ and one chain, chosen by the pendant's weight: the product
+  metafield custom.verizhka, filled by tools/assign-chains.mjs and free to change in admin. Empty: no chain. With a set
+  it comes under the set's rows, without one it is the whole panel; „Вижте синджирите“ opens all of them. The row tells
+  the chain's weight (variant custom.weight_g) and is a link, as the set's rows. Hidden while silver is chosen (owner,
+  2026-12-19): the chains are gold. The panel is still printed then, empty without a set (crown.css hides it), so
+  product-info.js can bring the chain back when a gold is chosen.
+
   Accepts:
   - product: {Object} the page's product
   - block: {Object} the block, for its settings and editor attributes
@@ -54,8 +63,26 @@
   endfor
 -%}
 
-{%- if set_count > 0 -%}
+{%- liquid
+  assign chain = null
+  if product.type == 'Висулка' or product.type == 'Кръст'
+    assign chain = product.metafields.custom.verizhka.value
+  endif
+  assign chain_count = 0
+  assign chain_waits = false
+  if chain.available
+    assign here_title = here_variant.title | downcase
+    if here_title contains 'сребро'
+      assign chain_waits = true
+    else
+      assign chain_count = 1
+    endif
+  endif
+-%}
+
+{%- if set_count > 0 or chain_count > 0 or chain_waits -%}
   <div id="CjSet-{{ section_id }}" class="cj-set-picker" {{ block.shopify_attributes }}>
+    {%- if set_count > 0 -%}
     <div class="cj-set-picker__head">
       <p class="cj-set-picker__legend" id="CjSetLegend-{{ section_id }}">{{ block.settings.heading | escape }}</p>
       {%- if block.settings.all_label != blank -%}
@@ -170,21 +197,21 @@
               {%- if p.type != blank or row_metal != '' -%}
                 <span class="cj-set-picker__meta">
                   {%- if p.type != blank -%}
-                    <span>{{ p.type | escape }}</span>
+                    <span>{% render 'cj-say', text: p.type %}</span>
                   {%- endif -%}
                   {%- if row_metal != '' -%}
                     <span class="cj-set-picker__metal">
                       {%- if row_dot != '' -%}
                         <span class="option-menu__dot" style="--option-dot: {{ row_dot }};"></span>
                       {%- endif -%}
-                      {{- row_metal | escape -}}
+                      {%- render 'cj-say', text: row_metal -%}
                     </span>
                   {%- endif -%}
                 </span>
               {%- endif -%}
             </span>
             <span class="cj-set-picker__price">
-              {%- if row_varies -%}от {% endif -%}
+              {%- if row_varies -%}{{ 'cullinan.ui.from' | t }} {% endif -%}
               {{- row_price | money_without_trailing_zeros -}}
             </span>
             <span class="cj-set-picker__arrow" aria-hidden="true">
@@ -194,5 +221,55 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- endif -%}
+    {%- if chain_count > 0 -%}
+      <div class="cj-set-picker__head{% if set_count > 0 %} cj-set-picker__head--chains{% endif %}">
+        <p class="cj-set-picker__legend" id="CjChainLegend-{{ section_id }}">{{ 'cullinan.ui.a_matching_chain' | t }}</p>
+        {%- assign cj_chains_coll = collections['синджири'] | default: collections['верижки'] -%}<a class="cj-set-picker__all" href="{{ cj_chains_coll.url }}">{{ 'cullinan.ui.see_the_chains' | t }}</a>
+      </div>
+      <ul class="cj-set-picker__list" role="list" aria-labelledby="CjChainLegend-{{ section_id }}">
+        {%- liquid
+          assign cv = chain.selected_or_first_available_variant
+          assign chain_weight = cv.metafields.custom.weight_g.value
+          assign chain_metal = cv.options[0]
+          capture chain_dot
+            render 'cj-metal-swatch', name: chain_metal, width: 50
+          endcapture
+          assign chain_dot = chain_dot | strip
+        -%}
+        <li>
+          <a class="cj-set-picker__row" href="{{ chain.url }}">
+            <span class="cj-set-picker__photo">
+              {%- if chain.featured_media -%}
+                {{
+                  chain.featured_media.preview_image
+                  | image_url: width: 200
+                  | image_tag: alt: '', loading: 'lazy', widths: '132, 200', sizes: '66px'
+                }}
+              {%- endif -%}
+            </span>
+            <span class="cj-set-picker__text">
+              <span class="cj-set-picker__name">{{ chain.title | escape }}</span>
+              <span class="cj-set-picker__meta">
+                {%- if chain_weight != blank -%}
+                  <span>{{ chain_weight | append: '' | replace: '.', ',' }} {{ 'cullinan.ui.g' | t }}</span>
+                {%- endif -%}
+                <span class="cj-set-picker__metal">
+                  {%- if chain_dot != '' -%}
+                    <span class="option-menu__dot" style="--option-dot: {{ chain_dot }};"></span>
+                  {%- endif -%}
+                  {%- render 'cj-say', text: chain_metal -%}
+                </span>
+              </span>
+            </span>
+            <span class="cj-set-picker__price">{{ cv.price | money_without_trailing_zeros }}</span>
+            <span class="cj-set-picker__arrow" aria-hidden="true">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </a>
+        </li>
+      </ul>
+    {%- endif -%}
   </div>
 {%- endif -%}
+

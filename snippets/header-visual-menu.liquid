@@ -14,7 +14,10 @@
 {% endcomment %}
 
 {%- liquid
-  assign menu_key = link.title | strip | downcase
+  capture menu_key
+    render 'cj-menu-key', title: link.title
+  endcapture
+  assign menu_key = menu_key | strip
   assign grid_context = context | default: 'mega'
 -%}
 

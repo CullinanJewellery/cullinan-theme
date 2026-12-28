@@ -27,7 +27,7 @@
       <div class="cj-search__side">
         {%- if cj_suggest_count > 0 -%}
           <div class="cj-search__suggest">
-            <h2 id="predictive-search-queries" class="cj-search__label">Предложения</h2>
+            <h2 id="predictive-search-queries" class="cj-search__label">{{ 'cullinan.ui.suggestions' | t }}</h2>
             <ul
               id="predictive-search-results-queries-list"
               class="cj-search__popular-list list-unstyled"
@@ -57,7 +57,7 @@
 
       <div class="cj-search__products collection">
         {%- if cj_products.size > 0 -%}
-          <h2 id="predictive-search-products" class="cj-search__label">Бижута</h2>
+          <h2 id="predictive-search-products" class="cj-search__label">{{ 'cullinan.ui.jewellery' | t }}</h2>
           <ul
             id="predictive-search-results-products-list"
             class="cj-search__grid list-unstyled"
@@ -84,7 +84,7 @@
           </ul>
         {%- else -%}
           <p class="cj-search__empty">
-            Няма бижута за „{{ predictive_search.terms | escape }}“. Опитайте с друга дума или изберете от популярните търсения.
+            {{ 'cullinan.ui.no_jewellery_found_for' | t }}{{ predictive_search.terms | escape }}{{ 'cullinan.ui.try_another_word_or_choose_one_of_the_popula' | t }}
           </p>
         {%- endif -%}
       </div>
@@ -100,7 +100,7 @@
           role="option"
           aria-selected="false"
         >
-          <span data-predictive-search-search-for-text>Вижте всички резултати за „{{ predictive_search.terms | escape }}“</span>
+          <span data-predictive-search-search-for-text>{{ 'cullinan.ui.see_all_results_for' | t }}{{ predictive_search.terms | escape }}“</span>
         </button>
       </div>
     {%- endif -%}

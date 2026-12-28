@@ -129,7 +129,7 @@
       {%- comment -%}
         The newsletter signup is the first item in the row of link columns, next to
         Нека ви помогнем, at the owner's request (2026-09-17). Captured so the row can
-        count it; empty when the signup is off and Follow on Shop does not show.
+        count it; empty when the signup is off.
       {%- endcomment -%}
       {%- capture footer_subscribe -%}
           {%- if section.settings.newsletter_enable -%}
@@ -227,12 +227,6 @@
               {%- if has_social_icons -%}
                 {%- render 'social-icons', class: 'footer-subscribe__social' -%}
               {%- endif -%}
-            </div>
-          {%- endif -%}
-
-          {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
-            <div class="footer__follow-on-shop">
-              {{ shop | login_button: action: 'follow' }}
             </div>
           {%- endif -%}
       {%- endcapture -%}
@@ -402,7 +396,7 @@
                         {%- assign note_lines = block.settings.note | strip | newline_to_br | split: '<br />' -%}
                         {%- assign cj_need_br = false -%}
                         <li class="footer-links__note footer-shop">
-                          <span class="footer-shop__label">Магазин</span>
+                          <span class="footer-shop__label">{{ 'cullinan.ui.shop' | t }}</span>
                           <p class="footer-shop__lines">
                             {%- for note_line in note_lines -%}
                               {%- assign note_line = note_line | strip -%}
@@ -418,7 +412,7 @@
                           </p>
                           {%- if block.settings.map_link != blank -%}
                             <a class="footer-shop__map" href="{{ block.settings.map_link }}" target="_blank" rel="noopener">
-                              Как да стигнете<span class="footer-shop__arrow" aria-hidden="true"></span>
+                              {{ 'cullinan.ui.get_directions' | t }}<span class="footer-shop__arrow" aria-hidden="true"></span>
                             </a>
                           {%- endif -%}
                         </li>
@@ -556,12 +550,23 @@
           <div class="footer__payment">
             <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
             <ul class="list list-payment" role="list">
+              {%- comment -%} PayPal's account is not set up (2026-12-22), so its logo is left out. {%- endcomment -%}
               {%- for type in shop.enabled_payment_types -%}
+                {%- if type == 'paypal' -%}{%- continue -%}{%- endif -%}
                 <li class="list-payment__item">
                   {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
                 </li>
               {%- endfor -%}
             </ul>
+          </div>
+        {%- endif -%}
+        {%- comment -%}
+          „Последвайте в shop“ (2026-12-25, owner: "it looks ugly where it stands"): centred under the card logos; it
+          stood in the newsletter column, touching the social circles. Its colour is Shopify's own.
+        {%- endcomment -%}
+        {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
+          <div class="footer__follow-on-shop footer__follow-on-shop--bottom">
+            {{ shop | login_button: action: 'follow' }}
           </div>
         {%- endif -%}
       </div>

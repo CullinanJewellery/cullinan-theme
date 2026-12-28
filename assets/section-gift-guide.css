@@ -318,3 +318,13 @@
     padding-bottom: 3.6rem;
   }
 }
+
+/* The Christmas band on the homepage (2026-12-19, owner: the band from the Christmas theme on the main one): its
+   first line and the button's outline in champagne gold, only for the section „xmas_band“. Way back: delete. */
+[id$="__xmas_band"] .gift-guide__eyebrow.gift-guide__eyebrow {
+  color: #d9b77e;
+}
+
+[id$="__xmas_band"] .gift-guide__button.gift-guide__button {
+  border-color: #d9b77e;
+}

@@ -41,7 +41,7 @@
     aria-controls="CjDesktopMenu"
   >
     <span class="cj-dmenu__burger" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="cj-dmenu__open-label">Меню</span>
+    <span class="cj-dmenu__open-label">{{ 'cullinan.ui.menu' | t }}</span>
   </button>
 
   <div class="cj-dmenu__overlay" data-cj-dmenu-close hidden></div>
@@ -50,11 +50,11 @@
     class="cj-dmenu__panel"
     role="dialog"
     aria-modal="true"
-    aria-label="Меню"
+    aria-label="{{ 'cullinan.ui.menu' | t }}"
     hidden
   >
     <div class="cj-dmenu__top">
-      <button type="button" class="cj-dmenu__close focus-inset" data-cj-dmenu-close aria-label="Затвори менюто">
+      <button type="button" class="cj-dmenu__close focus-inset" data-cj-dmenu-close aria-label="{{ 'cullinan.ui.close_the_menu' | t }}">
         <span class="cj-dmenu__cross" aria-hidden="true"></span>
       </button>
     </div>
@@ -62,6 +62,12 @@
     <div class="cj-dmenu__body">
       <div class="cj-dmenu__main">
         <ul class="cj-dmenu__list list-unstyled" role="list">
+          {%- comment -%} The configurator page (2026-12-21; first and in ruby since the same day, owner: "move … to be first in menu and change the color to stand out"); see header-drawer.liquid. {%- endcomment -%}
+          <li>
+            <a class="cj-dmenu__item cj-menu-create" href="{{ routes.all_products_collection_url }}?view=configurator" data-cj-dmenu-plain>
+              <span class="cj-dmenu__item-label">{{ 'cullinan.ui.create_your_own_piece' | t }}</span>
+            </a>
+          </li>
           {%- for cj_pos in cj_order -%}
             {%- liquid
               assign cj_n = cj_pos | plus: 0
@@ -86,19 +92,13 @@
               {%- endif -%}
             </li>
           {%- endfor -%}
-          {%- comment -%} Experiments theme only (2026-12-21): the configurator page; see header-drawer.liquid. {%- endcomment -%}
-          <li>
-            <a class="cj-dmenu__item" href="{{ routes.all_products_collection_url }}?view=configurator" data-cj-dmenu-plain>
-              <span class="cj-dmenu__item-label">Създайте своето бижу</span>
-            </a>
-          </li>
         </ul>
 
         <ul class="cj-dmenu__extras list-unstyled" role="list">
           <li>
             <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=wishlist">
               <span class="cj-dmenu__extra-icon" aria-hidden="true">{% render 'icon-heart' %}</span>
-              Любими
+              {{ 'cullinan.ui.favourites' | t }}
             </a>
           </li>
           {%- if shop.customer_accounts_enabled -%}
@@ -106,12 +106,12 @@
               {%- if customer -%}
                 <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=profile">
                   <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>
-                  Моят профил
+                  {{ 'cullinan.ui.my_profile' | t }}
                 </a>
               {%- else -%}
                 <a class="cj-dmenu__extra" href="{{ routes.all_products_collection_url }}?view=profile">
                   <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-account.svg' | inline_asset_content }}</span>
-                  Вход / Регистрация
+                  {{ 'cullinan.ui.log_in_register' | t }}
                 </a>
               {%- endif -%}
             </li>
@@ -125,7 +125,7 @@
               rel="noopener"
             >
               <span class="cj-dmenu__extra-icon" aria-hidden="true">{{ 'icon-map-pin.svg' | inline_asset_content }}</span>
-              Магазин
+              {{ 'cullinan.ui.shop' | t }}
             </a>
           </li>
           {%- for link in top_bar_menu.links -%}
@@ -146,7 +146,7 @@
 
         {%- comment -%} 2026-10-13 (owner, as on swarovski.com): a line, the country and its flag. {%- endcomment -%}
         <div class="cj-dmenu__country">
-          <span>България</span>
+          <span>{{ 'cullinan.ui.bulgaria' | t }}</span>
           <svg class="cj-dmenu__flag" viewBox="0 0 30 18" width="30" height="18" aria-hidden="true" focusable="false">
             <rect width="30" height="6" y="0" fill="#ffffff"/>
             <rect width="30" height="6" y="6" fill="#00966e"/>
@@ -176,7 +176,10 @@
                 is left out on computers; the picture is the way there. Phones keep it (header-drawer).
               {%- endcomment -%}
               {%- liquid
-                assign cj_menu_key = link.title | strip | downcase
+                capture cj_menu_key
+                  render 'cj-menu-key', title: link.title
+                endcapture
+                assign cj_menu_key = cj_menu_key | strip
                 assign cj_promo = null
                 for block in section.blocks
                   if block.type == 'mega_menu_promo'
@@ -195,10 +198,10 @@
                   assign cj_img = link.object.image
                 endif
                 assign cj_title_lower = link.title | downcase
-                assign cj_label = 'Всички ' | append: cj_title_lower
+                assign cj_label = 'cullinan.ui.all' | t | append: ' ' | append: cj_title_lower
                 assign cj_href = link.url
                 if cj_promo
-                  if cj_promo.settings.label != blank
+                  if cj_promo.settings.label != blank and request.locale.iso_code == 'bg'
                     assign cj_label = cj_promo.settings.label
                   endif
                   if cj_promo.settings.link != blank
@@ -212,7 +215,7 @@
                   and link from its „Mega menu image panel“ block (Всички подаръци, all products).
                 endcomment
                 assign cj_boxes_file = blank
-                if cj_menu_key == 'подаръци' or link.title contains 'Подаръци'
+                if cj_menu_key == 'подаръци' or link.title contains 'Подаръци' or link.title contains 'Gifts'
                   assign cj_season = section.settings.menu_boxes_season | default: 'christmas'
                   if cj_season != 'none'
                     assign cj_boxes_file = 'cj-menu-boxes-' | append: cj_season | append: '-desktop.jpg'
@@ -228,7 +231,7 @@
                   2026-11-24 (owner): in a column with the Монети / Ажур panels the twelve sign links are left
                   out on computers ("they can open them through монети or ажур"). Phones keep them.
                 endcomment
-                assign cj_signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ','
+                assign cj_signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби,Aries,Taurus,Gemini,Cancer,Leo,Virgo,Libra,Scorpio,Sagittarius,Capricorn,Aquarius,Pisces' | split: ','
                 assign cj_column_flies = false
                 for childlink in link.links
                   if childlink.type == 'collection_link' and childlink.links == blank
@@ -333,6 +336,7 @@
                   <p class="cj-dmenu__fly-title">{{ childlink.title | escape }}</p>
                   <ul class="cj-dmenu__sublist cj-dmenu__fly-list list-unstyled" role="list">
                     {%- assign cj_signs = 'Овен,Телец,Близнаци,Рак,Лъв,Дева,Везни,Скорпион,Стрелец,Козирог,Водолей,Риби' | split: ',' -%}
+                    {%- if request.locale.iso_code != 'bg' -%}{%- assign cj_signs = 'Aries,Taurus,Gemini,Cancer,Leo,Virgo,Libra,Scorpio,Sagittarius,Capricorn,Aquarius,Pisces' | split: ',' -%}{%- endif -%}
                     {%- for cj_sign in cj_signs -%}
                       {%- assign cj_sign_prefix = cj_sign | append: ' –' -%}
                       {%- for cj_piece in childlink.object.products -%}
@@ -347,7 +351,7 @@
                       {%- endfor -%}
                     {%- endfor -%}
                   </ul>
-                  <a class="cj-dmenu__fly-all" href="{{ childlink.url }}">Вижте всички</a>
+                  <a class="cj-dmenu__fly-all" href="{{ childlink.url }}">{{ 'cullinan.ui.see_all' | t }}</a>
                 </div>
               {%- endfor -%}
 
@@ -360,7 +364,7 @@
                       width="1000"
                       height="1000"
                       loading="lazy"
-                      alt="Подаръчни кутии {{ shop.name | escape }}"
+                      alt="{{ 'cullinan.ui.gift_boxes' | t }} {{ shop.name | escape }}"
                     >
                   {%- elsif cj_img != blank -%}
                     {{

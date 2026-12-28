@@ -72,7 +72,7 @@
       <ul class="cj-withdrawal__notes">
         {%- if shop.refund_policy != blank -%}
           <li>
-            Условията за връщане са описани в <a href="{{ shop.refund_policy.url }}">политиката за връщане</a>.
+            {{ 'cullinan.ui.the_terms_for_returns_are_described_in_the' | t }} <a href="{{ shop.refund_policy.url }}">{{ 'cullinan.ui.return_policy' | t }}</a>.
           </li>
         {%- endif -%}
         {%- if section.settings.notes != blank -%}
@@ -110,9 +110,9 @@
               required
               aria-required="true"
               value="{{ form.name }}"
-              placeholder="Име и фамилия"
+              placeholder="{{ 'cullinan.ui.first_and_last_name' | t }}"
             >
-            <label class="field__label" for="{{ form_id }}-name">Име и фамилия <span aria-hidden="true">*</span></label>
+            <label class="field__label" for="{{ form_id }}-name">{{ 'cullinan.ui.first_and_last_name' | t }} <span aria-hidden="true">*</span></label>
           </div>
 
           <div class="field">
@@ -127,12 +127,12 @@
               required
               aria-required="true"
               value="{{ form.email }}"
-              placeholder="Имейл"
+              placeholder="{{ 'cullinan.ui.email' | t }}"
               {% if form.errors contains 'email' %}
                 aria-invalid="true"
               {% endif %}
             >
-            <label class="field__label" for="{{ form_id }}-email">Имейл <span aria-hidden="true">*</span></label>
+            <label class="field__label" for="{{ form_id }}-email">{{ 'cullinan.ui.email' | t }} <span aria-hidden="true">*</span></label>
           </div>
         </div>
 
@@ -145,9 +145,9 @@
               name="contact[Номер на поръчката]"
               required
               aria-required="true"
-              placeholder="Номер на поръчката"
+              placeholder="{{ 'cullinan.ui.order_number' | t }}"
             >
-            <label class="field__label" for="{{ form_id }}-order">Номер на поръчката <span aria-hidden="true">*</span></label>
+            <label class="field__label" for="{{ form_id }}-order">{{ 'cullinan.ui.order_number' | t }} <span aria-hidden="true">*</span></label>
           </div>
 
           <div class="field">
@@ -158,9 +158,9 @@
               name="contact[phone]"
               autocomplete="tel"
               value="{{ form.phone }}"
-              placeholder="Телефон (по желание)"
+              placeholder="{{ 'cullinan.ui.phone_optional' | t }}"
             >
-            <label class="field__label" for="{{ form_id }}-phone">Телефон (по желание)</label>
+            <label class="field__label" for="{{ form_id }}-phone">{{ 'cullinan.ui.phone_optional' | t }}</label>
           </div>
         </div>
 
@@ -171,9 +171,9 @@
               type="text"
               id="{{ form_id }}-ordered"
               name="contact[Поръчано на]"
-              placeholder="Поръчано на (дата)"
+              placeholder="{{ 'cullinan.ui.ordered_on_date' | t }}"
             >
-            <label class="field__label" for="{{ form_id }}-ordered">Поръчано на (дата)</label>
+            <label class="field__label" for="{{ form_id }}-ordered">{{ 'cullinan.ui.ordered_on_date' | t }}</label>
           </div>
 
           <div class="field">
@@ -182,9 +182,9 @@
               type="text"
               id="{{ form_id }}-received"
               name="contact[Получено на]"
-              placeholder="Получено на (дата)"
+              placeholder="{{ 'cullinan.ui.received_on_date' | t }}"
             >
-            <label class="field__label" for="{{ form_id }}-received">Получено на (дата)</label>
+            <label class="field__label" for="{{ form_id }}-received">{{ 'cullinan.ui.received_on_date' | t }}</label>
           </div>
         </div>
 
@@ -196,10 +196,10 @@
             rows="3"
             required
             aria-required="true"
-            placeholder="Бижута, от които се отказвате"
+            placeholder="{{ 'cullinan.ui.pieces_you_are_returning' | t }}"
           >{{ form.body }}</textarea>
           <label class="field__label" for="{{ form_id }}-body">
-            Бижута, от които се отказвате <span aria-hidden="true">*</span>
+            {{ 'cullinan.ui.pieces_you_are_returning' | t }} <span aria-hidden="true">*</span>
           </label>
         </div>
 
@@ -211,9 +211,9 @@
             name="contact[IBAN за възстановяване]"
             autocomplete="off"
             spellcheck="false"
-            placeholder="IBAN (при наложен платеж)"
+            placeholder="{{ 'cullinan.ui.iban_for_cash_on_delivery' | t }}"
           >
-          <label class="field__label" for="{{ form_id }}-iban">IBAN (при наложен платеж)</label>
+          <label class="field__label" for="{{ form_id }}-iban">{{ 'cullinan.ui.iban_for_cash_on_delivery' | t }}</label>
         </div>
 
         <button type="submit" class="custom-request__button">
@@ -222,7 +222,7 @@
 
         {%- if shop.privacy_policy != blank -%}
           <p class="custom-request__privacy">
-            <a href="{{ shop.privacy_policy.url }}">Политика за поверителност</a>
+            <a href="{{ shop.privacy_policy.url }}">{{ 'cullinan.ui.privacy_policy' | t }}</a>
           </p>
         {%- endif -%}
       {%- endif -%}

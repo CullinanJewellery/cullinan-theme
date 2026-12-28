@@ -89,7 +89,7 @@
                 {%- render 'review-stars', rating: jm_rating -%}
                 <span class="review-cards__score">{{ jm_rating | replace: '.', ',' }}</span>
               {%- endif -%}
-              <span>{{ jm_count }} {% if jm_count == 1 %}отзив{% else %}отзива{% endif %}</span>
+              <span>{{ jm_count }} {% if jm_count == 1 %}{{ 'cullinan.ui.review' | t }}{% else %}{{ 'cullinan.ui.reviews' | t }}{% endif %}</span>
             </div>
           {%- endif -%}
         </div>
@@ -138,10 +138,10 @@
           class="review-cards__all"
           aria-expanded="false"
           aria-controls="ReviewCards-{{ section.id }}"
-          data-open="Вижте всички отзиви"
-          data-close="Покажете по-малко"
+          data-open="{{ 'cullinan.ui.see_all_reviews' | t }}"
+          data-close="{{ 'cullinan.ui.show_fewer' | t }}"
         >
-          Вижте всички отзиви
+          {{ 'cullinan.ui.see_all_reviews' | t }}
         </button>
       </div>
 

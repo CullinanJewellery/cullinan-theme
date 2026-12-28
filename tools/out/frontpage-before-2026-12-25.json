@@ -1,0 +1,27 @@
+{
+ "id": "gid://shopify/Collection/726181151060",
+ "handle": "frontpage",
+ "title": "Home page",
+ "descriptionHtml": "<p>Подбрани <strong>златни бижута, изработени на ръка</strong> в нашето ателие.</p>",
+ "sortOrder": "MOST_RELEVANT",
+ "seo": {
+  "title": null,
+  "description": null
+ },
+ "products": {
+  "nodes": [
+   {
+    "id": "gid://shopify/Product/16009441804628",
+    "title": "Вихър"
+   },
+   {
+    "id": "gid://shopify/Product/16009441378644",
+    "title": "Искра"
+   },
+   {
+    "id": "gid://shopify/Product/16009440756052",
+    "title": "Зърна"
+   }
+  ]
+ }
+}

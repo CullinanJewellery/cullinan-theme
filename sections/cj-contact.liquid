@@ -18,13 +18,13 @@
 -%}
 
 <div class="cj-contact">
-  <nav class="cj-contact__ways page-width" aria-label="Свържете се с нас">
+  <nav class="cj-contact__ways page-width" aria-label="{{ 'cullinan.ui.contact_us' | t }}">
     <ul class="cj-contact__list" role="list">
       {%- if cj_dial != blank -%}
         <li>
           <a class="cj-contact__way" href="tel:{{ cj_dial }}">
             <span class="cj-contact__icon">{%- render 'icon-benefit', icon: 'phone' -%}</span>
-            <span class="cj-contact__name">Обадете се</span>
+            <span class="cj-contact__name">{{ 'cullinan.ui.call_us' | t }}</span>
           </a>
         </li>
       {%- endif -%}
@@ -32,7 +32,7 @@
         <li>
           <a class="cj-contact__way" href="mailto:{{ cj_mail | escape }}">
             <span class="cj-contact__icon">{%- render 'icon-benefit', icon: 'envelope' -%}</span>
-            <span class="cj-contact__name">Имейл</span>
+            <span class="cj-contact__name">{{ 'cullinan.ui.email' | t }}</span>
           </a>
         </li>
       {%- endif -%}
@@ -86,7 +86,7 @@
           {%- assign cj_topics = section.settings.topics | split: ',' -%}
           {%- if cj_topics.size > 1 -%}
             <fieldset class="cj-contact__topics">
-              <legend class="visually-hidden">Тема</legend>
+              <legend class="visually-hidden">{{ 'cullinan.ui.subject' | t }}</legend>
               {%- for cj_topic in cj_topics -%}
                 <label class="cj-contact__topic">
                   <input
@@ -105,13 +105,13 @@
 
           <div class="cj-contact__fields">
             <div class="field">
-              <input class="field__input" type="text" id="ContactForm-name" name="contact[Име]" autocomplete="name" placeholder="Име">
-              <label class="field__label" for="ContactForm-name">Име</label>
+              <input class="field__input" type="text" id="ContactForm-name" name="contact[Име]" autocomplete="name" placeholder="{{ 'cullinan.ui.name' | t }}">
+              <label class="field__label" for="ContactForm-name">{{ 'cullinan.ui.name' | t }}</label>
             </div>
             {%- comment -%} No pattern: customers write +359 and spaces. {%- endcomment -%}
             <div class="field">
-              <input class="field__input" type="tel" id="ContactForm-phone" name="contact[Телефон]" autocomplete="tel" placeholder="Телефон">
-              <label class="field__label" for="ContactForm-phone">Телефон</label>
+              <input class="field__input" type="tel" id="ContactForm-phone" name="contact[Телефон]" autocomplete="tel" placeholder="{{ 'cullinan.ui.phone' | t }}">
+              <label class="field__label" for="ContactForm-phone">{{ 'cullinan.ui.phone' | t }}</label>
             </div>
             <div class="field cj-contact__wide">
               <input
@@ -125,16 +125,16 @@
                 required
                 aria-required="true"
                 value="{{ form.email }}"
-                placeholder="Имейл"
+                placeholder="{{ 'cullinan.ui.email' | t }}"
                 {% if form.errors contains 'email' %}
                   aria-invalid="true"
                 {% endif %}
               >
-              <label class="field__label" for="ContactForm-email">Имейл <span aria-hidden="true">*</span></label>
+              <label class="field__label" for="ContactForm-email">{{ 'cullinan.ui.email' | t }} <span aria-hidden="true">*</span></label>
             </div>
             <div class="field cj-contact__wide">
-              <textarea class="text-area field__input" id="ContactForm-body" name="contact[Съобщение]" rows="5" placeholder="Съобщение"></textarea>
-              <label class="field__label" for="ContactForm-body">Съобщение</label>
+              <textarea class="text-area field__input" id="ContactForm-body" name="contact[Съобщение]" rows="5" placeholder="{{ 'cullinan.ui.message' | t }}"></textarea>
+              <label class="field__label" for="ContactForm-body">{{ 'cullinan.ui.message' | t }}</label>
             </div>
           </div>
           <button type="submit" class="button button--primary cj-contact__send">

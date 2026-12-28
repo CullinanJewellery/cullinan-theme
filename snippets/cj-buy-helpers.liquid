@@ -6,12 +6,21 @@
      size row (an option named „Размер“ / „size“) is drawn with nothing chosen and no value after its label, and
      „Добави в количката“ does not add: it scrolls to the sizes and says „Моля, изберете размер.“ Any tap on a size,
      53 included, counts as a choice. The state lives on <product-info>, so Dawn's re-render on a metal change keeps it.
-  2. A buy bar fixed to the bottom of a phone screen (under 750px): name, price and a black „Добави в
-     количката“, shown while the page's own button is off screen. It mirrors that button (its words and whether it is
+  2. A buy bar fixed to the bottom of a phone screen (under 750px): the piece's photo (in
+     the chosen metal and stone), its name, price, old price and a ruby „Добави в количката“ (redesigned 2026-12-25,
+     owner: "they look very bad the design is also ugly"), shown while the page's own button is off screen. It mirrors that button (its words and whether it is
      disabled) and presses it, so the size check, the natural-stone mode and the cart drawer all work as before. Hidden
      wherever the page's own buy row is hidden.
 
-  Look: assets/crown.css „Buy helpers“.
+  4. Rings: the exchange rule for a wrong size under the sizes (2026-12-22, from the published refund policy;
+     owner: some rings can be resized, some cannot, so no resizing promise either way).
+  3. „Вашият избор“ before adding (2026-12-22, owner: what the configurator shows for choices left as they were, on
+     the product page too). When the size is fine but the metal or the stone was never touched, „Добави в
+     количката“ opens a small box: the photo, the name, every choice, a ruby dot after the ones left as they were and
+     one line saying so, then „Добавете в количката“ (adds) and „Промени избора“ (goes to the first of them). Nothing
+     is required except the size; with every choice touched the box does not appear.
+
+  Look: assets/crown.css „Buy helpers“ and „Вашият избор“.
 
   Accepts:
   - product: {Object}
@@ -20,11 +29,21 @@
   Usage:
   {% render 'cj-buy-helpers', product: product, section_id: section.id %}
 {%- endcomment -%}
-<cj-buy-helpers data-section="{{ section_id }}">
+<cj-buy-helpers data-section="{{ section_id }}"{% if product.type contains 'Пръстен' %} data-ring{% endif %}>
   <div class="cj-sticky-buy" hidden>
+    {%- if product.featured_media -%}
+      <img
+        class="cj-sticky-buy__photo"
+        src="{{ product.featured_media | image_url: width: 160 }}"
+        alt=""
+        width="80"
+        height="80"
+        loading="lazy"
+      >
+    {%- endif -%}
     <div class="cj-sticky-buy__copy">
       <p class="cj-sticky-buy__title">{{ product.title | escape }}</p>
-      <p class="cj-sticky-buy__price"></p>
+      <p class="cj-sticky-buy__prices"><span class="cj-sticky-buy__price"></span><s class="cj-sticky-buy__was" hidden></s></p>
     </div>
     <button type="button" class="cj-sticky-buy__button button button--primary">
       {{- 'products.product.add_to_cart' | t -}}
@@ -44,6 +63,8 @@
           this.bar = this.querySelector('.cj-sticky-buy');
           this.barButton = this.querySelector('.cj-sticky-buy__button');
           this.barPrice = this.querySelector('.cj-sticky-buy__price');
+          this.barWas = this.querySelector('.cj-sticky-buy__was');
+          this.barPhoto = this.querySelector('.cj-sticky-buy__photo');
 
           this.applySize();
           new MutationObserver(() => {
@@ -68,15 +89,49 @@
             this.applySize();
           });
 
+          // Choices the customer touched (by the option's input name, which survives Dawn's re-render). Capture phase:
+          // the stone tiles' scripts stop their clicks.
+          this.touched = new Set();
+          const touch = (event) => {
+            if (!event.target.closest('label, input, button[data-cj-part]')) return;
+            const row = event.target.closest('variant-selects fieldset');
+            const input = row && row.querySelector('input[type="radio"]');
+            if (input) this.touched.add(input.name.trim());
+          };
+          this.root.addEventListener('click', touch, true);
+          this.root.addEventListener('change', touch, true);
+
           // Add to cart without a size: scroll to the sizes instead (capture phase, before Dawn's product-form).
+          // With the size fine but a choice left as it was: the „Вашият избор“ box first.
           document.addEventListener(
             'submit',
             (event) => {
               const form = event.target;
-              if (!this.root.contains(form) || !this.needsSize()) return;
-              event.preventDefault();
-              event.stopImmediatePropagation();
-              this.askForSize();
+              if (!this.root.contains(form)) return;
+              if (this.needsSize()) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                this.askForSize();
+                return;
+              }
+              const engrave = window.cjEngraving ? window.cjEngraving.read(this.root) : null;
+              if (engrave && engrave.error) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                return;
+              }
+              if (this.pass) this.pass = false;
+              else if (this.untouched().length && !this.root.dataset.cjNatural) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                this.openRemind();
+                return;
+              }
+              if (engrave) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                this.addWithEngraving(form, engrave);
+              }
             },
             true
           );
@@ -92,7 +147,7 @@
           return Array.from(this.root.querySelectorAll('variant-selects fieldset, [data-cj-order-sizes] fieldset')).find((fieldset) => {
             const legend = fieldset.querySelector('legend');
             const words = legend ? legend.textContent.toLowerCase() : '';
-            return words.includes('размер') && fieldset.querySelectorAll('input[type="radio"]').length > 1;
+            return (words.includes('размер') || words.includes('size')) && fieldset.querySelectorAll('input[type="radio"]').length > 1;
           });
         }
 
@@ -104,6 +159,13 @@
           const row = this.sizeRow();
           if (!row) return;
           row.classList.add('cj-size-row');
+          // Rings: one quiet line under the sizes (2026-12-22; the owner's rule of 2026-11-16).
+          if (this.hasAttribute('data-ring') && !row.querySelector('.cj-size-row__rule')) {
+            const rule = document.createElement('p');
+            rule.className = 'cj-size-row__rule';
+            rule.innerHTML = window.cjSay('Грешен размер? Пръстенът може да се замени до 14 дни, освен ако е с гравиране или по специална поръчка.') + ' <a href="/policies/refund-policy">' + window.cjSay('Условия') + '</a>';
+            row.appendChild(rule);
+          }
           row.classList.toggle('cj-size-row--pending', this.root.dataset.cjSizePicked !== 'true');
           if (this.root.dataset.cjSizePicked === 'true') {
             const note = row.querySelector('.cj-size-row__note');
@@ -119,7 +181,7 @@
             note = document.createElement('p');
             note.className = 'cj-size-row__note';
             note.setAttribute('role', 'alert');
-            note.textContent = 'Моля, изберете размер.';
+            note.textContent = window.cjSay('Моля, изберете размер.');
             const legend = row.querySelector('legend');
             if (legend) legend.after(note);
             else row.prepend(note);
@@ -128,6 +190,164 @@
           window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
           const first = row.querySelector('input[type="radio"]');
           if (first) first.focus({ preventScroll: true });
+        }
+
+        choiceRows() {
+          return Array.from(this.root.querySelectorAll('variant-selects fieldset')).filter(
+            (row) => row.offsetParent !== null && row.querySelectorAll('input[type="radio"]').length > 1 && row !== this.sizeRow()
+          );
+        }
+
+        untouched() {
+          return this.choiceRows().filter((row) => !this.touched.has(row.querySelector('input[type="radio"]').name.trim()));
+        }
+
+        rowLabel(row) {
+          if (row.classList.contains('product-form__input--metal')) return window.cjSay('Метал');
+          if (row.classList.contains('product-form__input--stone')) return row.querySelector('[data-cj-pair]') ? window.cjSay('Камъни') : window.cjSay('Камък');
+          const legend = row.querySelector('legend');
+          const words = (legend ? legend.firstChild.textContent : '').replace(/изберете( вашия| вашата| вашето)?|choose (your|a|the)/i, '').replace(':', '').trim();
+          return words.charAt(0).toUpperCase() + words.slice(1);
+        }
+
+        openRemind() {
+          const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+          const auto = this.untouched();
+          const rows = this.choiceRows()
+            .map((row) => {
+              const on = row.querySelector('input:checked');
+              if (!on) return '';
+              return `<div${auto.includes(row) ? ' class="is-auto"' : ''}><dt>${esc(this.rowLabel(row))}</dt><dd>${esc(window.cjSay(on.value))}</dd></div>`;
+            })
+            .join('');
+          const size = this.sizeRow();
+          const sizeOn = size && size.querySelector('input:checked');
+          let sizeRow = sizeOn ? `<div><dt>${window.cjSay('Размер')}</dt><dd>${esc(sizeOn.value)}</dd></div>` : '';
+          const engraveBox = this.root.querySelector('[data-cj-engrave].is-on [data-cj-engrave-text]');
+          if (engraveBox && engraveBox.value.trim()) sizeRow += `<div><dt>${window.cjSay('Гравиране')}</dt><dd>${esc(engraveBox.value.trim())}</dd></div>`;
+          const img = this.root.querySelector('media-gallery .product__media-item.is-active img') || this.root.querySelector('media-gallery img');
+          const title = this.root.querySelector('.product__title h1') || this.root.querySelector('h1');
+          if (!this.remind) {
+            this.remind = document.createElement('div');
+            this.remind.className = 'cj-remind';
+            this.remind.hidden = true;
+            this.remind.innerHTML = `<div class="cj-remind__shade" data-cj-remind-close></div>
+              <div class="cj-remind__box" role="dialog" aria-modal="true" aria-labelledby="CjRemindTitle-${this.sid}" tabindex="-1">
+                <div class="cj-remind__top"><p class="cj-remind__title" id="CjRemindTitle-${this.sid}">${window.cjSay('Вашият избор')}</p>
+                <button type="button" class="cj-remind__close" data-cj-remind-close aria-label="${window.cjSay('Затворете')}"><span></span></button></div>
+                <div class="cj-remind__body" data-cj-remind-body></div>
+                <div class="cj-remind__foot">
+                  <button type="button" class="button button--primary cj-remind__add" data-cj-remind-add>${window.cjSay('Добавете в количката')}</button>
+                  <button type="button" class="button button--secondary cj-remind__change" data-cj-remind-change>${window.cjSay('Промени избора')}</button>
+                </div>
+              </div>`;
+            document.body.appendChild(this.remind);
+            this.remind.addEventListener('click', (event) => {
+              if (event.target.closest('[data-cj-remind-close]')) this.closeRemind(true);
+              if (event.target.closest('[data-cj-remind-add]')) {
+                this.closeRemind(false);
+                const main = this.mainButton();
+                if (main && !main.disabled) {
+                  this.pass = true;
+                  main.click();
+                }
+              }
+              if (event.target.closest('[data-cj-remind-change]')) {
+                const first = this.untouched()[0];
+                this.closeRemind(false);
+                if (!first) return;
+                const toggle = first.querySelector('.cj-stones__row[aria-expanded="false"]');
+                if (toggle) toggle.click();
+                const top = first.getBoundingClientRect().top + window.scrollY - 120;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                const input = first.querySelector('input:checked') || first.querySelector('input');
+                if (input) input.focus({ preventScroll: true });
+              }
+            });
+            document.addEventListener('keydown', (event) => {
+              if (event.key === 'Escape' && this.remind && !this.remind.hidden) this.closeRemind(true);
+            });
+          }
+          this.remind.querySelector('[data-cj-remind-body]').innerHTML = `
+            <div class="cj-remind__piece">
+              ${img ? `<img src="${esc(img.currentSrc || img.src)}" alt="" width="96" height="96">` : ''}
+              <div>
+                <p class="cj-remind__name">${esc(title ? title.textContent.trim() : '')}</p>
+                <dl class="cj-remind__choices">${rows}${sizeRow}</dl>
+              </div>
+            </div>
+            <p class="cj-remind__check"><span class="cj-remind__dot" aria-hidden="true"></span>${
+              auto.length === 1 ? window.cjSay('Отбелязаният избор е') : window.cjSay('Отбелязаните избори са')
+            }${window.cjSay(' по подразбиране. Ако искате друг, натиснете „Промени избора“.')}</p>`;
+          this.lastFocus = document.activeElement;
+          this.remind.hidden = false;
+          document.documentElement.classList.add('cj-remind-open');
+          requestAnimationFrame(() => {
+            this.remind.classList.add('is-open');
+            this.remind.querySelector('[data-cj-remind-add]').focus({ preventScroll: true });
+          });
+        }
+
+        closeRemind(back) {
+          if (!this.remind || this.remind.hidden) return;
+          this.remind.classList.remove('is-open');
+          this.remind.hidden = true;
+          document.documentElement.classList.remove('cj-remind-open');
+          if (back && this.lastFocus) this.lastFocus.focus({ preventScroll: true });
+        }
+
+        // The piece and the engraving in one request (Dawn's form adds one item only); the drawer opens as usual.
+        addWithEngraving(form, engrave) {
+          const data = new FormData(form);
+          const properties = {};
+          data.forEach((value, key) => {
+            const m = key.match(/^properties\[(.+)\]$/);
+            if (m && value) properties[m[1]] = value;
+          });
+          properties['Гравиране'] = engrave.text;
+          const title = this.root.querySelector('.product__title h1') || this.root.querySelector('h1');
+          const items = [
+            { id: Number(data.get('id')), quantity: Number(data.get('quantity')) || 1, properties },
+            { id: engrave.id, quantity: 1, properties: { 'Бижу': title ? title.textContent.trim() : '', 'Текст': engrave.text } },
+          ];
+          const button = this.mainButton();
+          const drawer = document.querySelector('cart-drawer');
+          const body = { items };
+          if (drawer) {
+            body.sections = drawer.getSectionsToRender().map((section) => section.id);
+            body.sections_url = window.location.pathname;
+          }
+          if (button) {
+            button.setAttribute('aria-disabled', 'true');
+            button.classList.add('loading');
+          }
+          const wrap = this.root.querySelector('.product-form__error-message-wrapper');
+          fetch(`${window.routes ? window.routes.cart_add_url : '/cart/add'}.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(body),
+          })
+            .then((response) => response.json())
+            .then((response) => {
+              if (response.status) throw new Error(response.description || response.message);
+              if (wrap) wrap.hidden = true;
+              if (!drawer) {
+                window.location = window.routes ? window.routes.cart_url : '/cart';
+                return;
+              }
+              drawer.classList.remove('is-empty');
+              drawer.renderContents(response);
+            })
+            .catch((error) => {
+              if (!wrap) return;
+              wrap.hidden = false;
+              wrap.querySelector('.product-form__error-message').textContent = error.message || window.cjSay('Нещо се обърка. Моля, опитайте отново.');
+            })
+            .finally(() => {
+              if (!button) return;
+              button.removeAttribute('aria-disabled');
+              button.classList.remove('loading');
+            });
         }
 
         mainButton() {
@@ -167,6 +387,14 @@
           const words = main.querySelector('span');
           if (words) this.barButton.textContent = words.textContent.trim();
           this.barButton.disabled = main.disabled;
+          // The gallery's first photo is the chosen variant's own, already loaded.
+          const photo = Array.from(this.root.querySelectorAll('media-gallery .product__media-item img')).find(
+            (img) => img.offsetParent !== null && img.currentSrc
+          );
+          if (this.barPhoto && photo && this.barPhoto.dataset.from !== photo.currentSrc) {
+            this.barPhoto.dataset.from = photo.currentSrc;
+            this.barPhoto.src = photo.currentSrc;
+          }
           const price = this.root.querySelector('#price-' + this.sid + ' .price');
           if (price) {
             const onSale = price.classList.contains('price--on-sale');
@@ -174,6 +402,9 @@
               ? price.querySelector('.price__sale .price-item--last')
               : price.querySelector('.price__regular .price-item--regular');
             if (item) this.barPrice.textContent = item.textContent.trim();
+            const was = onSale ? price.querySelector('.price__sale .price-item--regular') : null;
+            this.barWas.hidden = !was;
+            if (was) this.barWas.textContent = was.textContent.trim();
           }
         }
       }

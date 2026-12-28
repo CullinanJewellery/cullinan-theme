@@ -72,7 +72,7 @@
               type="search"
               name="q"
               value="{{ search.terms | escape }}"
-              placeholder="Бижу, метал или камък"
+              placeholder="{{ 'cullinan.ui.piece_metal_or_stone' | t }}"
               {%- if settings.predictive_search_enabled -%}
                 role="combobox"
                 aria-expanded="false"
@@ -91,7 +91,7 @@
               type="reset"
               class="reset__button cj-search__clear{% if search.terms == blank %} hidden{% endif %}"
             >
-              Изчисти
+              {{ 'cullinan.ui.clear' | t }}
             </button>
           </div>
 

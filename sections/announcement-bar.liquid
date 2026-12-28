@@ -81,10 +81,7 @@
               {{- 'icon-caret.svg' | inline_asset_content -}}
             </span>
           </button>
-          {%- comment -%} 2026-10-13 (owner): the Bulgarian flag just before the rotating message, computers; phones and tablets get one inside each message (crown.css „Top bar flag“). {%- endcomment -%}
-          <svg class="announcement-bar__flag small-hide medium-hide" viewBox="0 0 30 18" width="25" height="15" aria-hidden="true" focusable="false">
-            <path d="M15 0.5 16.9 7.1 23.5 9 16.9 10.9 15 17.5 13.1 10.9 6.5 9 13.1 7.1Z" fill="#d9b77e"/>
-          </svg>
+          {%- comment -%} 2026-11-24 (owner): the Bulgarian flag removed from the top bar, computers and phones (added 2026-10-13; the svg is in git history, crown.css „Top bar flag“ kept). {%- endcomment -%}
           <div
             class="grid grid--1-col slider slider--everywhere"
             id="Slider-{{ section.id }}"
@@ -93,35 +90,14 @@
             data-autoplay="{{ section.settings.auto_rotate }}"
             data-speed="{{ section.settings.change_slides_speed }}"
           >
-            {%- comment -%}
-              Christmas (experiments theme only, 2026-11-20): a message that names
-              „7 декември“ (the last order day for Christmas) is left out from
-              8 December on, in the shop's time zone; numbering counts only the
-              messages shown.
-            {%- endcomment -%}
-            {%- liquid
-              assign cj_today = 'now' | date: '%Y%m%d' | plus: 0
-              assign cj_total = 0
-              for block in section.blocks
-                if cj_today > 20261207 and block.settings.text contains '7 декември'
-                  continue
-                endif
-                assign cj_total = cj_total | plus: 1
-              endfor
-              assign cj_n = 0
-            -%}
             {%- for block in section.blocks -%}
-              {%- if cj_today > 20261207 and block.settings.text contains '7 декември' -%}
-                {%- continue -%}
-              {%- endif -%}
-              {%- assign cj_n = cj_n | plus: 1 -%}
               <div
                 class="slideshow__slide slider__slide grid__item grid--1-col"
-                id="Slide-{{ section.id }}-{{ cj_n }}"
+                id="Slide-{{ section.id }}-{{ forloop.index }}"
                 {{ block.shopify_attributes }}
                 role="group"
                 aria-roledescription="{{ 'sections.announcements.announcement' | t }}"
-                aria-label="{{ cj_n }} {{ 'general.slider.of' | t }} {{ cj_total }}"
+                aria-label="{{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
                 tabindex="-1"
               >
                 <div
@@ -137,9 +113,6 @@
                       >
                     {%- endif -%}
                     <p class="announcement-bar__message h5">
-                      <svg class="announcement-bar__flag-inline large-up-hide" viewBox="0 0 30 18" width="25" height="15" aria-hidden="true" focusable="false">
-                        <path d="M15 0.5 16.9 7.1 23.5 9 16.9 10.9 15 17.5 13.1 10.9 6.5 9 13.1 7.1Z" fill="#d9b77e"/>
-                      </svg>
                       <span>{{ block.settings.text | escape }}</span>
                       {%- if block.settings.link != blank -%}
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -200,7 +173,7 @@
       {%- endif -%}
     </div>
     {%- if has_top_bar_links -%}
-      <nav class="utility-bar__links small-hide medium-hide" aria-label="Информация">
+      <nav class="utility-bar__links small-hide medium-hide" aria-label="{{ 'cullinan.ui.information' | t }}">
         <ul class="utility-bar__links-list list-unstyled" role="list">
           {%- for link in top_bar_menu.links -%}
             <li>

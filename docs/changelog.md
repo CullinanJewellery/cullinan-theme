@@ -8,6 +8,589 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-27: the hidden English address opens in Bulgarian
+
+Owner, phone screenshot from the Shopify app: „Create your own piece“ above Bulgarian menu words. The app opened `/en`, the
+unpublished English version. `layout/theme.liquid`: while a language is not published, its address goes to the same page
+in Bulgarian; it stops by itself when English is published. To check English before that: any `/en` page with `?cj_en=1`.
+Way back: remove the block above `theme-color`.
+
+## 2026-12-27: customer account menu in Bulgarian; check for English words
+
+Owner: "why in the menu the things are in english fix that and see if there are other things in english".
+- Shopify, Content > Menus > Customer account main menu: „Orders, Profile“ renamed „Поръчки, Профил“. Way back: type the old names there. The English version will need „Orders“ / „Profile“ as translations.
+- Checked on the main theme preview: 273 Bulgarian pages (135 products) scanned, no English menu words. Left: brand names, reviewers' names, and Judge.me words for screen readers.
+- The hidden English version (`/en`, not published) has a half-translated menu („All пръстени“), because `tools/out/english/import-en.csv` is not imported (on hold, owner). No theme file changed.
+
+## 2026-12-25: English texts for the products, collections and menus (prepared, not imported)
+
+- **`tools/i18n/content_en.py`** holds the English for 137 products, 120 collections, the menus, page names and Google
+  texts; **`tools/i18n/content_build.py`** turns Shopify's translation export into an import file and a review page
+  (`tools/out/english/`), and stops when a number, a list line or a tag does not match the Bulgarian.
+- Names: all translated (Morning Dew, Blossom, Frost, Arabesque, Leo), owner the same day: „i want them in english,
+  everything that can be translated“; the first draft had symbolic names in Latin letters.
+- Left out on purpose: product types, options and values, picture names and filters (the theme compares them in
+  Bulgarian), the policies and the packing slip. The cookie message and the cash-on-delivery notes are in.
+- **`snippets/cj-menu-key.liquid`**: the header's picture blocks find their menu item in English too. Bulgarian unchanged.
+- Shopify's export has no texts of this theme (it is unpublished), so the home page and other theme-editor texts are not in it.
+- Way back: nothing is in Shopify yet; revert this commit for the header.
+
+## 2026-12-25 — English version, the theme part (hidden)
+
+Owner: "yes do it" (names in Latin letters, continue the hidden English version).
+
+- About 310 words typed in the theme now come from `locales/bg.json` / `locales/en.default.json` (`cullinan.ui.*`).
+- Metals, stones, kinds and option names are translated only where they are shown: `snippets/cj-say.liquid`, and
+  `window.cjSay` for scripts. In Shopify they stay Bulgarian, because the code reads them.
+- English titles and descriptions for Google; the cart's Dawn words were still Bulgarian in the English file.
+- The Bulgarian site is meant to read exactly as before: 257 saved pages compared, word for word.
+- English stays unpublished. What is left: `docs/english.md`.
+- Found, not changed: three unused option values with broken letters on „Червен конец – кръст с широки рамена“ (no
+  variant uses them, customers do not see them).
+- Lesson: two pushes 11 seconds apart, and the second was dropped by the store without an error.
+
+Way back: `git revert` of the commits of this day named „Page words …“, „Metals, stones, kinds …“, „Scripts …“.
+
+## 2026-12-25 — „Как да изберете бижу“ on the questions page **(owner)**
+
+Owner: "why don't you add it in the question page". First topic of „Въпроси и отговори“: seven questions (ring, earrings, pendant, cross,
+zodiac, bracelet with the red thread, set), each with a link to its collection; 41 questions in 9 topics. The words are in the page's Content (Admin),
+copies in `docs/pages/`. The unused `cullinan.guide` words left the locales. Way back: delete the topic in the page.
+
+## 2026-12-25 — Buying guides off the collections **(owner)**
+
+Owner: "i don't like that to be there at all ... give me back the things that stay there before". The „Как да изберете …“ texts under
+the pieces are gone from all 8 collections (snippet and styles deleted; the words stay in `locales`, `cullinan.guide`, for another
+place). The foot of the collections is as before: pages, „Видяхте всички бижута“, the grey band. Never put a text under the grid again.
+Way back: commit before this one.
+
+## 2026-12-25 — Questions page, buying guides, two answers, English added hidden **(owner's yes)**
+
+- New page „Въпроси и отговори“ (Admin → Pages, `/pages/въпроси-и-отговори`, visible, default template): 34 questions in 8 topics, the
+  policy pages' look, a search field. Words live in the page's Content (Heading 2 = topic, Heading 3 = question); copy in
+  `docs/pages/`. Theme: `cj-faq.liquid/.css/.js`, shown by `main-page.liquid` for this handle. Footer and Контакти link to it
+  (before: `/pages/за-нас#vaprosi`); the policy pages list it under „Още условия“.
+- „Как да изберете …“ under the pieces of 8 collections (`cj-collection-guide.liquid`, words in `locales`, Bulgarian and English).
+- Product page questions: resizing is now „при някои може, при други – не“ (owner, 2026-12-22); payment names cards too.
+- Settings → Languages: English added, **not published**, on no domain. Plan: `docs/english.md`.
+- Way back: revert the commits; hide the page in Admin; remove English in Settings → Languages.
+
+## 2026-12-25 — Google titles in the words people type **(owner)**
+
+Owner wants to be found in Bulgarian, English and шльокавица. Google's suggestions (read live): „златен пръстен“, „златна висулка“,
+„златна зодия овен“, „червен конец със злато“; „zlatni prasteni“ gives the Cyrillic suggestions, so no Latin spelling is needed.
+`cj-seo.liquid`: „Арабеска – златен пръстен 14К“, „Златна зодия Овен – монета, висулка 14К“, „Златни пръстени – дамски и мъжки…“.
+`header.liquid`: the shop's other names (Cullinan Jewellery, Кулинан Джулари) in the data for Google. **No hidden words**: Google's
+spam policy lowers or removes sites for text only it can see. Way back: revert the commit.
+
+## 2026-12-25 — Google titles and descriptions **(owner)**
+
+Owner: "for the google of everything in the website ... is it good". The admin's search fields are empty on nearly every product and
+collection, so Google got „Арабеска – Cullinan Jewelry“ and texts cut inside „Детайли“; contact, about and the policies shared one text.
+New `snippets/cj-seo.liquid`, used by `layout/theme.liquid` and `snippets/meta-tags.liquid`: product titles name the kind and
+metal („Арабеска – пръстен от 14К злато“), product descriptions stop before „Детайли“, main collections, pages and policies
+have their own words, „Page 2“ is „страница 2“. Texts under 122 characters get a fact added (hand made in Veliko Tarnovo, Econt). A text typed in Admin still wins. Nothing visible on the pages changes.
+Way back: revert the commit.
+
+## 2026-12-25 — Full check of the site, phone and computer **(owner)**
+
+Owner: "check everything ... i really meant everything". 242 addresses (every page, collection and product) measured on the
+store at 390 and 1440 px: no sideways scroll, cut or outside texts, broken pictures, dead links or missing translations; the main pages,
+menu, filters, cart panel, search and configurator also looked at. Fixed: `/collections` had the English title
+„Collections“, now „Всички колекции“ (`templates/list-collections.json`; way back: that word). Found, for the owner: the
+sale says −10% on all pieces, but rounded prices make it 5–9% on some variants of 42 pieces.
+The owner keeps the prices and changes the words: the Christmas window now says „до −10% на всички бижута“
+(`snippets/cj-sale-popup.liquid`; way back: remove „до“).
+
+## 2026-12-25 — Product page, phones: the buy bar redesigned **(owner)**
+
+Owner, with screenshots of „Венче“: the name, price and button at the bottom "look very bad the design is also ugly". Now
+the piece's photo (in the chosen metal and stone), the name in ink, the price in bold with the old price beside it, and the
+configurator's ruby button. Same behaviour (shows when the page's own button is off screen, asks for a size).
+Later that day (owner: "when it is down it really bad"): on iPhone, once the browser hides its bottom toolbar, the bar sat on
+the screen's edge; it now lifts its content by up to 28px then (`100dvh - 100svh`).
+The same lift for the other things at a phone's foot: the configurator's finishing box, the reminder box and the filters'
+buttons (`env(safe-area-inset-bottom)` is always 0 on this site: the viewport has no viewport-fit=cover).
+`snippets/cj-buy-helpers.liquid`, `assets/crown.css` „Phone buy bar“. Way back: revert the commit.
+
+## 2026-12-25 — Footer: „Последвайте в shop“ under the card logos **(owner)**
+
+Owner: it "looks ugly where it stands and it is positioned bad". Shopify shows the button since Shopify Payments is on;
+it stood in the newsletter column, touching the social circles. Now centred under the card logos (`sections/footer.liquid`,
+`.footer__follow-on-shop--bottom` in `assets/section-footer.css`). To hide it: theme editor → Footer → Follow on Shop
+off. Way back: revert the commit.
+
+## 2026-12-25 — Selling check of the main pages: size asked in the configurator, homepage row led by the finer pieces
+
+Owner: "for the others pages can you see if they are good and use more tactics and even for this one". Homepage,
+collection, product page and cart looked at on computer and phone. Two changes:
+
+- Configurator: the first size no longer looks chosen. The row says „изберете“, and „Добавете в количката“ asks „Моля,
+  изберете размер.“ and goes to the sizes, as the product page has done since 2026-12-05 (`assets/cj-configurator.js`
+  `sizePending` / `askSize`, `snippets/cj-config-panel.liquid`, `.is-pending` in the stylesheet).
+- Homepage „Избрани бижута“ showed all products by name, so a €121 silver spoon came first. It now shows the collection
+  `frontpage` (renamed from „Home page“ to „Избрани бижута“, order by hand): Арабеска, Орбита – обеци, Ехо, Лазур –
+  пръстен, Магнолия, Прегръдка, Вечност – висулка, Крило – обеци. „Вижте всички“ still opens all pieces. To change the
+  row: Admin → Products → Collections → Избрани бижута.
+
+Way back: `templates/index.json` collection back to `all`; the old collection is in
+`tools/out/frontpage-before-2026-12-25.json`; revert the configurator commit.
+
+## 2026-12-25 — Configurator: low header, ruby circles on „01“ and „02“, tighter spacing
+
+Owner: "remove the points from the first section … they take to much space … make it smaller and the point to be in
+circles like the ones i want deleted … less space between the sections and the … stones and the metals and the sizes",
+to make it easier to buy.
+
+- `sections/cj-configurator.liquid`: the three header steps are gone; the small line, the name and the sentence stay.
+- `assets/section-cj-configurator.css`: header a low band with smaller type; „01 Изберете бижу“ and „02 Вашето бижу“
+  have the ruby breathing circles; smaller gaps between the parts, the choice rows and the circles, computers and
+  phones. Tap targets keep their size (sizes 44px, circles 48px).
+- `assets/cj-configurator.js`: the header steps' scrolling removed with them. Picking a piece still goes to „02“.
+
+- Computers: narrower stone boxes, so six stones stand on one row (no lone sixth stone).
+- Checked on the store, computer and 390px: header 438 → 186px and 388 → 155px; the choices begin 363px and 292px higher.
+
+Way back: revert the four configurator commits of 2026-12-25.
+
+## 2026-12-22 — Shopify Payments set up (owner, in Admin)
+
+The owner completed Shopify Payments onboarding (company „Кулинан Джулари“ ЕООД, registry extract uploaded, ID
+uploaded; residential-address document not yet). Status: „Accepting payments“; payouts to the company's Eurobank
+Bulgaria (Postbank) EUR account, paused until 26.12 after the new account (normal). CLAUDE.md and tasks A2 updated.
+Footer payment logos shown again (`payment_enable: true`; PayPal skipped in `sections/footer.liquid` while its account is incomplete; way back: set false). Not done yet: test order in Shopify Payments test mode, COD test after Econt.
+
+
+## 2026-12-22 — „Синджир“ instead of „Верижка“ everywhere
+
+Owner: "i don't want the name to be верижка no where i want it to be синджири, синджирче, синджир".
+- Theme: every visible word („Добавете синджир“, „Подходящ синджир“, „Вижте синджирите“, „със синджир“, label
+  „Синджир“); type checks accept `Синджир` (and still `Верижка`), the chains link uses collection `синджири`
+  (falls back to `верижки`).
+- Shopify (CLI): titles Синджирче (1, 2, 4) / Синджир (3, the heavier); type Синджир; texts and SEO titles; 53
+  pendant texts „Продава се без синджир“; collection Верижки → Синджири (handle синджири, rule type = Синджир,
+  SEO „Златни синджири“); the Висулки collection text; handles verizhka-N → sindzhirche-…/sindzhir-… with
+  redirects; the admin field custom.verizhka named „Подходящ синджир“ (key kept). Main menu item renamed in Admin.
+  Backup of the old texts: tools/out/chains-rename-before-2026-12-22.json.
+- Way back: restore from that backup with productUpdate; rename collection and menu item back.
+
+
+## 2026-12-22 — Full site check before launch
+
+Owner: "do the full check of the site". On the real store (draft theme, signed-in preview):
+- Scan of 397 pages (every product, collection, linked page, policy, cart, search): every page loads, no Liquid
+  errors, no missing translations, no „Спиди“, „хипоалергенно“, nickel, free cleaning/repair, Christmas deadline or
+  €0 price (the one „€0“ hit is the price slider's lower end). 135 products: all priced, all with photos, all with
+  a type; no chain called handmade; no „рубин/изумруд“ in names. Every link works.
+- 15 collections are empty (опал, оникс, топаз, цитрин, диаманти groups); nothing links to them. Left as they are.
+- Google: all 241 products/collections/homepage have a description; the only duplicate title was the four chains →
+  their SEO titles now name the links (Admin, `productUpdate seo.title`): издължени / правоъгълни / преплетени /
+  квадратни брънки. Way back: set them back to „Верижка от 14К жълто злато“.
+- Policies (shipping, terms, privacy, refund, legal notice) match the facts: Econt only, 3–5 / 3–20 days, free over
+  €500, cash on delivery and card.
+- Looked at on computer and phone (390px): homepage, collection, product page, menu, cart, configurator; no sideways
+  overflow.
+Still open for launch (not theme work): Econt contract → cash on delivery in Payments, Econt office delivery, a test
+order; Shopify Payments; domain; „Гравиране“ on the Online Store channel; after 25 December the homepage „Коледа“
+banner is out of season.
+
+
+## 2026-12-22 — Engraving €12 on every piece; ring-size line follows the refund policy
+
+Owner: "some can [be resized] some cannot, and if someone made a mistake he can choose another thing for the same
+price … not for everything"; "engraving: 12 euro for everything, make the text box or by clicking on it"; "how is
+the return policy not published yet, we made it". It is published (/policies/refund-policy); `docs/tasks.md` was
+out of date. CLAUDE.md facts updated (resizing, engraving price, policy published).
+- Ring sizes (product page `snippets/cj-buy-helpers.liquid`, configurator `snippets/cj-config-panel.liquid`): the
+  line „Пръстените не могат да се преоразмеряват…“ becomes „Грешен размер? Пръстенът може да се замени до 14 дни,
+  освен ако е с гравиране или по специална поръчка. Условия“ (link to the policy; its own exchange terms).
+- Engraving: `snippets/cj-engraving.liquid` (row „Добавете гравиране +€12“, a tap opens a 25-character text box,
+  hint, „Бижутата с гравиране не могат да бъдат върнати.“), placed above the add button (`snippets/buy-buttons.liquid`)
+  and in the configurator's finishing box (`sections/cj-configurator.liquid` holder, `assets/cj-configurator.js`:
+  total +€12, check, cart items). The €12 is a new hidden product „Гравиране“ (handle gravirane, type Услуга, no
+  shipping, hidden from search), added as its own cart line with „Бижу“ and „Текст“; the piece's line gets
+  „Гравиране: …“. Product page: `addWithEngraving` sends both in one request; empty text → „Моля, напишете текста
+  за гравиране.“. Not for chains. Style `assets/crown.css` „Engraving“.
+Way back: revert these commits and archive the product „Гравиране“.
+
+
+## 2026-12-22 — Configurator (phones): the finishing box opens full screen
+
+Owner: on phones „Добавете в количката“ opened a box "not fully up" (88% high, the page showing above it). Now,
+under 750px, the box fills the screen (top 0, full height, above the sticky header), title and close at the top,
+total and button at the foot with a soft shadow, the middle scrolls; safe areas respected.
+`assets/section-cj-configurator.css`, last block. Way back: delete that block.
+
+
+## 2026-12-22 — Rings: „Пръстените не могат да се преоразмеряват след изработка.“ under the sizes
+
+Owner: more helpers where they are needed, not overdone, so customers are sure they chose everything as they
+wanted. A look at the buying path: the costliest mistake left is a wrong ring size, and the rule (owner,
+2026-11-16) was only in the FAQ. One quiet grey line under the ring sizes, product page
+(`snippets/cj-buy-helpers.liquid`, added by script into the size row; style `assets/crown.css`) and configurator
+(`snippets/cj-config-panel.liquid`, `.cj-config__size-note` in `assets/section-cj-configurator.css`). Only on
+products whose type contains „Пръстен“. Looked at and not added: engraving and chain choices (terms, lengths and
+prices not given yet), a returns line (policy not published).
+Way back: remove the two note blocks and their styles.
+
+
+## 2026-12-22 — Product page: only the size is required; „Вашият избор“ for choices left as they were
+
+Owner: "in the product page it gets you back when you didn't pick anything, make it only for the size … and make the
+things that appear when you add from the configurator appear when you add from the product page, for the default
+picks".
+- `assets/cj-natural-stones.js`: the stone is no longer required (since 2026-12-12 „Добави в количката“ sent the
+  customer back to the stones with „Моля, изберете камък.“). The page starts with its stone chosen and shown;
+  Лъвско сърце's eye and stone tiles show the starting pair; the stone panel still starts open.
+- `snippets/cj-buy-helpers.liquid` (3) + `assets/crown.css` „Вашият избор“: the size check is unchanged; then, when a
+  metal or stone row was never touched, a small box like the configurator's: photo, name, every choice (ruby dot
+  after the ones left as they were), the one-line reminder, black „Добавете в количката“ (adds; the cart drawer opens
+  as before) and outlined „Промени избора“ (scrolls to the first of them). Sheet from the bottom on phones, centred
+  on computers; Escape and the shade close it. No box when every choice was touched; none in natural-stone mode.
+Way back: revert this commit (the stone requirement returns with it).
+
+
+## 2026-12-22 — Cart drawer (computers): reviews as one sliding row
+
+Owner: "for computer the reviews in the cart looks not sized well and position is bad". Judge.me's cart widget put
+the five reviews in three 138px columns (stars over three lines, words split). `assets/cullinan-cart.css`, from 750px:
+a hairline and 2.4rem above, „Отзиви от клиенти“ in the „Може да ви харесат и“ heading style, one row of cards (72% of
+the drawer, min 24rem) that slides and snaps, stars on one line, text up to four lines, „Отзив за магазина“ centred.
+Then (same day, owner: "for phone make them slide like for computer") at every width, cards 82% wide on
+phones so the next one peeks in. Way back: delete those two media blocks.
+
+
+## 2026-12-22 — Configurator: pieces with very many choices
+
+Owner: „Лъвско сърце“ has too many stone circles ("too much space"); "if there are so many options on some other
+jewelry do the same … keep the style for everything the same, just for these ones with that much choice to be
+different". A check of all pieces found one huge stone option (Лъвско сърце, 36 pairs „Очи X, камък Y“) and three
+rings with 16–18 sizes (Вълна, Граф, Лъвско сърце).
+- `snippets/cj-config-panel.liquid`: a stone option of more than 12 values that are all pairs („A, B“) is rendered as
+  two ordinary stone rows, one per part („Очи“ 6, „Камък“ 6), in `.cj-config__split`; the option itself stays in the
+  page, hidden (`.cj-config__group--split`). A size option (or the extra size list) of more than 10 values gets
+  `.cj-config__group--many` and „Още размери (N)“.
+- `assets/cj-configurator.js`: a tap in either row picks the matching pair in the real option (the variant, photo,
+  price, words and reminder work as before); `update` puts the rows back in step; the line from the photo goes to
+  the rows (`shown`); „Още размери“ opens the list (opened by itself when the chosen size is past the ninth).
+- `assets/section-cj-configurator.css`: computers show the first nine sizes and the link; phones keep the one sliding
+  row. `snippets/cj-stone-picture.liquid`: „бял / бели“ → white stone, „черни“ → black (the pairs' words).
+Way back: revert this commit.
+
+
+## 2026-12-22 — Configurator: free delivery label seen better
+
+Owner: "make the free delivery seen better don't over do it". `.cj-config__free` became a small square-cornered label:
+white, a fine ruby edge (40%), 1.4rem ruby text with the check; centred on phones, left on computers, right in the
+finishing box. Way back: the previous block (plain ruby line, 1.3rem) in git history.
+
+
+## 2026-12-22 — Configurator: „✓ Безплатна доставка“ from €500
+
+Owner liked the idea ("you can add it now"). Under the price (`snippets/cj-config-panel.liquid`, `data-cj-free`) and
+under the finishing box's total (`sections/cj-configurator.liquid`, `data-cj-sheet-free`): a small ruby line with a
+check, shown only when the price on screen (with the chain) or the box's total (with set pieces) reaches €500 —
+50000 cents, the product page bar's threshold (owner's rule, 2026-11-11). It counts this order only, not what is
+already in the cart. Shopify admin's free shipping rate must start at €500 for checkout to match (docs/tasks.md).
+Way back: delete the two `<p>`, the two lines in `cj-configurator.js` (`update`, `sheetTotal`) and the CSS block.
+
+
+## 2026-12-22 — Configurator: „Преглед и тест преди плащане“ under the buttons
+
+Owner: "if you think we should add something that is important and it is not going to distract … do it". One quiet
+line with the open-box icon under „Вижте бижуто“ (`snippets/cj-config-panel.liquid`, `.cj-config__assure`): the
+homepage trust row's „Преглед и тест“ (owner, 2026-11-02), the one reassurance the trust strip under the page lacks,
+shown where the customer decides. Nothing else added (see the reply of that day for what was left out and why).
+Way back: delete the `<p class="cj-config__assure">` and its CSS block.
+
+
+## 2026-12-22 — Configurator: „Вижте бижуто“ as an outlined button
+
+Owner: "make see the jewelry stand out to but not that much as the others". `assets/section-cj-configurator.css`
+(end): the underlined link became an outlined espresso button (1px border, no fill, 4.8rem high, the ruby button's
+width), filled espresso with white text on hover; phones and computers. Way back: delete that block.
+
+
+## 2026-12-22 — Configurator bug check (owner: "see if there are any bugs")
+
+Checked on the store, all 116 pieces: each loads with photo, price and words; every choice keeps a variant; the
+finishing box opens with name and total, the chain and set pieces change the total; a real add (ring; pendant with
+chain) reached the cart and was taken back. Two fixes in `assets/cj-configurator.js`:
+- A slow piece could replace a quick one tapped after it (the ticket moved only for pieces not yet loaded); the
+  ticket now moves before the cache.
+- Escape closed the finishing box only while the focus was inside it; now from anywhere while it is open.
+- Phones: 11 long names on the „02“ line were cut with „…“ (Богородица – голям медальон, Коледна звезда – обеци,
+  Послание …); `.cj-config__step-piece` now wraps onto two balanced lines (max 75% of the width).
+Way back: revert this commit.
+
+
+## 2026-12-22 — Configurator: phone price block redesigned; ruby add-to-cart buttons
+
+Owner: "i don't like for phone how the ad to cart place look make it better and make the buttons stand out for
+computer you can make it stand out to".
+- Phones (`assets/section-cj-configurator.css`, `snippets/cj-config-panel.liquid`): the block under the choices is a
+  centred band on soft blush rgb(248 240 237): a small ruby heading „Вашият избор“ between two short lines (new
+  `.cj-config__sum-label`, hidden on computers), the choice in words, the price at 3rem, the button across the width
+  (5.6rem high), „Вижте бижуто“ under it. Before: a white row with the price left and a small black button right.
+- Phones and computers: „Добавете в количката“ on the page and in the finishing box are ruby #D62246 with a white
+  label, a soft ruby shadow and #B81C3C on hover (docs/design-system.md §8 updated).
+- Way back: revert this commit.
+
+
+## 2026-12-22 — Configurator: phone price bar in its place; gentle reminder for untouched choices
+
+Owner: "when i click to choose the jewelry the thing for add to cart is up and it is blocking the metals … make it go
+down how it is when i scroll down" and "people might choose just the metal … make them choose a stone if there is or
+size … not annoying … something like reminder".
+- `assets/section-cj-configurator.css`: on phones `.cj-config__sum` (price + „Добавете в количката“) is no longer
+  `position: sticky` at the bottom; it sits under the choices with a hairline on top. Way back: put back
+  `position: sticky; bottom: 0; z-index: 3`, the bottom safe-area padding and the shadow.
+- `assets/cj-configurator.js`: each choice group the customer changes is marked; in the finishing box every choice
+  they never touched gets a small ruby dot and one line: „Отбелязаният избор е по подразбиране. Ако искате друг,
+  натиснете „Промени избора““ (plural when several). Nothing is blocked (size was already required in the box).
+  „Промени избора“ now goes to the first untouched choice. `toPhoto` uses the window's bottom on phones too.
+
+
+## 2026-12-22 — Configurator: picking a piece goes to „02“ on computers too
+
+Owner: "when you pick the jewelry i want it to go to the second point where you start configarating it". Phones
+already scrolled there; `assets/cj-configurator.js` `choosePiece` now does it at every width (not when a piece opens
+from the address `?piece=`). Way back: put back `&& window.innerWidth < 990` on that line.
+
+
+## 2026-12-22 — Configurator: the step circles breathe on computers too
+
+Owner: "i like how you make it for phone do it for computer to". `assets/section-cj-configurator.css`: the breathing
+of the three ruby circles (114% and back, soft ring, 1.2 s apart) moved out of the phone rules, so it runs at every
+width; the step link is a flex row on computers (same look as before), a column on phones. Still none with „reduce
+motion“. Way back: put the animation rules back inside `@media screen and (max-width: 989px)`.
+
+
+## 2026-12-22 — Configurator: the three header steps are tappable and gently move
+
+Owner: "for phone the page with the configuration i want the three steps that are in red for if you click on them to go
+to the steps and i want them to get big and small … i like the design just to be moving a little bit".
+- `sections/cj-configurator.liquid`: each step is a link: 01 → the pieces (`#CjPick-…`), 02 → „Вашето бижу“ and the
+  choices (`#CjMain-…`), 03 → the price and „Добавете в количката“, which glows once. Works on computers too (same
+  markup); design unchanged.
+- `assets/section-cj-configurator.css`: phones only (under 990px), the ruby circles grow to 114% and back with a soft
+  ruby ring, one after another every 1.2 s (3.6 s cycle), and shrink a little when tapped; none with „reduce motion“.
+- `assets/cj-configurator.js`: scrolls to each part below the sticky header; on phones 03 scrolls to the end of the
+  choices, where the sticky price bar rests.
+- Way back: revert this commit (the steps become plain text again).
+
+
+## 2026-12-21: search checked and improved (owner: "the search … if not change it do what you want there")
+
+- Bug: typing stopped updating after the first letter. Dawn's updateSearchForTerm read the „Вижте всички резултати“
+  button with innerText, which our CSS writes in capitals; a lower-case term was not found, match() gave null and
+  onChange threw before saving the term, so every later letter compared against the first one and the results
+  (and the button's word) stayed on it. Now the line is rewritten from the new term with textContent (5519d54f).
+  Checked: „обеци“ → earrings only, „гривна“ → bracelets, the button shows the typed word.
+- Before typing, the pieces were the first eight of „all“ A–Z (a spoon first). Now the dearest ring, earrings, pendant,
+  bracelet and cross, then the next dearest; chains, spoons, forks and the tie clip left out (6ad172ea, 1674895a).
+  Way back: the old loop „for product in cj_best.products limit: 8“.
+- „Популярни търсения“ (about 60 lines, every menu collection, owner 2026-10-21 „add all“) shows ten and folds the rest
+  under „Вижте всички“; nothing removed. „Създайте своето бижу“ first, in ruby as in the menu. Way back: revert
+  6ad172ea.
+- Not changed: Shopify's own matching (typo tolerance gives some pieces even for nonsense words, so the box is never
+  empty; Latin letters work because the product addresses are Latin). The experiments theme keeps the old search.
+
+
+## 2026-12-21: configurator page on main; menu link first in ruby; ruby button on the homepage
+
+- Owner: "add it in the main see if there are bugs". The configurator page, the finishing box, „Допълнете комплекта“ in
+  the cart, the menu link and the homepage link came from fluid-sizes (my commits bd12b500..9ae3c3b5, applied as one
+  patch, commits 90da8577 and 08dafa56 for the template). The experiments theme keeps its copy; main is not merged
+  into it. Way back: revert those two commits.
+- Owner: "move the collection to be first in menu and change the color to stand out": „Създайте своето бижу“ is first
+  in the phone drawer and the computer „Меню“ panel, ruby #D62246 at weight 600 (crown.css, end; design-system §8).
+  Way back: revert 1132fa40.
+- Full walk on main (computer 1920, phone frame 390): choosing, slide to the photo, size table, finishing box, chain,
+  set, cart. One fix: a set piece's missing size box scrolled only to its edge and the error line then covered it;
+  it now scrolls to the middle and takes the cursor (808a098e, re-sent in 8bda511f).
+- Owner: "Вие избирате златото и камъка: създайте своето бижу i want a button like вижте бижуто … make it stand out":
+  a ruby button under the black one, both the same width (computer and phone). Way back: revert e0bc7080, 8bda511f's
+  CSS and 95e5bed1.
+- Collections and products checked (read only): every collection has its own title and a description; no active
+  product sits outside the collections. Findings reported to the owner, nothing changed in the store.
+
+
+## 2026-12-21: configurator page, full check and fixes (experiments theme) **(owner: "there are bugs … check everything in the page")**
+
+Every piece (116) opened one by one on the store preview, plus computer 1920 / 1024, tablet 768 and phone 390. Fixed
+on `fluid-sizes`:
+- Loading a piece: one failed request sent the customer to the product page, and two quick taps could show the
+  first piece instead of the second. Now two retries, and only the last piece tapped is shown.
+- Lines: the gold and stone lines crossed (a ring's stone sits on top, but „Камък“ was listed under „Злато“). On
+  computers the choices with a line are now listed in the order of their parts top to bottom, and a dot never sits by
+  another dot or with its line across another part's stone. Silver pieces had no line (silver against white barely
+  differs): up to four photos are compared and the clearest one used. Checked: no crossing lines on any piece.
+- „Добавете в количката“ was cut off at 1024 px (one line, large letters, narrow column): normal size, may wrap.
+- Tablets: the photo no taller than half the screen, size boxes no wider than 6.4rem, the rows and bottom bar edge to
+  edge.
+- Phones: no scrollbar under the cards; the chain's price lines up with its words.
+- Titles keep „–“ with the word before it („Ветрило –“ / „висулка“).
+- Finishing box: set cards' buttons in one line; a missing size is outlined; choosing a size ticks the piece.
+- Cart drawer: the set's pieces are no longer repeated in „Може да ви харесат и“.
+Then (owner, same day):
+- The trust strip (delivery over €500, handmade since 1991, certificate) at the end of the configurator page, as on
+  every page.
+- Photo blink: when the circle opening finished, the class change restarted the plain fade-in from nothing, so the
+  photo vanished for a moment. The opened photo now keeps its state (measured: never below full opacity).
+- Phones: tapping a piece scrolls at once to „02 — name“ just under the header bar, while it loads.
+- Phones: the three steps in the header are a step bar (three ruby numbers in a row joined by a line, label under
+  each) instead of three centred lines.
+- The chosen circle's black ring was cut at the top of its sliding row on phones: more room above and below; the
+  hover zoom only with a mouse.
+- Homepage „Вие избирате златото и камъка“ (experiments only): „Създайте своето бижу“ under „Вижте бижуто“, opening
+  the configurator on the same ring (done by a helper, checked on the store).
+- Phones (owner: "when i choose a stone … to slide to the jewelry"): choosing a stone, gold or setting slides the page
+  to the photo when it is not fully in view (sizes do not, they do not change the photo); a row with more choices off
+  the edge fades softly on that side (right at first, both sides once slid), owner: "blur … to make you think what
+  is there". Checked in a 390px frame on the store: picked blue from below, the ring came into view blue.
+- Owner ("do the same slide to the photo on computer too, also if something can be helpful add it"): computers slide to
+  the photo too when it is not fully in view. Added from the product pages, same words: „Таблица с размери“ beside
+  „Размер“ on rings (the same guide, table 48–64 and advice; the block defaults product.json keeps), and the delivery
+  line „Доставка: 3–5 работни дни“ under the button on computers and in the finishing box (not in the phone's price
+  bar, already full). Checked on the store at 1920 and in a 390px frame.
+Not changed: the light circle of „925 сребро с родий“ (the owner's choice of 2026-12-06), the low silver prices in
+„от €18“ (real silver prices). Not checked on a real phone. Way back: revert 9ba943cf … 8c09ecbc on `fluid-sizes`.
+
+## 2026-12-21: configurator page, version 3, and the set in the cart drawer (experiments theme) **(owner)**
+
+Owner (phones first): the piece's name where „Вашето бижу“ is, at the right; the choices moved up, each in one centred
+row that slides with the last one cut in half; „add to cart“ opens a box "like in moon magic" to finish the whole
+choice; the set's other pieces offered there; on product pages the set "can pop" in the cart; the title and text in
+other colours and background so they stand out. On `fluid-sizes`:
+- Phones: „02 ──── Жар – пръстен“; the big name block hidden; legends centred; each row 4½ circles wide (5½ pills).
+- Finishing box (`cj-sheet`, bottom sheet on phones, panel from the right from 750px): the piece with its choices
+  („Промени избора“ closes it), size when kept as a note, chain, „Допълнете комплекта“ (custom.komplekt; each other
+  piece in the same metal, or the same colour of gold, and stone; size asked there when needed), total, one button
+  that adds everything and opens the cart drawer.
+- Cart drawer: `snippets/cj-cart-set.liquid` above „Може да ви харесат и“, on every page: the newest piece's set,
+  pieces not yet in the cart, in its metal and stone; „Добавете“ adds at once, „Изберете размер“ opens the page.
+  Ruby wash and ruby line (the trust row's colours) so it is seen.
+- Header on espresso with light words, ruby eyebrow and ruby number circles; the shop's own colours.
+Checked on the store preview: computer (box, set added, drawer set added) and a 390px frame (no overflow, rows,
+box); the test items were removed from the cart. Not on a real phone. Way back: revert 1a6b8765 … on `fluid-sizes`.
+
+## 2026-12-21: configurator page, version 2 (experiments theme) **(owner)**
+
+Owner: "more like the design in the home page … the lines … for the color and the stones … a line for the rhodium …
+the background color like in the homepage section … where is the name of the page … make it cooler". On `fluid-sizes`:
+- The whole page on the photos' off-white; the script reads each piece's photo corners and takes that exact colour,
+  so no square shows round any photo (Дъга's photo is 252, 252, 254).
+- Header: „Ателие Кулинан“ between two hairlines, the name large, one sentence, three numbered steps; tab title
+  „Създайте своето бижу“ (layout/theme.liquid). Kinds as underlined words, the chosen piece underlined.
+- Computers: three columns as the home band (name, choice, price, button | photo | choices). A fine line with a dot
+  runs from the part each choice changes to its heading: Злато/Метал, Камък, Обков (rhodium, e.g. Дъга), and any
+  other option whose photos differ; size has none. The part is found by comparing two of the piece's own variant
+  photos (they are made from one photo), so no setting per piece; dots are kept apart and the lines never cross.
+  Lines draw themselves in; none with „reduce motion“, none on phones (as the home band).
+- Silver „925 сребро с родий“ is a value of the material, so it shares the material's line.
+Way back: `git revert` the v2 commits on `fluid-sizes` (c55447e4 … 9f2c9631).
+
+## 2026-12-21: configurator page, experiments theme only **(owner)**
+
+Owner: "a page where you can configurate a jewelry like the one in the home page … all the things for the product we
+choose like the material stones and size … show it in the other theme where … experiments". Built on the `fluid-sizes`
+branch (experiments theme, id 207850340692), nothing on main. Address: `/collections/all?view=configurator`
+(`templates/collection.configurator.json`; any collection works, `&piece=<handle>` opens one piece).
+- `sections/cj-configurator.liquid`: heading, „1. Изберете бижу“ with kinds (rings first and chosen at start) and a
+  row of pieces (chains left out: they are added to a pendant); under it the photo (sticky on computers) and the choices.
+- `snippets/cj-config-panel.liquid` (+ `sections/cj-config-panel.liquid`, fetched as `/products/<h>?section_id=cj-config-panel`):
+  every option of the piece, material circles, stone pictures, pills for size and the rest; „Color“ hidden when a
+  material option exists; ring sizes from `custom.ring_sizes` sent as „Размер“; the pendant's chain (`custom.verizhka`)
+  as „Добавете верижка“, hidden with silver; price of the exact variant (+ chain), old price struck through.
+- `assets/cj-configurator.js`: photo changes to the variant's own photo in a circle from the middle; „Добавете в
+  количката“ adds the piece (and chain) and opens the cart drawer. Phones: price and button stay at the bottom.
+- Left out on purpose: engraving (terms unknown), delivery times, stock. Checked on the store preview: computer, 390px
+  frame, stone/gold change, piece change, silver hides the chain, add to cart (test line removed again).
+Way back: delete those five files and the template on `fluid-sizes`.
+Menu (owner: "put this in the menu so i can open it"): „Създайте своето бижу“ as the last menu word, written in the
+experiments theme's code (`cj-desktop-menu.liquid`, `header-drawer.liquid`, `header-mega-menu.liquid`), not in the Admin
+menu, which the main theme shares and where the page does not exist yet. Checked on computer and 390px. Way back:
+remove the three marked `<li>` blocks.
+
+
+## 2026-12-19: one chain per pendant, chosen by weight **(owner)**
+
+- Owner: "put one variant for chain supposed on the weight of the jewelry do reaserch to how to decide which is for which one".
+  The panel shows one chain under „Подходяща верижка“ instead of four; „Вижте верижките“ still opens them all.
+- Rule (`tools/assign-chains.mjs`): pendant up to 1.35 g → `verizhka-2` (1.35 g); 1.36–1.5 g → `verizhka-1` (1.5 g cable);
+  1.51–2.99 g → `verizhka-4` (1.5 g box); 3–10 g → `verizhka-3` (5 g curb, lobster clasp); over 10 g → none. 28 / 10 / 9 / 5 pieces;
+  Ветрило – висулка (15.36 g) has none. Спаси и съхрани (5.8 g) is a little heavier than its chain.
+- Why: H.E. Phillips: chain weight equal to or greater than the pendant's, curb or rope for heavy pieces; Walker Metalsmiths: a box
+  chain is stronger than a cable one at the same visual weight, heavy on light cable "reads stressed"; LearningJewelry: cable for
+  any weight when properly sized. These are sellers' guidance, not a standard; our chains' thickness and length are unknown, and
+  whether the clasp passes each bail is not checked.
+- Later the same day, owner: "over 10 g the 5g chain will be good": Ветрило – висулка (15.36 g) shows `verizhka-3` too.
+- Owner: "yes hide the gold chain when silver is chosen": no chain while the chosen variant is silver; it returns with any gold.
+- Stored in the product metafield custom.verizhka („Подходяща верижка“ in admin); a choice made by hand is kept by the script.
+  New pendants: run the script again. Way back: the previous version of `cj-set-picker.liquid`.
+
+## 2026-12-19: chains on the pendant pages and in the menu **(owner)**
+
+- Owner: "i want to put this collection in the pendants collection in the menu", and the chains on the pendant pages "like for
+  the sets and if there are sets this to apear there". Main menu (admin): „Верижки“ last under Висулки.
+- `snippets/cj-set-picker.liquid`: on products of type Висулка and Кръст the greige panel ends with „Добавете верижка“, the four
+  chains (photo, weight, metal, price) and „Вижте верижките“. With a set it comes under the set's rows; without one it is the whole
+  panel. Rings and earrings of a set do not show it. Chains stay yellow when a white pendant is chosen: there is no other yet.
+- Way back: remove the second part of the snippet (`chains`) and the menu item.
+
+## 2026-12-19: four gold chains in the shop **(owner)**
+
+- Owner: "there are new products for uploading" (set 59). `tools/new-products-59.mjs` made four ACTIVE products, all „Верижка“
+  (`verizhka-1` to `-4`), type Верижка, only „14К жълто злато“, two photos each, weights 1,5 / 1,35 / 5 / 1,5 g on the variant.
+  Prices by weight with the usual rates and the −10%: €194, €175, €644, €194 (full €215, €194, €715, €215); the owner has not
+  named chain prices. Lengths not given: „Дължина: по запитване“.
+- New automatic collection „Верижки“ (type Верижка), in the Online Store (added in admin, like the products). Not in the menu yet.
+- The chains are bought ready-made, so their pages do not say handmade, engraving or 18K on request: conditions on the type in
+  `product-variant-picker`, `cj-collection-extras`, `main-product` (trust lines), and each has its own Google text.
+- Way back: archive the four products and the collection; the conditions do nothing without them.
+
+## 2026-12-19: product page: a new colour or stone brings the photo into view **(owner)**
+
+- Owner: on computer and phone, changing the colour or stone should go up, "so you can have a look at what you change". Reverses part of
+  2026-12-14 (no pick moved the page). Now the page glides up to the photo only when the pick changes the photo and the photo is
+  out of view; a size, or 14K to 18K in the same colour, leaves the page in place. The stone panel stays open.
+  `assets/product-info.js` (which picks), `assets/media-gallery.js` (`showPhoto`); no animation with reduced motion.
+- Found while testing: with the stone panel open, picking a size pushed the page up by the panel's height (the browser's scroll
+  anchoring while the picker is redrawn). Anchoring is now off for the second the picker is redrawn (`product-info.js`).
+- Way back: in `media-gallery.js` remove the `showPhoto` call inside `if (prepend)`.
+
+## 2026-12-19: phones: the worn photo shows under the finger **(owner)**
+
+- Owner: in „Избрани бижута“ the photo does not change to the worn one under a finger; wants it in every such row on every page.
+  Since 2026-10-22 the second photo was off on touch screens, so that a tap opens the piece. Now both work: a finger on
+  the photo shows the worn photo at once (and it stays until another place is touched), a quick tap opens the piece, holding the
+  finger only shows the photo. New `assets/cj-touch-photo.js` (all pages), `crown.css` „Worn photo under the finger“.
+- Rows with it: every card-product row (Избрани бижута, Може да ви хареса, search, profile, За нас), Наскоро разгледани, set tiles.
+  Любими and the profile are collection templates, so their rows had the grid's swipe cards; `card-product.liquid` now
+  gives every row the preview. Collection grids unchanged: there the photos are swiped, with the two circles.
+- Way back: remove the script line from `layout/theme.liquid` and the crown.css block.
+
+## 2026-12-19: the homepage's first picture on computers **(owner)**
+
+- Owner: "the picture for the home page the first i want it for computer". The phone's photograph of 2026-12-14 (the woman with
+  Морска звезда) is now on computers too, widened to 21:9 (5090 x 2160). Her face, hand and ring are the approved photo's own pixels;
+  only the ends of the shoulders come from a Higgsfield outpaint, the ivory studio is continued from the photo's own background.
+  File `hero-morska-zvezda-kompyutar.jpg` (Shopify Files); original `Коледа - начална снимка/Морска звезда - компютър.png`.
+- Light photo, so the words are espresso on computers, without the dark shade: new setting „Dark words on computers“
+  (`dark_words_desktop`, `sections/image-banner.liquid`; styles at the end of `crown.css`). Phones unchanged.
+- Way back: in the theme editor choose `hero-koleda-model-kompyutar-2.jpg` as Image and untick the setting.
+
+## 2026-12-19: the main theme is the one we use; two Christmas parts moved to it **(owner)**
+
+- Owner: the Christmas theme (branch `fluid-sizes`) will not be used. From it, main gets:
+  - the homepage band „Коледа / Подарък, който остава“ (`xmas_band`, after „Най-продавани“) with its two photographs; first line and
+    button outline in champagne gold (end of `assets/section-gift-guide.css`);
+  - the gift box in place of the shopping bag in the header, and in `sections/cart-icon-bubble.liquid`, where the Christmas theme
+    had missed it (the bag came back after adding a piece).
+- Not moved: emerald top bar and footer, the Christmas hero, „Весела Коледа“, the 7 December lines.
+- Way back, after Christmas: delete `xmas_band` from `templates/index.json` (or hide it in the theme editor); put `icon-cart.svg` /
+  `icon-cart-empty.svg` back in the two files.
 
 ## 2026-12-15: company address changed **(owner)**
 
@@ -806,13 +1389,6 @@ reading and tapping“):
 - Ring size buttons 37 → 44px tall (the usual smallest comfortable tap), since a size must now be chosen. The metal
   buttons stay 40px. Way back: delete rule 2.
 
-## 2026-12-05 — Experiments (Christmas) theme only: no Judge.me reviews in the cart drawer **(owner)**
-
-Owner: "2.4 do that just for the christmas theme". `assets/crown.css` on fluid-sizes hides `#jdgm-cart-drawer-widget`
-(the reviews the app puts under the suggestions), so „Общо“ and „Към плащане“ stay higher. Item 2.5 (gifts above
-categories on phones) needed nothing: „За нея и за него“ is already above „Разгледайте по категория“ in both themes.
-Way back: delete the rule „Cart drawer without Judge.me's reviews“.
-
 ## 2026-12-05 — Selling list, part one: menu, ring size, phone buy bar, „Избрани бижута“ **(owner)**
 
 Owner: "1.do it ; 2.okay do all of the 2", after the selling review.
@@ -1053,14 +1629,6 @@ Paid ads cannot link to the shop while it is private; the caption suggests a mes
   плочки/Сребро“ (`menu-silver.png`, AI original in `чернови`).
 - `snippets/header-drawer.liquid`: header setting „Снимка за сребро (телефон)“ still wins when filled; empty, the asset
   (the Ветрило lookup removed). Way back: revert this commit.
-## 2026-12-04 — Experiments (Christmas) theme: main's work brought over, Christmas parts kept **(owner)**
-Owner: "all the new thing that we do do them to the christmas theme so everything is the same just the theme". Branch
-`fluid-sizes` merged with main (125 commits since 2026-11-27: silver band, menu pictures and gift boxes, metal words
-on photographs, phone menu lines, gifts for her and him, product and collection work). Kept from this theme: its hero
-pictures (computer and phone), the „xmas_band“ section (both it and main's „За нея и за него“ stay on the homepage),
-the Christmas styles in crown.css, the gift-box icons, its header and footer settings. `sections/image-banner.liquid`:
-both branches had added a phone picture; main's version kept (one `image_mobile` setting). Way back: revert the merge
-commit on `fluid-sizes`.
 
 ## 2026-12-04 — All prices +10%, Christmas -10% on all jewellery until 6 January **(owner)**
 
@@ -1582,14 +2150,6 @@ view. Computer unchanged. Way back: restore the phone block of `section-cj-sets.
   `assets/cj-favicon.png` is now the CJ on white (was a „C“ on blush). Styles: `crown.css` „CJ monogram“.
 - Trademark: TMview check and certificate notes in `docs/legal/certificate-requirements.md`.
 - Way back: revert this commit (the old favicon is in git history).
-## 2026-11-27 — Experiments (Christmas) theme: this week's main work brought over **(owner)**
-
-- Owner: "yes" to bringing the new work to the Christmas theme. `main` merged into `fluid-sizes`: prices by weight
-  tools, silver on the white gold photos, material cards for all three silvers, product cards with gold circles only
-  and the silver price, the price filter from the cheapest gold piece, the black bar only at the top with the header
-  always shown. Christmas parts kept; the one `crown.css` clash kept both (the Christmas last-order rule, then main's
-  silver price block).
-- Way back: `git revert -m 1 <merge commit>` on `fluid-sizes`.
 
 ## 2026-11-27 — Material cards for plain silver and silver with patina **(owner)**
 
@@ -1667,16 +2227,6 @@ view. Computer unchanged. Way back: restore the phone block of `section-cj-sets.
   openwork about €250 → €176–210, Вихър €200 → €161, София €300 → €219). A product weight with two numbers
   (Плочка „0,85 / 1,05“) is not read; its sizes take 0.85 and 1.05 g from weights.csv.
 - Way back: `tools/prices/prices-before-2026-11-26.csv` lists every variant's price before the run (column „цена сега“).
-
-## 2026-11-25 — Experiments (Christmas) theme brought level with main **(owner)**
-
-- Owner: "in the christmas theme there we should paste the new things that we did". `main` merged into `fluid-sizes`
-  (152 commits: silver in three kinds, free-delivery bar, menu picture cards, workshop slides, FAQ without ring sizes on
-  pieces with no size, two-tone gold, footer hours and map link, and the rest). Christmas parts kept: the gold star in
-  the top bar (main removed the flag; the star is the Christmas bar's, not the flag), the hero words, emerald colours,
-  gift and last-order lines, the green bar messages. Clashes in `crown.css` kept both sides (main's new blocks, then
-  the Christmas last-order rule).
-- Way back: `git revert -m 1 <merge commit>` on `fluid-sizes`.
 
 ## 2026-11-25 — Роза brooch: new main photo uploaded **(owner)**
 
@@ -2300,18 +2850,6 @@ right, was about 8%), centred, one crop per piece for all three metals. No credi
 ## 2026-11-19 — Homepage five boxes: emerald words, gold outlines (main) **(owner)**
 - Owner: "make for the main the same thing you made for christmas" for these boxes. Words emerald #1F3D33, outline champagne gold #D9B77E, warm gold lift shadow, on top of the gold circles and no wash. The ruby stays on the buttons and elsewhere. Way back: delete the last block of assets/section-icon-benefits.css.
 
-## 2026-11-20 — Top bar: every message on one row on phones **(owner)**
-- Owner: no message on two rows on a phone. Measured at 360px: a message has about 246px beside the star (12.25px capitals, about 30 letters). Christmas bar (experiments only): „Поръчки за Коледа до 7 декември“ (was „… – до 7 декември включително“; the product page keeps „включително“) and „Всяко бижу пристига в кутия“ (was „…, готово за подарък“). Main's two messages already fit (158 and 196px); nothing changed there. Rule for new messages: about 30 letters at most.
-
-## 2026-11-20 — Christmas: last order day in the top bar (experiments theme only) **(owner)**
-- First message of the green bar: „Поръчки за Коледа – до 7 декември включително“, with the same gold star as the others (owner offered a clock or a red hat; kept the star so the bar stays calm). announcement-bar.liquid leaves out any message naming „7 декември“ from 8 December on, so it disappears by itself. Way back: delete the xmas-date block in sections/header-group.json and the skip in announcement-bar.liquid.
-
-## 2026-11-20 — Christmas: last order day on the product page (experiments theme only) **(owner)**
-- Owner (from their father): the last order day for Christmas is 7 December, included. Under the gift-box line: calendar icon and „Поръчайте до 7 декември включително, за да го получите за Коледа“. Shown while the shop's date is 7 December or earlier, then hidden by itself. Way back: delete the cj-xmas-gift__date item in main-product.liquid.
-
-## 2026-11-19 — Christmas: homepage five boxes in emerald and gold (experiments theme only) **(owner)**
-- On top of main's gold circles and no wash: words emerald #1F3D33 (owner), outline champagne gold #D9B77E and a warm gold lift shadow (my call, so ruby and green do not meet). Way back: delete the Christmas block at the end of assets/section-icon-benefits.css.
-
 ## 2026-11-19 — Homepage five boxes: polished gold circles, no wash **(owner)**
 - Owner: "make the red circles yellow ones but polished and remove in the boxes the background". The ruby circles are now polished yellow gold (gradient from the gold standard with a highlight and edge shade; icon white with a faint shadow); the blush wash inside each box is gone. Ruby outline, ruby words and the lift unchanged. Block at the end of assets/section-icon-benefits.css; way back: delete it.
 
@@ -2351,29 +2889,6 @@ right, was about 8%), centred, one crop per piece for all three metals. No credi
 - 2026-11-18, the seven kept main photos **(owner: "do the think you suggest")**: Детелина, 23 Православен, Кръст с шарка, 14 earrings, bracelet 06, Скорпион монета, Рак ажурен are recoloured to F from their current approved finals (not the AI originals), so the clean backgrounds and approved fixes stay; white with a spill clean-up round the metal; pearls masked out of the earrings. Православен's panels step 10 levels, so `bg-tiles.cjs` gained `BG_TILES_MAX` (default 9, used 14 there). Silver = white where a silver folder existed (not for Православен or bracelet 06). Old files in each `чернови/преди злато F 2026-11-17`.
 - 2026-11-19, the yellow spots **(owner: "fix this things the yellow spot ... check all the jewelry")**: the AI paints gold light on the paper next to the metal (inside openings, round two-tone figures, at shadow edges); bg-soft keeps those pixels as part of the piece and the recolour turned them gold. New `photography/glow-clean.cjs` fills them from the surrounding paper and shadow (found on the yellow, the same mask used for rose and white; strong gold and rhodium are never touched). `pearl-clean.cjs`: the yellow gold's reflection in the 14 earrings' pearls becomes the pearl's own tint in white and rose (softened to 60% in yellow). Run on the seven main photos and on 41 other studio photos where the scan found glow (worn photos have no paper and were not scanned; the 14 pearl ring and pendant were left, the scan hit the pearl). A first rose pass that also searched the rose photo on its own trimmed light metal edges; `rose-edge-restore.cjs` put those pixels back from the same photo's yellow, and rose now uses the yellow's mask only.
 - Way back: yellow target 209, 167, 111 in check-photo.cjs and gold-match.cjs as before; the old finals stay in each piece folder until replaced, then in `чернови`.
-
-## 2026-11-19 — Christmas on the product page and collections (experiments theme only) **(owner)**
-- Product page: under „Добави в количката“ a gold-lined row with a gift-box icon, „Пристига в кутия, готово за подарък“ (sections/main-product.liquid, .cj-xmas-gift). The engraving line the owner chose was left out after checking: the page already says „Гравиране по желание — име, дата или послание“ a few lines lower, so it would repeat.
-- Collections: „Весела Коледа“ in small gold capitals above the title, and the title band dark emerald with light text in place of the marble picture (main-collection-banner.liquid, crown.css). The stone's word („Надежда“) is gold on the band, since the stone's own green vanished on emerald.
-- Order-by-Christmas dates: waiting for the owner's father. Way back: delete the .cj-xmas-gift list and the .cj-xmas-eyebrow paragraph, and the collection blocks at the end of crown.css.
-
-## 2026-11-19 — Christmas colours and icons (experiments theme only) **(owner)**
-- Owner chose: top bar dark emerald #1F3D33 with a gold star ✦ (#D9B77E) instead of the flag; the Christmas band emerald with a gold-edged button; gold eyebrows on the homepage bands and gold footer headings; the footer dark emerald with light text (#F3EAE5) and gold-outlined social buttons; the bag icon a gift box (assets/icon-gift-box*.svg). Our red buttons unchanged.
-- Footer text needed !important (its black is set in several rules); scoped to .footer.gradient. Way back: delete the two Christmas blocks at the end of crown.css, restore the flag SVGs and the cart icons.
-
-## 2026-11-19 — Christmas hero photo and words (experiments theme only) **(owner)**
-- Photo: Higgsfield Christmas version of the bell hero (emerald velvet, tree lights, fir; bell unchanged), computer 16:9 5504 px and a phone photo (outpaint, then crop 2:3 with lips and bell both seen). 8 credits.
-- image-banner: new setting „Снимка за телефон“ (picture source under 750px); the phone hero is 2:3 when it is set.
-- Words: heading 36/52/64px, line 16/19px balanced, eyebrow 12.5/14px, soft text shadow; ruby button full width on phones (52px), 300x60 on computers; line „Ръчна изработка. Всяко бижу пристига в кутия.“, button „Изберете подарък“; the Christmas band now says the engraving and „Разгледайте бижутата“.
-- An editor save from an older session overwrote these words once (Update from Shopify 1d7dfe0c); restored in 3249dd70.
-- Not on main (owner: „just for Christmas“).
-
-## 2026-11-19 — Christmas, on the experiments theme only (branch fluid-sizes) **(owner)**
-- Owner: „for Christmas should we change something ... make them in fluid-sizes, there I can see how it will look“. fluid-sizes was fast-forwarded to main first (it had no commits of its own).
-- Hero: a first text block „Весела Коледа“, small spaced capitals with a thin champagne-gold line (both sides on phones); CSS at the end of crown.css.
-- Announcement bar: first line „Всяко бижу пристига в кутия, готово за подарък“ (fact: every piece arrives in a box, owner 2026-11-11).
-- Homepage: a Christmas band (cj-gift-guide, no photo yet so it is espresso) after Най-продавани: „Коледа / Подарък, който остава / Всяко бижу пристига в кутия. По желание гравираме име, дата или послание.“, button „Изберете подарък“ → all products.
-- Not on main. Way back: delete the blocks xmas (hero), xmas-box (bar), the section xmas_band and the CSS block.
 
 ## 2026-11-19 — „Отказ от договора“ in the footer **(owner)**
 - The owner created the page (default template, since the published theme has no `page.withdrawal`) and made it visible. Footer column „Поръчки и условия“, link 6: `/pages/отказ-от-договора?view=withdrawal`, so this theme shows the form. After this theme is published: choose the template withdrawal on the page and drop `?view=`. Way back: empty link 6.

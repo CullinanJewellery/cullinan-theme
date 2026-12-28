@@ -73,7 +73,7 @@
       {%- endif -%}
       <li>
         {%- comment -%} The contact page's form works on every device; a mailto: link does nothing without a mail app. {%- endcomment -%}
-        <a class="button button--secondary button--full-width cj-links__button" href="/pages/contact">
+        <a class="button button--secondary button--full-width cj-links__button" href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">
           {{- section.settings.email_label | escape -}}
         </a>
       </li>

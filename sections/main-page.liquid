@@ -1,3 +1,6 @@
+{%- if page.handle == 'въпроси-и-отговори' -%}
+  {%- render 'cj-faq' -%}
+{%- else -%}
 {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
@@ -30,6 +33,7 @@
     </div>
   {%- endif -%}
 </div>
+{%- endif -%}
 
 {% schema %}
 {

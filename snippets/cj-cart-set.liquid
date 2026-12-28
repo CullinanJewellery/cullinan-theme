@@ -1,5 +1,5 @@
 {%- comment -%}
-  „Допълнете комплекта“ in the cart drawer (2026-12-21, experiments theme; owner: "in the product page … when you
+  „Допълнете комплекта“ in the cart drawer (2026-12-21, experiments theme, then main; owner: "in the product page … when you
   add something the set can pop to add").
   - The newest piece in the cart (cart.items.first); when it belongs to a set (product metafield custom.komplekt),
     the set's other pieces that are not in the cart yet, at most 6, chains left out.
@@ -11,6 +11,12 @@
 {%- endcomment -%}
 {%- liquid
   assign cj_item = cart.items.first
+  for cj_it in cart.items
+    if cj_it.product.type != 'Услуга'
+      assign cj_item = cj_it
+      break
+    endif
+  endfor
   assign cj_set = cj_item.product.metafields.custom.komplekt.value
   assign cj_in_cart = cart.items | map: 'product_id' | join: ','
   assign cj_in_cart = ',' | append: cj_in_cart | append: ','
@@ -45,7 +51,7 @@
     {%- assign cj_count = 0 -%}
     {%- for sp in cj_set.products limit: 12 -%}
       {%- liquid
-        if cj_count >= 6 or sp.type == 'Верижка' or sp.available == false
+        if cj_count >= 6 or sp.type == 'Синджир' or sp.type == 'Верижка' or sp.available == false
           continue
         endif
         assign sp_key = ',' | append: sp.id | append: ','
@@ -128,9 +134,9 @@
           <a class="cj-cart-set__name" href="{{ sp_v.url }}">{{ sp.title | escape }}</a>
           <span class="cj-cart-set__price">{{ sp_v.price | money_without_trailing_zeros }}</span>
           {%- if sp_needs_size -%}
-            <a class="cj-cart-set__button" href="{{ sp_v.url }}">Изберете размер</a>
+            <a class="cj-cart-set__button" href="{{ sp_v.url }}">{{ 'cullinan.ui.choose_a_size' | t }}</a>
           {%- else -%}
-            <button type="button" class="cj-cart-set__button" data-cj-cart-set-add="{{ sp_v.id }}">Добавете</button>
+            <button type="button" class="cj-cart-set__button" data-cj-cart-set-add="{{ sp_v.id }}">{{ 'cullinan.ui.add' | t }}</button>
           {%- endif -%}
         </div>
       </li>
@@ -138,8 +144,8 @@
   {%- endcapture -%}
   {%- if cj_count > 0 -%}
     <cj-cart-set class="cj-cart-set">
-      <p class="cj-cart-set__heading">Допълнете комплекта</p>
-      <p class="cj-cart-set__hint">„{{ cj_item.product.title | escape }}“ е част от комплект. Ето останалите бижута в същото злато.</p>
+      <p class="cj-cart-set__heading">{{ 'cullinan.ui.complete_the_set' | t }}</p>
+      <p class="cj-cart-set__hint">„{{ cj_item.product.title | escape }}{{ 'cullinan.ui.is_part_of_a_set_here_are_the_other_pieces_i' | t }}</p>
       <ul class="cj-cart-set__list" role="list">{{ cj_cards }}</ul>
     </cj-cart-set>
   {%- endif -%}
@@ -175,7 +181,7 @@
               .catch(() => {
                 button.disabled = false;
                 button.removeAttribute('aria-busy');
-                button.textContent = 'Опитайте отново';
+                button.textContent = window.cjSay('Опитайте отново');
               });
           });
         }

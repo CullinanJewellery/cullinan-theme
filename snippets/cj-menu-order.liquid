@@ -15,7 +15,10 @@
   assign cj_head = ''
   assign cj_tail = ''
   for link in menu.links
-    assign cj_key = link.title | strip | downcase
+    capture cj_key
+      render 'cj-menu-key', title: link.title
+    endcapture
+    assign cj_key = cj_key | strip
     if cj_today <= cj_first_until and cj_key == 'подаръци'
       assign cj_head = cj_head | append: forloop.index0 | append: ','
     else

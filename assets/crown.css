@@ -6176,7 +6176,7 @@ html body .facets-wrapper a.active-facets__button:focus-visible .active-facets__
      width), „Изчисти“ under it with a 44px tap height. */
   html body .facets-wrapper .mobile-facets__footer {
     flex-wrap: wrap;
-    padding: 1.6rem 2rem 0.8rem;
+    padding: 1.6rem 2rem calc(0.8rem + clamp(0px, 100dvh - 100svh, 28px)); /* the lift: see the phone buy bar */
   }
 
   html body .facets-wrapper .mobile-facets__footer > * {
@@ -10298,6 +10298,11 @@ html body .product .product__info-container > .cj-set-picker {
   color: rgb(0 0 0);
 }
 
+/* Silver chosen on a pendant without a set: no chain, so no panel (2026-12-19, owner). */
+html body .product .product__info-container > .cj-set-picker:not(:has(.cj-set-picker__row)) {
+  display: none;
+}
+
 html body .product .cj-set-picker + .product-trust {
   margin-top: 1.6rem;
 }
@@ -10313,6 +10318,11 @@ html body quick-add-modal .product .cj-set-picker {
   justify-content: space-between;
   column-gap: 1.6rem;
   margin-bottom: 0.4rem;
+}
+
+/* The chains under the set's rows, on a pendant or a cross (2026-12-19, owner). */
+.cj-set-picker__head--chains {
+  margin-top: 1.2rem;
 }
 
 .cj-set-picker__legend {
@@ -10492,329 +10502,6 @@ html body .product a.cj-set-picker__row:focus-visible {
   .footer .footer__blocks-wrapper:has(> .footer-block--links ~ .footer-block--links ~ .footer-block--links ~ .footer-block--links) > .footer-block--links.grid__item {
     flex: 0 1 20rem;
   }
-}
-
-/* ---------------------------------------------------------------------------
-   „Весела Коледа“ on the hero (owner, 2026-11-19: smaller text, the Christmas mood, not only selling).
-   The hero's first text block, style caption-with-letter-spacing: small spaced capitals in the hero's
-   marble white, Jost 500, a thin champagne-gold line before it (both sides on phones, where the words
-   are centred). Seasonal (re-sent 2026-11-19): hide or delete the block „Весела Коледа“ in the theme editor after the holidays.
-   --------------------------------------------------------------------------- */
-html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing.caption-with-letter-spacing {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  margin: 0 0 1.6rem;
-  font-family: var(--font-body-family);
-  font-size: 1.3rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: rgba(251, 248, 246, 0.92);
-}
-
-html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing p {
-  margin: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
-}
-
-html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing::before {
-  content: "";
-  flex: 0 0 3.6rem;
-  height: 1px;
-  background: #d9b77e;
-}
-
-@media screen and (max-width: 749px) {
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing.caption-with-letter-spacing {
-    justify-content: center;
-    margin: 0 0 1.2rem;
-    font-size: 1.15rem;
-    letter-spacing: 0.26em;
-  }
-
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing::before,
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing::after {
-    content: "";
-    flex: 0 0 2.4rem;
-    height: 1px;
-    background: #d9b77e;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Hero phone image (2026-11-19, experiments theme): image-banner wraps Image in a <picture> when a phone
-   image is set. The picture takes no box of its own, and its img gets every rule Dawn and this file give a
-   direct > img child (fill, cover, the zoom-in on scroll, the phone square).
-   --------------------------------------------------------------------------- */
-.banner__media > picture {
-  display: contents;
-}
-
-.banner__media > picture > img {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  object-fit: cover;
-  object-position: center center;
-}
-
-.animate--zoom-in > picture > img {
-  transition: scale var(--duration-short) linear;
-  scale: var(--zoom-in-ratio);
-}
-
-.banner__media.animate--zoom-in > picture > img {
-  position: fixed;
-  height: 100vh;
-}
-
-@media screen and (max-width: 749px) {
-  [id^="shopify-section-"][id$="__hero_image"] .banner .banner__media.animate--zoom-in > picture > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
-  }
-}
-
-/* Hero with a phone image (2026-11-19, owner: lips and the pendant both seen on phones): the phone hero is
-   2:3 instead of 4:5, so the lips sit near the top, the pendant above the words and the dress under them. */
-@media screen and (max-width: 749px) {
-  html body [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom):has(.banner__media > picture) .banner__content {
-    aspect-ratio: 2 / 3;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Hero words, Christmas (2026-11-19, experiments theme; owner: "readable ... people to buy ... look good
-   and luxury"). Spec: one clear hierarchy over the photo. Heading larger with a tighter line (phone 36px,
-   computer 64px); the line under it 16 / 19px; the eyebrow 12.5 / 14px; a faint shadow under the words so
-   they hold over the tree lights; the ruby button (owner exception) in wider tracking, full width on
-   phones (52px tall), 300px+ and 60px tall on computers. Way back: delete this block.
-   --------------------------------------------------------------------------- */
-html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__heading {
-  font-size: 3.6rem;
-  line-height: 1.08;
-  letter-spacing: 0.005em;
-  text-shadow: 0 1px 18px rgba(10, 6, 4, 0.35);
-}
-
-html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text:not(.caption-with-letter-spacing) {
-  font-size: 1.6rem;
-  line-height: 1.45;
-  letter-spacing: 0.04em;
-  opacity: 0.92;
-  text-wrap: balance;
-  text-shadow: 0 1px 12px rgba(10, 6, 4, 0.35);
-}
-
-html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing.caption-with-letter-spacing {
-  font-size: 1.25rem;
-}
-
-html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box .banner__buttons .button {
-  letter-spacing: 0.16em;
-}
-
-@media screen and (max-width: 749px) {
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__box .banner__buttons {
-    width: 100%;
-  }
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner:not(.banner--mobile-bottom) .banner__box .banner__buttons .button {
-    width: 100%;
-    min-width: 0;
-    min-height: 5.2rem;
-  }
-}
-
-@media screen and (min-width: 750px) {
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__heading {
-    font-size: 5.2rem;
-  }
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text.caption-with-letter-spacing.caption-with-letter-spacing {
-    font-size: 1.4rem;
-  }
-}
-
-@media screen and (min-width: 990px) {
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__heading {
-    font-size: 6.4rem;
-  }
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box > .banner__text:not(.caption-with-letter-spacing) {
-    font-size: 1.9rem;
-  }
-  html body main [id^="shopify-section-"][id$="__hero_image"] .banner .banner__box .banner__buttons .button {
-    min-width: 30rem;
-    min-height: 6rem;
-    padding: 0 4.4rem;
-  }
-}
-
-/* Cart drawer without Judge.me's reviews (2026-12-05, experiments theme only; owner: "2.4 do that just for the
-   christmas theme"): the app adds its review list (#jdgm-cart-drawer-widget) under the suggestions, which pushed
-   „Общо“ and „Към плащане“ down. Product pages and the homepage keep their reviews. Way back: delete this rule. */
-#CartDrawer #jdgm-cart-drawer-widget {
-  display: none !important;
-}
-
-/* ---------------------------------------------------------------------------
-   Christmas colours (2026-11-19, experiments theme; owner chose: emerald top bar with a gold star, the
-   Christmas band in emerald, thin gold lines, the footer in dark emerald; our red buttons unchanged).
-   Emerald #1F3D33 (the dress in the Christmas photo), champagne gold #D9B77E, light text #F3EAE5.
-   Way back: delete this block; the star and gift box in announcement-bar.liquid and header.liquid.
-   --------------------------------------------------------------------------- */
-html body .announcement-bar-section .utility-bar.gradient {
-  background: #1f3d33;
-}
-
-html body main [id$="__xmas_band"] .gift-guide--empty {
-  background: radial-gradient(120% 140% at 85% 50%, #2e5a4a 0%, #1f3d33 55%, #142a22 100%);
-}
-
-html body main .gift-guide__eyebrow {
-  color: #d9b77e;
-}
-
-html body main [id$="__xmas_band"] .gift-guide__button {
-  border-color: #d9b77e;
-}
-
-.footer.gradient {
-  --color-background: 31, 61, 51;
-  --gradient-background: #1f3d33;
-  --color-foreground: 243, 234, 229;
-  --footer-line: rgba(217, 183, 126, 0.35);
-  background: #1f3d33;
-  color: rgb(243, 234, 229);
-}
-
-.footer.gradient .footer-block__heading {
-  color: #d9b77e;
-}
-
-/* Christmas footer text (2026-11-19, re-sent): the footer's own rules set its links and small print in pure black; on
-   emerald they turn light, scoped to the footer only (!important because the black is set in several places). */
-html body .footer.gradient :is(a, p, small, span, label, li, address, .footer__copyright, .copyright__content):not(.list-social__link) {
-  color: rgb(243, 234, 229) !important;
-}
-
-html body .footer.gradient a:not(.list-social__link):hover {
-  color: #d9b77e !important;
-}
-
-html body .footer.gradient .field__input {
-  color: rgb(243, 234, 229) !important;
-  background: transparent;
-}
-
-html body .footer.gradient .field::after,
-html body .footer.gradient .field:hover::after {
-  box-shadow: 0 0 0 1px rgba(243, 234, 229, 0.6);
-}
-
-html body .footer.gradient .field__label,
-html body .footer.gradient .field__input::placeholder,
-html body .footer.gradient .newsletter-form__button {
-  color: rgba(243, 234, 229, 0.8) !important;
-}
-
-html body .footer.gradient .list-social__link {
-  background: transparent !important;
-  border: 1px solid rgba(217, 183, 126, 0.7);
-  color: #f3eae5 !important;
-}
-
-html body .footer.gradient .list-social__link svg {
-  color: #f3eae5;
-  fill: currentColor;
-}
-
-html body .footer.gradient .list-social__link:hover {
-  background: #d9b77e !important;
-  color: #1f3d33 !important;
-}
-
-/* ---------------------------------------------------------------------------
-   Christmas, product page and collections (2026-11-19, experiments theme; owner chose: the gift and
-   engraving lines under the buy button; „Весела Коледа“ above a collection's name; the title band in
-   emerald instead of the marble picture). Way back: delete this block and the markup marked Christmas in
-   main-product.liquid and main-collection-banner.liquid.
-   --------------------------------------------------------------------------- */
-.cj-xmas-gift {
-  display: grid;
-  gap: 0.8rem;
-  margin: 1.6rem 0 0;
-  padding: 1.4rem 0 0;
-  border-top: 1px solid rgba(217, 183, 126, 0.55);
-}
-
-.cj-xmas-gift li {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: 1.4rem;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
-  color: rgba(42, 30, 26, 0.85);
-}
-
-.cj-xmas-gift__icon {
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  color: #b08d4c;
-}
-
-html body .collection-hero .cj-xmas-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  margin: 0 0 0.8rem;
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: #d9b77e;
-}
-
-html body .collection-hero .cj-xmas-eyebrow::before {
-  content: "";
-  flex: 0 0 3.2rem;
-  height: 1px;
-  background: #d9b77e;
-}
-
-html body .collection-hero.collection-hero.gradient {
-  background: radial-gradient(120% 160% at 85% 40%, #2e5a4a 0%, #1f3d33 55%, #142a22 100%);
-  --color-foreground: 243, 234, 229;
-}
-
-html body .collection-hero .cj-hero__bg,
-html body .collection-hero.cj-hero--image::after {
-  display: none;
-}
-
-html body .collection-hero .collection-hero__title,
-html body .collection-hero .collection-hero__description,
-html body .collection-hero .collection-hero__description * {
-  color: #f3eae5;
-}
-
-/* The stone's word (e.g. „Надежда“) is drawn in the stone's own colour;
-   emerald or sapphire would vanish on the Christmas band, so it is gold here. */
-html body .collection-hero.collection-hero.gradient .cj-hero__meaning {
-  color: #d9b77e;
 }
 
 /* ---------------------------------------------------------------------------
@@ -12101,12 +11788,6 @@ html body .cj-dmenu__promo[href$="/зодии"] .cj-dmenu__promo-image {
   object-position: 50% 15%;
 }
 
-/* Christmas last-order line on the product page (experiments theme only). */
-.cj-xmas-gift__date strong {
-  font-weight: 600;
-  color: #1f3d33;
-}
-
 /* Silver price on product cards (2026-11-26, owner): shown under the gold price while the white gold circle is picked
    (snippets/card-product.liquid, assets/card-swatches.js). Smaller and lighter than the price, so the gold price
    stays the card's price. Way back: delete this block and the line in card-product. */
@@ -12575,6 +12256,8 @@ html body .cj-size-row__note {
   display: none;
 }
 
+/* Phone buy bar, redesigned 2026-12-25 (owner: "they look very bad the design is also ugly"): photo | name over price
+   and old price | ruby button, one 4.8rem line. Way back: changelog 2026-12-25. */
 @media screen and (max-width: 749px) {
   .cj-sticky-buy:not([hidden]) {
     position: fixed;
@@ -12585,42 +12268,91 @@ html body .cj-size-row__note {
     display: flex;
     align-items: center;
     gap: 1.2rem;
-    padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    padding: 1rem 1.5rem;
+    /* When the phone hides its own bottom toolbar (100dvh grows past 100svh) the bar sits on the screen's edge, in the
+       rounded corners and the swipe line: lift the content by up to 28px. Toolbar showing: no lift.
+       env(safe-area-inset-bottom) is 0 here, the viewport has no viewport-fit=cover. */
+    padding-bottom: calc(1rem + clamp(0px, 100dvh - 100svh, 28px));
     background: #fff;
-    border-top: 1px solid rgba(42, 30, 26, 0.12);
-    box-shadow: 0 -0.4rem 1.2rem rgba(42, 30, 26, 0.06);
+    border-top: 0.1rem solid rgba(42, 30, 26, 0.1);
+    box-shadow: 0 -0.6rem 2rem rgba(42, 30, 26, 0.08);
+  }
+
+  .cj-sticky-buy__photo {
+    flex: none;
+    width: 4.8rem;
+    height: 4.8rem;
+    object-fit: cover;
+    background: rgb(251, 251, 253);
   }
 
   .cj-sticky-buy__copy {
+    display: grid;
     flex: 1 1 auto;
+    gap: 0.2rem;
     min-width: 0;
   }
 
-  .cj-sticky-buy__title,
-  .cj-sticky-buy__price {
+  /* Long names take a second line instead of being cut. */
+  .cj-sticky-buy__title {
+    display: -webkit-box;
     margin: 0;
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .cj-sticky-buy__title {
-    font-size: 1.3rem;
-    line-height: 1.3;
-  }
-
-  .cj-sticky-buy__price {
-    font-size: 1.5rem;
-    font-weight: 500;
-    line-height: 1.3;
-  }
-
-  html body .cj-sticky-buy__button {
-    flex: 0 0 auto;
-    min-height: 4.4rem;
-    min-width: 0;
-    padding: 0 1.8rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: rgb(42, 30, 26);
     font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  /* One line high: where the old price does not fit beside the new one it wraps out of sight, never cut in half. */
+  .cj-sticky-buy__prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6rem;
+    height: 2rem;
+    margin: 0;
+    overflow: hidden;
+    color: #000;
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    line-height: 2rem;
+    white-space: nowrap;
+  }
+
+  .cj-sticky-buy__was {
+    color: rgba(42, 30, 26, 0.62);
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+
+  .cj-sticky-buy__was[hidden] {
+    display: none;
+  }
+
+  html body .cj-sticky-buy__button.button {
+    --color-button: 214, 34, 70;
+    --color-button-text: 255, 255, 255;
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 4.8rem;
+    padding: 0 1.6rem;
+    border-color: #d62246;
+    background-color: #d62246;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  html body .cj-sticky-buy__button.button:active {
+    background-color: #b81c3c;
   }
 }
 
@@ -13134,4 +12866,439 @@ html body .product-card-wrapper .card__media .media img.card__photo-preview {
   html body .footer .footer__content-top .footer-block--subscribe {
     margin-block: 3.2rem 1.6rem;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero with a light photograph on computers (2026-12-19, owner: the phone's first picture for the computer too).
+   The section's setting „Dark words on computers“: espresso words, no dark shade, no shadow under the words. The ruby
+   button and the phone are unchanged. Way back: untick the setting.
+   --------------------------------------------------------------------------- */
+@media screen and (min-width: 750px) {
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner.banner--dark-words.banner--dark-words::before {
+    content: none;
+  }
+
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner.banner--dark-words.banner--dark-words .banner__box {
+    --color-foreground: 42, 30, 26;
+    color: #2a1e1a;
+  }
+
+  html body main [id^="shopify-section-"][id$="__hero_image"] .banner.banner--dark-words.banner--dark-words .banner__box > :is(.banner__heading, .banner__text) {
+    color: #2a1e1a;
+    text-shadow: none;
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Worn photo under the finger (2026-12-19, owner: "when i hover with my finger the photo doesn't change to the worn
+   one"). assets/cj-touch-photo.js puts .is-touched on the photo a finger is on; it shows what a mouse shows. A quick
+   tap still opens the piece. Way back: remove the script from layout/theme.liquid and this block.
+   --------------------------------------------------------------------------- */
+html body .card-wrapper.product-card-wrapper .card[data-photo-preview] .card__photo-link.is-touched > img.card__photo-preview,
+html body .recently-viewed__link[data-photo-preview] .recently-viewed__media.is-touched .recently-viewed__image--preview,
+html body .cj-set-card__tile.is-touched .cj-set-card__second {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  /* Holding a finger on the photo shows the photo, not the browser's link menu. */
+  html body .card[data-photo-preview] .card__photo-link,
+  html body .recently-viewed__link[data-photo-preview],
+  html body .cj-set-card__tile {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Only the touched photo: a phone's own :hover stays behind after a tap. */
+  html body .recently-viewed__link[data-photo-preview] .recently-viewed__media:hover:not(.is-touched) .recently-viewed__image--preview {
+    opacity: 0;
+  }
+}
+
+/* „Създайте своето бижу“ first in the menus and in ruby (2026-12-21, owner: "move … to be first in menu and change the
+   color to stand out"). The ruby is the hero button's (docs/design-system.md §8). Phones: drawer; computers: the
+   „Меню“ panel and the inline menu. */
+html body .cj-menu-create,
+html body .cj-menu-create .cj-dmenu__item-label,
+html body .cj-menu-create span {
+  color: #d62246;
+  font-weight: 600;
+}
+
+html body .cj-menu-create:hover,
+html body .cj-menu-create:hover .cj-dmenu__item-label,
+html body .cj-menu-create:hover span {
+  color: #a8183a;
+}
+
+/* ===== „Вашият избор“ (2026-12-22, owner: the configurator's reminder for choices left as they were, on the
+   product page too; snippets/cj-buy-helpers.liquid 3). The configurator's finishing box in small: a sheet from the
+   bottom on phones, a centred box on computers; ruby dots after the choices left as they were; the page's own black
+   „Добавете в количката“ and an outlined „Промени избора“. Literal colours: it sits outside every section. */
+html.cj-remind-open {
+  overflow: hidden;
+}
+
+.cj-remind {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  color: rgb(42 30 26);
+}
+
+html body .cj-remind__shade {
+  display: block; /* the theme hides empty boxes (div:empty) */
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 12, 9, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cj-remind__box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+  max-height: 88dvh;
+  background: #fff;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cj-remind__box:focus {
+  outline: none;
+}
+
+.cj-remind.is-open .cj-remind__shade {
+  opacity: 1;
+}
+
+.cj-remind.is-open .cj-remind__box {
+  transform: none;
+}
+
+.cj-remind__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 1.2rem 2rem;
+  border-bottom: 0.1rem solid rgba(42, 30, 26, 0.12);
+}
+
+.cj-remind__title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cj-remind__close {
+  position: relative;
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-right: -1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cj-remind__close span::before,
+.cj-remind__close span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.8rem;
+  height: 0.15rem;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cj-remind__close span::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.cj-remind__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2rem;
+}
+
+.cj-remind__piece {
+  display: grid;
+  grid-template-columns: 9.6rem minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.cj-remind__piece img {
+  width: 9.6rem;
+  height: 9.6rem;
+  object-fit: cover;
+  background: rgb(251 251 253);
+}
+
+.cj-remind__name {
+  margin: 0 0 0.8rem;
+  color: #000;
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.cj-remind__choices {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.cj-remind__choices div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+}
+
+.cj-remind__choices dt {
+  font-weight: 600;
+}
+
+.cj-remind__choices dt::after {
+  content: ':';
+}
+
+.cj-remind__choices dd {
+  margin: 0;
+}
+
+.cj-remind__choices .is-auto dd::after,
+.cj-remind__dot {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.6rem;
+  border-radius: 50%;
+  background: rgb(214 34 70);
+  vertical-align: middle;
+}
+
+.cj-remind__check {
+  margin: 1.6rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: rgba(42, 30, 26, 0.7);
+}
+
+.cj-remind__check .cj-remind__dot {
+  margin: 0 0.6rem 0 0;
+}
+
+.cj-remind__foot {
+  display: grid;
+  gap: 1rem;
+  padding: 0 2rem calc(2rem + clamp(0px, 100dvh - 100svh, 28px)); /* the lift: see the phone buy bar */
+}
+
+.cj-remind__foot .button {
+  width: 100%;
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .cj-remind__box {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: 48rem;
+    max-width: calc(100vw - 4rem);
+    opacity: 0;
+    transform: translate(-50%, -46%);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .cj-remind.is-open .cj-remind__box {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .cj-remind__top,
+  .cj-remind__body,
+  .cj-remind__foot {
+    padding-left: 3.2rem;
+    padding-right: 3.2rem;
+  }
+
+  .cj-remind__foot {
+    padding-bottom: 3.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cj-remind__box,
+  .cj-remind__shade {
+    transition: none;
+  }
+}
+
+/* Rings: the rule under the sizes (snippets/cj-buy-helpers.liquid 4, 2026-12-22). */
+html body .cj-size-row__rule {
+  flex-basis: 100%;
+  width: 100%;
+  margin: 1rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: rgba(42, 30, 26, 0.7);
+}
+
+/* ===== Engraving (snippets/cj-engraving.liquid, 2026-12-22, owner: €12, a text box opened by a tap). One quiet
+   bordered row with a square tick box and „+€12“; open: the box filled, the text field under it. Product page
+   (above „Добави в количката“) and the configurator's finishing box. Literal colours (the box sits outside the
+   sections' variables). */
+.cj-engrave {
+  margin: 0 0 1.6rem;
+  border: 0.1rem solid rgba(42, 30, 26, 0.2);
+  background: #fff;
+  color: rgb(42 30 26);
+}
+
+.cj-engrave.is-on {
+  border-color: rgb(42 30 26);
+}
+
+.cj-engrave__toggle {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: 100%;
+  min-height: 5rem;
+  padding: 1rem 1.4rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cj-engrave__toggle:focus-visible {
+  outline: 0.2rem solid rgb(42 30 26);
+  outline-offset: 0.2rem;
+}
+
+.cj-engrave__box {
+  position: relative;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0.1rem solid rgb(42 30 26);
+  background: #fff;
+}
+
+.cj-engrave.is-on .cj-engrave__box {
+  background: rgb(42 30 26);
+}
+
+.cj-engrave.is-on .cj-engrave__box::after {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 0.2rem;
+  width: 0.5rem;
+  height: 0.95rem;
+  border: solid #fff;
+  border-width: 0 0.18rem 0.18rem 0;
+  transform: rotate(45deg);
+}
+
+.cj-engrave__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.cj-engrave__price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cj-engrave__panel {
+  padding: 0 1.4rem 1.4rem;
+}
+
+.cj-engrave__field-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+html body .cj-engrave__input {
+  width: 100%;
+  min-height: 4.6rem;
+  padding: 0 1.2rem;
+  border: 0.1rem solid rgba(42, 30, 26, 0.35);
+  border-radius: 0;
+  background: #fff;
+  color: rgb(42 30 26);
+  font: inherit;
+  font-size: 1.6rem; /* 16px: no zoom on iPhone */
+}
+
+html body .cj-engrave__input:focus {
+  outline: none;
+  border-color: rgb(42 30 26);
+  box-shadow: 0 0 0 0.1rem rgb(42 30 26);
+}
+
+html body .cj-engrave__input[aria-invalid='true'] {
+  border-color: rgb(196 29 63);
+}
+
+.cj-engrave__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.6rem 0 0;
+  font-size: 1.25rem;
+  color: rgba(42, 30, 26, 0.7);
+}
+
+.cj-engrave__error {
+  margin: 0.6rem 0 0;
+  font-size: 1.3rem;
+  color: rgb(196 29 63);
+}
+
+.cj-engrave__error[hidden] {
+  display: none;
+}
+
+.cj-engrave__note {
+  margin: 0.8rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: rgba(42, 30, 26, 0.7);
+}
+
+.cj-sheet__block .cj-engrave {
+  margin: 0;
+}
+
+html body .cj-size-row__rule a,
+.cj-config__size-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
 }
