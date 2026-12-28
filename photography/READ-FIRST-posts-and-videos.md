@@ -84,12 +84,15 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 | **Ring Искра on the black box with the dusty rose bow, „Кой цвят е твоят?“ („i like this one very much“, 27 December): the look to follow** | our own box, tone-on-tone wall, one soft light, empty space, small thin text, a question people can answer |
 | Слънчоглед bracelet round a disc of light on blue | clean, two colours, the bracelet is the sun |
 | Магнолия earrings in the flower | soft blush, the flower repeats the earrings |
+| Pearl flower ring on a dusty rose satin glove, black velvet (28 December: the only good one of three) | the piece is worn, one rich material in our colour, dark and quiet, nothing else in the frame |
 | The owner's links: Tiffany boxes, "swipe to defrost", "Yes / But", BirSé | an idea in one second, own colour, a clean background |
 
 | Rejected | Why |
 |---|---|
 | Луна earrings lying in the satin box | badly placed (turned sideways, claws in front of the pearl), the gold did not look good, the same box idea again |
 | Дантела bangle, lace shadow on rose plaster | the same wall, sun and shadow as Луна |
+| Зора ring beside a crystal perfume bottle; Цвят earring on a bare neck (28 December) | the owner gave no reason |
+| Капка video, water from the chain (28 December: „not good, i don't want a new one“) | no reason given; make no other Капка video |
 | Pendant on a twig | looks like the cheapest AI, empty, no reason to buy |
 | Ring in a banitsa with lucky slips | childish, food and jewellery do not go together |
 | Pearls in an oyster shell on the beach | rough and dirty round the piece, a cliche |
@@ -122,7 +125,7 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 - A video in which the piece is frozen looks "too stable": it must move a little (soft sideways swing) so real light moves in the stone.
 - A second helper (photo-checker) checks every picture and video before the owner sees it; taste is still judged by the main session.
 
-### Water and a hanging pendant (what worked, 27 Dec)
+### Water and a hanging pendant (technical notes only: the owner rejected the finished video on 28 Dec)
 
 - Owner: the water starts **from the chain**, the stone reflects light naturally (never an AI star), the piece is never frozen.
 - Put tiny real drops on the chain in the **start picture** (GPT Image 2.6 edit, 2 credits). From a dry chain the model pours thick jelly.
@@ -131,7 +134,7 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 - Never write flash, fire, sparkle, glow. Facets changing with the sway are added locally.
 - Play the 24 fps clip at 30 fps: the water becomes thin and quick with no new frames.
 
-### Rich pictures, evening light (Зора, Перла, Цвят, 27 Dec; the owner has not judged them yet)
+### Rich pictures, evening light (Зора, Перла, Цвят, 27 Dec; the owner, 28 Dec: only Перла on the glove is good)
 
 - One try each with GPT Image 2.6 (high, 2k): the shop main photo plus the shop worn photo as references, „copied exactly“ with every stone named.
 - Worlds used, do not repeat: black lacquer with a crystal bottle, satin evening glove on black velvet, bare neck on deep wine.

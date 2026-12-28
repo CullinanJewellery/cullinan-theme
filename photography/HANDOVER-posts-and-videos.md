@@ -41,8 +41,7 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 
 | Piece | State |
 |---|---|
-| Зора ring, Перла ring, Цвят earrings (evening light) | sent 27 Dec, no answer yet |
-| Капка video (water from the chain, 6.4 s) | sent, no answer yet; the owner once asked for 11 s |
+| Pearl flower ring on the satin glove | **good (owner, 28 Dec: „the only photo that is good“)**; text and date not approved yet |
 | Капка earrings | two versions sent: silk (my recommendation) and dark stone |
 | Луна set | ring approved, colours for the rest agreed; the final four and the text not confirmed |
 | Искра ring, four stones | liked very much, text edited by the owner; not scheduled |
@@ -52,6 +51,7 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 | Листопад | to be made again, in a style of its own, with the **standing** ring |
 
 Texts not yet approved:
+- Перла on the glove, proposed for 5 Jan, 20:00: „Някои пръстени не се крият под ръкавицата. / Ти с какво би го носила? / Пръстен „Перла“. Ръчна изработка.“
 - Луна: „Луната не бърза. Идва всяка вечер. / Кое би сложила първо? / Комплект „Луна“. Ръчна изработка.“
 - Капка: „Една капка е достатъчна. / Ти би ли я носила всеки ден? / Висулка „Капка“. Ръчна изработка.“
 
@@ -91,7 +91,8 @@ rose water, silk, dark stone (Капка), lacquer with a crystal bottle (Зор
 
 ## 6. Next steps
 
-1. Ask what the owner thinks of the waiting pictures, starting with Зора, Перла, Цвят and the Капка video.
+1. Get the owner's yes for the text and date of the glove picture. Зора, Цвят (evening) and the Капка video are rejected (28 Dec):
+   do not show them again and **make no new Капка video** („i don't want a new one“).
 2. With their yes, propose dates **from 5 January**, one a day at 20:00, one set a week, and show the texts before scheduling.
 3. Make Листопад again.
 4. New pieces not used yet: Вихър, Съзвездие, Корона, Лазур, Ехо, Грация, the flower ring with two stones.
