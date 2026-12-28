@@ -44,6 +44,8 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
   19 Слънчоглед ring. All nine posts scheduled for 2 to 10 Jan move. It replaces the owner's own „set in one row“ wish, so it needs a clear yes.
   Seen live on 28 Dec: Tiffany, Cartier, Van Cleef, Pomellato, Ole Lynggaard, Messika, Mejuri: one colour family for weeks, jewellery alone mixed
   with jewellery on a person, almost no text or logo on photos, own box or ribbon again and again, no ring / earrings / pendant rows.
+- The owner likes order 3 („yes maybe like that they look good“) and asked which metal goes first. Recommended „B“, wait for the yes: yellow gold first
+  everywhere, except Слънчоглед bracelet silver first, Листопад earrings white gold first, Заедно rose gold first; the other metals follow in the swipe.
 - Copies of the angel post on Threads and Pinterest are parked on 22 Jan 2027; the owner decides.
 - „насрочи Водолей“ from the owner means: Водолей on 20 Jan, Риби on 19 Feb.
 - Do not publish the leftover Вечност drafts.
