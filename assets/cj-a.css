@@ -188,8 +188,12 @@ html.cja footer.footer :is(a, p, h2, h3, li, small, label, input, span, time, bu
 html.cja footer.footer .list-social__link { color: rgb(var(--cja-ink)) !important; }
 html.cja footer.footer .cj-footer-brand__mark { filter: brightness(0) invert(1); }
 
+@media screen and (min-width: 990px) and (max-width: 1199px) { .cja-section .cja-trust { gap: 1.6rem 1.4rem; font-size: 1.45rem; } .cja-trust li { gap: 0.8rem; } }
 @media screen and (max-width: 989px) {
-  .cja-stage__ground { --h: 56rem; }
+  .cja-stage__ground { --h: 56rem; --s: 52rem; }
+  .cja-stage__ring { top: 3rem; left: 60%; }
+  .cja-stage__now { max-width: 24rem; }
+  .cja-section .cja-stage__buy .cja-btn { justify-self: start; padding-inline: 2.4rem; }
   html.cja .cja-stage__heading { font-size: 7.6vw; }
   .cja-stage__text { max-width: 24rem; font-size: 1.7rem; }
   .cja-stage__buy { grid-template-columns: auto; }
@@ -206,11 +210,11 @@ html.cja footer.footer .cj-footer-brand__mark { filter: brightness(0) invert(1);
   .cja-stage__text { display: none; }
   .cja-stage__ring { top: calc(28vw - var(--s) * 0.03); left: calc(50% - 5.5rem); }
   .cja-stage__buy { grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem 1.4rem; margin: 0 calc(var(--cja-pad) * -1); padding: 1.2rem var(--cja-pad) 0; background: #fff; }
-  .cja-stage__now { font-size: 1.6rem; }
+  .cja-stage__now { max-width: none; font-size: 1.6rem; }
   .cja-stage__price { font-size: 2.9rem; }
   .cja-stage__price s { font-size: 1.5rem; }
   .cja-section .cja-btn { min-height: 5.2rem; padding: 0.6rem 1.4rem; }
-  .cja-section .cja-stage__buy .cja-btn { padding-inline: 0.6rem; font-size: min(1.7rem, 4.6vw); white-space: nowrap; }
+  .cja-section .cja-stage__buy .cja-btn { justify-self: stretch; padding-inline: 0.6rem; font-size: min(1.7rem, 4.6vw); white-space: nowrap; }
   .cja-stage__pick { top: 1.4rem; gap: 0.8rem; transform: none; }
   .cja-pick__name { display: none; }
   .cja-pick--stones .cja-pick__one { justify-content: center; width: 4.4rem; min-height: 4.4rem; margin-right: -0.2rem; }

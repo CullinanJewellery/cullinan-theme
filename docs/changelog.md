@@ -8,6 +8,24 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-28: TEST THEME ONLY (`fluid-sizes`): new home page, idea A „Кой цвят е вашият?“
+
+Owner: a new design, only in the test theme; three ideas shown as pictures, picked A ("Build A"). Main is not touched.
+- **Saved first:** the old test theme is the branch `backup/fluid-sizes-2026-12-28` (9ae3c3b5). Then the branch was made
+  equal to `main` without the Christmas band, Christmas boxes and pop-up (052929c6, e129fb87).
+- **The idea:** one ring (Искра) large on a coloured page; 6 stones and 3 golds change the ring, the price, the link to
+  that exact variant and the colour of the header, reviews, buttons and footer. Below: trust line, kinds standing on a
+  line, chosen pieces, stones as colour columns, „Създайте своето бижу“, worn pieces, more collections, how a piece is
+  born, reviews (the same Judge.me block).
+- **Files:** `sections/cj-a-*.liquid`, `snippets/cj-a-nav.liquid`, `snippets/cj-a-price.liquid` (lowest GOLD price, so a
+  gold pendant never says its silver price), `assets/cj-a.css`, `assets/cj-a.js`, `assets/cj-a-*.webp|jpg`; small
+  additions in `layout/theme.liquid` and `sections/header.liquid`, all only when `template == 'index'`.
+- **Left out compared with main's home page** (as in the approved picture): the enquiry form, the social block, the
+  promise band; the silver, zodiac and faith bands became tiles in „Още колекции“.
+- **Open:** Ysabeau and Sofia Sans load from Google for the test; before this design is used for real they must become
+  the theme's own files. Other pages keep the old look until the owner's OK. New texts have no English yet.
+- **Way back (home page):** `git show origin/main:templates/index.json > templates/index.json`; whole theme: the backup branch.
+
 ## 2026-12-27: the hidden English address opens in Bulgarian
 
 Owner, phone screenshot from the Shopify app: „Create your own piece“ above Bulgarian menu words. The app opened `/en`, the
