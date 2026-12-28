@@ -92,6 +92,8 @@
   });
 
   if (customElements.get('cj-price-slider')) return;
+  const STEPS = 200;
+  const CURVE = 2.4;
   customElements.define(
     'cj-price-slider',
     class CjPriceSlider extends HTMLElement {
@@ -103,6 +105,12 @@
         [this.minField, this.maxField] = this.querySelectorAll('price-range input');
         if (!this.lo || !this.hi || !this.maxField || !this.max) return;
         this.maxField.placeholder = this.max;
+        // Most pieces cost far less than the dearest one, so the low prices get most of the line.
+        [this.lo, this.hi].forEach((range) => {
+          range.min = 0;
+          range.max = STEPS;
+        });
+        this.setHandles();
         this.lo.addEventListener('input', () => this.fromSlider(this.lo));
         this.hi.addEventListener('input', () => this.fromSlider(this.hi));
         [this.minField, this.maxField].forEach((field) => field.addEventListener('input', () => this.fromFields()));
@@ -114,34 +122,58 @@
         return Number.isFinite(value) ? value : fallback;
       }
 
+      price(position) {
+        if (position <= 0) return this.min;
+        if (position >= STEPS) return this.max;
+        const value = this.min + (this.max - this.min) * Math.pow(position / STEPS, CURVE);
+        const step = value < 500 ? 10 : 50;
+        return Math.min(this.max, Math.max(this.min, Math.round(value / step) * step));
+      }
+
+      position(price) {
+        const share = Math.min(1, Math.max(0, (price - this.min) / (this.max - this.min || 1)));
+        return Math.round(Math.pow(share, 1 / CURVE) * STEPS);
+      }
+
+      setHandles() {
+        this.from = this.number(this.minField, this.min);
+        this.to = this.number(this.maxField, this.max);
+        this.lo.value = this.position(this.from);
+        this.hi.value = this.position(this.to);
+      }
+
       fromSlider(moved) {
         const lo = Number(this.lo.value);
         const hi = Number(this.hi.value);
         if (lo > hi) moved.value = moved === this.lo ? hi : lo;
+        if (moved === this.lo) this.from = this.price(Number(this.lo.value));
+        else this.to = this.price(Number(this.hi.value));
         // An end at its limit means no limit, as when the field is left empty.
-        this.minField.value = Number(this.lo.value) > this.min ? this.lo.value : '';
-        this.maxField.value = Number(this.hi.value) < this.max ? this.hi.value : '';
+        this.minField.value = this.from > this.min ? this.from : '';
+        this.maxField.value = this.to < this.max ? this.to : '';
         this.minField.dispatchEvent(new Event('change'));
         this.maxField.dispatchEvent(new Event('change'));
         this.draw();
       }
 
       fromFields() {
-        this.lo.value = this.number(this.minField, this.min);
-        this.hi.value = this.number(this.maxField, this.max);
+        this.setHandles();
         this.draw();
       }
 
       draw() {
         const lo = Number(this.lo.value);
         const hi = Number(this.hi.value);
-        const span = this.max - this.min || 1;
         const fill = this.querySelector('[data-cj-fill]');
-        this.querySelector('[data-cj-lo]').textContent = this.dataset.currency + lo;
-        this.querySelector('[data-cj-hi]').textContent = this.dataset.currency + hi;
-        fill.style.left = ((lo - this.min) / span) * 100 + '%';
-        fill.style.right = 100 - ((hi - this.min) / span) * 100 + '%';
-        this.lo.style.zIndex = lo >= this.max - 1 ? '3' : '2';
+        const from = this.dataset.currency + this.from;
+        const to = this.dataset.currency + this.to;
+        this.querySelector('[data-cj-lo]').textContent = from;
+        this.querySelector('[data-cj-hi]').textContent = to;
+        this.lo.setAttribute('aria-valuetext', from);
+        this.hi.setAttribute('aria-valuetext', to);
+        fill.style.left = (lo / STEPS) * 100 + '%';
+        fill.style.right = 100 - (hi / STEPS) * 100 + '%';
+        this.lo.style.zIndex = lo >= STEPS - 1 ? '3' : '2';
       }
     }
   );

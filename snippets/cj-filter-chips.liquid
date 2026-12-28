@@ -27,7 +27,13 @@
         <li>
           <facet-remove>
             <a href="{{ filter.url_to_remove }}" class="cj-fx__chip">
-              {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} – {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }}
+              {%- if filter.min_value.value == null -%}
+                {{ 'products.facets.to' | t }} {{ filter.max_value.value | money_without_trailing_zeros }}
+              {%- elsif filter.max_value.value == null -%}
+                {{ 'products.facets.from' | t }} {{ filter.min_value.value | money_without_trailing_zeros }}
+              {%- else -%}
+                {{ filter.min_value.value | money_without_trailing_zeros }} – {{ filter.max_value.value | money_without_trailing_zeros }}
+              {%- endif -%}
               <span class="cj-fx__x" aria-hidden="true"></span>
               <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
             </a>

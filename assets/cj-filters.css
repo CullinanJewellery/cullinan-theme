@@ -311,7 +311,17 @@ html body .cj-fx .cj-fx__track input {
   cursor: grab;
 }
 
-.cj-fx__track input:focus-visible {
+html body .cj-fx .cj-fx__track input:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.cj-fx__track input:focus-visible::-webkit-slider-thumb {
+  outline: 0.2rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+.cj-fx__track input:focus-visible::-moz-range-thumb {
   outline: 0.2rem solid var(--ink);
   outline-offset: 0.2rem;
 }
