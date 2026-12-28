@@ -13334,6 +13334,11 @@ html body .cj-size-row__rule a,
     padding-right: 0;
   }
 
+  /* Dawn's tick lay over the first letters of a chosen filter; the filled circle says it */
+  html body .facets-vertical .facets__list--vertical .facet-checkbox > .svg-wrapper {
+    display: none;
+  }
+
   html body .facets-vertical .facets__list--vertical {
     margin: 0;
     padding: 0;
