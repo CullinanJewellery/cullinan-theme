@@ -40,10 +40,11 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 - To add a picture from Chrome: ask for the social pictures folder first (`request_directory`), or the upload is refused; choose Instagram only,
   type the text, close the hashtag list, then the date; answer „Maybe later“ to the paid boost.
 
-**No old picture or video is waiting any more (owner, 28 Dec): „the only photo that is good is the one with the glove“.** It means all of
-them, not only the last three sent. I offered ring Искра after that and the owner was angry: „i told you that i don't like that ring photo“.
-Never offer, show or schedule again: Искра, Зора, Цвят, Капка (pictures and video), Луна, Слънчоглед, Магнолия, Жар in the snow, the lion film,
-Дантела, Листопад in the box. The older words „i like this one very much“ (Искра) and „this are good“ no longer count.
+**State of the older pictures (28 Dec):**
+- **Good:** Перла on the glove (5 Jan) and **Искра on the box with the ribbon**. The owner first rejected Искра by name, then saw the picture:
+  „this one is good sorry“. They do not know the pieces by name: **always show the picture when asking about it.**
+- **Not good:** Зора with the bottle, Цвят on the ear, the Капка video (no new one).
+- **Not sure:** all the others. A numbered sheet was sent on 28 Dec so the owner can say which ones to make again.
 
 ## 3. Files that matter
 

@@ -78,16 +78,16 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
 
 ## 7. Liked and rejected
 
-**28 December, the newest word: „the only photo that is good is the one with the glove“.** The other rows are older opinions, kept only for
-the reasons; do not offer those pictures again. Before asking to schedule anything, look here for the owner's last word on it.
+**28 December:** good are the glove picture and Искра on the box; not good are Зора, Цвят and the Капка video. The other pictures are to be
+confirmed by number. The owner does not know the pieces by name: **show the picture every time you ask about one.**
 
 | Liked | Why it works |
 |---|---|
 | Ring Жар coming out of the snow (swipe and video) | one trick, one material, evening light, you want to see the next picture |
-| **Ring Искра on the black box with the dusty rose bow, „Кой цвят е твоят?“ („i like this one very much“, 27 December)**; **withdrawn 28 December: „i don't like that ring photo“** | our own box, tone-on-tone wall, one soft light, empty space, small thin text, a question people can answer |
+| **Ring Искра on the black box with the dusty rose bow, „Кой цвят е твоят?“ („i like this one very much“, 27 December)**; 28 December, after seeing it again: „this one is good“ | our own box, tone-on-tone wall, one soft light, empty space, small thin text, a question people can answer |
 | Слънчоглед bracelet round a disc of light on blue | clean, two colours, the bracelet is the sun |
 | Магнолия earrings in the flower | soft blush, the flower repeats the earrings |
-| Pearl flower ring on a dusty rose satin glove, black velvet (28 December: the only good picture of all): **the look to follow** | the piece is worn, one rich material in our colour, dark and quiet, nothing else in the frame |
+| Pearl flower ring on a dusty rose satin glove, black velvet (28 December: good, scheduled): **the look to follow** | the piece is worn, one rich material in our colour, dark and quiet, nothing else in the frame |
 | The owner's links: Tiffany boxes, "swipe to defrost", "Yes / But", BirSé | an idea in one second, own colour, a clean background |
 
 | Rejected | Why |
