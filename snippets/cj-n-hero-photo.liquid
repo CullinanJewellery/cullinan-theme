@@ -7,6 +7,7 @@
 {%- liquid
   assign n_file = ''
   assign n_at = '50% 50%'
+  assign n_signs = 'зодии,овен,телец,близнаци,рак,лъв,дева,везни,скорпион,стрелец,козирог,водолей,риби' | split: ','
   if handle contains 'подаръци-за-нея'
     assign n_asset = 'cj-gift-her.jpg'
   elsif handle contains 'подаръци-за-него'
@@ -30,6 +31,9 @@
   elsif handle contains 'вяра' or handle contains 'кръстове' or handle contains 'богородици'
     assign n_file = 'home-faith-band.jpg'
     assign n_at = '32% 50%'
+  elsif n_signs contains handle
+    assign n_file = 'home-zodiac-band_17556e60-8a92-48ee-86fe-b1b79cbed151.jpg'
+    assign n_at = '82% 50%'
   elsif handle == 'all'
     assign n_file = 'hero-morska-zvezda-kompyutar.jpg'
     assign n_at = '78% 40%'

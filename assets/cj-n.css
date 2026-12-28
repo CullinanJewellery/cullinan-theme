@@ -95,3 +95,6 @@ html.cjn body .cj-free-delivery { margin-top: 1.6rem; }
   .cjn-story__photo img { height: 78vw; }
   .cjn-story__words { padding: 2.8rem 2rem 3.6rem; }
 }
+
+/* The share buttons under the piece ran past the edge of a tablet. */
+html.cjn body .social-band__buttons { flex-wrap: wrap; justify-content: center; max-width: 100%; }
