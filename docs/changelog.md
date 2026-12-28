@@ -15,7 +15,7 @@ Owner: "fix the sizes", then "work in % for the sizes not in px".
   phone (never under 56.25% of the browser's letter size, so words stay readable). Photos, gaps and headings in vw. The
   page keeps one proportion on every screen; before, sizes stood still from 750 to 1440 and then grew by another rule.
 - Calmer: headline, buttons, headings and gaps smaller; card photos lower so more pieces fit a screen; old price and
-  percent on the cards bigger (they were 11px). Page about 1,000px shorter at 1920.
+  percent on the cards bigger (they were 11px). Page content about 700px shorter at 1920.
 - Way back: `git checkout f88f79d6 -- assets/cj-a.css`.
 
 ## 2026-12-28: TEST THEME ONLY (`fluid-sizes`): new home page, idea A „Кой цвят е вашият?“
