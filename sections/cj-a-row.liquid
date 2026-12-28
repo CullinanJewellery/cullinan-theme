@@ -6,7 +6,7 @@
       {%- assign cja_tag = 'div' -%}{%- if block.settings.link != blank -%}{%- assign cja_tag = 'a' -%}{%- endif -%}
       <li {{ block.shopify_attributes }}>
         <{{ cja_tag }}{% if cja_tag == 'a' %} href="{{ block.settings.link }}"{% endif %}>
-          <span class="cja-row__photo" style="--at: {{ block.settings.at }}%">{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1000 | image_tag: widths: '300, 500, 750, 1000', sizes: '(min-width: 750px) 24vw, 70vw', loading: 'lazy', alt: '' }}{%- elsif block.settings.file != blank -%}<img src="{{ block.settings.file | append: '.jpg' | asset_url }}" width="800" height="1000" loading="lazy" alt="">{%- endif -%}</span>
+          <span class="cja-photo" style="--at: {{ block.settings.at }}%">{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1000 | image_tag: widths: '300, 500, 750, 1000', sizes: '(min-width: 750px) 24vw, 70vw', loading: 'lazy', alt: '' }}{%- elsif block.settings.file != blank -%}<img src="{{ block.settings.file | append: '.jpg' | asset_url }}" width="800" height="1000" loading="lazy" alt="">{%- endif -%}</span>
           <b class="cja-row__name">{{ block.settings.name | escape }}</b>
           {%- if block.settings.text != blank -%}<span class="cja-row__text">{{ block.settings.text | escape }}</span>{%- endif -%}
         </{{ cja_tag }}>

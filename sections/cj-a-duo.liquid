@@ -1,0 +1,38 @@
+{%- comment -%} Home page: two large photos side by side, one piece each, with its name, gold price and link. Photos are theme files (assets/cj-h-*.jpg). {%- endcomment -%}
+<ul class="cja-duo list-unstyled" role="list">
+  {%- for block in section.blocks -%}
+    {%- assign p = block.settings.product -%}
+    {%- if p != blank -%}
+      <li {{ block.shopify_attributes }}>
+        <a href="{{ p.url }}">
+          <span class="cja-photo"><img src="{{ block.settings.file | append: '.jpg' | asset_url }}" width="1200" height="1500" loading="lazy" alt=""></span>
+          <span class="cja-duo__name">{{ p.title | escape }}</span>
+          <span class="cja-duo__price">{{ block.settings.text | escape }} {% render 'cj-a-price', product: p %}</span>
+          <span class="cja-link">{{ section.settings.link_label | escape }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+
+{% schema %}
+{
+  "name": "A: Two large photos",
+  "tag": "section",
+  "class": "section cja-section",
+  "settings": [{ "type": "text", "id": "link_label", "label": "Link words", "default": "Вижте бижуто" }],
+  "blocks": [
+    {
+      "type": "piece",
+      "name": "Piece",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Piece" },
+        { "type": "text", "id": "file", "label": "Photo (theme file, without .jpg)" },
+        { "type": "text", "id": "text", "label": "Words before the price" }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [{ "name": "A: Two large photos" }]
+}
+{% endschema %}

@@ -1,20 +1,15 @@
 {%- comment -%}
-  Home page A „Кой цвят е вашият?“ (test theme, 2026-12-28, the owner picked idea A).
-
-  Specification
-  - One ring, large, cut out of its own shop photos, on a coloured stage. Six stones and three golds beside it.
-  - A tap on a stone changes the ring AND the colour of the whole page (--cja-ground, --cja-ink on <html>: header,
-    stage, text, „Създайте своето бижу“, reviews, footer); a tap on a gold changes the ring only.
-  - Name, stone, gold, price and the button follow the choice; the button opens the product on exactly that variant,
-    where the customer picks the ring size. Prices come from the product, never typed.
-  - Pictures: assets/cj-a-iskra-<stone>-<gold>.webp (1300px) and …-760.webp, made from the product's own photos (all 18
-    share one outline). They belong to „Искра“, so another product needs its own set of pictures.
-  - Phones: headline, ring, stones and golds, price and button all inside the first screen.
+  Home page: one ring, six stones, three golds (test theme, 2026-12-28).
+  - The ring stands on a quiet light ground that never changes; a tap on a stone or a gold changes only the ring, its
+    price and the link. The page's colours do NOT change (the owner: "the color changing is bad it look cheap").
+  - The button opens the product on exactly that variant, where the customer picks the ring size. Prices come from it.
+  - Pictures: assets/cj-a-iskra-<stone>-<gold>.webp (1300px) and …-760.webp, from the product's own photos (all 18 share
+    one outline). They belong to „Искра“, so another product needs its own set.
 {%- endcomment -%}
 {%- liquid
   assign cja_product = section.settings.product
   assign cja_golds = 'zhalto:жълто злато:y,byalo:бяло злато:w,rozovo:розово злато:r' | split: ','
-  assign cja_stones = 'cherven:червен:red:#E3B6B1:75 15 30,zelen:зелен:green:#B7CBBB:18 53 42,sin:син:blue:#B7C5DB:20 38 74,rozov:розов:pink:#F0CDD3:91 32 52,byal:бял:white_2:#E6DACB:58 42 30,cheren:черен:black:#C9C3BE:27 25 24' | split: ','
+  assign cja_stones = 'cherven:червен:red,zelen:зелен:green,sin:син:blue,rozov:розов:pink,byal:бял:white_2,cheren:черен:black' | split: ','
   assign cja_m = -1
   assign cja_s = -1
   for o in cja_product.options_with_values
@@ -27,26 +22,17 @@
   endfor
 -%}
 <cj-a-stage class="cja-stage">
-  <div class="cja-stage__ground">
-    <div class="cja-stage__words">
-      <h2 class="cja-stage__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
-      {%- if section.settings.text != blank -%}<p class="cja-stage__text">{{ section.settings.text | escape }}</p>{%- endif -%}
-      {%- if cja_product != blank and cja_m >= 0 and cja_s >= 0 -%}
-        <div class="cja-stage__buy">
-          <p class="cja-stage__now" aria-live="polite"><b>{{ cja_product.title | escape }}</b> <span data-cja-now></span></p>
-          <p class="cja-stage__price"><span data-cja-price></span> <s data-cja-was hidden></s></p>
-          <a class="cja-btn" href="{{ cja_product.url }}" data-cja-link>{{ section.settings.button_label | escape }}</a>
-        </div>
-      {%- endif -%}
-    </div>
-    <div class="cja-stage__ring" data-cja-ring>
+  <div class="cja-stage__ring" data-cja-ring>
       <img
         src="{{ 'cj-a-iskra-cherven-zhalto.webp' | asset_url }}"
         srcset="{{ 'cj-a-iskra-cherven-zhalto-760.webp' | asset_url }} 760w, {{ 'cj-a-iskra-cherven-zhalto.webp' | asset_url }} 1300w"
-        sizes="(min-width: 750px) 58vw, 100vw"
-        width="1300" height="1300" fetchpriority="high" alt="{{ cja_product.title | escape }}"
+        sizes="(min-width: 750px) 50vw, 100vw"
+        width="1300" height="1300" loading="lazy" alt="{{ cja_product.title | escape }}"
       >
     </div>
+  <div class="cja-stage__words">
+    <h2 class="cja-h2">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}<p class="cja-stage__text">{{ section.settings.text | escape }}</p>{%- endif -%}
     {%- if cja_product != blank and cja_m >= 0 and cja_s >= 0 -%}
       <div class="cja-stage__pick">
         <fieldset class="cja-pick cja-pick--stones">
@@ -58,7 +44,7 @@
               assign cja_label = 'cullinan.ui.' | append: f[2]
             -%}
             <label class="cja-pick__one">
-              <input class="visually-hidden" type="radio" name="cja-stone" value="{{ f[0] }}" data-name="{% render 'cj-say', text: cja_name %}" data-ground="{{ f[3] }}" data-ink="{{ f[4] }}"{% if forloop.first %} checked{% endif %}>
+              <input class="visually-hidden" type="radio" name="cja-stone" value="{{ f[0] }}" data-name="{% render 'cj-say', text: cja_name %}"{% if forloop.first %} checked{% endif %}>
               <span class="cja-stone" aria-hidden="true">{% render 'cj-stone-picture', name: cja_name %}</span>
               <span class="cja-pick__name">{% case f[0] %}{% when 'cherven' %}{{ 'cullinan.ui.red' | t }}{% when 'zelen' %}{{ 'cullinan.ui.green' | t }}{% when 'byal' %}{{ 'cullinan.ui.white_2' | t }}{% else %}{% assign cja_word = f[1] | capitalize %}{% render 'cj-say', text: cja_word %}{% endcase %}</span>
             </label>
@@ -76,6 +62,8 @@
           {%- endfor -%}
         </fieldset>
       </div>
+      <p class="cja-stage__now"><span aria-live="polite"><b>{{ cja_product.title | escape }}</b>, 14К <span data-cja-now></span></span><span class="cja-stage__price"><span data-cja-price></span> <s data-cja-was hidden></s></span></p>
+      <a class="cja-btn cja-btn--dark" href="{{ cja_product.url }}" data-cja-link>{{ section.settings.button_label | escape }}</a>
       <ul hidden>
         {%- for g in cja_golds -%}
           {%- assign gf = g | split: ':' -%}
@@ -107,18 +95,10 @@
     {%- endif -%}
   </div>
 </cj-a-stage>
-{%- if section.blocks.size > 0 -%}
-  <ul class="cja-trust list-unstyled" role="list">
-    {%- for block in section.blocks -%}
-      <li {{ block.shopify_attributes }}>{% render 'icon-benefit', icon: block.settings.icon %}<span>{{ block.settings.text | escape }}</span></li>
-    {%- endfor -%}
-  </ul>
-{%- endif -%}
-<script src="{{ 'cj-a.js' | asset_url }}" defer="defer"></script>
 
 {% schema %}
 {
-  "name": "A: Colour stage",
+  "name": "A: Choose stone and gold",
   "tag": "section",
   "class": "section cja-section",
   "settings": [
@@ -132,7 +112,7 @@
       "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "Кой цвят\nе вашият?"
+      "default": "Кой цвят е вашият?"
     },
     {
       "type": "textarea",
@@ -146,55 +126,9 @@
       "default": "Купете пръстена"
     }
   ],
-  "blocks": [
-    {
-      "type": "line",
-      "name": "Trust line",
-      "settings": [
-        {
-          "type": "select",
-          "id": "icon",
-          "label": "Icon",
-          "options": [
-            {
-              "value": "certificate",
-              "label": "certificate"
-            },
-            {
-              "value": "magnifier",
-              "label": "magnifier"
-            },
-            {
-              "value": "calendar-14",
-              "label": "calendar-14"
-            },
-            {
-              "value": "delivery-van",
-              "label": "delivery-van"
-            },
-            {
-              "value": "shield",
-              "label": "shield"
-            },
-            {
-              "value": "hammer",
-              "label": "hammer"
-            }
-          ],
-          "default": "certificate"
-        },
-        {
-          "type": "text",
-          "id": "text",
-          "label": "Text"
-        }
-      ]
-    }
-  ],
-  "max_blocks": 4,
   "presets": [
     {
-      "name": "A: Colour stage"
+      "name": "A: Choose stone and gold"
     }
   ]
 }

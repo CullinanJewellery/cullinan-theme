@@ -1,30 +1,25 @@
 {%- comment -%}
-  Home page A: one large worn photo and four pieces on quiet cards. The four are the shop's own product cards
-  (card-product), so the colour circles, the heart and the prices work as everywhere else.
+  Home page: one row of selected pieces that slides. They are the shop's own product cards (card-product), so the colour
+  circles, the heart and the prices work as everywhere else.
 {%- endcomment -%}
-<div class="cja-picked cja-pad collection">
-  <div class="cja-head">
+<cj-a-slide class="cja-picked collection">
+  <div class="cja-head cja-pad">
     <h2 class="cja-h2">{{ section.settings.heading | escape }}</h2>
     <a class="cja-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>
   </div>
-  <div class="cja-picked__grid">
-    {%- assign cja_big = section.settings.big -%}
-    {%- if cja_big != blank -%}
-      <a class="cja-picked__big" href="{{ cja_big.url }}">
-        <img src="{{ 'cj-a-worn-zhar-visulka.jpg' | asset_url }}" width="1100" height="1100" loading="lazy" alt="">
-        <span class="cja-picked__tag"><b>{{ cja_big.title | escape }}</b><span>{% render 'cj-a-price', product: cja_big %}</span></span>
-      </a>
-    {%- endif -%}
-    <ul class="cja-picked__cards list-unstyled" role="list">
-      {%- for product in section.settings.products -%}
-        <li class="grid__item">
-          {%- assign cja_skip = true -%}{%- if forloop.first -%}{%- assign cja_skip = false -%}{%- endif -%}
-          {% render 'card-product', card_product: product, media_aspect_ratio: 'square', lazy_load: true, show_secondary_image: true, skip_styles: cja_skip, section_id: section.id, quick_add: 'none', product_view_context: 'collection' %}
-        </li>
-      {%- endfor -%}
-    </ul>
+  <ul class="cja-picked__cards list-unstyled" role="list" data-cja-row>
+    {%- for product in section.settings.products -%}
+      <li class="grid__item">
+        {%- assign cja_skip = true -%}{%- if forloop.first -%}{%- assign cja_skip = false -%}{%- endif -%}
+        {% render 'card-product', card_product: product, media_aspect_ratio: 'square', lazy_load: true, show_secondary_image: true, skip_styles: cja_skip, section_id: section.id, quick_add: 'none', product_view_context: 'collection' %}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="cja-arrows cja-pad">
+    <button type="button" data-cja-go="-1" aria-label="{{ 'general.slider.previous_slide' | t }}"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M7 1 1.5 6 7 11M1.5 6H39"/></svg></button>
+    <button type="button" data-cja-go="1" aria-label="{{ 'general.slider.next_slide' | t }}"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="m33 1 5.500 5L33 11M38.500 6H1"/></svg></button>
   </div>
-</div>
+</cj-a-slide>
 
 {% schema %}
 {
@@ -50,16 +45,10 @@
       "label": "Link"
     },
     {
-      "type": "product",
-      "id": "big",
-      "label": "Piece in the large photo",
-      "info": "The photo belongs to „Жар – висулка“."
-    },
-    {
       "type": "product_list",
       "id": "products",
-      "label": "Four pieces",
-      "limit": 4
+      "label": "Pieces",
+      "limit": 12
     }
   ],
   "presets": [

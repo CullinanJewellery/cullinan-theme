@@ -1,9 +1,9 @@
-{%- comment -%} Home page A: „Всеки камък има значение“ as full-height bands in the colours of the stones; each band opens the stone's collection. A pointer (or the keyboard) opens a band wider. {%- endcomment -%}
-<div class="cja-stones">
-  <h2 class="cja-h2 cja-pad">{{ section.settings.heading | escape }}</h2>
+{%- comment -%} Home page: „Всеки камък има значение“, six stones on the white page; each opens its collection. {%- endcomment -%}
+<div class="cja-stones cja-pad">
+  <h2 class="cja-h2">{{ section.settings.heading | escape }}</h2>
   <ul class="cja-stones__row list-unstyled" role="list">
     {%- for block in section.blocks -%}
-      <li class="cja-stones__band{% if block.settings.wide %} is-wide{% endif %}" style="--band: {{ block.settings.colour }}; --words: {{ block.settings.words }}" {{ block.shopify_attributes }}>
+      <li {{ block.shopify_attributes }}>
         <a href="{{ block.settings.link | default: routes.all_products_collection_url }}">
           <span class="cja-stone{% if block.settings.image != blank %} cja-stone--photo{% endif %}" aria-hidden="true">
             {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 600 | image_tag: widths: '200, 400, 600', sizes: '270px', loading: 'lazy', alt: '' }}{%- else -%}{% render 'cj-stone-picture', name: block.settings.stone %}{%- endif -%}
@@ -85,24 +85,6 @@
           "type": "image_picker",
           "id": "image",
           "label": "Own picture instead"
-        },
-        {
-          "type": "color",
-          "id": "colour",
-          "label": "Band",
-          "default": "#DDD8D2"
-        },
-        {
-          "type": "color",
-          "id": "words",
-          "label": "Words",
-          "default": "#2A2320"
-        },
-        {
-          "type": "checkbox",
-          "id": "wide",
-          "label": "Wider band",
-          "default": false
         }
       ]
     }
