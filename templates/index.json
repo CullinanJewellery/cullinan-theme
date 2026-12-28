@@ -12,13 +12,6 @@
     "hero_image": {
       "type": "image-banner",
       "blocks": {
-        "xmas": {
-          "type": "text",
-          "settings": {
-            "text": "Весела Коледа",
-            "text_style": "caption-with-letter-spacing"
-          }
-        },
         "heading": {
           "type": "heading",
           "settings": {
@@ -29,14 +22,14 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "Ръчна изработка. Всяко бижу пристига в кутия.",
+            "text": "Изработени на ръка бижута, които няма да искате да свалите.",
             "text_style": "body"
           }
         },
         "buttons": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Изберете подарък",
+            "button_label_1": "Разгледайте колекцията",
             "button_link_1": "shopify://collections/all",
             "button_style_secondary_1": false,
             "button_label_2": "",
@@ -46,15 +39,15 @@
         }
       },
       "block_order": [
-        "xmas",
         "heading",
         "text",
         "buttons"
       ],
       "settings": {
         "show_review_rating": false,
-        "image": "shopify://shop_images/42eae47f184999839d84168f49f4c13f.jpg",
-        "image_mobile": "shopify://shop_images/4.jpg",
+        "image": "shopify://shop_images/hero-morska-zvezda-kompyutar.jpg",
+        "mobile_asset": "cj-hero-phone",
+        "dark_words_desktop": true,
         "video_url": "",
         "image_overlay_opacity": 0,
         "image_height": "large",
@@ -263,7 +256,7 @@
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "collection": "all",
+        "collection": "frontpage",
         "products_to_show": 8,
         "title": "Избрани бижута",
         "heading_size": "h1",
@@ -275,7 +268,7 @@
         "full_width": true,
         "show_view_all": true,
         "view_all_label": "Вижте всички",
-        "view_all_url": "",
+        "view_all_url": "/collections/all",
         "second_label": "",
         "second_url": "",
         "sort_newest": false,
@@ -293,20 +286,6 @@
         "padding_bottom": 64
       }
     },
-    "xmas_band": {
-      "type": "cj-gift-guide",
-      "settings": {
-        "content_side": "left",
-        "image": "shopify://shop_images/xmas-gift-band-boxes.jpg",
-        "image_mobile": "shopify://shop_images/xmas-gift-band-boxes-phone-square.jpg",
-        "phone_words": "below",
-        "eyebrow": "Коледа",
-        "heading": "Подарък, който остава",
-        "text": "<p>По желание гравираме име, дата или кратко послание.</p>",
-        "button_label": "Разгледайте бижутата",
-        "button_link": "/collections/all"
-      }
-    },
     "category_mosaic": {
       "type": "category-mosaic",
       "blocks": {
@@ -315,11 +294,11 @@
           "settings": {
             "size": "tall",
             "image": "shopify://shop_images/home-tile-rings.jpg",
-            "desktop_position": 1,
             "label": "Пръстени",
             "subline": "За всеки ден и за специалния повод.",
             "link": "/collections/пръстени",
-            "phone_button": "Вижте пръстените"
+            "phone_button": "Вижте пръстените",
+            "desktop_position": 1
           }
         },
         "t2": {
@@ -328,11 +307,11 @@
             "size": "standard",
             "image": "shopify://shop_images/home-tile-earrings_3305754a-7451-40b7-bccf-763e4c790344.jpg",
             "image_phone": "shopify://shop_images/home-tile-earrings-phone_99fbe1ec-bac4-4ad5-906a-0e5a03381d11.jpg",
-            "desktop_position": 6,
             "label": "Обеци",
             "subline": "Нежен блясък до лицето, от сутрин до вечер.",
             "link": "/collections/обеци",
-            "phone_button": "Вижте обеците"
+            "phone_button": "Вижте обеците",
+            "desktop_position": 6
           }
         },
         "t3": {
@@ -341,11 +320,11 @@
             "size": "standard",
             "image": "shopify://shop_images/home-tile-pendants_1e2d17b8-4a07-45af-9e5c-a368800d6cff.jpg",
             "image_phone": "shopify://shop_images/home-tile-pendants-phone_dbde08d2-50cf-4593-90cf-f58ac4083cb4.jpg",
-            "desktop_position": 3,
             "label": "Висулки",
             "subline": "Малки бижута с голямо значение.",
             "link": "/collections/висулки",
-            "phone_button": "Вижте висулките"
+            "phone_button": "Вижте висулките",
+            "desktop_position": 3
           }
         },
         "t9": {
@@ -354,11 +333,11 @@
             "size": "tall",
             "image": "shopify://shop_images/home-tile-accessories_72246641-3afc-47e4-9f09-dd5d742ab3a2.jpg",
             "image_phone": "shopify://shop_images/home-tile-accessories-phone_63d6f927-2087-47e1-bbdc-38b71d2b6791.jpg",
-            "desktop_position": 4,
             "label": "Аксесоари",
             "subline": "",
             "link": "/collections/аксесоари",
-            "phone_button": "Вижте аксесоарите"
+            "phone_button": "Вижте аксесоарите",
+            "desktop_position": 4
           }
         },
         "t4": {
@@ -367,11 +346,11 @@
             "size": "standard",
             "image": "shopify://shop_images/home-tile-bracelets_265fde56-0954-45f5-b813-271ddaae3c58.jpg",
             "image_phone": "shopify://shop_images/home-tile-bracelets-phone_e727d827-cf7d-4018-9828-3a495c60f598.jpg",
-            "desktop_position": 5,
             "label": "Гривни",
             "subline": "Деликатни гривни за всеки ден.",
             "link": "/collections/гривни",
-            "phone_button": "Вижте гривните"
+            "phone_button": "Вижте гривните",
+            "desktop_position": 5
           }
         },
         "t6": {
@@ -380,11 +359,11 @@
             "size": "standard",
             "image": "shopify://shop_images/home-tile-sets_10ae7d8c-507c-4234-8784-9f90c77adcc0.jpg",
             "image_phone": "shopify://shop_images/home-tile-sets-phone_5b07c4bc-9b31-4adb-9d97-54840338c8af.jpg",
-            "desktop_position": 2,
             "label": "Комплекти",
             "subline": "Бижута, създадени да се носят заедно.",
             "link": "/collections/комплекти",
-            "phone_button": "Вижте комплектите"
+            "phone_button": "Вижте комплектите",
+            "desktop_position": 2
           }
         }
       },
@@ -1083,7 +1062,6 @@
     "hero_facts",
     "image_marquee",
     "featured_collection",
-    "xmas_band",
     "your_choice",
     "gifts_duo",
     "category_mosaic",
@@ -1105,5 +1083,4 @@
   ]
 }
 
- 
  

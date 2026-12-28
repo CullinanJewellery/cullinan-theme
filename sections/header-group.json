@@ -14,20 +14,6 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "blocks": {
-        "xmas-date": {
-          "type": "announcement",
-          "settings": {
-            "text": "Поръчки за Коледа до 7 декември",
-            "link": ""
-          }
-        },
-        "xmas-box": {
-          "type": "announcement",
-          "settings": {
-            "text": "Всяко бижу пристига в кутия",
-            "link": ""
-          }
-        },
         "announcement-bar-3": {
           "type": "announcement",
           "settings": {
@@ -44,8 +30,6 @@
         }
       },
       "block_order": [
-        "xmas-date",
-        "xmas-box",
         "announcement-bar-3",
         "announcement-bar-5"
       ],
@@ -158,6 +142,7 @@
         "logo_position": "middle-center",
         "mobile_logo_position": "center",
         "menu": "main-menu",
+        "menu_boxes_season": "main",
         "menu_type_desktop": "mega",
         "sticky_header_type": "always",
         "show_line_separator": true,
@@ -176,5 +161,3 @@
     "header"
   ]
 }
-
- 
