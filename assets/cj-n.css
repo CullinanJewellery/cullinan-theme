@@ -70,6 +70,7 @@ html.cjn body #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: 1 / -1
   html.cjn body .product .cj-metal__colour { width: auto; }
   html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 25rem; }
   html.cjn body .product :is(.product-form__input, .product-form__submit, .product-form__buttons, .cj-stones, .cj-stone-tiles, .product-trust, .cj-free-delivery) { max-width: none; }
+  html.cjn body .product .product-form__input--pill label { margin-inline-end: 0; }
   html.cjn body .product .product-form__submit { flex: 1 1 100%; }
 }
 @media screen and (min-width: 1400px) {
