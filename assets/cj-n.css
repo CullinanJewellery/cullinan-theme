@@ -5,8 +5,8 @@
 
 /* ---- collection: the top, words at the left and the home page's photo at the right ---- */
 @media screen and (min-width: 750px) {
-  html.cjn body .collection-hero.cjn-hero { display: grid; grid-template-columns: 1fr 44vw; align-items: center; min-height: 25vw; padding: 0; background: linear-gradient(180deg, #f1e6df, #e6d5cb); }
-  html.cjn body .cjn-hero .cjn-hero__photo { grid-column: 2; grid-row: 1; width: 100%; height: 100%; max-height: 27vw; object-fit: cover; }
+  html.cjn body .collection-hero.cjn-hero { position: relative; display: grid; grid-template-columns: 1fr 44vw; align-items: center; min-height: 25vw; padding: 0; background: linear-gradient(180deg, #f1e6df, #e6d5cb); }
+  html.cjn body .cjn-hero .cjn-hero__photo { position: absolute; inset: 0 0 0 auto; width: 44vw; height: 100%; object-fit: cover; }
   html.cjn body .cjn-hero .collection-hero__inner { grid-column: 1; grid-row: 1; width: 100%; max-width: none; margin: 0; padding: 3rem 4vw 3rem 10.2vw; }
   html.cjn body .cjn-hero .collection-hero__title { font-size: max(3.2rem, 3.1vw); line-height: 1.1; text-align: left; }
 }
@@ -42,7 +42,7 @@ html.cjn body #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: 1 / -1
 .cjn-worn a::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(24 14 9 / 0.6)); }
 .cjn-worn__words { position: absolute; z-index: 1; right: 2.4rem; bottom: 2.2rem; left: 2.4rem; display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; }
 .cjn-worn__words b { font: 500 2.6rem / 1.2 var(--font-heading-family); }
-.cjn-worn__words span { font-size: 1.4rem; text-decoration: underline; text-underline-offset: 0.5rem; }
+.cjn-worn__words span { flex: none; font-size: 1.4rem; text-decoration: underline; text-underline-offset: 0.5rem; }
 .cjn-worn a:focus-visible { outline: 0.2rem solid rgb(var(--color-foreground)); outline-offset: 0.3rem; }
 @media (min-width: 750px) { .cjn-worn img { position: absolute; inset: 0; } }
 @media (max-width: 749px) { .cjn-worn img { aspect-ratio: 1; } .cjn-worn__words { right: 1.6rem; bottom: 1.4rem; left: 1.6rem; } }
@@ -77,10 +77,14 @@ html.cjn body #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: 1 / -1
   html.cjn body .product .cj-stones .cj-stone-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 19rem; }
 }
+@media screen and (max-width: 749px) {
+  html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 24rem; }
+  .cjn-worn .cjn-worn__words b { font-size: 2.1rem; }
+}
 html.cjn body .cj-free-delivery { margin-top: 1.6rem; }
 
 /* ---- product: the atelier ---- */
-.cjn-story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #f5f3ef; color: #2a1e1a; }
+.cjn-story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; background: #f5f3ef; color: #2a1e1a; }
 .cjn-story__photo img { display: block; width: 100%; height: 34vw; object-fit: cover; }
 .cjn-story__words { padding: 3rem 7vw; }
 .cjn-story__words h2 { margin: 0; color: inherit; font: 500 max(2.8rem, 2.4vw) / 1.2 var(--font-heading-family); }
