@@ -188,7 +188,7 @@ html.cja footer.footer :is(a, p, h2, h3, li, small, label, input, span, time, bu
 html.cja footer.footer .list-social__link { color: rgb(var(--cja-ink)) !important; }
 html.cja footer.footer .cj-footer-brand__mark { filter: brightness(0) invert(1); }
 
-@media screen and (min-width: 990px) and (max-width: 1199px) { .cja-section .cja-trust { gap: 1.6rem 1.4rem; font-size: 1.45rem; } .cja-trust li { gap: 0.8rem; } }
+@media screen and (min-width: 990px) and (max-width: 1199px) { html.cja .cja-stage__heading { font-size: 7.8vw; } .cja-section .cja-trust { gap: 1.6rem 1.4rem; font-size: 1.45rem; } .cja-trust li { gap: 0.8rem; } }
 @media screen and (max-width: 989px) {
   .cja-stage__ground { --h: 56rem; --s: 52rem; }
   .cja-stage__ring { top: 3rem; left: 60%; }
