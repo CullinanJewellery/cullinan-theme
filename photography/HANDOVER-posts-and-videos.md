@@ -14,7 +14,7 @@ idea, I make the best version of it. The piece is always exactly ours.
 
 **Nothing new is scheduled. The owner said „don't scheduled nothing“: wait for a clear yes for each post.**
 
-Already scheduled earlier (Instagram, 20:00; written from notes, **not looked at again on 28 Dec**):
+Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec, 18:00: all eight are there):
 
 | Day | Post |
 |---|---|
@@ -28,8 +28,7 @@ Already scheduled earlier (Instagram, 20:00; written from notes, **not looked at
 | 4 Jan | Вечност 4, комплект |
 | from 5 Jan | **nothing planned** |
 
-- To check: the Козирог post of 27 Dec, 20:00. Did it go out, and did the owner share it to Facebook from the phone (one „Crossposted“ row)?
-  If not, offer to publish that day's Facebook draft.
+- The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
   The nine separate Facebook posts are drafts.
 - Copies of the angel post on Threads and Pinterest are parked on 22 Jan 2027; the owner decides.
