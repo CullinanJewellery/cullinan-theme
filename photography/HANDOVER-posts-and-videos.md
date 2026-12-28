@@ -26,7 +26,8 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 | 2 Jan | Послание |
 | 3 Jan | Колибри |
 | 4 Jan | Вечност 4, комплект |
-| from 5 Jan | **nothing planned** |
+| 5 Jan | Перла, ring on the glove (scheduled 28 Dec with the owner's yes) |
+| from 6 Jan | **nothing planned** |
 
 - The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
@@ -36,12 +37,13 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 - Do not publish the leftover Вечност drafts.
 - Addresses: https://business.facebook.com/latest/posts/scheduled_posts?asset_id=1028916373642626&business_id=971376225316018
   (also `draft_posts`, `published_posts` in place of `scheduled_posts`). In the owner's Chrome, always in a new tab.
+- To add a picture from Chrome: ask for the social pictures folder first (`request_directory`), or the upload is refused; choose Instagram only,
+  type the text, close the hashtag list, then the date; answer „Maybe later“ to the paid boost.
 
 **Waiting for the owner's opinion** (folders „… (чака одобрение)“ in `Pictures/PicturesForWebFaceInstagram/pictures for instagram and facebook/`):
 
 | Piece | State |
 |---|---|
-| Pearl flower ring on the satin glove | **good (owner, 28 Dec: „the only photo that is good“)**; text and date not approved yet |
 | Капка earrings | two versions sent: silk (my recommendation) and dark stone |
 | Луна set | ring approved, colours for the rest agreed; the final four and the text not confirmed |
 | Искра ring, four stones | liked very much, text edited by the owner; not scheduled |
@@ -51,7 +53,6 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 | Листопад | to be made again, in a style of its own, with the **standing** ring |
 
 Texts not yet approved:
-- Перла on the glove, proposed for 5 Jan, 20:00: „Някои пръстени не се крият под ръкавицата. / Ти с какво би го носила? / Пръстен „Перла“. Ръчна изработка.“
 - Луна: „Луната не бърза. Идва всяка вечер. / Кое би сложила първо? / Комплект „Луна“. Ръчна изработка.“
 - Капка: „Една капка е достатъчна. / Ти би ли я носила всеки ден? / Висулка „Капка“. Ръчна изработка.“
 
@@ -91,9 +92,9 @@ rose water, silk, dark stone (Капка), lacquer with a crystal bottle (Зор
 
 ## 6. Next steps
 
-1. Get the owner's yes for the text and date of the glove picture. Зора, Цвят (evening) and the Капка video are rejected (28 Dec):
+1. Зора, Цвят (evening) and the Капка video are rejected (28 Dec):
    do not show them again and **make no new Капка video** („i don't want a new one“).
-2. With their yes, propose dates **from 5 January**, one a day at 20:00, one set a week, and show the texts before scheduling.
+2. With their yes, propose dates **from 6 January**, one a day at 20:00, one set a week, and show the texts before scheduling.
 3. Make Листопад again.
 4. New pieces not used yet: Вихър, Съзвездие, Корона, Лазур, Ехо, Грация, the flower ring with two stones.
 
