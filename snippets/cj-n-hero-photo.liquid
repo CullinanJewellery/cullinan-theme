@@ -1,0 +1,48 @@
+{%- comment -%}
+  The photo at the top of a collection (test theme, 2026-12-28): the same photo the home page shows for that kind, so
+  the two pages belong together. By words in the collection's handle; a collection with none of them prints nothing and
+  keeps its plain heading. A collection that has its own picture in Shopify admin keeps that one (the banner decides).
+  Accepts: handle
+{%- endcomment -%}
+{%- liquid
+  assign n_file = ''
+  assign n_at = '50% 50%'
+  if handle contains 'подаръци-за-нея'
+    assign n_asset = 'cj-gift-her.jpg'
+  elsif handle contains 'подаръци-за-него'
+    assign n_asset = 'cj-gift-him.jpg'
+  elsif handle contains 'сребро' or handle contains 'сребърни'
+    assign n_file = 'home-silver-band.jpg'
+    assign n_at = '86% 50%'
+  elsif handle contains 'пръстен'
+    assign n_file = 'home-tile-rings.jpg'
+    assign n_at = '50% 42%'
+  elsif handle contains 'червен-конец' or handle contains 'гривн'
+    assign n_file = 'home-tile-bracelets_265fde56-0954-45f5-b813-271ddaae3c58.jpg'
+  elsif handle contains 'обеци'
+    assign n_file = 'home-tile-earrings_3305754a-7451-40b7-bccf-763e4c790344.jpg'
+  elsif handle contains 'висулк'
+    assign n_file = 'home-tile-pendants_1e2d17b8-4a07-45af-9e5c-a368800d6cff.jpg'
+  elsif handle contains 'комплект'
+    assign n_file = 'home-tile-sets_10ae7d8c-507c-4234-8784-9f90c77adcc0.jpg'
+  elsif handle contains 'аксесоари'
+    assign n_file = 'home-tile-accessories_72246641-3afc-47e4-9f09-dd5d742ab3a2.jpg'
+  elsif handle contains 'вяра' or handle contains 'кръстове' or handle contains 'богородици'
+    assign n_file = 'home-faith-band.jpg'
+    assign n_at = '32% 50%'
+  elsif handle == 'all'
+    assign n_file = 'hero-morska-zvezda-kompyutar.jpg'
+    assign n_at = '78% 40%'
+  endif
+  if n_file != ''
+    assign n_image = images[n_file]
+  endif
+  capture n_style
+    echo 'object-position: ' | append: n_at
+  endcapture
+-%}
+{%- if n_image != blank -%}
+  {{ n_image | image_url: width: 2000 | image_tag: class: 'cjn-hero__photo', widths: '600, 900, 1400, 2000', sizes: '(min-width: 750px) 44vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: '', style: n_style }}
+{%- elsif n_asset != blank -%}
+  <img class="cjn-hero__photo" src="{{ n_asset | asset_url }}" width="1600" height="2000" fetchpriority="high" alt="">
+{%- endif -%}

@@ -1,0 +1,83 @@
+/* New design of the collection page and the product page (test theme only, 2026-12-28). The owner kept their own home
+   page ("i like mine better") and allowed a try on the other pages, so these two take the home page's letters, colours
+   and photos and change the arrangement. Loaded on those two templates only (layout/theme.liquid, class cjn on <html>).
+   Large parts are sized in % of the screen (vw), as the owner asked. Way back: docs/changelog.md, 2026-12-28. */
+
+/* ---- collection: the top, words at the left and the home page's photo at the right ---- */
+@media screen and (min-width: 750px) {
+  html.cjn body .collection-hero.cjn-hero { display: grid; grid-template-columns: 1fr 44vw; align-items: center; min-height: 25vw; padding: 0; background: linear-gradient(180deg, #f1e6df, #e6d5cb); }
+  html.cjn body .cjn-hero .cjn-hero__photo { grid-column: 2; grid-row: 1; width: 100%; height: 100%; max-height: 27vw; object-fit: cover; }
+  html.cjn body .cjn-hero .collection-hero__inner { grid-column: 1; grid-row: 1; width: 100%; max-width: none; margin: 0; padding: 3rem 4vw 3rem 10.2vw; }
+  html.cjn body .cjn-hero .collection-hero__title { font-size: max(3.2rem, 3.1vw); line-height: 1.1; text-align: left; }
+}
+@media screen and (max-width: 749px) {
+  html.cjn body .collection-hero.cjn-hero { padding-top: 0; background: #f1e6df; }
+  html.cjn body .cjn-hero .cjn-hero__photo { display: block; width: 100%; height: 56vw; object-fit: cover; }
+  html.cjn body .cjn-hero .collection-hero__inner { padding-top: 2rem; }
+}
+
+/* ---- collection: a light bar, four pieces in a row, more air ---- */
+@media screen and (min-width: 750px) {
+  html.cjn body .cj-pills { margin-block: 2.4rem; }
+  html.cjn body .cj-filter-bar { min-height: 5.2rem; padding-inline: calc(3vw - 3rem); border-color: rgb(var(--color-foreground) / 0.16); }
+  html.cjn body .cj-filter-bar :is(.cj-filter-bar__toggle, .cj-sort__toggle) { font-weight: 500; }
+  html.cjn body .facets-vertical .product-grid-container { padding: 2.4rem 3vw 0; border-left-color: rgb(var(--color-foreground) / 0.16); }
+  html.cjn body .facets-vertical.cj-filters-hidden .product-grid-container { border-left-color: transparent; }
+}
+html.cjn body #product-grid:not(.cj-sets-grid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 2.6rem 1rem; }
+html.cjn body #product-grid:not(.cj-sets-grid) > * { width: auto; max-width: none; }
+html.cjn body #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: 1 / -1; }
+@media screen and (min-width: 750px) {
+  html.cjn body #product-grid:not(.cj-sets-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw 1.4vw; }
+  html.cjn body #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: span 2; grid-row: span 2; }
+}
+@media screen and (min-width: 1100px) {
+  html.cjn body .cj-filters-hidden #product-grid:not(.cj-sets-grid) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html.cjn body .cj-filters-hidden #product-grid:not(.cj-sets-grid) > .cjn-worn { grid-column: 3 / span 2; }
+}
+.cjn-worn { list-style: none; }
+.cjn-worn a { position: relative; display: block; height: 100%; min-height: 100%; overflow: hidden; color: #fff; text-decoration: none; }
+.cjn-worn img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.cjn-worn a::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(24 14 9 / 0.6)); }
+.cjn-worn__words { position: absolute; z-index: 1; right: 2.4rem; bottom: 2.2rem; left: 2.4rem; display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; }
+.cjn-worn__words b { font: 500 2.6rem / 1.2 var(--font-heading-family); }
+.cjn-worn__words span { font-size: 1.4rem; text-decoration: underline; text-underline-offset: 0.5rem; }
+.cjn-worn a:focus-visible { outline: 0.2rem solid rgb(var(--color-foreground)); outline-offset: 0.3rem; }
+@media (min-width: 750px) { .cjn-worn img { position: absolute; inset: 0; } }
+@media (max-width: 749px) { .cjn-worn img { aspect-ratio: 1; } .cjn-worn__words { right: 1.6rem; bottom: 1.4rem; left: 1.6rem; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .cjn-worn a:hover img { transform: scale(1.03); } }
+
+/* ---- product: photos from the left edge, one very large, the rest in twos ---- */
+@media screen and (min-width: 990px) {
+  html.cjn body product-info > product-component > .page-width, html.cjn body product-info .page-width:has(> .product) { max-width: none; padding-inline: 0; }
+  html.cjn body product-info > section, html.cjn body product-info > div { padding-top: 0; }
+  html.cjn body .product.product--large:not(.product--no-media) { flex-wrap: nowrap; column-gap: 0; }
+  html.cjn body .product.product--large:not(.product--no-media) .product__media-wrapper { width: 59vw; max-width: 59vw; }
+  html.cjn body .product.product--large:not(.product--no-media) .product__info-wrapper { width: auto; max-width: none; flex: 1 1 0; min-width: 0; padding: 3.2rem 5vw 0 4vw; }
+  html.cjn body .product--columns .product__media-list .product__media-item:first-child:not(:only-child) { width: 100%; max-width: 100%; }
+  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.media-type-image { --ratio-percent: 82%; }
+  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.constrain-height.media-type-image .media { padding-top: 82%; }
+  html.cjn body .product .product__media-item:first-child:not(:only-child) .product-media-container.cj-photo-square .product__media > img { scale: 1; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) { width: 100%; max-width: 100%; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .product-media-container.constrain-height.media-type-image .media { padding-top: 82%; }
+  html.cjn body .product .product__media-item:last-child:nth-child(even) .cj-material { aspect-ratio: 100 / 60; }
+
+  /* gold: the colour and the carat side by side; stone: a lower list that scrolls, so the button comes sooner */
+  html.cjn body .product .cj-metal .cj-stones__panel:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  html.cjn body .product .cj-metal .cj-metal__box { margin: 0; }
+  html.cjn body .product .product-form__input--stone .cj-stones__scroll { max-height: 27rem; }
+}
+html.cjn body .cj-free-delivery { margin-top: 1.6rem; }
+
+/* ---- product: the atelier ---- */
+.cjn-story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #f5f3ef; color: #2a1e1a; }
+.cjn-story__photo img { display: block; width: 100%; height: 34vw; object-fit: cover; }
+.cjn-story__words { padding: 3rem 7vw; }
+.cjn-story__words h2 { margin: 0; color: inherit; font: 500 max(2.8rem, 2.4vw) / 1.2 var(--font-heading-family); }
+.cjn-story__words p { max-width: 48rem; margin: 1.6rem 0 2.2rem; font-size: 1.6rem; line-height: 1.6; }
+.cjn-story__words a { color: inherit; font-size: 1.5rem; font-weight: 500; text-underline-offset: 0.6rem; }
+@media screen and (max-width: 749px) {
+  .cjn-story { grid-template-columns: minmax(0, 1fr); }
+  .cjn-story__photo img { height: 78vw; }
+  .cjn-story__words { padding: 2.8rem 2rem 3.6rem; }
+}

@@ -1,0 +1,28 @@
+{%- comment -%}
+  One large photo of a piece as it is worn, among the pieces of a collection (test theme, 2026-12-28). The first of the
+  first twelve pieces that has a worn photo („noseno“ in the file name); none has one: nothing is printed.
+  Accepts: products
+{%- endcomment -%}
+{%- liquid
+  assign n_photo = null
+  for p in products limit: 12
+    for m in p.media
+      if m.media_type == 'image' and m.preview_image.src contains 'noseno'
+        assign n_photo = m.preview_image
+        assign n_piece = p
+        break
+      endif
+    endfor
+    if n_photo != null
+      break
+    endif
+  endfor
+-%}
+{%- if n_photo != null -%}
+  <li class="grid__item cjn-worn">
+    <a href="{{ n_piece.url }}">
+      {{ n_photo | image_url: width: 1600 | image_tag: widths: '500, 800, 1200, 1600', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', alt: '' }}
+      <span class="cjn-worn__words"><b>{{ n_piece.title | escape }}</b><span>{{ 'cullinan.ui.see_the_piece' | t }}</span></span>
+    </a>
+  </li>
+{%- endif -%}
