@@ -9,35 +9,31 @@
  */
 {
   "sections": {
-    "a_stage": {
-      "type": "cj-a-stage",
+    "a_hero": {
+      "type": "cj-a-hero",
       "blocks": {
         "b1": {
           "type": "line",
           "settings": {
-            "icon": "certificate",
-            "text": "Сертификат за всяко бижу"
+            "text": "Доставка с Еконт за 3–5 работни дни"
           }
         },
         "b2": {
           "type": "line",
           "settings": {
-            "icon": "magnifier",
             "text": "Преглед и тест, преди да платите"
           }
         },
         "b3": {
           "type": "line",
           "settings": {
-            "icon": "calendar-14",
             "text": "14 дни за връщане и замяна"
           }
         },
         "b4": {
           "type": "line",
           "settings": {
-            "icon": "delivery-van",
-            "text": "Доставка с Еконт"
+            "text": "Сертификат за всяко бижу"
           }
         }
       },
@@ -48,10 +44,11 @@
         "b4"
       ],
       "settings": {
-        "product": "пръстен-с-камъче",
-        "heading": "Кой цвят\nе вашият?",
-        "text": "Докоснете камък и вижте как се променя пръстенът. Изработваме го на ръка, във вашия размер.",
-        "button_label": "Купете пръстена"
+        "heading": "Злато, изработено на ръка",
+        "text": "От нашето ателие във Велико Търново, от 1991 година",
+        "button_label": "Разгледайте бижутата",
+        "link": "/collections/all",
+        "product": "luna-visulka"
       }
     },
     "a_kinds": {
@@ -62,9 +59,7 @@
           "settings": {
             "label": "Пръстени",
             "product": "gratsiya",
-            "link": "/collections/пръстени",
-            "size": 130,
-            "drop": 17
+            "link": "/collections/пръстени"
           }
         },
         "b2": {
@@ -72,9 +67,7 @@
           "settings": {
             "label": "Обеци",
             "product": "tsvyat-obetsi",
-            "link": "/collections/обеци",
-            "size": 115,
-            "drop": 21
+            "link": "/collections/обеци"
           }
         },
         "b3": {
@@ -82,9 +75,7 @@
           "settings": {
             "label": "Висулки",
             "product": "kolibri-visulka",
-            "link": "/collections/висулки",
-            "size": 130,
-            "drop": 23
+            "link": "/collections/висулки"
           }
         },
         "b4": {
@@ -92,9 +83,7 @@
           "settings": {
             "label": "Гривни",
             "product": "dantela-grivna",
-            "link": "/collections/гривни",
-            "size": 135,
-            "drop": 45
+            "link": "/collections/гривни"
           }
         },
         "b5": {
@@ -102,9 +91,7 @@
           "settings": {
             "label": "Комплекти",
             "product": "luna-obetsi",
-            "link": "/collections/комплекти",
-            "size": 125,
-            "drop": 27
+            "link": "/collections/комплекти"
           }
         },
         "b6": {
@@ -112,9 +99,7 @@
           "settings": {
             "label": "Аксесоари",
             "product": "roza-broshka",
-            "link": "/collections/аксесоари",
-            "size": 125,
-            "drop": 15
+            "link": "/collections/аксесоари"
           }
         }
       },
@@ -130,19 +115,59 @@
         "label": "Видове бижута"
       }
     },
+    "a_duo": {
+      "type": "cj-a-duo",
+      "blocks": {
+        "b1": {
+          "type": "piece",
+          "settings": {
+            "product": "dantela-grivna",
+            "file": "cj-h-dantela",
+            "text": "Гривна, 14К злато,"
+          }
+        },
+        "b2": {
+          "type": "piece",
+          "settings": {
+            "product": "magnoliya-obetsi",
+            "file": "cj-h-magnoliya",
+            "text": "Обеци, 14К злато,"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "link_label": "Вижте бижуто"
+      }
+    },
     "a_picked": {
       "type": "cj-a-picked",
       "settings": {
         "heading": "Избрани бижута",
         "link_label": "Вижте всички",
         "link": "/collections/all",
-        "big": "zhar-visulka",
         "products": [
-          "korona-prasten",
-          "magnoliya-obetsi",
+          "vetrilo-visulka",
           "arabeska",
-          "lazur-prasten"
+          "korona-prasten",
+          "lazur-prasten",
+          "orbita-obetsi",
+          "zora-prasten",
+          "zhar-visulka",
+          "gratsiya"
         ]
+      }
+    },
+    "a_stage": {
+      "type": "cj-a-stage",
+      "settings": {
+        "product": "пръстен-с-камъче",
+        "heading": "Кой цвят е вашият?",
+        "text": "Един пръстен, шест камъка и три цвята злато. Изработваме го на ръка, във вашия размер.",
+        "button_label": "Купете пръстена"
       }
     },
     "a_stones": {
@@ -154,10 +179,7 @@
             "name": "Диамант",
             "meaning": "Вечна любов",
             "link": "/collections/диаманти",
-            "stone": "бял",
-            "colour": "#DDD8D2",
-            "words": "#2A2320",
-            "wide": false
+            "stone": "бял"
           }
         },
         "sapphire": {
@@ -166,10 +188,7 @@
             "name": "Сапфир",
             "meaning": "Мъдрост и вярност",
             "link": "/collections/сапфири",
-            "stone": "син",
-            "colour": "#1C3870",
-            "words": "#FFFFFF",
-            "wide": false
+            "stone": "син"
           }
         },
         "ruby": {
@@ -178,10 +197,7 @@
             "name": "Рубин",
             "meaning": "Страст и любов",
             "link": "/collections/рубини",
-            "stone": "червен",
-            "colour": "#86152D",
-            "words": "#FFFFFF",
-            "wide": true
+            "stone": "червен"
           }
         },
         "emerald": {
@@ -190,10 +206,7 @@
             "name": "Изумруд",
             "meaning": "Надежда",
             "link": "/collections/изумруди",
-            "stone": "зелен",
-            "colour": "#1A5440",
-            "words": "#FFFFFF",
-            "wide": false
+            "stone": "зелен"
           }
         },
         "pearl": {
@@ -203,9 +216,6 @@
             "meaning": "Чистота и нежност",
             "link": "/collections/перли",
             "stone": "бял",
-            "colour": "#EBDCD3",
-            "words": "#2A2320",
-            "wide": false,
             "image": "shopify://shop_images/ChatGPT_Image_Sep_29_2026_07_44_05_PM.png"
           }
         },
@@ -215,10 +225,7 @@
             "name": "Цирконий",
             "meaning": "Яснота и блясък",
             "link": "/collections/циркони",
-            "stone": "бял",
-            "colour": "#C7CED6",
-            "words": "#2A2320",
-            "wide": false
+            "stone": "бял"
           }
         }
       },
@@ -235,48 +242,15 @@
       }
     },
     "a_make": {
-      "type": "cj-a-make",
+      "type": "cj-a-split",
       "settings": {
         "heading": "Създайте своето бижу",
-        "text": "Изберете четири неща. Останалото е работа на ателието.",
-        "label_1": "Модел",
-        "text_1": "Пръстен, обеци, висулка",
-        "label_4": "Гравиране",
-        "text_4": "Име, дата или послание, 12 €",
-        "button_label": "Започнете"
+        "text": "Изберете модел, камък и злато, а ако желаете, и гравиране. Останалото е работа на ателието.",
+        "button_label": "Започнете",
+        "link": "/collections/all?view=configurator",
+        "file": "cj-about-stones",
+        "photo_right": true
       }
-    },
-    "a_worn": {
-      "type": "cj-a-worn",
-      "blocks": {
-        "b1": {
-          "type": "piece",
-          "settings": {
-            "product": "zhar-obetsi",
-            "file": "cj-a-worn-zhar"
-          }
-        },
-        "b2": {
-          "type": "piece",
-          "settings": {
-            "product": "luna-visulka",
-            "file": "cj-a-worn-luna"
-          }
-        },
-        "b3": {
-          "type": "piece",
-          "settings": {
-            "product": "vechnost-prasten",
-            "file": "cj-a-worn-vechnost"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3"
-      ],
-      "settings": {}
     },
     "a_worlds": {
       "type": "cj-a-row",
@@ -335,55 +309,19 @@
         "b5"
       ],
       "settings": {
-        "heading": "Още колекции",
+        "heading": "Колекции",
         "shape": "tall"
       }
     },
     "a_steps": {
-      "type": "cj-a-row",
-      "blocks": {
-        "b1": {
-          "type": "item",
-          "settings": {
-            "name": "Наш собствен дизайн",
-            "text": "Създаваме 3D модела в ателието във Велико Търново.",
-            "image": "shopify://shop_images/kak-se-razhda-01-3d-model.jpg"
-          }
-        },
-        "b2": {
-          "type": "item",
-          "settings": {
-            "name": "От модела към формата",
-            "text": "Отпечатваме го и проверяваме пропорциите.",
-            "image": "shopify://shop_images/kak-se-razhda-02-3d-print.jpg"
-          }
-        },
-        "b3": {
-          "type": "item",
-          "settings": {
-            "name": "Завършено на ръка",
-            "text": "Занаят и внимание от 1991 година.",
-            "image": "shopify://shop_images/kak-se-razhda-03-finishing.jpg"
-          }
-        },
-        "b4": {
-          "type": "item",
-          "settings": {
-            "name": "Готово за носене",
-            "text": "От нашето ателие до вас.",
-            "image": "shopify://shop_images/kak-se-razhda-04-polish.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ],
+      "type": "cj-a-split",
       "settings": {
-        "heading": "Как се ражда едно бижу",
-        "shape": "square"
+        "heading": "Направено в нашето ателие",
+        "text": "Всяко бижу започва като наш собствен 3D модел и се завършва на ръка във Велико Търново. Така работим от 1991 година.",
+        "button_label": "За нас",
+        "link": "/pages/за-нас",
+        "image": "shopify://shop_images/kak-se-razhda-03-finishing.jpg",
+        "photo_right": false
       }
     },
     "review_cards": {
@@ -441,12 +379,13 @@
     }
   },
   "order": [
-    "a_stage",
+    "a_hero",
     "a_kinds",
+    "a_duo",
     "a_picked",
+    "a_stage",
     "a_stones",
     "a_make",
-    "a_worn",
     "a_worlds",
     "a_steps",
     "review_cards"
