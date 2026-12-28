@@ -32,19 +32,18 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 | 8 Jan | Луна 2, pendant (7) |
 | 9 Jan | Луна 3, earrings (8) |
 | 10 Jan | Луна 4, the set (9) |
-| from 11 Jan | **nothing scheduled**; the proposed order for 2 to 20 January is below the table |
+| from 11 Jan | **nothing scheduled**; the chosen order for 2 to 19 January is below the table |
 
 - The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
   The nine separate Facebook posts are drafts.
-- **Proposed page order (28 Dec), wait for the clear yes.** Like the big brands (seen live: Tiffany, Cartier, Van Cleef, Pomellato, Ole Lynggaard,
-  Messika, Mejuri: one colour family for weeks, jewellery alone mixed with jewellery on a person, almost no text or logo): every third post is a
-  person wearing it, so the people make a straight column every day. Owner's rule: all pieces of one set in the same metal; single pieces in
-  other metals and stone colours. 20:00, Instagram only. (y) yellow, (w) white, (r) rose gold first, the other metals after it in the swipe;
-  * = already scheduled on another day, must be moved:
-  2 Jan Вечност 4*, 3 Заедно (r), 4 Листопад set (w), 5 earrings (w), 6 Послание*, 7 Листопад ring (w), 8 pendant (w), 9 Луна pendant*,
-  10 Искра in four stones (green first; crop to 4:5), 11 Луна set*, 12 Луна earrings*, 13 Луна ring*, 14 Магнолия*, 15 Перла*,
-  16 Слънчоглед bracelet (y, silver second), 17 earrings, 18 Колибри*, 19 Слънчоглед ring, 20 pendant.
+- **Page order chosen by the owner (28 Dec: „the previous positioning was better, I hope it will be like that in the page“);** last yes for the
+  scheduling still to come. Like the big brands (seen live: Tiffany, Cartier, Van Cleef, Pomellato, Ole Lynggaard, Messika, Mejuri): jewellery left and
+  right, a person wearing it in the middle. Everything yellow gold first; only Заедно (single ring) starts in another metal: white gold recommended,
+  rose melts into the pink. The other metals follow in the swipe (Слънчоглед: silver second). 20:00, Instagram only; * = already scheduled on
+  another day, must be moved: 2 Jan Листопад pendant, 3 Заедно (white), 4 Листопад set, 5 earrings, 6 Послание*, 7 Листопад ring, 8 Вечност 4*,
+  9 Луна pendant*, 10 Магнолия*, 11 Луна set*, 12 earrings*, 13 ring*, 14 Слънчоглед pendant, 15 Перла*, 16 Слънчоглед bracelet, 17 earrings,
+  18 Колибри*, 19 Слънчоглед ring. Picture of it: `final-white.jpg` in „Как изглежда Instagram на телефон 2026-12-28“. Искра is not in this order.
 - Copies of the angel post on Threads and Pinterest are parked on 22 Jan 2027; the owner decides.
 - „насрочи Водолей“ from the owner means: Водолей on 20 Jan, Риби on 19 Feb.
 - Do not publish the leftover Вечност drafts.
