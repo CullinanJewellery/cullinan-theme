@@ -56,6 +56,9 @@ Already scheduled earlier (Instagram, 20:00; checked in Business Suite on 28 Dec
 - Not commented on: 3, 4, 5 (Капка).
 - **Слънчоглед set approved (28 Dec):** `Комплект Слънчоглед - слънце 2026-12-28 (чака одобрение)`; not scheduled yet. Листопад: the pendant alone made
   smaller and the pictures zoomed (owner: pieces look big because of the camera, never because they are big next to the box); waiting for the OK.
+- **Слънчоглед is also made in silver (owner, 28 Dec: they always make it in this colour):** its posts must show silver (with patina, dark grooves, like the shop photo)
+  and say so in the text. The owner also asked whether the blue wall suits the page: tests on dusty rose, with the silver pictures, are in the set folder,
+  `сребро и розов фон (проба)`; wait for the choice of wall, clean the shadow edges on rose, then schedule.
 - **Pictures in all three golds (owner, 28 Dec: „we didn't make them in different colors“):** the nine pictures of Листопад, Заедно and Слънчоглед
   exist in yellow, white and rose, folders `три цвята злато`. Proposed: one swipe post per picture (yellow, white, rose), 11 to 19 January.
   Nothing of this is scheduled; the owner stopped the scheduling to add the colours. The posts of 6 to 10 January are yellow only.
