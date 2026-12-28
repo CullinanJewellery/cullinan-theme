@@ -1,0 +1,71 @@
+{%- comment -%}
+  Home page A: one large worn photo and four pieces on quiet cards. The four are the shop's own product cards
+  (card-product), so the colour circles, the heart and the prices work as everywhere else.
+{%- endcomment -%}
+<div class="cja-picked cja-pad collection">
+  <div class="cja-head">
+    <h2 class="cja-h2">{{ section.settings.heading | escape }}</h2>
+    <a class="cja-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>
+  </div>
+  <div class="cja-picked__grid">
+    {%- assign cja_big = section.settings.big -%}
+    {%- if cja_big != blank -%}
+      <a class="cja-picked__big" href="{{ cja_big.url }}">
+        <img src="{{ 'cj-a-worn-zhar-visulka.jpg' | asset_url }}" width="1100" height="1100" loading="lazy" alt="">
+        <span class="cja-picked__tag"><b>{{ cja_big.title | escape }}</b><span>{% if cja_big.price_varies %}{{ 'cullinan.ui.from' | t }} {% endif %}{{ cja_big.price_min | money_without_trailing_zeros }}</span></span>
+      </a>
+    {%- endif -%}
+    <ul class="cja-picked__cards list-unstyled" role="list">
+      {%- for product in section.settings.products -%}
+        <li class="grid__item">
+          {%- assign cja_skip = true -%}{%- if forloop.first -%}{%- assign cja_skip = false -%}{%- endif -%}
+          {% render 'card-product', card_product: product, media_aspect_ratio: 'square', lazy_load: true, show_secondary_image: true, skip_styles: cja_skip, section_id: section.id, quick_add: 'none', product_view_context: 'collection' %}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "A: Selected pieces",
+  "tag": "section",
+  "class": "section cja-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Избрани бижута"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link words",
+      "default": "Вижте всички"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "product",
+      "id": "big",
+      "label": "Piece in the large photo",
+      "info": "The photo belongs to „Жар – висулка“."
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Four pieces",
+      "limit": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "A: Selected pieces"
+    }
+  ]
+}
+{% endschema %}

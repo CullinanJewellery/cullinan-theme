@@ -1,0 +1,201 @@
+{%- comment -%}
+  Home page A „Кой цвят е вашият?“ (test theme, 2026-12-28, the owner picked idea A).
+
+  Specification
+  - One ring, large, cut out of its own shop photos, on a coloured stage. Six stones and three golds beside it.
+  - A tap on a stone changes the ring AND the colour of the whole page (--cja-ground, --cja-ink on <html>: header,
+    stage, text, „Създайте своето бижу“, reviews, footer); a tap on a gold changes the ring only.
+  - Name, stone, gold, price and the button follow the choice; the button opens the product on exactly that variant,
+    where the customer picks the ring size. Prices come from the product, never typed.
+  - Pictures: assets/cj-a-iskra-<stone>-<gold>.webp (1300px) and …-760.webp, made from the product's own photos (all 18
+    share one outline). They belong to „Искра“, so another product needs its own set of pictures.
+  - Phones: headline, ring, stones and golds, price and button all inside the first screen.
+{%- endcomment -%}
+{%- liquid
+  assign cja_product = section.settings.product
+  assign cja_golds = 'zhalto:жълто злато:y,byalo:бяло злато:w,rozovo:розово злато:r' | split: ','
+  assign cja_stones = 'cherven:червен:red:#E3B6B1:75 15 30,zelen:зелен:green:#B7CBBB:18 53 42,sin:син:blue:#B7C5DB:20 38 74,rozov:розов:pink:#F0CDD3:91 32 52,byal:бял:white_2:#E6DACB:58 42 30,cheren:черен:black:#C9C3BE:27 25 24' | split: ','
+  assign cja_m = -1
+  assign cja_s = -1
+  for o in cja_product.options_with_values
+    assign o_down = o.name | downcase
+    if o_down contains 'материал' or o_down contains 'метал' or o_down contains 'material'
+      assign cja_m = o.position | minus: 1
+    elsif o_down contains 'камък'
+      assign cja_s = o.position | minus: 1
+    endif
+  endfor
+-%}
+<cj-a-stage class="cja-stage">
+  <div class="cja-stage__ground">
+    <div class="cja-stage__words">
+      <h2 class="cja-stage__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- if section.settings.text != blank -%}<p class="cja-stage__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if cja_product != blank and cja_m >= 0 and cja_s >= 0 -%}
+        <div class="cja-stage__buy">
+          <p class="cja-stage__now" aria-live="polite"><b>{{ cja_product.title | escape }}</b> <span data-cja-now></span></p>
+          <p class="cja-stage__price"><span data-cja-price></span> <s data-cja-was hidden></s></p>
+          <a class="cja-btn" href="{{ cja_product.url }}" data-cja-link>{{ section.settings.button_label | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="cja-stage__ring" data-cja-ring>
+      <img
+        src="{{ 'cj-a-iskra-cherven-zhalto.webp' | asset_url }}"
+        srcset="{{ 'cj-a-iskra-cherven-zhalto-760.webp' | asset_url }} 760w, {{ 'cj-a-iskra-cherven-zhalto.webp' | asset_url }} 1300w"
+        sizes="(min-width: 750px) 58vw, 100vw"
+        width="1300" height="1300" fetchpriority="high" alt="{{ cja_product.title | escape }}"
+      >
+    </div>
+    {%- if cja_product != blank and cja_m >= 0 and cja_s >= 0 -%}
+      <div class="cja-stage__pick">
+        <fieldset class="cja-pick cja-pick--stones">
+          <legend class="visually-hidden">{{ 'cullinan.ui.stone' | t }}</legend>
+          {%- for row in cja_stones -%}
+            {%- liquid
+              assign f = row | split: ':'
+              assign cja_name = f[1] | append: ' цирконий'
+              assign cja_label = 'cullinan.ui.' | append: f[2]
+            -%}
+            <label class="cja-pick__one">
+              <input class="visually-hidden" type="radio" name="cja-stone" value="{{ f[0] }}" data-name="{% render 'cj-say', text: cja_name %}" data-ground="{{ f[3] }}" data-ink="{{ f[4] }}"{% if forloop.first %} checked{% endif %}>
+              <span class="cja-stone" aria-hidden="true">{% render 'cj-stone-picture', name: cja_name %}</span>
+              <span class="cja-pick__name">{% case f[0] %}{% when 'cherven' %}{{ 'cullinan.ui.red' | t }}{% when 'zelen' %}{{ 'cullinan.ui.green' | t }}{% when 'byal' %}{{ 'cullinan.ui.white_2' | t }}{% else %}{% assign cja_word = f[1] | capitalize %}{% render 'cj-say', text: cja_word %}{% endcase %}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+        <fieldset class="cja-pick cja-pick--golds">
+          <legend class="visually-hidden">{{ 'cullinan.ui.gold' | t }}</legend>
+          {%- for row in cja_golds -%}
+            {%- assign f = row | split: ':' -%}
+            <label class="cja-pick__one">
+              <input class="visually-hidden" type="radio" name="cja-gold" value="{{ f[0] }}" data-name="{% render 'cj-say', text: f[1] %}"{% if forloop.first %} checked{% endif %}>
+              <span class="cja-gold cja-gold--{{ f[2] }}" aria-hidden="true"></span>
+              <span class="visually-hidden">{% render 'cj-say', text: f[1] %}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+      </div>
+      <ul hidden>
+        {%- for g in cja_golds -%}
+          {%- assign gf = g | split: ':' -%}
+          {%- for s in cja_stones -%}
+            {%- assign sf = s | split: ':' -%}
+            {%- for v in cja_product.variants -%}
+              {%- liquid
+                assign v_metal = v.options[cja_m] | downcase
+                assign v_stone = v.options[cja_s] | downcase
+              -%}
+              {%- if v_metal contains gf[1] and v_stone contains sf[1] -%}
+                {%- capture cja_file -%}cj-a-iskra-{{ sf[0] }}-{{ gf[0] }}{%- endcapture -%}
+                {%- assign cja_big = cja_file | append: '.webp' | asset_url -%}
+                {%- assign cja_small = cja_file | append: '-760.webp' | asset_url -%}
+                <li
+                  data-cja-variant="{{ sf[0] }}-{{ gf[0] }}"
+                  data-url="{{ v.url }}"
+                  data-price="{% if cja_product.price_varies %}{{ 'cullinan.ui.from' | t }} {% endif %}{{ v.price | money_without_trailing_zeros | strip_html | escape }}"
+                  data-was="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_trailing_zeros | strip_html | escape }}{% endif %}"
+                  data-src="{{ cja_big }}"
+                  data-srcset="{{ cja_small }} 760w, {{ cja_big }} 1300w"
+                ></li>
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</cj-a-stage>
+{%- if section.blocks.size > 0 -%}
+  <ul class="cja-trust list-unstyled" role="list">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>{% render 'icon-benefit', icon: block.settings.icon %}<span>{{ block.settings.text | escape }}</span></li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+<script src="{{ 'cj-a.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "A: Colour stage",
+  "tag": "section",
+  "class": "section cja-section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Ring",
+      "info": "The pictures belong to „Искра“."
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Кой цвят\nе вашият?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text (computers)"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Купете пръстена"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Trust line",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "certificate",
+              "label": "certificate"
+            },
+            {
+              "value": "magnifier",
+              "label": "magnifier"
+            },
+            {
+              "value": "calendar-14",
+              "label": "calendar-14"
+            },
+            {
+              "value": "delivery-van",
+              "label": "delivery-van"
+            },
+            {
+              "value": "shield",
+              "label": "shield"
+            },
+            {
+              "value": "hammer",
+              "label": "hammer"
+            }
+          ],
+          "default": "certificate"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "A: Colour stage"
+    }
+  ]
+}
+{% endschema %}

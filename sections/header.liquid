@@ -230,6 +230,9 @@
           render 'header-mega-menu'
         endif
         render 'cj-desktop-menu', section: section, menu: section.settings.menu
+        if template == 'index'
+          render 'cj-a-nav', menu: section.settings.menu, side: 'left'
+        endif
       endif
     %}
     <script src="{{ 'cj-desktop-menu.js' | asset_url }}" defer="defer"></script>
@@ -273,6 +276,7 @@
     {%- endif -%}
 
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
+      {%- if template == 'index' and section.settings.menu != blank -%}{%- render 'cj-a-nav', menu: section.settings.menu, side: 'right' -%}{%- endif -%}
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
