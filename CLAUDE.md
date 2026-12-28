@@ -254,6 +254,7 @@ the reviews section.
 | Any visual change (colour, type, buttons, spacing, imagery) | `docs/design-system.md` |
 | Changing or adding a section, block, snippet or script | `docs/theme-guide.md` (and §1 before any push) |
 | Why something is as it is; previous attempts | `docs/changelog.md`, then search `docs/archive/CLAUDE-original.md` |
+| **„Прочети файла за предаване“ / "read the handover file"** | `docs/handover.md` |
 | What to do next; owner decisions; admin data | `docs/tasks.md` |
 | **Any post, picture or video for social media (owner, 2026-12-27: read it before starting, every time)** | `photography/READ-FIRST-posts-and-videos.md` |
 | Photography | `photography/README.md` |
