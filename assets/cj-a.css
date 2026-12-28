@@ -129,7 +129,7 @@ html.cja body .cja-picked .price .price__sale :is(s.price-item, .price-item--sav
 @media screen and (min-width: 750px) {
   /* lower photos, so two rows of pieces fit one screen; the whole piece stays in view */
   html.cja body .cja-picked .card__inner { --ratio-percent: 80% !important; --ratio-percent-wide: 80% !important; }
-  html.cja body .cja-picked .card__media img { object-fit: contain; }
+  html.cja body .cja-picked .card__media img { object-fit: contain; -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 22%, #000 90%, transparent 90%); mask-image: linear-gradient(90deg, transparent 10%, #000 22%, #000 90%, transparent 90%); }
 }
 
 /* ---- stones ---- */

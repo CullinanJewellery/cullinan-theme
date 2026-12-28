@@ -8,6 +8,16 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2026-12-28 (later): TEST THEME ONLY: home page A, every size in % of the screen
+
+Owner: "fix the sizes", then "work in % for the sizes not in px".
+- `assets/cj-a.css`: on the home page 1rem is 0.6944% of the screen's width on a computer, 1.1% on a tablet, 2.6667% on a
+  phone (never under 56.25% of the browser's letter size, so words stay readable). Photos, gaps and headings in vw. The
+  page keeps one proportion on every screen; before, sizes stood still from 750 to 1440 and then grew by another rule.
+- Calmer: headline, buttons, headings and gaps smaller; card photos lower so more pieces fit a screen; old price and
+  percent on the cards bigger (they were 11px). Page about 1,000px shorter at 1920.
+- Way back: `git checkout f88f79d6 -- assets/cj-a.css`.
+
 ## 2026-12-28: TEST THEME ONLY (`fluid-sizes`): new home page, idea A „Кой цвят е вашият?“
 
 Owner: a new design, only in the test theme; three ideas shown as pictures, picked A ("Build A"). Main is not touched.
