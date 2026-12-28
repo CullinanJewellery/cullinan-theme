@@ -102,6 +102,7 @@
         this.hi = this.querySelector('[data-cj-range="hi"]');
         [this.minField, this.maxField] = this.querySelectorAll('price-range input');
         if (!this.lo || !this.hi || !this.maxField || !this.max) return;
+        this.maxField.placeholder = this.max;
         this.lo.addEventListener('input', () => this.fromSlider(this.lo));
         this.hi.addEventListener('input', () => this.fromSlider(this.hi));
         [this.minField, this.maxField].forEach((field) => field.addEventListener('input', () => this.fromFields()));

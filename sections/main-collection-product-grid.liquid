@@ -250,6 +250,8 @@
                       {%- render 'cj-collection-extras', part: 'trust' -%}
                     {%- elsif cj_n == 12 and cj_total > 12 -%}
                       {%- render 'cj-collection-extras', part: 'quality' -%}
+                    {%- elsif cj_choice and cj_n == 6 and cj_total > 8 -%}
+                      {%- render 'cj-collection-extras', part: 'choice', where: 'four' -%}
                     {%- elsif cj_choice and cj_n == 7 and cj_total > 8 -%}
                       {%- render 'cj-collection-extras', part: 'choice', where: 'phone' -%}
                     {%- elsif cj_choice and cj_n == 8 and cj_total > 8 -%}

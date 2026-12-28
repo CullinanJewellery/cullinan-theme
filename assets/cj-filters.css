@@ -393,6 +393,19 @@ html body .cj-fx .cj-fx__show:hover {
   text-underline-offset: 0.4rem;
 }
 
+/* nothing chosen, nothing to clear */
+.cj-fx__group:not(:has(> summary .cj-fx__badge)) .cj-fx__cardfoot facet-remove {
+  visibility: hidden;
+}
+
+.cj-fx__phone:has([data-cj-filter-count][hidden]) .cj-fx__clearall {
+  display: none;
+}
+
+.cj-choice--four {
+  display: none;
+}
+
 /* the chosen filters above the pieces */
 .cj-fx__chosen {
   display: flex;
@@ -447,6 +460,108 @@ html body .cj-fx .cj-fx__chosen ul {
 
 .cj-fx__x::after {
   transform: rotate(-45deg);
+}
+
+/* ================= the two cards in the grid ================= */
+/* Our own photo on top, a short title and the four facts as a plain list. Light: the peach box on blush. Dark: the
+   jeweller's hands, the photo melting into espresso. */
+html body .product-grid .cj-tile {
+  display: flex;
+  list-style: none;
+}
+
+html body .cj-tile .cj-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: #f2e4de;
+  color: #2a1e1a;
+}
+
+html body .cj-tile--quality .cj-card {
+  background: #1b120f;
+  color: #f7efe9;
+}
+
+.cj-card__photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 17rem;
+  overflow: hidden;
+}
+
+.cj-card__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.cj-tile--quality .cj-card__photo::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(rgba(27, 18, 15, 0), #1b120f);
+}
+
+.cj-card__text {
+  flex: none;
+  padding: 2.4rem 2.4rem 1.6rem;
+}
+
+.cj-tile--quality .cj-card__text {
+  padding-top: 0.8rem;
+}
+
+html body .cj-card .cj-card__title {
+  margin: 0 0 1.4rem;
+  color: inherit;
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+html body .cj-card .cj-card__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cj-card__list li {
+  padding: 0.9rem 0;
+  border-top: 0.1rem solid rgba(42, 30, 26, 0.16);
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+
+.cj-tile--quality .cj-card__list li {
+  border-color: rgba(247, 239, 233, 0.24);
+}
+
+@media screen and (max-width: 749px) {
+  .cj-card__photo {
+    min-height: 11rem;
+  }
+
+  .cj-card__text {
+    padding: 1.4rem 1.2rem 0.6rem;
+  }
+
+  html body .cj-card .cj-card__title {
+    margin-bottom: 0.9rem;
+    font-size: 1.8rem;
+  }
+
+  .cj-card__list li {
+    padding: 0.6rem 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
 }
 
 /* ================= computer and tablet ================= */
@@ -620,7 +735,7 @@ html body .cj-fx .cj-fx__chosen ul {
   html body .cj-fx .product-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3.2rem 2.4vw;
+    gap: 3.6rem 2.4vw !important;
     margin: 0;
     padding: 0;
   }
@@ -673,13 +788,50 @@ html body .cj-fx .cj-fx__chosen ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  /* four in a row: after the 7th, so the row above it is full */
-  html body .cj-fx .product-grid > .cj-choice--wide {
+  /* four in a row: the band has its own copy after the 6th piece, so with the wide card the row above it is full */
+  html body .cj-fx .product-grid > :is(.cj-choice--wide, .cj-choice--phone) {
     display: none;
   }
 
-  html body .cj-fx .product-grid > .cj-choice--phone {
+  html body .cj-fx .product-grid > .cj-choice--four {
     display: block;
+  }
+
+  /* the two cards take two places: photo beside the words */
+  html body .cj-fx .product-grid > .cj-tile:not(:last-child) {
+    grid-column: span 2;
+  }
+
+  html body .cj-tile:not(:last-child) .cj-card {
+    flex-direction: row;
+  }
+
+  .cj-tile:not(:last-child) .cj-card__photo {
+    flex: 1 1 50%;
+  }
+
+  .cj-tile:not(:last-child) .cj-card__text {
+    display: flex;
+    flex: 1 1 50%;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 3rem 4rem;
+  }
+
+  html body .cj-tile:not(:last-child) .cj-card__title {
+    margin-bottom: 2.4rem;
+    font-size: 3.2rem;
+  }
+
+  .cj-tile:not(:last-child) .cj-card__list li {
+    padding: 1.3rem 0;
+    font-size: 1.6rem;
+  }
+
+  .cj-tile--quality:not(:last-child) .cj-card__photo::after {
+    inset: 0 0 0 60%;
+    background: linear-gradient(to right, rgba(27, 18, 15, 0), #1b120f);
   }
 }
 
@@ -693,6 +845,8 @@ html body .cj-fx .cj-fx__chosen ul {
   }
 
   html body .cj-fx .cj-fx__phone {
+    display: flex;
+    width: 100%;
     margin: 0;
   }
 
@@ -936,107 +1090,5 @@ html body .cj-fx .cj-fx__chosen ul {
   html body .cj-fx .mobile-facets__inner {
     animation: none;
     transition: none;
-  }
-}
-
-/* ================= the two cards in the grid ================= */
-/* Our own photo on top, a short title and the four facts as a plain list. Light: the peach box on blush. Dark: the
-   jeweller's hands, the photo melting into espresso. */
-html body .product-grid .cj-tile {
-  display: flex;
-  list-style: none;
-}
-
-html body .cj-tile .cj-card {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-  background: #f2e4de;
-  color: #2a1e1a;
-}
-
-html body .cj-tile--quality .cj-card {
-  background: #1b120f;
-  color: #f7efe9;
-}
-
-.cj-card__photo {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 17rem;
-  overflow: hidden;
-}
-
-.cj-card__photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 45%;
-}
-
-.cj-tile--quality .cj-card__photo::after {
-  content: '';
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(rgba(27, 18, 15, 0), #1b120f);
-}
-
-.cj-card__text {
-  flex: none;
-  padding: 2.4rem 2.4rem 1.6rem;
-}
-
-.cj-tile--quality .cj-card__text {
-  padding-top: 0.8rem;
-}
-
-html body .cj-card .cj-card__title {
-  margin: 0 0 1.4rem;
-  color: inherit;
-  font-size: 2.4rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: 0;
-}
-
-html body .cj-card .cj-card__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cj-card__list li {
-  padding: 0.9rem 0;
-  border-top: 0.1rem solid rgba(42, 30, 26, 0.16);
-  font-size: 1.45rem;
-  line-height: 1.3;
-}
-
-.cj-tile--quality .cj-card__list li {
-  border-color: rgba(247, 239, 233, 0.24);
-}
-
-@media screen and (max-width: 749px) {
-  .cj-card__photo {
-    min-height: 11rem;
-  }
-
-  .cj-card__text {
-    padding: 1.4rem 1.2rem 0.6rem;
-  }
-
-  html body .cj-card .cj-card__title {
-    margin-bottom: 0.9rem;
-    font-size: 1.8rem;
-  }
-
-  .cj-card__list li {
-    padding: 0.6rem 0;
-    font-size: 1.25rem;
-    line-height: 1.25;
   }
 }
