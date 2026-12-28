@@ -53,7 +53,7 @@ html.cja .header-wrapper :is(.cj-dmenu__open, .cj-dmenu__open-label) { font-weig
 .cja-nav { display: none; }
 @media screen and (min-width: 1200px) {
   .cja-nav { display: flex; align-items: center; gap: 2.6rem; margin: 0; padding: 0; list-style: none; white-space: nowrap; }
-  .cja-nav a { display: block; padding: 1rem 0; color: inherit; font: 500 1.5rem / 1.4 var(--font-body-family); letter-spacing: 0; text-decoration: none; }
+  .cja-nav a { display: block; padding: 1rem 0; color: inherit; font: 500 1.35rem / 1.4 var(--font-body-family); letter-spacing: 0; text-decoration: none; }
   .cja-nav a:hover { text-decoration: underline; text-decoration-thickness: 0.1rem; text-underline-offset: 0.6rem; }
   .cja-nav a.cja-nav__own { text-decoration: underline; text-decoration-thickness: 0.15rem; text-underline-offset: 0.6rem; }
   html.cja .header > .cja-nav--left { grid-area: navigation; justify-self: start; margin-left: 13rem; }
@@ -192,6 +192,12 @@ html.cja .review-cards .review-cards__inner.page-width { max-width: none; paddin
 html.cja .review-cards .review-cards__eyebrow { display: none; }
 html.cja .review-cards .review-cards__heading { color: inherit; font: 300 max(3.4vw, 3.4rem) / 1.05 var(--cja-head); letter-spacing: -0.025em; }
 html.cja .review-cards .review-cards__card { background: #fff; color: rgb(var(--cja-ink)); }
+@media screen and (min-width: 990px) {
+  html.cja .header-wrapper :is(.cj-dmenu__open, .cj-dmenu__open-label) { font-size: 1.35rem; }
+  html.cja .header { padding-top: 1rem; padding-bottom: 1rem; }
+}
+html.cja .review-cards .review-cards__card { height: auto; min-height: 0; }
+html.cja .review-cards .review-cards__quote { min-height: 4.8em; }
 html.cja .review-cards .slider-button { border-color: rgb(var(--cja-ink)); border-radius: 50%; background: rgb(var(--cja-ink)); }
 
 /* ---- footer ---- */
