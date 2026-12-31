@@ -5022,3 +5022,12 @@ Found, not changed (owner's data or decision):
 - The top price field shows 3411 instead of 3.411,00; „До“ instead of „Към“ in the price filter.
 - Way back: delete the last block of assets/crown.css („a cleaner finish“); snippets/price-facet.liquid placeholder and
   locales/bg.json products.facets.to from git before this commit.
+
+## 2026-12-31 — Configurator opens at „02“; the set's rows follow the stone
+- Owner: "when i click for the configurator for the jewelry when it opens to scroll to point two". `assets/cj-configurator.js`
+  `openAtPiece()`: a smooth scroll to „02 Вашето бижу“ on opening; not on reload or Back, nor when the customer has
+  already moved. Way back: delete the method and its call.
+- Owner: "when i change a jewelry stone which is in a set the set products to get with that stone because right now they
+  just change the color". `snippets/cj-set-picker.liquid` („От същия комплект“ on the product page) matched only the
+  metal; now metal and stone: photo, price and link. A piece without that stone follows the metal, as before. The
+  finishing box and the cart's „Допълнете комплекта“ already did. Way back: revert this commit.

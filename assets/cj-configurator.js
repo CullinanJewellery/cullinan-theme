@@ -132,6 +132,30 @@ if (!customElements.get('cj-configurator')) {
           const row = pressed.closest('.cj-config__cards');
           row.scrollLeft = pressed.parentElement.offsetLeft - row.offsetLeft - 16;
         }
+        this.openAtPiece();
+      }
+
+      // The page opens at „02“, the piece and its choices (2026-12-31, owner: "when it opens to scroll to point two").
+      // Not when the page is reloaded or reached with Back (the browser puts the customer where they were), and not
+      // once the customer has already moved the page. „01“ is a little higher.
+      openAtPiece() {
+        const entry = performance.getEntriesByType('navigation')[0];
+        if ((entry && entry.type !== 'navigate') || location.hash || window.scrollY > 4) return;
+        if (window.Shopify && window.Shopify.designMode) return;
+        let moved = false;
+        const touch = () => {
+          moved = true;
+        };
+        const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+        events.forEach((type) => window.addEventListener(type, touch, { passive: true }));
+        const go = () =>
+          setTimeout(() => {
+            events.forEach((type) => window.removeEventListener(type, touch));
+            if (!moved) this.toPiece();
+          }, 350);
+        // The heading's place is final when the fonts are in.
+        const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+        Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 1200))]).then(go);
       }
 
       // Kinds of piece: only that kind's cards stay.
