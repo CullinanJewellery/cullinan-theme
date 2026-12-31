@@ -13302,3 +13302,263 @@ html body .cj-size-row__rule a,
   text-decoration: underline;
   text-underline-offset: 0.2rem;
 }
+
+/* ===== The filters and the two grid cards, a cleaner finish (2026-12-28, owner: "make them look far better", then
+   "i didn't mean to add pictures or to change totally the design"; approved for the main theme 2026-12-31). The same design, the same places,
+   the same words, icons, frame and colours; only sizes, spacing and the weight of the lines change:
+   - computer filters: the choices in normal letters, 14px and in ink (12px grey capitals before), 16px circles on the
+     same edge as the plus, price fields 40px high, the bar's and the column's lines softer;
+   - phone filters: names and choices in ink, taller rows, a line between the choices;
+   - cards: larger title, words and icons, the four facts spread evenly between the title and the frame.
+   Way back: delete this block. ===== */
+@media screen and (min-width: 750px) {
+  html body .cj-filter-bar {
+    border-color: rgba(var(--color-foreground), 0.22);
+  }
+
+  html body .facets-vertical .product-grid-container {
+    border-left-color: rgba(var(--color-foreground), 0.22);
+  }
+
+  html body .facets-vertical .facets__disclosure-vertical[open] > .facets__summary {
+    padding-bottom: 0.8rem;
+  }
+
+  html body .facets-vertical .facets__display-vertical {
+    padding-bottom: 2.4rem;
+  }
+
+  html body .facets-vertical .facets__display-vertical .facets-wrap {
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Dawn's tick lay over the first letters of a chosen filter; the filled circle says it */
+  html body .facets-vertical .facets__list--vertical .facet-checkbox > .svg-wrapper {
+    display: none;
+  }
+
+  html body .facets-vertical .facets__list--vertical {
+    margin: 0;
+    padding: 0;
+  }
+
+  html body .facets-vertical .facets__list--vertical .facet-checkbox {
+    min-height: 4rem;
+    padding: 0.8rem 0;
+    color: rgb(var(--color-foreground));
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 2.2rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    cursor: pointer;
+  }
+
+  html body .facets-vertical .facets__list--vertical .facet-checkbox:has(input:checked) {
+    font-weight: 500;
+  }
+
+  html body .facets-vertical .facets__list--vertical .facet-checkbox input[type='checkbox'] {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-color: rgba(var(--color-foreground), 0.45);
+    transition: border-color 0.2s;
+  }
+
+  html body .facets-vertical .facets__list--vertical .facet-checkbox:hover input[type='checkbox'],
+  html body .facets-vertical .facets__list--vertical .facet-checkbox input[type='checkbox']:checked {
+    border-color: rgb(var(--color-foreground));
+  }
+
+  html body .facets-vertical .facets__list--vertical .facet-checkbox input[type='checkbox']:checked {
+    background: radial-gradient(circle, rgb(var(--color-foreground)) 0 0.45rem, transparent 0.5rem);
+  }
+
+  html body .facets-vertical .facets__list--vertical .facet-checkbox--disabled {
+    color: rgba(var(--color-foreground), 0.45);
+    cursor: default;
+  }
+
+  html body .facets-vertical .cj-price__amount {
+    margin-bottom: 0.6rem;
+    color: rgb(var(--color-foreground));
+    font-size: 1.5rem;
+  }
+
+  html body .facets-vertical .cj-price__track input[type='range']::-webkit-slider-thumb {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  html body .facets-vertical .cj-price__track input[type='range']::-moz-range-thumb {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  html body .facets-vertical .facets__price .field__label {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.4rem;
+  }
+
+  html body .facets-vertical .facets__price .field__input {
+    height: 4rem;
+    padding: 0 1.2rem;
+    border-color: rgba(var(--color-foreground), 0.22);
+    font-size: 1.45rem;
+  }
+
+  html body .facets-vertical .facets__price .field__input:focus {
+    border-color: rgb(var(--color-foreground));
+  }
+
+  html body .cj-results__count {
+    font-size: 1.4rem;
+    line-height: 2rem;
+  }
+
+  html body .cj-sort__panel {
+    min-width: 28rem;
+    padding: 1.2rem 2rem;
+    border-color: rgba(var(--color-foreground), 0.22);
+  }
+
+  html body .cj-sort__option {
+    min-height: 4rem;
+    padding: 0.8rem 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  html body .cj-sort__option::after {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-color: rgba(var(--color-foreground), 0.45);
+  }
+
+  html body .cj-sort__option[aria-pressed='true']::after,
+  html body .cj-sort__option:hover::after {
+    border-color: rgb(var(--color-foreground));
+    background: radial-gradient(circle, rgb(var(--color-foreground)) 0 0.45rem, transparent 0.5rem);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  html body .facets-wrapper .mobile-facets__open,
+  html body .facets-wrapper .cj-bar-sort {
+    min-height: 5.2rem;
+    border-top-color: rgba(var(--color-foreground), 0.22);
+    border-bottom-color: rgba(var(--color-foreground), 0.22);
+    font-size: 1.5rem;
+  }
+
+  html body .facets-wrapper .cj-bar-sort {
+    border-left-color: rgba(var(--color-foreground), 0.22);
+  }
+
+  html body .facets-wrapper .mobile-facets__header,
+  html body .facets-wrapper .mobile-facets__footer {
+    border-color: rgba(var(--color-foreground), 0.22);
+  }
+
+  html body .facets-wrapper .mobile-facets__heading {
+    font-size: 1.7rem;
+    font-weight: 500;
+  }
+
+  html body .facets-wrapper #FacetsWrapperMobile > .mobile-facets__details > .mobile-facets__summary {
+    min-height: 6rem;
+    color: rgb(var(--color-foreground));
+    font-size: 1.35rem;
+    letter-spacing: 0.1em;
+  }
+
+  html body .facets-wrapper .mobile-facets__close-button {
+    min-height: 5.6rem;
+    margin-top: 0;
+    color: rgb(var(--color-foreground));
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+
+  html body .facets-wrapper .mobile-facets__label {
+    min-height: 5.2rem;
+    align-items: center;
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.1);
+    color: rgb(var(--color-foreground));
+    font-size: 1.55rem;
+  }
+
+  html body .facets-wrapper .mobile-facets__label--disabled {
+    color: rgba(var(--color-foreground), 0.45);
+  }
+
+  html body .facets-wrapper .mobile-facets__footer > .button {
+    min-height: 5.2rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* The two cards */
+html body .cj-tile__inner {
+  justify-content: space-evenly;
+  gap: 2rem;
+  padding: 4rem 3rem;
+}
+
+html body .cj-tile__title {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+html body .cj-tile__list {
+  gap: 2.2rem;
+}
+
+html body .cj-tile__item {
+  gap: 1rem;
+  max-width: 26rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+html body .cj-tile__item svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+@media screen and (max-width: 749px) {
+  html body .cj-tile__inner {
+    gap: 1rem;
+    padding: 1.8rem 1.2rem;
+  }
+
+  html body .cj-tile__title {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+  }
+
+  html body .cj-tile__list {
+    gap: 1.1rem;
+  }
+
+  html body .cj-tile__item {
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  html body .cj-tile__item svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}

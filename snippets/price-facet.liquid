@@ -36,7 +36,7 @@
     {%- endif -%}
     type="text"
     inputmode="decimal"
-    placeholder="{{ filter.range_max | money_without_currency }}"
+    placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}"
     data-pattern="\d| |,|\."
     data-min="0"
     data-max="{{ filter.range_max | money_without_currency }}"

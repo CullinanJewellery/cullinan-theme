@@ -5013,3 +5013,12 @@ Found, not changed (owner's data or decision):
   stones; gold-standard --only it (no --turn: the AI gold had skin's hue); white and rose by metal-swap inside it.
 - In `Пръстен/чернови` „… - нов цвят 2026-12-12 (чака одобрение)“; the current photos stay until the owner's OK.
 - Owner approved („okay they are for upoloading“): moved into the metal folders; old ones in _стари снимки as „28 Лазур пръстен - заменена 2026-12-12 - …“.
+
+## 2026-12-31 — Filters and the two grid cards, a cleaner finish (from the test theme)
+- Owner: "make them look far better", then on the tidied version of their own design: "Yes, keep it" and "Yes, main too".
+- Same design, same places, words, icons and colours. Computer filters: choices in normal letters, larger and in ink, 17px
+  circles in line with the plus signs, 40px price fields, softer lines, no stray tick over a chosen filter's name. Phone:
+  darker words, taller rows, a line between the choices. Cards: larger title, words and icons.
+- The top price field shows 3411 instead of 3.411,00; „До“ instead of „Към“ in the price filter.
+- Way back: delete the last block of assets/crown.css („a cleaner finish“); snippets/price-facet.liquid placeholder and
+  locales/bg.json products.facets.to from git before this commit.
