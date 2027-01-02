@@ -103,3 +103,9 @@ Before it, four versions made by editing and repairing one picture were wrong. S
 > Real size: the flower is about three quarters as wide as the finger, not larger.
 > [Skin, nails, five fingers.] Soft window light from the left with one small hard light for the stones. [Background.] 100mm macro look, f/11.
 > No second band, no extra petals, no extra stones, no other jewellery, no text.
+
+## F. Brooch on a coat (2 January 2027, brooch Роза)
+
+One reference is enough: the shop main photo, in the direction it is worn (upright). GPT Image 2.6, high, 2k, count 2 (4 credits); both were right.
+For the true size **frame the picture in centimetres** („an area of the coat only 10 cm wide and 12 cm high, no neck, no collar“) and give the
+piece's height. Asking for „half the picture's width“ with neck and collar in view made a 5 cm brooch look about twice as big. Never shrink it locally.
