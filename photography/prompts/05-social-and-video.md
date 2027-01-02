@@ -86,3 +86,20 @@ and make our own; do not copy the post.
 3. **Video from the same pictures:** MiniMax H3 with the first picture as `start_image` and the last as `end_image`, so the ring is fixed
    at the end. A closer view is a second shot, never a zoom.
 4. **Taller frame (3:4 to 9:16):** extend the background locally. Higgsfield's outpaint redrew the scene with a tiny ring.
+
+## E. Ring on a hand from the website photos (2 January 2027, ring Лотос; first try that got the ring right)
+
+Before it, four versions made by editing and repairing one picture were wrong. Sources: blurbly.ai and ai-media-studio.com (tested prompts).
+
+1. Image 1 = the shop main photo (the design). Image 2 = a tight close-up of the ring from the shop worn photo, **turned so the ring
+   points the way it must in the new picture** (`rotate`, no fingertip or wrist visible). No rough composites, no earlier AI tries.
+2. Fingers pointing up; say which way the ring points („its tip pointing straight up to the fingernail“).
+3. GPT Image 2.6, high, 2k, **count 4 (8 credits)**. Keep the right one, drop the rest: finger, direction, band, loops, stone count. No repairs.
+
+> Image 1 is the product: [piece, metal]. Image 2 is the same ring seen from above on a finger: copy the flower and its direction from image 2.
+> Close-up jewellery photo: this exact ring on the ring finger of an adult woman's left hand. [Where the hand rests], fingers pointing up.
+> Keep the ring identical: [every part once, with count and place]. The band leaves the flower once on the left and once on the right, lies on
+> top of the skin straight across the finger and wraps round both sides out of sight.
+> Real size: the flower is about three quarters as wide as the finger, not larger.
+> [Skin, nails, five fingers.] Soft window light from the left with one small hard light for the stones. [Background.] 100mm macro look, f/11.
+> No second band, no extra petals, no extra stones, no other jewellery, no text.
