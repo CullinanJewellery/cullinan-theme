@@ -41,7 +41,10 @@ Scheduled with the owner's yes of 28 Dec („Yes, schedule them“; Instagram on
 | 17 Jan | Слънчоглед earrings (same four metals) |
 | 18 Jan | Колибри |
 | 19 Jan | Слънчоглед ring (same four metals) |
-| from 20 Jan | **nothing scheduled** |
+| 20 Jan | **empty**, a picture of jewellery alone is needed |
+| 21 Jan | Роза brooch on a winter coat, pink blouse (owner's yes 2 Jan) |
+| 22 Jan | **empty**, a picture of jewellery alone is needed |
+| from 23 Jan | **nothing scheduled** |
 
 - The Козирог post went out on 27 Dec and is joined on Instagram and Facebook (one „Crossposted“ row), like those of 25 and 26 Dec.
 - Likes and comments join only when the post is shared from the owner's phone. New posts: Instagram only, no separate Facebook copy.
@@ -114,7 +117,7 @@ rose water, silk, dark stone (Капка), lacquer with a crystal bottle (Зор
 
 ## 6. Next steps
 
-1. Nothing is scheduled after 19 January: posts are needed from 20 January (Водолей on 20 Jan only when the owner says „насрочи Водолей“).
+1. 21 January is scheduled (Роза brooch); posts are needed for 20 and 22 January and after (Водолей on 20 Jan only when the owner says „насрочи Водолей“).
 2. Show each picture with its text; schedule only after a clear yes to that picture. **Make no new Капка video** („i don't want a new one“).
 3. New pieces not used yet: Вихър, Съзвездие, Корона, Лазур, Ехо, Грация, the flower ring with two stones.
 
