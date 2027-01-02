@@ -121,3 +121,4 @@ The owner then wanted the **blouse pink** (background neutral): our pink goes on
 Shop main photo as the only reference, count 2. Seen from above, lying on one real material that belongs to the piece (bee: pale capped honeycomb,
 so gold wings stand out; amber honey only in a corner). Size in that material's own units („as wide as four honeycomb cells“), parts counted, window
 light from one side, „real wax texture with tiny scratches, a few crumbs, light film grain, no glow“.
+The owner then wanted the surface behind in **our Instagram pink, 220, 156, 156** (the Слънчоглед wall): jewellery-alone pictures get this pink, recoloured locally for free, or asked for in the first prompt.
