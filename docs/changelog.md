@@ -8,6 +8,17 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2027-01-02: blurred pictures, computer and phone (owner)
+
+Owner: some pictures are blurred on the computer. The photographs are large enough; the page told the browser a smaller size than it shows, so a
+small file was stretched. Measured on the real preview at 1905 (1x) and 390 (3x). Only size hints changed, no photo and no layout.
+- **Product page (the main cause)**: 493px files shown at 590–690px, every product. `product-thumbnail.liquid`: the hint is now 33 / 49 / 111vw times the photo's `--cj-zoom`.
+- **„Комплекти“**: small tiles 160px files shown at up to 250px; phones 400px. `cj-set-tile.liquid`: hints and file widths.
+- **Phone rows** (Избрани бижута, За нас, Любими): `photo_row` in `card-product.liquid`, and a 1300px file so the 2048 one is not needed.
+- Contact banner on phones, home bands on very sharp laptops (3200px file), „Допълнете комплекта“ in the cart (320px).
+- Not improvable here: the 3D program screenshot in „Как се ражда едно бижу“ is itself only 1026px.
+Way back: revert this commit.
+
 ## 2027-01-02: Christmas section off the home page (owner)
 
 Owner: "Yes, remove it". `xmas_band` („Подарък, който остава“) removed from `templates/index.json`; nothing else on the page changed. Its two

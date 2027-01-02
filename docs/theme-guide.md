@@ -173,7 +173,7 @@ collection), **social band** („Още от нашите бижута“ / „�
   via `data-image2`. On touch screens `assets/cj-touch-photo.js` marks the photo under the finger `.is-touched` (2026-12-19):
   second photo at once, quick tap opens, a hold (0.5 s) only looks; set tiles too.
 - **Photo sharpness (2026-10-11)**: card `sizes` must match our grid (3 columns ≥990px, 2 below; card-product.liquid),
-  the gallery's phone `sizes` is 100vw (product-thumbnail.liquid), and `.card__inner` carries no transform
+  the gallery's `sizes` is 33 / 49 / 111vw times the photo's `--cj-zoom` (product-thumbnail.liquid, 2027-01-02), cards in a swipe row get `photo_row: true`, and `.card__inner` carries no transform
   (crown.css; a transform makes browsers soften the photo). Check `currentSrc` width ≥ frame width × screen density.
 - **Card hearts on computers (2026-10-12)**: from 990px only on „Любими“ (crown.css „Card hearts on computers only on Любими“); phones and tablets show them everywhere.
 - **Heart (since 2026-10-07, replaces the bag)**: where a section asks for `quick_add: standard` (the catalogue grid,
