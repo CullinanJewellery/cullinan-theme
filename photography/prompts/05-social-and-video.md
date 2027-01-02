@@ -122,3 +122,10 @@ Shop main photo as the only reference, count 2. Seen from above, lying on one re
 so gold wings stand out; amber honey only in a corner). Size in that material's own units („as wide as four honeycomb cells“), parts counted, window
 light from one side, „real wax texture with tiny scratches, a few crumbs, light film grain, no glow“.
 The owner then wanted the surface behind in **our Instagram pink, 220, 156, 156** (the Слънчоглед wall): jewellery-alone pictures get this pink, recoloured locally for free, or asked for in the first prompt.
+
+## H. A whole set on one idea: circles in the water (2 January 2027, set 21 Орбита)
+
+One idea taken from the shape of the pieces: round stone + circles = a drop and its rings. Same place for every piece: dusty rose plaster wall,
+still pink water, window from the left. Pendant on a chain, its lowest edge just touching the water (right at the first try, 4 credits). Plan, if the
+owner agrees: earrings (two sets of rings that meet), the set worn by a woman (real daylight, middle column), ring standing in the water.
+On a pink wall the model makes yellow gold rosy: check it against the shop photo (about 220, 184, 123) and correct it locally.
