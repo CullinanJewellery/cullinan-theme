@@ -115,3 +115,9 @@ picture height“. 85mm, f/8. GPT Image 2.6, high, 2k: all four tries were right
 An ordinary old street far out of focus, overcast daylight, neutral colours, „uneven natural skin with pores, wool with creases and lint, light
 film grain, no retouching, no studio light“; the brooch „shorter than her lips are wide, one eighth of the picture height“. Chosen: 714eefa1.
 The owner then wanted the **blouse pink** (background neutral): our pink goes on the clothes, recoloured locally for free.
+
+## G. Pendant alone on a real thing (2 January 2027, pendant Пчела; right at the first try, 4 credits)
+
+Shop main photo as the only reference, count 2. Seen from above, lying on one real material that belongs to the piece (bee: pale capped honeycomb,
+so gold wings stand out; amber honey only in a corner). Size in that material's own units („as wide as four honeycomb cells“), parts counted, window
+light from one side, „real wax texture with tiny scratches, a few crumbs, light film grain, no glow“.
