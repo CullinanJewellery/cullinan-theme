@@ -102,6 +102,7 @@ next to each other on the profile. In a set the sizes must be true (Листоп
 | Дантела bangle, lace shadow on rose plaster | the same wall, sun and shadow as Луна |
 | Зора ring beside a crystal perfume bottle; Цвят earring on a bare neck (28 December) | the owner gave no reason |
 | Капка video, water from the chain (28 December: „not good, i don't want a new one“) | no reason given; make no other Капка video |
+| Лотос ring on a coat, first version (2 January 2027: „really bad ... look at the main photo then the worn one“) | the petals became thin wires, the stones grey, the band patched, the skin hairy and rough; made from dull phone photos. Use the shop main photo as the first reference, a smooth elegant hand, soft light; a ring drawn badly is made again, not repaired |
 | Pendant on a twig | looks like the cheapest AI, empty, no reason to buy |
 | Ring in a banitsa with lucky slips | childish, food and jewellery do not go together |
 | Pearls in an oyster shell on the beach | rough and dirty round the piece, a cliche |
@@ -115,7 +116,7 @@ next to each other on the profile. In a set the sizes must be true (Листоп
 - [ ] Our colours, and it fits next to the last posts
 - [ ] A piece not shown lately
 - [ ] Background, material, light and angle all different from the last three pictures
-- [ ] The piece is the same as in the shop photo, compared zoomed in
+- [ ] The piece is the same as in the shop photo: put the main photo, the shop worn photo and the new picture side by side. It must look as full, polished and rich, not only have the same parts
 - [ ] Would a stranger think it is a photograph? Would I stop scrolling?
 - [ ] Nothing like the rejected list
 - [ ] Bulgarian text spelled right
