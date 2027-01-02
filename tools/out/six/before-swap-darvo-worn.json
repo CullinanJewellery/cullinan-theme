@@ -1,0 +1,94 @@
+{
+ "darvo-sartsa": {
+  "id": "gid://shopify/Product/16009452912980",
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/76661535867220",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/13-novi-visulki-darvo-sas-sartsa-zhalto-01_7d7c9ff5-e879-402c-b882-97f3605da32a.jpg?v=1798906149"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/75428854235476",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/13-novi-visulki-darvo-sas-sartsa-zhalto-03-noseno.jpg?v=1795554284"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661535899988",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/13-novi-visulki-darvo-sas-sartsa-byalo-01_68ab17c9-4229-4eb1-aa74-b0c676efa87d.jpg?v=1798906149"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/75428854399316",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/13-novi-visulki-darvo-sas-sartsa-byalo-03-noseno.jpg?v=1795554256"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661535932756",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/13-novi-visulki-darvo-sas-sartsa-rozovo-01_a0d8339e-5f75-43cd-b371-f2beaa488cc4.jpg?v=1798906149"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/75428854333780",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/13-novi-visulki-darvo-sas-sartsa-rozovo-03-noseno.jpg?v=1795554270"
+     }
+    }
+   ]
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/58534416449876",
+     "title": "14К жълто злато / жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661535867220"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58534416482644",
+     "title": "14К бяло злато / бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661535899988"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58534416515412",
+     "title": "14К розово злато / розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661535932756"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

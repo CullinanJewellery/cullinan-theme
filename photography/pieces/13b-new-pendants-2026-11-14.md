@@ -26,4 +26,4 @@ Raw photos (owner, 2026-11-14, one each, hanging on a nylon thread). Examined on
 All local, no Higgsfield edit, no credits. Scripts: `tools/out/six/scripts/`. Old files: `чернови/преди поправката 2027-01-02`; silver = copy of white.
 - **Детелина** main photo, every metal: yellow/white spots gone, openings clean, star stays white.
 - **Дърво със сърца** main photo, every metal: the background between the branches had been coloured gold; gaps now clean.
-- Worn photos of Дърво: patch beside the bail removed, gold corrected, gaps open (`worntree.py`, `regtree.py`); in `чернови`, waiting for the OK, not on the site yet.
+- Worn photos of Дърво: patch beside the bail removed, gold corrected, gaps open (`worntree.py`, `regtree.py`); on the site 2027-01-02 (owner: "Yes, put them").

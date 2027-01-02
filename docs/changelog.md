@@ -11,7 +11,7 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 ## 2027-01-02: product pictures repaired and reordered (owner)
 
 - Order: Жар – висулка shows the worn photo on hover; Луна – висулка has the worn photo first; Молитва lost its second picture.
-- Repaired locally, no credits: Детелина (3), Дърво – сърца (3), Крило set (63), Луна – висулка (9). Details: `photography/pieces/13, 14, 54`.
+- Repaired locally, no credits: Детелина (3), Дърво – сърца (3 main, 3 worn), Крило set (63), Луна – висулка (9). Details: `photography/pieces/13, 14, 54`.
 - Way back: old files in each piece's `чернови/преди поправката 2027-01-02`; old order and links in `tools/out/six/before-swap-2027-01-02.json`.
 
 ## 2026-12-27: the hidden English address opens in Bulgarian
