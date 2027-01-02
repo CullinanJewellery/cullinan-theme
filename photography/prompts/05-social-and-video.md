@@ -111,3 +111,6 @@ shoulders and the open coat must be seen. Image 1 = shop main photo in the direc
 Real size as a comparison: „5 cm high, as long as her lips are wide; the lapel is twice as wide as the brooch is high; about one sixth of the
 picture height“. 85mm, f/8. GPT Image 2.6, high, 2k: all four tries were right. Ask for „no star-shaped glints“. Never shrink a piece locally.
 **Make one or two pictures at a time, not four** (owner asked why four, 2 January 2027); more only if those come out wrong.
+**Real place, real light** (owner, same day: „why are you making the background pink … make the photo look real“): no pink wall behind a person.
+An ordinary old street far out of focus, overcast daylight, neutral colours, „uneven natural skin with pores, wool with creases and lint, light
+film grain, no retouching, no studio light“; the brooch „shorter than her lips are wide, one eighth of the picture height“. Chosen: 714eefa1.
