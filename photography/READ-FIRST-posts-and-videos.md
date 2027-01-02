@@ -103,6 +103,7 @@ next to each other on the profile. In a set the sizes must be true (Листоп
 | Зора ring beside a crystal perfume bottle; Цвят earring on a bare neck (28 December) | the owner gave no reason |
 | Капка video, water from the chain (28 December: „not good, i don't want a new one“) | no reason given; make no other Капка video |
 | Лотос ring on a coat, first version (2 January 2027: „really bad ... look at the main photo then the worn one“) | the petals became thin wires, the stones grey, the band patched, the skin hairy and rough; made from dull phone photos. Use the shop main photo as the first reference, a smooth elegant hand, soft light; a ring drawn badly is made again, not repaired |
+| Лотос ring on a coat, second version (2 January 2027: owner asked whether it looks the same as the worn photo; it did not) | the ring sat on the finger as it stands in the main photo, one loop hanging like a stem. For a worn picture start from the shop WORN photo itself and change only the surroundings (`gpt_image_2_6` edit, 2 credits); then compare with the worn photo |
 | Pendant on a twig | looks like the cheapest AI, empty, no reason to buy |
 | Ring in a banitsa with lucky slips | childish, food and jewellery do not go together |
 | Pearls in an oyster shell on the beach | rough and dirty round the piece, a cliche |
