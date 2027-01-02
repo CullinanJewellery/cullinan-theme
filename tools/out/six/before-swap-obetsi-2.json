@@ -1,0 +1,412 @@
+{
+ "krilo-obetsi": {
+  "id": "gid://shopify/Product/16107976556884",
+  "media": {
+   "nodes": [
+    {
+     "id": "gid://shopify/MediaImage/76661536915796",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-cherven-zhalto-01_8a63a687-e5e6-480b-a7ca-5746d3e196d3.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661536948564",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-cherven-byalo-01_75bded86-39b4-41ad-ad69-dfef9c6c3426.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661536981332",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-cherven-rozovo-01_0aea63ba-1cf0-4dbc-b6bf-dd5cc2b45cde.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537014100",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-byal-zhalto-01_dd7d0f9a-51cc-4207-8864-cdb3c52f5a0e.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537046868",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-byal-byalo-01_fa6dbca2-8ac8-4b55-be81-0191539e099a.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537079636",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-byal-rozovo-01_f3cf4783-c719-4785-b74a-10fc446258e8.jpg?v=1798906151"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537112404",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-zelen-zhalto-01_41e61740-2917-4e16-8b72-999f3905b1a9.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537145172",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-zelen-byalo-01_755e6139-d746-4ffa-9212-ffef62b8bc09.jpg?v=1798906151"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537177940",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-zelen-rozovo-01_4c921eef-6728-4534-a115-f9d3de30a59a.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537210708",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-sin-zhalto-01_30958cbd-9950-4662-97ea-2b0e6ee22b57.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537243476",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-sin-byalo-01_c0ec7637-0624-452a-b824-516147dbbc2e.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537276244",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-sin-rozovo-01_3ccc6a73-82eb-4635-815d-4d9ec0a75a89.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537309012",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-rozov-zhalto-01_6203e9e1-ee2d-48be-b5f4-c46933248c18.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537341780",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-rozov-byalo-01_716f383b-1e61-4409-a48e-6f65e8e0dd8d.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537374548",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-rozov-rozovo-01_60858217-0f25-46a0-9248-0365f1790002.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537407316",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-cheren-zhalto-01_58916237-b665-49e7-8f51-bacc4e7b5e3a.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537440084",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-cheren-byalo-01_1893e499-1df4-4841-8c61-b494628d80e5.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537472852",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-cheren-rozovo-01_ac1f9c6a-e946-4edc-8fe3-587413cf6850.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537505620",
+     "alt": "14К жълто злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-zhalt-zhalto-01_ec09135d-9630-496c-9f11-8f14482c0b71.jpg?v=1798906151"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537538388",
+     "alt": "14К бяло злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-zhalt-byalo-01_5008ecf8-75f5-4ab2-8eb9-faf2334e0de4.jpg?v=1798906150"
+     }
+    },
+    {
+     "id": "gid://shopify/MediaImage/76661537571156",
+     "alt": "14К розово злато",
+     "status": "READY",
+     "image": {
+      "url": "https://cdn.shopify.com/s/files/1/1071/8553/7364/files/54-krilo-obetsi-zhalt-rozovo-01_908f03e6-2992-4955-8ef0-e042e24ba342.jpg?v=1798906151"
+     }
+    }
+   ]
+  },
+  "variants": {
+   "nodes": [
+    {
+     "id": "gid://shopify/ProductVariant/58936170316116",
+     "title": "Червен цирконий / 14К жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661536915796"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170348884",
+     "title": "Червен цирконий / 14К бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661536948564"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170381652",
+     "title": "Червен цирконий / 14К розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661536981332"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170512724",
+     "title": "Бял цирконий / 14К жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537014100"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170545492",
+     "title": "Бял цирконий / 14К бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537046868"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170578260",
+     "title": "Бял цирконий / 14К розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537079636"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170709332",
+     "title": "Зелен цирконий / 14К жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537112404"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170742100",
+     "title": "Зелен цирконий / 14К бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537145172"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170774868",
+     "title": "Зелен цирконий / 14К розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537177940"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170905940",
+     "title": "Син цирконий / 14К жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537210708"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170938708",
+     "title": "Син цирконий / 14К бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537243476"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936170971476",
+     "title": "Син цирконий / 14К розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537276244"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171102548",
+     "title": "Розов цирконий / 14К жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537309012"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171135316",
+     "title": "Розов цирконий / 14К бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537341780"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171168084",
+     "title": "Розов цирконий / 14К розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537374548"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171299156",
+     "title": "Черен цирконий / 14К жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537407316"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171331924",
+     "title": "Черен цирконий / 14К бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537440084"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171364692",
+     "title": "Черен цирконий / 14К розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537472852"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171495764",
+     "title": "Жълт цирконий / 14К жълто злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537505620"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171528532",
+     "title": "Жълт цирконий / 14К бяло злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537538388"
+       }
+      ]
+     }
+    },
+    {
+     "id": "gid://shopify/ProductVariant/58936171561300",
+     "title": "Жълт цирконий / 14К розово злато",
+     "media": {
+      "nodes": [
+       {
+        "id": "gid://shopify/MediaImage/76661537571156"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

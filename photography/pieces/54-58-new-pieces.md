@@ -133,5 +133,5 @@ Silver was removed from all ten products: the owner never said these pieces are 
 
 All local, no Higgsfield edit, no credits. Scripts: `tools/out/six/scripts/`. Old files: `чернови/преди поправката 2027-01-02`; silver = copy of white.
 - **Крило** pendant, earrings, ring: brown uneven gold made even (F), all 7 stones x 3 golds (63 photos); stones not changed. Check with the white-stone versions: the checker counts a red stone as metal.
-- **Обеци Крило**, 2027-01-02: the stone-coloured stain on the inside edge of the lying earring removed for all 21 photos (`earclean.py`); in `чернови/поправка 2 2027-01-02 - чака одобрение`, waiting for the OK.
+- **Обеци Крило**, 2027-01-02: the stone-coloured stain on the inside edge of the lying earring removed for all 21 photos (`earclean.py`); on the site 2027-01-02 (owner: "Yes, put them"); old files in `чернови/преди поправка 2 2027-01-02`.
 - **Крило ring, worn photos: leave as they are** (owner, 2027-01-02: "the hand photos are good").
