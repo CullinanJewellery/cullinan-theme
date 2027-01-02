@@ -36,6 +36,10 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
   everything lit and sharp the same, bright flat colours, the piece huge in the middle in its shop pose.
 - **Never the same photo or idea with another piece (owner, 27 December).** Every piece or set gets its own idea and its own
   place. Only the pieces inside one set look alike. The box is for some posts, not for all: Искра and Листопад have it.
+- **The idea comes from the piece's name and its own real thing (owner, 2 January 2027).** Пчела on real honeycomb is right („I like how the
+  bee one is“). Орбита before an empty pink wall touching water was „very dumb“, „where is the idea“. Test before any credit: would a
+  stranger guess the name from the picture? **Pieces of one set do not share one scene any more: each has its own idea** (newer than the line above
+  about sets looking alike). Our pink goes into the real thing (stone, silk, flower), never an empty wall.
 - **A new idea means everything is new (owner, 27 December, on the Дантела bangle: „you just made the same thing“):** new
   background, material, light, camera angle and colour balance, not only another piece. Dusty rose plaster with a sun
   shadow now belongs to Луна only. Before making a picture, name the last three worlds and share none of them.

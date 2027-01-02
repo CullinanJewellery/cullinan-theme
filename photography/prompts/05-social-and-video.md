@@ -125,7 +125,15 @@ The owner then wanted the surface behind in **our Instagram pink, 220, 156, 156*
 
 ## H. A whole set on one idea: circles in the water (2 January 2027, set 21 Орбита)
 
+**REJECTED by the owner the same day: no idea, empty wall, not luxury. Do not repeat; see READ-FIRST §3. Kept only for the gold correction note.**
+
 One idea taken from the shape of the pieces: round stone + circles = a drop and its rings. Same place for every piece: dusty rose plaster wall,
 still pink water, window from the left. Pendant on a chain, its lowest edge just touching the water (right at the first try, 4 credits). Plan, if the
 owner agrees: earrings (two sets of rings that meet), the set worn by a woman (real daylight, middle column), ring standing in the water.
 On a pink wall the model makes yellow gold rosy: check it against the shop photo (about 220, 184, 123) and correct it locally.
+
+## I. Орбита on rose agate (2 January 2027; waiting for the owner)
+
+Name first: orbit. Real thing: a polished rose agate slab whose own growth rings circle the pendant, seen from above, centre of the rings behind the
+large stone, paler stone inside the circles, low window light from the upper left, corners darker. Our pink is in the stone. The agate picture kept the gold
+yellow (no correction). Ideas for the other pieces, not agreed: ring round a pink stone ball like Saturn's ring; earrings (a mirrored pair) as day and night.
