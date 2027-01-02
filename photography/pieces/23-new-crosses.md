@@ -45,10 +45,12 @@ different from crosses 1–4 (`кръстове - въпроси/кръстов�
   c64a8f6f; back 191a2736, af92171f; Кръст с шарка 2c16f2a3. Разпятие front (9957461f) and back (3c26ad3e, text
   corrected to „спаси и сохрани“) and Кръст с шарка (7cd03056) done in four metals, frame 80.7% like crosses 06–09.
 
-## Кръст с шарка („Блясък“), repaired 2027-01-02 (waiting for the owner's OK)
+## Кръст с шарка („Блясък“), repaired 2027-01-02 (on the site, owner's OK the same day)
 
 - Owner: "something is not right". Found: the bail's pale edges were cut ragged by the gold mask, dark blotches in the shadow, scratches and a
   blue-green dot on the right arm; the raised rim round the cross is not on the real piece (only a new picture can remove it, 3 credits).
 - Owner: "fix what you can for free". Rebuilt from the AI original 4fd39ec7 with a hand-drawn outline, one tone scale for all metals, a smoothed
-  neutral shadow; same size and place as before. Files and scripts: `чернови/поправени 2027-01-02 (чака одобрение)`. Site not changed yet.
+  neutral shadow; same size and place as before. Files and scripts: `чернови/поправени 2027-01-02 (чака одобрение)`. Owner: "Yes, put them": now in the metal folders (silver = copy of white) and on `blyasak-krast`, each linked to its gold; checked on the preview,
+  computer and phone width. Old pictures: `чернови/преди поправката 2027-01-02` (the site's own JPGs in `от сайта`).
+  The Shopify connection cannot overwrite a file (no write_files): add new media, link variants, then remove the old media.
 - Lesson: a pale edge against pale paper falls out of a colour mask; draw the outline by hand and zoom on the edges.
