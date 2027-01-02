@@ -8,6 +8,14 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2027-01-02: Комплект Капка is earrings and pendant, without the ring (owner)
+
+Owner: the ring is not part of the set; "if there are just earrings and penadant or pendant and ring ... they are actually a sett just not a full one". **Two matching pieces are a set.**
+Shopify only (`tools/kapka-set-2027-01-02.mjs`): the collection „Комплект Капка“ now also asks for a type that is not „Пръстен“; the ring lost the tag
+„Комплекти“, the field „Комплект“ and its place in „Комплекти“ and „Комплекти с цирконий“; its text no longer says „Част от комплекта Капка“; the pendant's says „с обеци“.
+Name, price, photos and address of the ring unchanged. English file corrected too. Лазур, Зора and Коледна звезда were already two-piece sets; no other pair is missing.
+Way back: remove the type condition, put the tag, field, two collections and sentences back (`tools/out/kapka/before-2027-01-02.json`).
+
 ## 2027-01-02: „Комплекти“, ring shadows no longer cut (owner)
 
 Owner: "Yes, fix them". On computers the shadow of six or more rings ended in a straight line at the photo's left edge (square photo in a 16 / 10 frame).
