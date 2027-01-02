@@ -1,7 +1,7 @@
 # Handover: start a new chat from here
 
-Written 2026-12-28 from the long chat about the website, Econt, payments and the laser. The owner starts a new chat with
-„Прочети файла за предаване и продължи“ (this file). Read this and the files it names for the topic; not the old chat.
+Written 2026-12-28, brought up to date 2027-01-02, from the long chat about the website, Econt, payments and the laser. The owner starts a new chat with
+„Start website“ (`docs/chats/website.md`) or „Прочети файла за предаване“ (this file). Read this and the files it names for the topic; not the old chat.
 Keep it short: when something here is done, delete it here and record it in `docs/changelog.md` or `docs/tasks.md`.
 Ask the owner which topic comes first if they have not said. One chat per topic: website / posts and videos / Econt and payments.
 
@@ -12,7 +12,9 @@ store is private. Never publish the theme or the store without the owner's clear
 
 ## 2. Where we are
 
-- **Website:** built and checked on computer and phone, 135 products. No known open bugs. The main theme (202948182356) is the only one used.
+- **Website:** built and checked on computer and phone, 135 products. No known open bugs. The main theme (202948182356) is the one used.
+- **Test theme** (207850340692, branch `fluid-sizes`) is for trying large changes. The new designs made there on 28 December were
+  rejected; the owner keeps their own pages. Only cleaner filters and grid cards came out of it, and they are in the main theme too.
 - **Card payments:** Shopify Payments accepts cards. No test order made yet. One proof-of-address document still to send.
 - **Domain:** cullinanjewellery.com chosen, not bought. The company card could not be verified in Shopify; next try is PayPal or asking Postbank.
 - **Econt:** the cash on delivery agreement is signed and active since 24.12.2026. **It says tax group „Б“ (20% VAT); the
@@ -36,6 +38,9 @@ store is private. Never publish the theme or the store without the owner's clear
 
 ## 4. Changed last
 
+- 02.01: product pictures repaired (Детелина, Дърво, Крило, Луна, cross Блясък); see `docs/chats/photos.md`.
+- 31.12: cleaner filters and the two grid cards; the configurator opens at „02“; the pieces under „От същия комплект“ follow the chosen stone.
+  The owner has not yet said whether the configurator opens well on their phone.
 - 27.12: `/en` opens the same page in Bulgarian until English is published (`layout/theme.liquid`). To look at English: any
   `/en` page with `?cj_en=1`. The owner has not yet confirmed it on their iPhone.
 - 27.12: customer account menu renamed „Поръчки, Профил“ (Shopify → Content → Menus).

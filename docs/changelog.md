@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2027-01-02: four chats, one page each (owner)
+
+Owner: one chat for posts and ads, one for the website, one for the website photos, one for 3D and Blender, each reading a file. Pages in
+`docs/chats/`, start words in `CLAUDE.md` („Start posts / website / photos / 3D“, „Save“). Older start words still work. No theme change.
+Way back: delete `docs/chats/` and the section in `CLAUDE.md`.
+
 ## 2027-01-02: product pictures repaired and reordered (owner)
 
 - Order: Жар – висулка shows the worn photo on hover; Луна – висулка has the worn photo first; Молитва lost its second picture.

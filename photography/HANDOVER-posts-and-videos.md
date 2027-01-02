@@ -1,6 +1,6 @@
 # Handover: posts, pictures and videos
 
-Written 2026-12-28 from the long chat about social media. The owner starts a new chat with
+Written 2026-12-28 from the long chat about social media. The owner starts a new chat with „Start posts“ (`docs/chats/posts.md`) or
 „Прочети файла за предаване за постовете и продължи“. Read this page, then `READ-FIRST-posts-and-videos.md` (same folder: the
 owner's wishes and the check). Do not read the old chat. The website, Econt and payments have their own page: `docs/handover.md`.
 Keep it short: when something here is done, delete it. A new wish of the owner goes in READ-FIRST, not here.
@@ -114,8 +114,8 @@ rose water, silk, dark stone (Капка), lacquer with a crystal bottle (Зор
 
 ## 6. Next steps
 
-1. Get the owner's yes for the Листопад set, Заедно and the Слънчоглед set, and schedule each group on days in a row from 11 January.
-2. Show it with its text; schedule only after a clear yes to that picture. **Make no new Капка video** („i don't want a new one“).
+1. Nothing is scheduled after 19 January: posts are needed from 20 January (Водолей on 20 Jan only when the owner says „насрочи Водолей“).
+2. Show each picture with its text; schedule only after a clear yes to that picture. **Make no new Капка video** („i don't want a new one“).
 3. New pieces not used yet: Вихър, Съзвездие, Корона, Лазур, Ехо, Грация, the flower ring with two stones.
 
 Open questions for the owner: small stones on the ring Заедно, 5 or 6 on each side? May the shop's „03 на ухото“ photo of the Луна

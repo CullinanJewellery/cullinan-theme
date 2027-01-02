@@ -4,6 +4,18 @@ Entry point. Short on purpose: details live in `docs/` (see "What to read"). The
 with every measurement and decision up to 2026-10-04, is preserved verbatim in `docs/archive/CLAUDE-original.md`;
 search it when you need the reason behind something, do not load it by default.
 
+## The four chats (owner, 2027-01-02)
+
+One chat per kind of work. When the owner types the words on the left, read that page first and follow it; common rules: `docs/chats/README.md`.
+
+| The owner types | Read |
+|---|---|
+| **Start posts** (social media, videos, ads) | `docs/chats/posts.md` |
+| **Start website** | `docs/chats/website.md` |
+| **Start photos** (product photos for the site) | `docs/chats/photos.md` |
+| **Start 3D** (models, printing, Blender) | `docs/chats/3d.md` |
+| **Save** | `docs/chats/README.md`, „Save“ |
+
 ## The business
 
 Cullinan Jewellery: handmade 14K and 18K gold jewellery (and silver 925), made in an atelier in Veliko Tarnovo,
