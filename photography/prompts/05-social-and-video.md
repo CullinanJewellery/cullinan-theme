@@ -94,7 +94,7 @@ Before it, four versions made by editing and repairing one picture were wrong. S
 1. Image 1 = the shop main photo (the design). Image 2 = a tight close-up of the ring from the shop worn photo, **turned so the ring
    points the way it must in the new picture** (`rotate`, no fingertip or wrist visible). No rough composites, no earlier AI tries.
 2. Fingers pointing up; say which way the ring points („its tip pointing straight up to the fingernail“).
-3. GPT Image 2.6, high, 2k, **count 4 (8 credits)**. Keep the right one, drop the rest: finger, direction, band, loops, stone count. No repairs.
+3. GPT Image 2.6, high, 2k, **count 1–2 (2 credits each), more only if they are wrong**. Keep the right one, drop the rest: finger, direction, band, loops, stone count. No repairs.
 
 > Image 1 is the product: [piece, metal]. Image 2 is the same ring seen from above on a finger: copy the flower and its direction from image 2.
 > Close-up jewellery photo: this exact ring on the ring finger of an adult woman's left hand. [Where the hand rests], fingers pointing up.
@@ -106,6 +106,8 @@ Before it, four versions made by editing and repairing one picture were wrong. S
 
 ## F. Brooch on a coat (2 January 2027, brooch Роза)
 
-One reference is enough: the shop main photo, in the direction it is worn (upright). GPT Image 2.6, high, 2k, count 2 (4 credits); both were right.
-For the true size **frame the picture in centimetres** („an area of the coat only 10 cm wide and 12 cm high, no neck, no collar“) and give the
-piece's height. Asking for „half the picture's width“ with neck and collar in view made a 5 cm brooch look about twice as big. Never shrink it locally.
+**Show the woman.** The owner rejected a close shot with only the coat („looks like a zoomed picture“, „where is body“): lips, chin, neck,
+shoulders and the open coat must be seen. Image 1 = shop main photo in the direction worn (upright); Image 2 = shop worn photo, for size only.
+Real size as a comparison: „5 cm high, as long as her lips are wide; the lapel is twice as wide as the brooch is high; about one sixth of the
+picture height“. 85mm, f/8. GPT Image 2.6, high, 2k: all four tries were right. Ask for „no star-shaped glints“. Never shrink a piece locally.
+**Make one or two pictures at a time, not four** (owner asked why four, 2 January 2027); more only if those come out wrong.
