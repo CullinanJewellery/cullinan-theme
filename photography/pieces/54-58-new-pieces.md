@@ -127,3 +127,9 @@ Infinity ring: same design, but the old weight is almost twice ours; the owner k
 ## Gold only in the store (owner, 2026-12-14)
 
 Silver was removed from all ten products: the owner never said these pieces are made in silver. The `сребро` photo folders stay unused.
+
+
+## 2027-01-02: free repair, on the site (owner: "Yes, put them")
+
+All local, no Higgsfield edit, no credits. Scripts: `tools/out/six/scripts/`. Old files: `чернови/преди поправката 2027-01-02`; silver = copy of white.
+- **Крило** pendant, earrings, ring: brown uneven gold made even (F), all 7 stones x 3 golds (63 photos); stones not changed. Check with the white-stone versions: the checker counts a red stone as metal.

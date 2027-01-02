@@ -65,3 +65,10 @@ gallery matches; the owner named only 01 — say so). Капка: 0.66 (bezel �
 „… - по-малка (чака одобрение).png“. Sheet: `Claude outputs/pendants-zoomed-out.jpg`.
 
 Approved by the owner on 2026-12-12 ("yes they are ready add them for uploading"). The smaller photos are now in `Висулка/{metal}`. The old ones are in `_стари снимки (не за качване)` as „NN Name висулка - заменена 2026-12-12 - …“.
+
+
+## 2027-01-02: free repair, on the site (owner: "Yes, put them")
+
+All local, no Higgsfield edit, no credits. Scripts: `tools/out/six/scripts/`. Old files: `чернови/преди поправката 2027-01-02`; silver = copy of white.
+- Worn photo first, then 02, then 01. Worn: yellow moved to F, yellow spots on the white gold gone, rose made rose. 01 and 02: yellow colour taken off the pearl.
+- `custom.photo_zoom` uses the new media ids of the worn photos.

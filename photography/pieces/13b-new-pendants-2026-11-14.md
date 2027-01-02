@@ -19,3 +19,11 @@ Raw photos (owner, 2026-11-14, one each, hanging on a nylon thread). Examined on
   fd039bec, Рак - монета 0d2d54b3 (no nick visible in this photo). The descriptions above were right.
 - Main photos done in all four metals (jobs 4de7019a, 3bb5d3ae, cd3646eb). Frame: Колибри 55%, Детелина 50% of the
   height (real sizes not known; ask), coin 40% like the other coins. Neck photos not made yet.
+
+
+## 2027-01-02: free repair, on the site (owner: "Yes, put them")
+
+All local, no Higgsfield edit, no credits. Scripts: `tools/out/six/scripts/`. Old files: `чернови/преди поправката 2027-01-02`; silver = copy of white.
+- **Детелина** main photo, every metal: yellow/white spots gone, openings clean, star stays white.
+- **Дърво със сърца** main photo, every metal: the background between the branches had been coloured gold; gaps now clean.
+- Seen, not changed (owner not asked yet): worn photos of Дърво have a grey (white gold) / brown (rose) patch beside the bail, and the yellow is greenish.
