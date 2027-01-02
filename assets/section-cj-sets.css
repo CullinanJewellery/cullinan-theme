@@ -201,6 +201,25 @@
   }
 }
 
+/* Computers and tablets (2027-01-02, owner): the lead photo is square in a 16 / 10 frame, so a shadow that runs to the photo's
+   left edge stopped in a straight line. It fades out over the first 12% of the photo; the photo starts at 18.75% of the
+   frame, so 12% ends at 26.25%. Every lead piece starts at 12% or later (measured), so no piece is touched.
+   Way back: delete this block. */
+@media screen and (min-width: 750px) {
+  .cj-set-card__tile--lead .cj-set-card__photo img:not(.cj-set-card__second) {
+    --cj-shadow-fade: linear-gradient(
+      to right,
+      transparent 18.75%,
+      rgb(0 0 0 / 0.16) 20.6%,
+      rgb(0 0 0 / 0.5) 22.5%,
+      rgb(0 0 0 / 0.84) 24.4%,
+      #000 26.25%
+    );
+    -webkit-mask-image: var(--cj-shadow-fade);
+    mask-image: var(--cj-shadow-fade);
+  }
+}
+
 /* Phones (2026-11-29, owner: the sets "look somehow bad" on a phone). One set per row; the name on its own line, the
    metal and the circles under it; the pieces in one swipe row (each 78% wide, the next one peeking in), square photos,
    so a set is about one screen instead of two. The computer keeps the grid above.

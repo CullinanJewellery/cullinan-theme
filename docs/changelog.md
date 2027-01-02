@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2027-01-02: „Комплекти“, ring shadows no longer cut (owner)
+
+Owner: "Yes, fix them". On computers the shadow of six or more rings ended in a straight line at the photo's left edge (square photo in a 16 / 10 frame).
+`section-cj-sets.css`: the lead photo fades out over its first 12%. All 46 photos used there were measured: no lead piece starts before 12%.
+Phones show the photo square and full, so nothing changes there. No photo was edited. Way back: delete the block in the CSS.
+
 ## 2027-01-02: blurred pictures, computer and phone (owner)
 
 Owner: some pictures are blurred on the computer. The photographs are large enough; the page told the browser a smaller size than it shows, so a
