@@ -40,6 +40,9 @@ If one has no answer, do not make the picture. Our strongest message: **you choo
   bee one is“). Орбита before an empty pink wall touching water was „very dumb“, „where is the idea“. Test before any credit: would a
   stranger guess the name from the picture? **Pieces of one set do not share one scene any more: each has its own idea** (newer than the line above
   about sets looking alike). Our pink goes into the real thing (stone, silk, flower), never an empty wall.
+- **Pink is an accent, never the whole picture (owner, 2 January 2027, on Орбита on rose agate):** „pink is the main color doesn't mean it gets all
+  pink ... it is good to be in there not full 100% ... add more colors and new places“. I decide how much. Each picture brings its own rich
+  colours and a new place; pink may be one small thing in it. It must look „made by the best marketing editor“.
 - **A new idea means everything is new (owner, 27 December, on the Дантела bangle: „you just made the same thing“):** new
   background, material, light, camera angle and colour balance, not only another piece. Dusty rose plaster with a sun
   shadow now belongs to Луна only. Before making a picture, name the last three worlds and share none of them.

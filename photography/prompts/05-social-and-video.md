@@ -132,8 +132,16 @@ still pink water, window from the left. Pendant on a chain, its lowest edge just
 owner agrees: earrings (two sets of rings that meet), the set worn by a woman (real daylight, middle column), ring standing in the water.
 On a pink wall the model makes yellow gold rosy: check it against the shop photo (about 220, 184, 123) and correct it locally.
 
-## I. Орбита on rose agate (2 January 2027; waiting for the owner)
+## I. Орбита on rose agate (2 January 2027)
+
+**REJECTED: pink from edge to edge. See J.**
 
 Name first: orbit. Real thing: a polished rose agate slab whose own growth rings circle the pendant, seen from above, centre of the rings behind the
 large stone, paler stone inside the circles, low window light from the upper left, corners darker. Our pink is in the stone. The agate picture kept the gold
 yellow (no correction). Ideas for the other pieces, not agreed: ring round a pink stone ball like Saturn's ring; earrings (a mirrored pair) as day and night.
+
+## J. Орбита as a solar system (2 January 2027; waiting for the owner)
+
+Pendant = sun, lying on a midnight blue marble table with thin inlaid cream circles; five stone balls of different sizes (jasper, malachite, cream marble,
+terracotta, one rose quartz as the only pink) = planets; low warm sun, long shadows; much empty table. Warm light tints clear stones brown and white
+gold pink: make only those neutral locally and keep the yellow gold.
