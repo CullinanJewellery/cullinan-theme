@@ -73,8 +73,8 @@ store is private. Never publish the theme or the store without the owner's clear
 **Website**
 1. Domain, invoice to the company, sender e-mail, Google Search Console, e-mail automations.
 2. „Гравиране“: owner ticks the Online Store channel, then test the engraving choice.
-3. After New Year, only when the owner says „махни Коледа и намалението“: remove `xmas_band` from `templates/index.json`,
-   set `tools/prices/sale.csv` to 0 and apply (not for „Гравиране“).
+3. The Christmas section is off the home page (02.01). The sale ends 6 January: on 7 January, with the owner's yes, set
+   `tools/prices/sale.csv` to 0 and apply (not for „Гравиране“).
 
 **Questions the owner has not answered**
 - Is €4.60 the right delivery price? May the checkout say 3–20 days instead of 3–15?

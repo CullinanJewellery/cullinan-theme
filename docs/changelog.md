@@ -8,6 +8,12 @@ Marks: **(owner)** = the owner's explicit instruction; **(superseded)** = no lon
 
 ---
 
+## 2027-01-02: Christmas section off the home page (owner)
+
+Owner: "Yes, remove it". `xmas_band` („Подарък, който остава“) removed from `templates/index.json`; nothing else on the page changed. Its two
+photographs stay in Files and its few style lines in `section-gift-guide.css`. The 10% sale stays until 6 January.
+Way back: put the `xmas_band` block and its line in `order` (after `featured_collection`) back from the commit before this one.
+
 ## 2027-01-02: four chats, one page each (owner)
 
 Owner: one chat for posts and ads, one for the website, one for the website photos, one for 3D and Blender, each reading a file. Pages in
